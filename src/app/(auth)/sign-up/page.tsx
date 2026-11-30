@@ -159,7 +159,7 @@ export default function SignUpPage() {
   };
 
   return (
-    <AuthLayout heroImage="singer">
+    <AuthLayout heroImage="guitar">
       {/* Label */}
       <p className="font-heading text-[#C30100] uppercase text-xs tracking-[0.3em] mb-3">
         A Smarter Operating System
