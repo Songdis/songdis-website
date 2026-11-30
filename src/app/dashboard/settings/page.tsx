@@ -101,7 +101,6 @@ function ArtistProfileTab() {
   const [editingProfile, setEditingProfile] = useState<ArtistProfile | null>(
     null,
   );
-  const [showLimitInfo, setShowLimitInfo] = useState(false);
   const [showSubscribePrompt, setShowSubscribePrompt] = useState(false);
   const [confirmingDelete, setConfirmingDelete] = useState<ArtistProfile | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
@@ -170,7 +169,9 @@ function ArtistProfileTab() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const isAtLimit = profiles.length >= 3;
+  // From the plan (Basic 1, Growth 3, Label unlimited, or an admin override), not a fixed 3:
+  // a Label account with 3 artists was told it had hit a limit it does not have.
+  const isAtLimit = artists?.limit != null && artists.can_create === false;
 
   const handleEdit = (profile: ArtistProfile) => {
     setEditingProfile(profile);
@@ -213,20 +214,17 @@ function ArtistProfileTab() {
               </p>
               <p className="font-montserrat text-xs mt-0.5">
                 <span className="text-white/40">
-                  {profiles.length} artist profiles created
+                  {profiles.length} artist profile{profiles.length === 1 ? "" : "s"} created
+                  {artists && (artists.limit === null ? " · unlimited on your plan" : ` of ${artists.limit}`)}
                 </span>
                 {isAtLimit && (
                   <span className="text-[#C30100] ml-2">
-                    Limit reached — extra profiles cost ₦30,000 per artist per
-                    year
+                    Limit reached — move up a plan to add more artists
                   </span>
                 )}
               </p>
             </div>
           </div>
-          <button className="font-nulshock text-white uppercase text-xs tracking-widest rounded-full border border-white/20 px-5 py-2.5 hover:border-white/40 transition-colors shrink-0">
-            Learn More
-          </button>
         </div>
 
         {isLoading ? (
@@ -292,13 +290,6 @@ function ArtistProfileTab() {
           )
         }
       />
-
-      {showLimitInfo && (
-        <LimitInfoModal
-          onClose={() => setShowLimitInfo(false)}
-          onAddArtist={() => setShowLimitInfo(false)}
-        />
-      )}
 
       {confirmingDelete && (
         <DeleteProfileModal
@@ -495,114 +486,6 @@ function DeleteProfileModal({
     </div>
   );
 }
-
-function LimitInfoModal({
-  onClose,
-  onAddArtist,
-}: {
-  onClose: () => void;
-  onAddArtist: () => void;
-}) {
-  const steps = [
-    {
-      title: "Go to Settings + Artist Profile",
-      desc: "Navigate to your Label dashboard. Open Settings and click the Artist Profile tab to see all current profiles.",
-    },
-    {
-      title: 'Click "+ Create New Profile"',
-      desc: "The button is in the top-right of the screen. This opens the setup form for the artist's name, email, date of birth, and location.",
-    },
-    {
-      title: "Review the seat fee",
-      desc: "Since your 3-profile limit is reached, a payment prompt appears. You'll see a clear summary showing the ₦30,000 / month charge before confirming.",
-    },
-    {
-      title: "Complete payment",
-      desc: "Pay with your saved card or add a new method. The new artist slot activates immediately after payment is confirmed.",
-    },
-    {
-      title: "Start distributing",
-      desc: "The new profile appears in your label dashboard with full access to distribution, analytics, earnings, Ayo AI, Splitr, and Amplify.",
-    },
-  ];
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-black/70 backdrop-blur-sm"
-        onClick={onClose}
-      />
-      <div className="relative z-10 w-full max-w-[620px] rounded-2xl bg-[#140C0C] border border-white/[0.07] p-6 sm:p-8 max-h-[90vh] overflow-y-auto mx-2 sm:mx-0">
-        <button
-          onClick={onClose}
-          className="absolute top-5 right-5 text-white/40 hover:text-white transition-colors"
-        >
-          <CloseIcon />
-        </button>
-        <div className="text-center mb-7">
-          <h2 className="font-nulshock text-white uppercase text-lg tracking-wide">
-            Adding Artists to Your Label Plan
-          </h2>
-          <p className="font-montserrat text-white/50 text-sm mt-2">
-            Create your professional artist profile
-          </p>
-        </div>
-        <div className="rounded-xl bg-[#0E0808] border border-white/[0.06] p-4 mb-5">
-        </div>
-        <p className="font-nulshock text-white/50 uppercase text-xs tracking-widest mb-4">
-          How to Add a New Artist
-        </p>
-        <div className="flex flex-col gap-0">
-          {steps.map((step, i) => (
-            <div key={i} className="flex gap-4">
-              <div className="flex flex-col items-center">
-                <div className="w-6 h-6 rounded-full bg-[#C30100] flex items-center justify-center shrink-0">
-                  <span className="font-nulshock text-white text-[10px]">
-                    {i + 1}
-                  </span>
-                </div>
-                {i < steps.length - 1 && (
-                  <div className="w-px flex-1 bg-[#C30100]/20 my-1" />
-                )}
-              </div>
-              <div className="pb-5">
-                <p className="font-montserrat text-white text-sm font-semibold">
-                  {step.title}
-                </p>
-                <p className="font-montserrat text-white/40 text-xs mt-1 leading-relaxed">
-                  {step.desc}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="rounded-xl border border-dashed border-[#C30100]/30 p-4 mb-6">
-          <p className="font-montserrat text-white/50 text-xs leading-relaxed">
-            All prices in Nigerian Naira (₦). For billing support contact{" "}
-            <span className="text-[#C30100]">billing@songdis.com</span>. Extra
-            seat fees are non-refundable once payment is processed.
-          </p>
-        </div>
-        <div className="flex gap-3">
-          <button
-            onClick={onClose}
-            className="flex-1 font-nulshock text-white uppercase text-xs tracking-widest rounded-full border border-white/20 py-3.5 hover:border-white/40 transition-colors min-h-[48px]"
-          >
-            Cancel
-          </button>
-          <button
-            onClick={onAddArtist}
-            className="flex-1 font-nulshock text-white uppercase text-xs tracking-widest rounded-full border border-[#C30100] bg-[#C30100]/10 hover:bg-[#C30100] py-3.5 transition-all min-h-[48px]"
-          >
-            Add Artist
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 
 function AyoAITab() {
   const [proactive, setProactive] = useState(true);
@@ -950,7 +833,9 @@ function SubscriptionTab() {
               <div className="text-right shrink-0">
                 <p className="font-nulshock text-white text-lg">
                   {status.artists.used}
-                  <span className="text-white/30 text-sm">/{status.artists.limit}</span>
+                  <span className="text-white/30 text-sm">
+                    /{status.artists.limit === null ? "∞" : status.artists.limit}
+                  </span>
                 </p>
                 <p className="font-montserrat text-white/30 text-[10px]">
                   artist profile{status.artists.limit === 1 ? "" : "s"}
@@ -1163,39 +1048,6 @@ function SettingsContent() {
   );
 }
 
-function CloseIcon() {
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <line x1="18" y1="6" x2="6" y2="18" />
-      <line x1="6" y1="6" x2="18" y2="18" />
-    </svg>
-  );
-}
-function CheckSmallIcon() {
-  return (
-    <svg
-      width="8"
-      height="8"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="white"
-      strokeWidth="3"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <polyline points="20 6 9 17 4 12" />
-    </svg>
-  );
-}
 function EyeOffIcon() {
   return (
     <svg
