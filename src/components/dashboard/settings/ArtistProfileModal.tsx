@@ -108,7 +108,7 @@ function ArtistProfileEditor({
   const [fullName, setFullName] = useState(profile?.fullName ?? "");
   const [stageName, setStageName] = useState(profile?.stageName ?? "");
   const [phone, setPhone] = useState(profile?.phone ?? "");
-  // New profiles must have a WhatsApp number; usually it is the phone above.
+  // A WhatsApp number is optional on new profiles; usually it is the phone above.
   const [whatsappSameAsPhone, setWhatsappSameAsPhone] = useState(true);
   const [whatsapp, setWhatsapp] = useState("");
   const [dob, setDob] = useState(profile?.dob ?? "");
@@ -301,7 +301,8 @@ function ArtistProfileEditor({
       ...(isEdit
         ? {}
         : {
-            whatsapp_number: whatsappSameAsPhone ? toWhatsApp(phone) : whatsapp,
+            // Optional: nothing is sent when there is no number to send.
+            whatsapp_number: whatsappSameAsPhone ? (phone.trim() ? toWhatsApp(phone) : "") : whatsapp.trim(),
             whatsapp_consent: true,
           }),
     };
@@ -647,7 +648,7 @@ function ArtistProfileEditor({
                           <Input
                             value={whatsapp}
                             onChange={(v) => { setWhatsapp(v); clearFieldError("whatsapp_number"); }}
-                            placeholder="WhatsApp number, e.g. +2348012345678"
+                            placeholder="WhatsApp number (optional), e.g. +2348012345678"
                           />
                         </div>
                       )}

@@ -127,8 +127,10 @@ export default function QuickArtistCreate({
     const e: Record<string, string> = {};
     if (stageName.trim().length < 2) e.stage_name = "Add the artist name.";
     if (fullName.trim().split(/\s+/).length < 2) e.full_name = "Your full legal name, first and last, as on your ID.";
-    if (whatsapp.replace(/\D/g, "").length < 7) e.whatsapp_number = "Add your WhatsApp number.";
-    if (!consent) e.whatsapp_consent = "Tick the box so we can reach you on WhatsApp.";
+    // WhatsApp is optional; a number given must look like one and come with consent.
+    const hasWhatsApp = whatsapp.trim() !== "";
+    if (hasWhatsApp && whatsapp.replace(/\D/g, "").length < 7) e.whatsapp_number = "That WhatsApp number looks too short.";
+    if (hasWhatsApp && !consent) e.whatsapp_consent = "Tick the box so we can reach you on WhatsApp.";
     setErrors(e);
     if (Object.keys(e).length) return;
 
@@ -138,8 +140,8 @@ export default function QuickArtistCreate({
     const res = await createProfile({
       full_name: fullName.trim(),
       stage_name: stageName.trim(),
-      whatsapp_number: toWhatsApp(whatsapp),
-      whatsapp_consent: true,
+      whatsapp_number: whatsapp.trim() ? toWhatsApp(whatsapp) : "",
+      whatsapp_consent: whatsapp.trim() ? consent : false,
       spotify_url: picked?.spotify_url ?? "",
       location: found?.location ?? "",
       instagram_url: links.instagram_url ?? "",
@@ -170,7 +172,7 @@ export default function QuickArtistCreate({
       stageName: stageName.trim(),
       fullName: fullName.trim(),
       email: "",
-      phone: toWhatsApp(whatsapp),
+      phone: whatsapp.trim() ? toWhatsApp(whatsapp) : "",
       dob: "",
       location: found?.location ?? "",
       bio: "",
@@ -325,7 +327,7 @@ export default function QuickArtistCreate({
                 </label>
 
                 <label className="flex flex-col gap-1.5">
-                  <span className="font-montserrat text-white/60 text-xs">WhatsApp number</span>
+                  <span className="font-montserrat text-white/60 text-xs">WhatsApp number <span className="text-white/30">(optional)</span></span>
                   <input value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} type="tel" autoComplete="tel" className={inputCls} placeholder="e.g. +234 803 123 4567" />
                   {errors.whatsapp_number && <span className="font-montserrat text-[12px] text-red-400">{errors.whatsapp_number}</span>}
                 </label>
