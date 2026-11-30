@@ -346,6 +346,7 @@ export default function PlanGrid({ onChanged }: PlanGridProps) {
           priceId={cards[0]?.price.id}
           applied={promo}
           onApplied={setPromo}
+          signupPromo={status?.signup_promo}
           onRedeemed={() => {
             load();
             onChanged();

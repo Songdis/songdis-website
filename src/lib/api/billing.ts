@@ -91,6 +91,8 @@ export interface BillingStatus {
   is_contract?: boolean;
   contract_years?: number | null;
   contract_ended_at?: string | null;
+  /** A promo code typed at sign-up that can still be used; the plans page applies it. */
+  signup_promo?: string | null;
   /** `limit: null` is unlimited (Label), not "no limit information". */
   artists?: { used: number; limit: number | null; can_create: boolean };
 }

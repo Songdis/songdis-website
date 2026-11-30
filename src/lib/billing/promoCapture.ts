@@ -15,6 +15,15 @@ export function savePromoFromUrl(): void {
   }
 }
 
+/** A promo code typed into the sign-up form, kept the same way as one from a link. */
+export function savePromo(code: string): void {
+  const clean = code.trim().toUpperCase();
+  if (!/^[A-Z0-9_-]{3,64}$/.test(clean)) return;
+  try {
+    localStorage.setItem(KEY, JSON.stringify({ code: clean, at: Date.now() }));
+  } catch {}
+}
+
 export function savedPromo(): string | null {
   try {
     const raw = localStorage.getItem(KEY);

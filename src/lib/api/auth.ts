@@ -53,6 +53,24 @@ export interface AuthSuccessResponse {
   token: string;
   message?: string;
   user: AuthUser;
+  /** Set when the sign-up code was a promo code; the plans page applies it. */
+  promo?: { code: string; message: string } | null;
+}
+
+export interface SignupCodeCheck {
+  valid: boolean;
+  type: "referral" | "promo" | null;
+  code: string | null;
+  label: string | null;
+  message: string;
+}
+
+/** Whether a sign-up code is a referral code or a promo code, and what it gives. */
+export async function checkSignupCode(code: string) {
+  return request<SignupCodeCheck>("/signup-code/check", {
+    method: "POST",
+    body: JSON.stringify({ code }),
+  });
 }
 
 export interface ArtistProfile {

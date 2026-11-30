@@ -10,6 +10,8 @@ interface PromoInputProps {
   applied: PromoPreview | null;
   onApplied: (promo: PromoPreview | null) => void;
   onRedeemed: () => void;
+  /** A code saved on the account at sign-up, used when this browser has none saved. */
+  signupPromo?: string | null;
 }
 
 
@@ -18,24 +20,25 @@ export default function PromoInput({
   applied,
   onApplied,
   onRedeemed,
+  signupPromo,
 }: PromoInputProps) {
   const [code, setCode] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const { success, error: toastError } = useToast();
 
-  // A code that came in a link (campaign QR) is applied once, as soon as a plan is there to
-  // price it against. Not "used up" here: checkout records the redemption.
+  // A code that came in a link (campaign QR) or was typed at sign-up is applied once, as soon
+  // as a plan is there to price it against. Not "used up" here: checkout records the redemption.
   const autoTried = useRef(false);
   useEffect(() => {
     if (autoTried.current || applied || !priceId) return;
-    const saved = savedPromo();
+    const saved = savedPromo() ?? signupPromo ?? null;
     if (!saved) return;
     autoTried.current = true;
     setCode(saved);
     void apply(saved, true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [priceId, applied]);
+  }, [priceId, applied, signupPromo]);
 
   const apply = async (override?: string, fromLink = false) => {
     const trimmed = (override ?? code).trim();

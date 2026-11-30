@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import AuthLayout from "@/components/auth/AuthLayout";
@@ -13,6 +13,8 @@ import {
 import { useSignUp, useGoogleSignIn } from "@/lib/hooks/useAuth";
 import { trackSignUp } from "@/lib/analytics/meta";
 import { GoogleIcon } from "@/components/auth/GoogleIcon";
+import { checkSignupCode, type SignupCodeCheck } from "@/lib/api/auth";
+import { savePromo, savedPromo } from "@/lib/billing/promoCapture";
 
 interface FieldErrors {
   fullName?: string;
@@ -73,6 +75,42 @@ export default function SignUpPage() {
   });
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [agreedToTerms, setAgreedToTerms] = useState(false);
+  const [codeCheck, setCodeCheck] = useState<SignupCodeCheck | null>(null);
+  const [checkingCode, setCheckingCode] = useState(false);
+
+  const changeCode = (value: string) => {
+    setFields((f) => ({ ...f, referralCode: value }));
+    setCodeCheck(null);
+    setCheckingCode(value.trim().length >= 3);
+  };
+
+  // A promo that came in a link (?promo=CODE) fills the box, so they see it was picked up.
+  useEffect(() => {
+    const t = setTimeout(() => {
+      const saved = savedPromo();
+      if (saved) changeCode(saved);
+    }, 0);
+    return () => clearTimeout(t);
+  }, []);
+
+  // One box takes a referral code or a promo code; the API says which, and what it gives.
+  useEffect(() => {
+    const code = fields.referralCode.trim();
+    if (code.length < 3) return;
+    let cancelled = false;
+    const t = setTimeout(async () => {
+      const res = await checkSignupCode(code);
+      if (cancelled) return;
+      setCheckingCode(false);
+      setCodeCheck(res.data ?? null);
+      // Kept now, so it is applied on the plans page even if they go on with Google.
+      if (res.data?.type === "promo" && res.data.code) savePromo(res.data.code);
+    }, 450);
+    return () => {
+      cancelled = true;
+      clearTimeout(t);
+    };
+  }, [fields.referralCode]);
 
   const set = (key: keyof typeof fields) => (e: React.ChangeEvent<HTMLInputElement>) => {
     setFields((f) => ({ ...f, [key]: e.target.value }));
@@ -93,6 +131,8 @@ export default function SignUpPage() {
       return;
     }
 
+    if (codeCheck && !codeCheck.valid) return;
+
     mutate(
       {
         fullName: fields.fullName,
@@ -109,6 +149,7 @@ export default function SignUpPage() {
         // two are deduplicated on an id built from it. Without the id the browser event is
         // skipped rather than double-counted; see trackSignUp.
         trackSignUp(data?.user?.id);
+        if (data?.promo?.code) savePromo(data.promo.code);
 
         router.push(
           `/verify-email?email=${encodeURIComponent(fields.email)}&flow=signup`
@@ -178,13 +219,30 @@ export default function SignUpPage() {
           autoComplete="new-password"
         />
 
-        <AuthInput
-          label="Referral Code (Optional)"
-          type="text"
-          placeholder="e.g songdisrocks"
-          value={fields.referralCode}
-          onChange={set("referralCode")}
-        />
+        <div>
+          <AuthInput
+            label="Referral or Promo Code (Optional)"
+            type="text"
+            placeholder="e.g songdisrocks or NOV24"
+            value={fields.referralCode}
+            onChange={(e) => changeCode(e.target.value)}
+            error={codeCheck && !codeCheck.valid ? codeCheck.message : undefined}
+            autoCapitalize="characters"
+          />
+          {checkingCode && (
+            <p className="font-body text-white/40 text-xs mt-1.5">Checking code…</p>
+          )}
+          {codeCheck?.valid && (
+            <p className="font-body text-green-400 text-xs mt-1.5 flex items-start gap-1.5">
+              {codeCheck.type === "promo" && codeCheck.label && (
+                <span className="shrink-0 rounded-full bg-green-500/20 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-green-300">
+                  {codeCheck.label}
+                </span>
+              )}
+              <span>{codeCheck.message}</span>
+            </p>
+          )}
+        </div>
 
         {/* Distribution Agreement consent */}
         <div className="mt-1">
