@@ -80,6 +80,33 @@ interface SubmitProblem {
 }
 
 
+/**
+ * Drafts come back with null wherever a field was empty (the API turns "" into null), and the
+ * form calls .trim()/.toLowerCase() on these names: an artist picked with no name typed yet
+ * crashed the whole page when the draft was continued.
+ */
+function cleanArtists(list: unknown): AdditionalArtist[] {
+  if (!Array.isArray(list)) return [];
+  return list.map((a, i) => ({
+    ...(a as AdditionalArtist),
+    id: (a as AdditionalArtist)?.id ?? `artist_restored_${i}`,
+    name: (a as AdditionalArtist)?.name ?? "",
+    artistId: (a as AdditionalArtist)?.artistId ?? "",
+    role: (a as AdditionalArtist)?.role ?? "featuring",
+  }));
+}
+
+function cleanContributors(c: unknown): UploadState["contributors"] {
+  const src = (c ?? {}) as Partial<UploadState["contributors"]>;
+  const fix = <T extends { name?: string | null; role?: string | null }>(list: unknown): T[] =>
+    (Array.isArray(list) ? list : []).map((x) => ({ ...(x as T), name: (x as T)?.name ?? "", role: (x as T)?.role ?? "" }));
+  return {
+    writers: fix(src.writers),
+    producers: fix(src.producers),
+    performers: fix(src.performers),
+  } as UploadState["contributors"];
+}
+
 function stepForField(field: string): SubmitProblem["step"] {
   const base = field.replace(/^tracks\.\d+\./, "");
 
@@ -530,12 +557,8 @@ export default function UploadModal({
           explicitContent: t.explicitContent ?? "Yes",
           isCoverSong: t.isCoverSong ?? "",
           stereoAiUse: t.stereoAiUse ? normaliseStereoAiUse(t.stereoAiUse) : "",
-          contributors: {
-            writers: t.contributors?.writers ?? [],
-            producers: t.contributors?.producers ?? [],
-            performers: t.contributors?.performers ?? [],
-          },
-          additionalArtists: t.additionalArtists ?? [],
+          contributors: cleanContributors(t.contributors),
+          additionalArtists: cleanArtists(t.additionalArtists),
           tiktokTimestamp: normaliseTimestamp(t.tiktokTimestamp),
           mixedVersion: t.mixedVersion ?? "",
         }));
@@ -579,7 +602,7 @@ export default function UploadModal({
           audioUrl: (fd.audioFileUrl as string) ?? "",
           tiktokTimestamp: normaliseTimestamp(fd.tiktokTimestamp),
           audioDuration: (fd.audioDuration as string) ?? "",
-          contributors: (fd.contributors as UploadState["contributors"]) ?? { writers: [], producers: [], performers: [] },
+          contributors: cleanContributors(fd.contributors),
           artistDetails: (fd.artistDetails as string) ?? "",
           // Distribution
           releaseDate: (fd.releaseDate as string) ?? "",
@@ -589,7 +612,7 @@ export default function UploadModal({
           tracks,
           artworkFile: null, audioFile: null,
           mixedVersion: (fd.mixedVersion as string) ?? "",
-          additionalArtists: Array.isArray(fd.additionalArtists) ? (fd.additionalArtists as AdditionalArtist[]) : [],
+          additionalArtists: cleanArtists(fd.additionalArtists),
           // Restored alongside the url: the submit sends s3_key from here, and without it a
           // resumed draft uploaded fine and then failed validation for a missing file.
           audioKey: (fd.audioKey as string) ?? "",

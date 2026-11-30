@@ -223,10 +223,12 @@ function ContributorSection({ label, type, contributors, roleOptions, updateCont
 /* --- Artist Name Input (type or select from profiles) ------- */
 function ArtistNameInput({ profiles, value, onChange }: { profiles: ArtistProfile[]; value: string; onChange: (name: string, artistId?: string) => void }) {
   const [open, setOpen] = useState(false);
-  const [search, setSearch] = useState(value);
+  // A resumed draft can carry null here (the API stores "" as null); null.toLowerCase()
+  // crashed the whole page.
+  const [search, setSearch] = useState(value ?? "");
   const ref = useRef<HTMLDivElement>(null);
 
-  useEffect(() => { setSearch(value); }, [value]);
+  useEffect(() => { setSearch(value ?? ""); }, [value]);
 
   useEffect(() => {
     if (!open) return;
@@ -239,7 +241,7 @@ function ArtistNameInput({ profiles, value, onChange }: { profiles: ArtistProfil
 
   const filtered = profiles.filter((p) => {
     const name = p.stageName || p.fullName;
-    return name.toLowerCase().includes(search.toLowerCase());
+    return (name ?? "").toLowerCase().includes((search ?? "").toLowerCase());
   });
 
   return (
