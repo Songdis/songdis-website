@@ -615,10 +615,14 @@ function ArtistProfileEditor({
                   <Field label="Stage Name">
                     <Input
                       value={stageName}
-                      onChange={(v) => { setStageName(v); clearFieldError("stage_name"); }}
+                      onChange={isEdit ? undefined : (v) => { setStageName(v); clearFieldError("stage_name"); }}
                       placeholder="Your artist name"
+                      disabled={isEdit}
                     />
                   </Field>
+                  {isEdit && (
+                    <p className="mt-1.5 font-montserrat text-[11px] text-white/40">Stage names can&apos;t be changed. Contact support if yours needs correcting.</p>
+                  )}
                   {fieldErrors.stage_name && <FieldError message={fieldErrors.stage_name} />}
                 </div>
               </div>
