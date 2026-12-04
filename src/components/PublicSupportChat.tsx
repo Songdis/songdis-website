@@ -12,12 +12,17 @@ import { loadEusate } from "@/lib/support/eusate";
  */
 const SKIP = ["/dashboard", "/k/", "/epk", "/listen", "/splitr", "/support", "/partner", "/pay"];
 
+function onSongDisSite(): boolean {
+  const host = window.location.hostname.toLowerCase();
+  return host === "songdis.com" || host === "www.songdis.com" || host === "localhost" || host.endsWith(".vercel.app");
+}
+
 export default function PublicSupportChat() {
   const pathname = usePathname() ?? "/";
   const skip = SKIP.some((p) => pathname === p || pathname.startsWith(p));
 
   useEffect(() => {
-    if (skip) return;
+    if (skip || !onSongDisSite()) return;
     let cancelled = false;
     getPublicSupportWidget().then((res) => {
       const d = res.data;
