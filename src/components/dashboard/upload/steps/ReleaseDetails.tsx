@@ -7,7 +7,7 @@ import Link from "next/link";
 import type { UploadState, AdditionalArtist, StepFieldErrors } from "../UploadModal";
 import { StepHeader, StepProgress, StepActions } from "../UploadModal";
 import { getProfile } from "@/lib/api/auth";
-import { getLabelPermission, uploadArtwork, fitArtworkToSpec } from "@/lib/api/music";
+import { getLabelPermission, uploadArtwork, fitArtworkToSpec, type FittedArtwork } from "@/lib/api/music";
 import type { UploadProgress } from "@/lib/api/music";
 import ArtistProfileModal from "@/components/dashboard/settings/ArtistProfileModal";
 import type { ArtistProfile } from "@/components/dashboard/settings/ArtistProfileModal";
@@ -105,16 +105,9 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
   const [uploading, setUploading] = useState(false);
 
 
-  const [artworkIssue, setArtworkIssue] = useState<{
-    file: File;
-    width: number;
-    height: number;
-    canFix: boolean;
-    /** Why it was refused — the wording differs for a wrong format and a wrong size. */
-    reason?: "type" | "size";
-  } | null>(null);
+  const [artworkError, setArtworkError] = useState<string | null>(null);
+  const [artworkNotes, setArtworkNotes] = useState<{ quality: FittedArtwork["quality"]; warnings: string[] } | null>(null);
   const [fixing, setFixing] = useState(false);
-  const [fixError, setFixError] = useState<string | null>(null);
   const [uploadProgress, setUploadProgress] = useState<UploadProgress | null>(null);
 
   useEffect(() => {
@@ -256,15 +249,15 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
     }
   };
 
-  const handleFixArtwork = async () => {
-    if (!artworkIssue) return;
-
+  const autoFit = async (file: File, dims: { w: number; h: number } | null) => {
     setFixing(true);
-    setFixError(null);
+    setUploading(true);
+    setUploadProgress(null);
+    if (dims) update({ artwork: URL.createObjectURL(file), artworkFile: file });
 
     try {
-      const result = await fitArtworkToSpec(artworkIssue.file);
-
+      const toSend = dims ? await shrinkIfHuge(file, dims) : file;
+      const result = await fitArtworkToSpec(toSend, (p) => setUploadProgress(p));
       update({
         artwork: result.file_url,
         artworkUrl: result.file_url,
@@ -272,43 +265,30 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
         artworkFile: null,
         artworkSizes: null,
       });
-
-      setArtworkIssue(null);
+      setArtworkNotes(result.warnings.length ? { quality: result.quality, warnings: result.warnings } : null);
     } catch (err) {
-      setFixError(err instanceof Error ? err.message : "Could not resize this artwork.");
+      update({ artwork: null, artworkFile: null });
+      setArtworkError(err instanceof Error ? err.message : "Could not fix this artwork. Please try another image.");
     } finally {
       setFixing(false);
+      setUploading(false);
+      setUploadProgress(null);
     }
   };
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    if (fileRef.current) fileRef.current.value = "";
     if (!file) return;
 
-    setArtworkIssue(null);
+    setArtworkError(null);
+    setArtworkNotes(null);
 
-    // JPEG only, matching the API. Checked before the size, so a 3000x3000 PNG is refused
-    // here with a clear reason instead of uploading and then failing on the server.
-    // Symphonic requires "JPG format … RGB colorspace" for the release cover.
     const isJpeg = file.type === "image/jpeg" || /\.jpe?g$/i.test(file.name);
-    if (!isJpeg) {
-      setArtworkIssue({ file, width: 0, height: 0, canFix: false, reason: "type" });
-      if (fileRef.current) fileRef.current.value = "";
-      return;
-    }
-
     const dims = await readDimensions(file);
 
-
-    if (!dims || dims.w !== 3000 || dims.h !== 3000) {
-      setArtworkIssue({
-        file,
-        width: dims?.w ?? 0,
-        height: dims?.h ?? 0,
-        canFix: false,
-        reason: "size",
-      });
-      if (fileRef.current) fileRef.current.value = "";
+    if (!isJpeg || !dims || dims.w !== 3000 || dims.h !== 3000) {
+      await autoFit(file, dims);
       return;
     }
 
@@ -318,9 +298,7 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
     setUploadProgress(null);
 
     try {
-      // A huge cover is re-encoded before it goes anywhere. dims is non-null
-      // here: an unreadable image skips the size check and this along with it.
-      const toUpload = dims ? await shrinkIfHuge(file, dims) : file;
+      const toUpload = await shrinkIfHuge(file, dims);
 
       const result = await uploadArtwork(toUpload, (p) => setUploadProgress(p));
       update({
@@ -332,6 +310,7 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
     } catch (err) {
       console.error("Artwork upload failed:", err);
       update({ artwork: null, artworkFile: null });
+      setArtworkError(err instanceof Error ? err.message : "Artwork upload failed. Please try again.");
     } finally {
       setUploading(false);
       setUploadProgress(null);
@@ -363,7 +342,10 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
                 <svg className="animate-spin" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C30100" strokeWidth="2">
                   <path d="M21 12a9 9 0 11-6.219-8.56"/>
                 </svg>
-                {uploadProgress && (
+                {fixing && (!uploadProgress || uploadProgress.percentage >= 100) && (
+                  <p className="font-body text-white text-[11px] text-center px-2 leading-snug">Making it 3000×3000…</p>
+                )}
+                {uploadProgress && uploadProgress.percentage < 100 && (
                   <div className="w-24">
                     <p className="font-body text-white text-xs text-center mb-1">{uploadProgress.percentage}%</p>
                     <div className="h-1 bg-white/20 rounded-full overflow-hidden">
@@ -383,49 +365,44 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
           <button onClick={() => fileRef.current?.click()} disabled={uploading}
             className="w-full border-2 border-dashed border-[#C30100]/40 rounded-xl py-10 flex flex-col items-center gap-2 hover:border-[#C30100]/70 transition-colors mb-5">
             <UploadIcon />
-            <p className="font-body text-white/50 text-sm">{uploading ? "Uploading..." : "Click to upload artwork"}</p>
-            <p className="font-body text-white/25 text-xs">or drag and drop · Exactly 3000×3000px · JPG only</p>
+            <p className="font-body text-white/50 text-sm">{uploading ? (fixing ? "Making it 3000×3000…" : "Uploading...") : "Click to upload artwork"}</p>
+            <p className="font-body text-white/25 text-xs">or drag and drop · Any size or shape · We make it 3000×3000 JPG</p>
           </button>
         )}
-        <input ref={fileRef} type="file" accept=".jpg,.jpeg,image/jpeg" className="hidden" onChange={handleFileChange} />
+        <input ref={fileRef} type="file" accept=".jpg,.jpeg,.png,.webp,.heic,.heif,.tif,.tiff,image/*" className="hidden" onChange={handleFileChange} />
         {fieldErrors.artwork && <p className="font-body text-[#C30100] text-xs text-center mb-2">{fieldErrors.artwork}</p>}
 
-        {artworkIssue && (
+        {artworkError && (
           <div className="mb-5 rounded-xl border border-[#C30100]/30 bg-[#C30100]/[0.07] p-4">
+            <p className="font-body text-white text-sm font-medium mb-1">We couldn&apos;t use this artwork</p>
+            <p className="font-body text-white/55 text-xs leading-relaxed mb-3">{artworkError}</p>
+            <button
+              onClick={() => { setArtworkError(null); fileRef.current?.click(); }}
+              className="font-body text-xs text-white border border-white/20 rounded-full px-4 py-2.5 hover:border-white/40 transition-colors min-h-[40px]"
+            >
+              Choose another image
+            </button>
+          </div>
+        )}
+
+        {artworkNotes && !uploading && (
+          <div className={`mb-5 rounded-xl border p-4 ${artworkNotes.quality === "low" ? "border-amber-400/40 bg-amber-400/[0.07]" : "border-white/10 bg-white/[0.03]"}`}>
             <p className="font-body text-white text-sm font-medium mb-1">
-              {artworkIssue.reason === "type"
-                ? `This artwork is a ${(artworkIssue.file.name.split(".").pop() ?? "non-JPG").toUpperCase()} file`
-                : <>This artwork is {artworkIssue.width}&times;{artworkIssue.height}</>}
+              {artworkNotes.quality === "low" ? "Your artwork is ready, but it may look soft" : "We made your artwork 3000×3000"}
             </p>
-            <p className="font-body text-white/55 text-xs leading-relaxed mb-3">
-              {artworkIssue.reason === "type" ? (
-                <>Artwork must be a JPG. Export it as JPG (exactly 3000&times;3000) and upload
-                it again — streaming platforms do not accept PNG or WebP covers.</>
-              ) : (
-                <>Artwork must be exactly 3000&times;3000. Please resize the original and upload
-                it again — we no longer crop or scale it for you, because squaring a rectangular
-                sleeve cuts its edges off and enlarging a small file makes it blurry.</>
-              )}
-            </p>
-
-            {fixError && (
-              <p className="font-body text-[#ff6b6b] text-xs mb-3">{fixError}</p>
-            )}
-
+            <ul className="font-body text-white/55 text-xs leading-relaxed mb-3 list-disc pl-4 space-y-1">
+              {artworkNotes.warnings.map((w) => <li key={w}>{w}</li>)}
+            </ul>
             <div className="flex flex-wrap gap-2">
-              {artworkIssue.canFix && (
-                <button
-                  onClick={handleFixArtwork}
-                  disabled={fixing}
-                  className="font-body text-xs text-white bg-[#C30100] rounded-full px-4 py-2.5 hover:bg-[#a80000] transition-colors disabled:opacity-40 min-h-[40px]"
-                >
-                  {fixing ? "Resizing..." : "Resize it for me"}
-                </button>
-              )}
               <button
-                onClick={() => { setArtworkIssue(null); setFixError(null); fileRef.current?.click(); }}
-                disabled={fixing}
-                className="font-body text-xs text-white border border-white/20 rounded-full px-4 py-2.5 hover:border-white/40 transition-colors disabled:opacity-40 min-h-[40px]"
+                onClick={() => setArtworkNotes(null)}
+                className="font-body text-xs text-white bg-[#C30100] rounded-full px-4 py-2.5 hover:bg-[#a80000] transition-colors min-h-[40px]"
+              >
+                Looks good
+              </button>
+              <button
+                onClick={() => { setArtworkNotes(null); fileRef.current?.click(); }}
+                className="font-body text-xs text-white border border-white/20 rounded-full px-4 py-2.5 hover:border-white/40 transition-colors min-h-[40px]"
               >
                 Choose another image
               </button>

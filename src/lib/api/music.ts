@@ -244,20 +244,32 @@ function getAuthToken(): string | null {
   return localStorage.getItem("songdis_token");
 }
 
-/**
- * Send undersized artwork to be cropped and scaled to 3000x3000.
- *
- * Used when an upload is rejected for being too small: the file never reached
- * S3, so the server has to do the whole job from the file itself.
- */
+export interface FittedArtwork {
+  file_url: string;
+  s3_key: string;
+  was_cropped: boolean;
+  was_extended: boolean;
+  was_upscaled: boolean;
+  upscale_factor: number;
+  quality: "good" | "upscaled" | "low";
+  warnings: string[];
+  source: { width: number | null; height: number | null };
+}
+
 export function fitArtworkToSpec(
-  file: File
-): Promise<{ file_url: string; s3_key: string; was_cropped: boolean; upscale_factor: number }> {
+  file: File,
+  onProgress?: (p: UploadProgress) => void
+): Promise<FittedArtwork> {
   return new Promise((resolve, reject) => {
     const form = new FormData();
     form.append("artwork", file);
 
     const xhr = new XMLHttpRequest();
+    xhr.upload.addEventListener("progress", (e) => {
+      if (e.lengthComputable && onProgress) {
+        onProgress({ loaded: e.loaded, total: e.total, percentage: Math.round((e.loaded / e.total) * 100) });
+      }
+    });
 
     xhr.addEventListener("load", () => {
       let json: Record<string, unknown> = {};
@@ -265,14 +277,21 @@ export function fitArtworkToSpec(
 
       if (xhr.status >= 200 && xhr.status < 300) {
         const d = (json.data ?? json) as Record<string, unknown>;
+        const src = (d.source_dimensions ?? {}) as Record<string, unknown>;
         resolve({
           file_url: (d.file_url ?? d.url ?? "") as string,
           s3_key: (d.s3_key ?? d.file_path ?? "") as string,
           was_cropped: Boolean(d.was_cropped),
+          was_extended: Boolean(d.was_extended),
+          was_upscaled: Boolean(d.was_upscaled),
           upscale_factor: Number(d.upscale_factor ?? 1),
+          quality: (d.quality as FittedArtwork["quality"]) ?? "good",
+          warnings: Array.isArray(d.warnings) ? (d.warnings as string[]) : [],
+          source: { width: (src.width as number) ?? null, height: (src.height as number) ?? null },
         });
       } else {
-        reject(new Error((json.message as string) || `Could not resize artwork (${xhr.status})`));
+        const errors = json.errors as Record<string, string[]> | undefined;
+        reject(new Error((json.message as string) || errors?.artwork?.[0] || `Could not fix this artwork (${xhr.status})`));
       }
     });
 
