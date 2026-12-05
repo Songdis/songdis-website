@@ -9,6 +9,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AlertTriangle, Check, ChevronDown, EyeOff, Info, Table2 } from "lucide-react";
 import { useReducedMotion } from "@/lib/hooks/useAnalyticsV2";
+import { useTranslations } from "next-intl";
 import {
   BRAND,
   INK,
@@ -181,7 +182,7 @@ export function StatTile({
   loading = false,
   stale = false,
   highlight = false,
-  compareLabel = "previous period",
+  compareLabel,
 }: {
   label: string;
   value: number | null | undefined;
@@ -196,6 +197,7 @@ export function StatTile({
   highlight?: boolean;
   compareLabel?: string;
 }) {
+  const t = useTranslations("dashboard.analyticsV2");
   const up = (deltaPct ?? 0) > 0;
   const flat = deltaPct === 0 || deltaPct === null || deltaPct === undefined;
 
@@ -238,7 +240,7 @@ export function StatTile({
 
         {previous !== null && previous !== undefined && !loading && (
           <p className="font-body text-white/25 text-[10px]">
-            {formatCompact(previous)} in the {compareLabel}
+            {t("prim.previousIn", { value: formatCompact(previous), period: compareLabel ?? t("prim.previousPeriod") })}
           </p>
         )}
       </div>
@@ -266,6 +268,7 @@ export function FreshnessBar({
   provisional?: boolean;
   stale?: boolean;
 }) {
+  const t = useTranslations("dashboard.analyticsV2");
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
       {/* "Updated", not "Rebuilt" — same fact, said in the reader's language. Deliberately
@@ -275,13 +278,13 @@ export function FreshnessBar({
           numbers are. */}
       <span
         className="font-body text-white/35 text-[11px] flex items-center gap-1.5"
-        title="When these figures were last recomputed from the partner data we hold."
+        title={t("prim.updatedTitle")}
       >
         <span
           className="w-1.5 h-1.5 rounded-full"
           style={{ backgroundColor: stale ? INK.muted : STATUS.good }}
         />
-        Updated {formatDateTime(lastRebuiltAt)}
+        {t("prim.updated", { when: formatDateTime(lastRebuiltAt) })}
       </span>
 
       {/* The provisional badge is intentionally NOT shown here. It is accurate — partners
@@ -294,14 +297,15 @@ export function FreshnessBar({
 }
 
 export function ProvisionalBadge({ compact = false }: { compact?: boolean }) {
+  const t = useTranslations("dashboard.analyticsV2");
   return (
     <span
       className="font-body text-[10px] rounded-full px-2 py-0.5 flex items-center gap-1"
       style={{ color: STATUS.warning, backgroundColor: "rgba(250,178,25,0.12)" }}
-      title="Partners restate recent dates for up to 45 days, so these numbers can still change."
+      title={t("prim.provisionalTitle")}
     >
       <AlertTriangle size={11} aria-hidden />
-      {compact ? "Provisional" : "Provisional — may still change"}
+      {compact ? t("prim.provisional") : t("prim.provisionalLong")}
     </span>
   );
 }
@@ -310,27 +314,27 @@ export function ProvisionalBadge({ compact = false }: { compact?: boolean }) {
  * A suppressed cell is not zero and must never be drawn as one. k-anonymity
  * nulled it because the cell was too small to show safely.
  */
-export function SuppressedTag({ label = "Suppressed" }: { label?: string }) {
+export function SuppressedTag({ label }: { label?: string }) {
+  const t = useTranslations("dashboard.analyticsV2");
   return (
     <span
       className="font-body text-[10px] rounded-full px-2 py-0.5 inline-flex items-center gap-1 text-white/45 bg-white/[0.05]"
-      title="Too few streams to show without identifying listeners. Hidden, not zero."
+      title={t("prim.suppressedTitle")}
     >
       <EyeOff size={11} aria-hidden />
-      {label}
+      {label ?? t("prim.suppressed")}
     </span>
   );
 }
 
 export function SuppressionNote({ count }: { count: number }) {
+  const t = useTranslations("dashboard.analyticsV2");
   if (count <= 0) return null;
   return (
     <p className="font-body text-white/35 text-[11px] flex items-start gap-1.5">
       <EyeOff size={12} className="mt-0.5 shrink-0" aria-hidden />
       <span>
-        {count} {count === 1 ? "cell is" : "cells are"} hidden — too few streams to show
-        without identifying listeners. Hidden is not zero, so the visible rows add up to
-        less than the total.
+        {t("prim.suppressionNote", { count })}
       </span>
     </p>
   );
@@ -352,13 +356,14 @@ export function ErrorPanel({
   errors?: Record<string, string[]> | null;
   onRetry?: () => void;
 }) {
+  const t = useTranslations("dashboard.analyticsV2");
   const fields = Object.entries(errors ?? {});
 
   return (
     <div className="rounded-lg border border-[#d03b3b]/30 bg-[#d03b3b]/[0.07] p-4 flex flex-col gap-2">
       <p className="font-body text-white text-xs font-medium flex items-center gap-2">
         <AlertTriangle size={14} style={{ color: STATUS.critical }} aria-hidden />
-        {error ?? "Could not load this data."}
+        {error ?? t("prim.loadFailed")}
       </p>
 
       {fields.length > 0 && (
@@ -377,7 +382,7 @@ export function ErrorPanel({
           onClick={onRetry}
           className="self-start font-body text-[11px] text-white/70 hover:text-white border border-white/10 hover:border-white/25 rounded-full px-3 py-1 transition-colors mt-1"
         >
-          Try again
+          {t("prim.tryAgain")}
         </button>
       )}
     </div>
@@ -385,17 +390,18 @@ export function ErrorPanel({
 }
 
 export function EmptyState({
-  title = "No data for this range",
-  message = "Nothing was reported by any partner for the dates you picked.",
+  title,
+  message,
 }: {
   title?: string;
   message?: string;
 }) {
+  const t = useTranslations("dashboard.analyticsV2");
   return (
     <div className="flex flex-col items-center justify-center py-10 gap-2 text-center">
       <Info size={26} className="text-white/15" aria-hidden />
-      <p className="font-body text-white/45 text-sm">{title}</p>
-      <p className="font-body text-white/25 text-xs max-w-xs">{message}</p>
+      <p className="font-body text-white/45 text-sm">{title ?? t("prim.emptyTitle")}</p>
+      <p className="font-body text-white/25 text-xs max-w-xs">{message ?? t("prim.emptyMessage")}</p>
     </div>
   );
 }
@@ -426,6 +432,7 @@ export function TableView<T>({
   rowKey: (row: T, i: number) => string;
   defaultOpen?: boolean;
 }) {
+  const t = useTranslations("dashboard.analyticsV2");
   const [open, setOpen] = useState(defaultOpen);
 
   return (
@@ -436,7 +443,7 @@ export function TableView<T>({
         className="font-body text-white/40 hover:text-white/75 text-[11px] flex items-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:text-white"
       >
         <Table2 size={12} aria-hidden />
-        {open ? "Hide" : "Show"} data table
+        {open ? t("prim.hideTable") : t("prim.showTable")}
         <ChevronDown
           size={12}
           aria-hidden

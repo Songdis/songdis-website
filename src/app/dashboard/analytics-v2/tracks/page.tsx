@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
+import { useTranslations } from "next-intl";
 import { ArrowUpDown, Music4, Search, X } from "lucide-react";
 import {
   platformLabel,
@@ -38,12 +39,7 @@ import {
 
 const PER_PAGE = 25;
 
-const SORTS: Array<{ value: TrackSort; label: string }> = [
-  { value: "streams", label: "Streams" },
-  { value: "tracks_streamed", label: "Tracks streamed" },
-  { value: "completed_rate", label: "Completion" },
-  { value: "title", label: "Title" },
-];
+const SORTS: TrackSort[] = ["streams", "tracks_streamed", "completed_rate", "title"];
 
 export default function AnalyticsV2TracksPage() {
   return (
@@ -54,6 +50,7 @@ export default function AnalyticsV2TracksPage() {
 }
 
 function TracksContent() {
+  const tv = useTranslations("dashboard.analyticsV2");
   const { range } = useAnalyticsV2();
   const [rawSearch, setRawSearch] = useState("");
   const [search, setSearch] = useState("");
@@ -81,8 +78,8 @@ function TracksContent() {
       <Card index={0}>
         <div className="p-4 sm:p-5">
           <CardHeader
-            title="Tracks"
-            subtitle={`${formatFull(total)} in range · ${range.from} to ${range.to}`}
+            title={tv("tracks.title")}
+            subtitle={`${tv("tracks.inRange", { value: formatFull(total) })} · ${tv("rangeLabel", { from: range.from, to: range.to })}`}
           />
 
           <div className="flex items-center gap-3 flex-wrap mb-4">
@@ -96,14 +93,14 @@ function TracksContent() {
                 type="text"
                 value={rawSearch}
                 onChange={(e) => setRawSearch(e.target.value)}
-                placeholder="Search titles"
-                aria-label="Search tracks by title"
+                placeholder={tv("tracks.search")}
+                aria-label={tv("tracks.searchAria")}
                 className="w-full bg-[#140C0C] border border-white/[0.08] rounded-xl pl-9 pr-8 py-2 font-body text-white text-xs placeholder:text-white/25 outline-none focus:border-[#C30100]/50 transition-colors"
               />
               {rawSearch && (
                 <button
                   onClick={() => setRawSearch("")}
-                  aria-label="Clear search"
+                  aria-label={tv("tracks.clearSearch")}
                   className="absolute right-2.5 top-1/2 -translate-y-1/2 text-white/30 hover:text-white transition-colors"
                 >
                   <X size={13} />
@@ -112,9 +109,9 @@ function TracksContent() {
             </div>
 
             <SegmentedControl<TrackSort>
-              ariaLabel="Sort tracks by"
+              ariaLabel={tv("tracks.sortBy")}
               value={sort}
-              options={SORTS}
+              options={SORTS.map((v) => ({ value: v, label: tv(`tracks.sorts.${v}`) }))}
               onChange={(v) => {
                 setSort(v);
                 setPage(1);
@@ -123,10 +120,10 @@ function TracksContent() {
 
             <GhostButton
               onClick={() => setOrder((o) => (o === "desc" ? "asc" : "desc"))}
-              title={order === "desc" ? "Highest first" : "Lowest first"}
+              title={order === "desc" ? tv("tracks.highestFirst") : tv("tracks.lowestFirst")}
             >
               <ArrowUpDown size={12} aria-hidden />
-              {order === "desc" ? "High to low" : "Low to high"}
+              {order === "desc" ? tv("tracks.highToLow") : tv("tracks.lowToHigh")}
             </GhostButton>
           </div>
 
@@ -136,11 +133,11 @@ function TracksContent() {
             <ErrorPanel error={tracks.error} errors={tracks.errors} onRetry={tracks.refresh} />
           ) : items.length === 0 ? (
             <EmptyState
-              title={search ? "No track matches that search" : "No tracks in this range"}
+              title={search ? tv("tracks.noMatch") : tv("tracks.noneInRange")}
               message={
                 search
-                  ? "Try a shorter search, or widen the date range."
-                  : "Nothing was reported by any partner for the dates you picked."
+                  ? tv("tracks.noMatchHint")
+                  : tv("prim.emptyMessage")
               }
             />
           ) : (
@@ -148,16 +145,16 @@ function TracksContent() {
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse">
                   <caption className="sr-only">
-                    Tracks with streams in the selected range
+                    {tv("tracks.caption")}
                   </caption>
                   <thead>
                     <tr>
                       {[
-                        { key: "title", label: "Track", align: "left" },
-                        { key: "streams", label: "Streams", align: "right" },
-                        { key: "tracks_streamed", label: "Streamed", align: "right" },
-                        { key: "completed_rate", label: "Completion", align: "right" },
-                        { key: "platforms", label: "Platforms", align: "right" },
+                        { key: "title", label: tv("tracks.cols.track"), align: "left" },
+                        { key: "streams", label: tv("cols.streams"), align: "right" },
+                        { key: "tracks_streamed", label: tv("tracks.cols.streamed"), align: "right" },
+                        { key: "completed_rate", label: tv("eng.completion"), align: "right" },
+                        { key: "platforms", label: tv("filter.platforms"), align: "right" },
                       ].map((col) => (
                         <th
                           key={col.key}
@@ -241,20 +238,20 @@ function TracksContent() {
               {pages > 1 && (
                 <div className="flex items-center justify-between gap-3 mt-4 pt-3 border-t border-white/[0.05]">
                   <p className="font-body text-white/35 text-[11px]">
-                    Page {page} of {pages}
+                    {tv("tracks.page", { page, pages })}
                   </p>
                   <div className="flex items-center gap-2">
                     <GhostButton
                       onClick={() => setPage((p) => Math.max(1, p - 1))}
-                      title="Previous page"
+                      title={tv("tracks.previousPage")}
                     >
-                      Previous
+                      {tv("tracks.previous")}
                     </GhostButton>
                     <GhostButton
                       onClick={() => setPage((p) => Math.min(pages, p + 1))}
-                      title="Next page"
+                      title={tv("tracks.nextPage")}
                     >
-                      Next
+                      {tv("tracks.next")}
                     </GhostButton>
                   </div>
                 </div>
@@ -279,6 +276,7 @@ function TrackDetailPanel({
   track: TrackListItem;
   onClose: () => void;
 }) {
+  const tv = useTranslations("dashboard.analyticsV2");
   const { range, scopeToken } = useAnalyticsV2();
   const grain = granularityForRange(range);
   const detail = useTrackDetail(track.track_id, { metric: "streams", granularity: grain });
@@ -322,7 +320,7 @@ function TrackDetailPanel({
       className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto px-3 py-6 sm:px-4 sm:py-10"
       role="dialog"
       aria-modal="true"
-      aria-label={d?.track.title ?? track.title ?? "Track detail"}
+      aria-label={d?.track.title ?? track.title ?? tv("tracks.detail")}
     >
       <div
         aria-hidden
@@ -333,7 +331,7 @@ function TrackDetailPanel({
     <Card index={0} glow>
       <div className="p-4 sm:p-5">
         <CardHeader
-          title={d?.track.title ?? track.title ?? `Track ${track.track_id}`}
+          title={d?.track.title ?? track.title ?? tv("tracks.fallbackTitle", { id: String(track.track_id) })}
           subtitle={
             [d?.track.artists ?? track.artists, d?.track.release_name, d?.track.isrc ?? track.isrc]
               .filter(Boolean)
@@ -342,7 +340,7 @@ function TrackDetailPanel({
           action={
             <button
               onClick={onClose}
-              aria-label="Close track detail"
+              aria-label={tv("tracks.closeDetail")}
               className="text-white/40 hover:text-white transition-colors focus-visible:outline-none"
             >
               <X size={18} />
@@ -360,9 +358,9 @@ function TrackDetailPanel({
           <div className={detail.isStale ? "av2-stale" : "av2-fresh"}>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
               {[
-                { label: "Streams", value: d.summary.streams.total, format: formatCompact },
-                { label: "Tracks streamed", value: d.summary.tracks_streamed, format: formatCompact },
-                { label: "Countries", value: d.summary.countries, format: formatCompact },
+                { label: tv("cols.streams"), value: d.summary.streams.total, format: formatCompact },
+                { label: tv("ov.tracksStreamed"), value: d.summary.tracks_streamed, format: formatCompact },
+                { label: tv("metrics.countries"), value: d.summary.countries, format: formatCompact },
               ].map((m) => (
                 <div
                   key={m.label}
@@ -375,7 +373,7 @@ function TrackDetailPanel({
                 </div>
               ))}
               <div className="rounded-lg border border-white/[0.05] bg-white/[0.015] p-3">
-                <p className="font-body text-white/45 text-[10px]">Completion</p>
+                <p className="font-body text-white/45 text-[10px]">{tv("eng.completion")}</p>
                 <p className="font-heading text-white text-lg mt-1 leading-none">
                   {formatRate(d.summary.engagement.completed_rate)}
                 </p>
@@ -386,7 +384,7 @@ function TrackDetailPanel({
               <TimeseriesArea
                 crossfadeKey={`${scopeToken}:track:${track.track_id}:${range.from}:${range.to}`}
                 points={d.timeseries.points}
-                metricLabel="Streams"
+                metricLabel={tv("cols.streams")}
                 height={180}
               />
             )}
@@ -394,7 +392,7 @@ function TrackDetailPanel({
             {platformRows.length > 0 && (
               <div className="mt-4">
                 <p className="font-body text-white/45 text-[10px] uppercase tracking-wider mb-2">
-                  By platform
+                  {tv("tracks.byPlatform")}
                 </p>
                 <Legend
                   items={platformRows.map((p) => ({

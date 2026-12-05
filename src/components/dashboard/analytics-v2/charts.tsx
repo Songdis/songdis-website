@@ -15,6 +15,7 @@
  */
 
 import { useMemo } from "react";
+import { useTranslations } from "next-intl";
 import {
   Area,
   AreaChart,
@@ -65,6 +66,7 @@ function ChartTooltip({
   valueFormat?: (n: number | null | undefined) => string;
   labelFormat?: (label: string) => string;
 }) {
+  const t = useTranslations("dashboard.analyticsV2");
   if (!active || !payload || payload.length === 0) return null;
 
   const heading =
@@ -85,11 +87,11 @@ function ChartTooltip({
             <span className="font-body text-white/60 text-[11px]">{entry.name}</span>
             <span className="font-body text-white text-[11px] ml-auto tabular-nums">
               {entry.value === null || entry.value === undefined
-                ? "Hidden"
+                ? t("hidden")
                 : valueFormat(entry.value)}
             </span>
             {provisional && i === 0 && (
-              <span className="font-body text-[9px] text-[#fab219] ml-1">prov.</span>
+              <span className="font-body text-[9px] text-[#fab219] ml-1">{t("provShort")}</span>
             )}
           </div>
         );
@@ -198,6 +200,7 @@ export function PlatformMixBars({
   height?: number;
   crossfadeKey?: string;
 }) {
+  const t = useTranslations("dashboard.analyticsV2");
   const rows = useMemo(() => {
     const byKey = new Map(data.map((d) => [d.platform, d.streams]));
     return orderPlatforms(data.map((d) => d.platform)).map((platform) => ({
@@ -235,7 +238,7 @@ export function PlatformMixBars({
             cursor={{ fill: "rgba(255,255,255,0.03)" }}
             content={<ChartTooltip />}
           />
-          <Bar dataKey="streams" name="Streams" radius={[4, 4, 0, 0]} maxBarSize={24}>
+          <Bar dataKey="streams" name={t("cols.streams")} radius={[4, 4, 0, 0]} maxBarSize={24}>
             {rows.map((row) => (
               <Cell key={row.platform} fill={row.color} />
             ))}
@@ -280,6 +283,7 @@ export function BreakdownBars({
   crossfadeKey?: string;
   color?: string;
 }) {
+  const t = useTranslations("dashboard.analyticsV2");
   const max = useMemo(
     () => Math.max(1, ...rows.map((r) => r.value ?? 0)),
     [rows]
@@ -302,7 +306,7 @@ export function BreakdownBars({
               <span className="font-body text-white/75 text-[11px] truncate">{row.label}</span>
               <span className="font-body text-white/45 text-[11px] shrink-0 tabular-nums">
                 {row.suppressed ? (
-                  <span className="text-white/35">Hidden</span>
+                  <span className="text-white/35">{t("hidden")}</span>
                 ) : (
                   <>
                     {valueFormat(row.value)}
@@ -320,7 +324,7 @@ export function BreakdownBars({
                   style={{
                     backgroundImage: `repeating-linear-gradient(45deg, ${INK.muted}55 0 4px, transparent 4px 8px)`,
                   }}
-                  title="Too few streams to show without identifying listeners"
+                  title={t("prim.suppressedTitle")}
                 />
               ) : (
                 <div
@@ -351,6 +355,7 @@ export function HourOfDayBars({
   height?: number;
   crossfadeKey?: string;
 }) {
+  const t = useTranslations("dashboard.analyticsV2");
   const data = useMemo(() => {
     const byHour = new Map(hours.map((h) => [h.hour, h.streams]));
     return Array.from({ length: 24 }, (_, hour) => ({
@@ -386,7 +391,7 @@ export function HourOfDayBars({
               <ChartTooltip labelFormat={(l) => `${String(l).padStart(2, "0")}:00 UTC`} />
             }
           />
-          <Bar dataKey="streams" name="Streams" radius={[4, 4, 0, 0]} fill={BRAND_MARK} maxBarSize={18} />
+          <Bar dataKey="streams" name={t("cols.streams")} radius={[4, 4, 0, 0]} fill={BRAND_MARK} maxBarSize={18} />
         </BarChart>
       </ResponsiveContainer>
     </div>

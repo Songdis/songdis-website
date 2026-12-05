@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { useMemo, useState } from "react";
 import {
   IN_GRAIN_DIMENSIONS,
@@ -30,14 +32,14 @@ import { formatFull } from "@/components/dashboard/analytics-v2/theme";
 
 const GROUPS: Array<{ label: string; dimensions: readonly string[]; note?: string }> = [
   {
-    label: "Exact",
+    label: "exact",
     dimensions: ["platform", ...IN_GRAIN_DIMENSIONS],
-    note: "Combinable with any filter.",
+    note: "exactNote",
   },
   {
-    label: "Grouped only",
+    label: "grouped",
     dimensions: OUTSIDE_GRAIN_DIMENSIONS,
-    note: "Folded at ingest — can be grouped, but not crossed with another filter.",
+    note: "groupedNote",
   },
 ];
 
@@ -51,6 +53,8 @@ export default function AnalyticsV2BreakdownsPage() {
 
 function BreakdownsContent() {
   const { range, scopeToken, filters, platforms } = useAnalyticsV2();
+  const t = useTranslations("dashboard.analyticsV2");
+  const dl = (key: string) => (t.has(`dimensions.${key}`) ? t(`dimensions.${key}`) : dimensionLabel(key));
   const [dimension, setDimension] = useState<Dimension>("country");
 
   const breakdown = useBreakdown(dimension);
@@ -81,18 +85,18 @@ function BreakdownsContent() {
       <Card index={0}>
         <div className="p-4 sm:p-5">
           <CardHeader
-            title="Break streams down by"
-            subtitle="Rows are ranked; every bar is one colour because the length already carries the value"
+            title={t("bd.title")}
+            subtitle={t("bd.subtitle")}
           />
 
           <div className="flex flex-col gap-3">
             {GROUPS.map((group) => (
               <div key={group.label} className="flex flex-col gap-1.5">
                 <p className="font-body text-white/35 text-[10px] uppercase tracking-wider">
-                  {group.label}
+                  {t(`bd.${group.label}`)}
                   {group.note && (
                     <span className="normal-case tracking-normal text-white/25 ml-2">
-                      {group.note}
+                      {t(`bd.${group.note}`)}
                     </span>
                   )}
                 </p>
@@ -108,7 +112,7 @@ function BreakdownsContent() {
                         aria-pressed={active}
                         title={
                           blocked
-                            ? "Not available with the filters you have applied"
+                            ? t("bd.blocked")
                             : undefined
                         }
                         className={[
@@ -120,7 +124,7 @@ function BreakdownsContent() {
                               : "text-white/50 border-white/[0.08] hover:text-white hover:border-white/25",
                         ].join(" ")}
                       >
-                        {dimensionLabel(key)}
+                        {dl(key)}
                       </button>
                     );
                   })}
@@ -134,13 +138,13 @@ function BreakdownsContent() {
       <Card index={1}>
         <div className="p-4 sm:p-5">
           <CardHeader
-            title={`Streams by ${dimensionLabel(dimension).toLowerCase()}`}
-            subtitle={`${range.from} to ${range.to}${platforms.length > 0 ? ` · ${platforms.length} platform filter${platforms.length > 1 ? "s" : ""}` : ""}`}
+            title={t("bd.streamsBy", { dimension: dl(dimension).toLowerCase() })}
+            subtitle={`${t("rangeLabel", { from: range.from, to: range.to })}${platforms.length > 0 ? ` · ${t("bd.platformFilters", { count: platforms.length })}` : ""}`}
           />
 
           {preflight ? (
             <ErrorPanel
-              error={`A ${dimensionLabel(dimension).toLowerCase()} breakdown isn't available with these filters.`}
+              error={t("bd.unavailable", { dimension: dl(dimension).toLowerCase() })}
               errors={preflight}
             />
           ) : breakdown.isLoading ? (
@@ -152,7 +156,7 @@ function BreakdownsContent() {
               onRetry={breakdown.refresh}
             />
           ) : rows.length === 0 ? (
-            <EmptyState message={`Nothing reported a ${dimensionLabel(dimension).toLowerCase()} for this range.`} />
+            <EmptyState message={t("bd.nothing", { dimension: dl(dimension).toLowerCase() })} />
           ) : (
             <div className={breakdown.isStale ? "av2-stale" : "av2-fresh"}>
               <div className="grid grid-cols-1 lg:grid-cols-[1fr_260px] gap-4 lg:gap-5">
@@ -179,31 +183,30 @@ function BreakdownsContent() {
 
               {isOutsideGrain(dimension) && (
                 <p className="font-body text-white/25 text-[10px] mt-2">
-                  {dimensionLabel(dimension)} is folded per-dimension at ingest, so it can
-                  be grouped but not crossed with another filter.
+                  {t("bd.foldedNote", { dimension: dl(dimension) })}
                 </p>
               )}
 
               <TableView
-                caption={`Streams by ${dimensionLabel(dimension).toLowerCase()}`}
+                caption={t("bd.streamsBy", { dimension: dl(dimension).toLowerCase() })}
                 rows={data?.items ?? []}
                 rowKey={(item) => item.key}
                 columns={[
                   {
                     key: "label",
-                    header: dimensionLabel(dimension),
+                    header: dl(dimension),
                     render: (item) => item.label || item.key,
                   },
                   {
                     key: "value",
-                    header: "Streams",
+                    header: t("cols.streams"),
                     align: "right",
                     render: (item) =>
                       item.suppressed ? <SuppressedTag /> : formatFull(item.value),
                   },
                   {
                     key: "share",
-                    header: "Share",
+                    header: t("cols.shareShort"),
                     align: "right",
                     render: (item) =>
                       item.share === null || item.share === undefined
@@ -212,7 +215,7 @@ function BreakdownsContent() {
                   },
                   {
                     key: "tracks",
-                    header: "Tracks",
+                    header: t("cols.tracks"),
                     align: "right",
                     render: (item) => formatFull(item.tracks),
                   },
@@ -226,8 +229,8 @@ function BreakdownsContent() {
       <Card index={2}>
         <div className="p-4 sm:p-5">
           <CardHeader
-            title="What each platform reports"
-            subtitle="Why a breakdown can add up to less than the headline total"
+            title={t("bd.platformReports")}
+            subtitle={t("bd.platformReportsHint")}
           />
 
           {coverage.isLoading ? (

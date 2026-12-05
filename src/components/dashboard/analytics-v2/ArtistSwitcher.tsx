@@ -3,6 +3,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { Check, ChevronDown, Layers, Search, X } from "lucide-react";
 import type { ProfileSummary } from "@/lib/api/analytics-v2";
 import { useAnalyticsV2Optional } from "@/lib/hooks/useAnalyticsV2";
@@ -18,8 +19,8 @@ const SEARCH_THRESHOLD = 6;
 
 
 const GROUPS: Array<{ key: string; label: string; roles: Array<"owner" | "manager" | "viewer"> }> = [
-  { key: "owned", label: "Your artists", roles: ["owner"] },
-  { key: "managed", label: "Managed", roles: ["manager", "viewer"] },
+  { key: "owned", label: "owned", roles: ["owner"] },
+  { key: "managed", label: "managed", roles: ["manager", "viewer"] },
 ];
 
 function initials(name: string | null): string {
@@ -83,15 +84,17 @@ function PooledAvatar({ size = 32, rounded = "rounded-lg" }: { size?: number; ro
 }
 
 function RoleChip({ role }: { role: string }) {
+  const t = useTranslations("dashboard.analyticsV2.switcher");
   return (
     <span className="font-body text-[9px] uppercase tracking-wider text-white/45 border border-white/[0.08] rounded-full px-1.5 py-px">
-      {ROLE_LABELS[role] ?? role}
+      {role in ROLE_LABELS ? t(`roles.${role}`) : role}
     </span>
   );
 }
 
 
 export function ArtistSwitcher() {
+  const t = useTranslations("dashboard.analyticsV2.switcher");
   const ctx = useAnalyticsV2Optional();
   const [open, setOpen] = useState(false);
 
@@ -102,10 +105,10 @@ export function ArtistSwitcher() {
   if (ctx.profiles.length < 2) return null;
 
   const { activeProfile, isPooled } = ctx;
-  const name = isPooled ? "All profiles" : activeProfile?.display_name ?? "Select profile";
+  const name = isPooled ? t("allProfiles") : activeProfile?.display_name ?? t("selectProfile");
   const sub = isPooled
-    ? `${ctx.profiles.length} pooled`
-    : ROLE_LABELS[activeProfile?.role ?? ""] ?? "";
+    ? t("pooledCount", { count: ctx.profiles.length })
+    : activeProfile?.role && activeProfile.role in ROLE_LABELS ? t(`roles.${activeProfile.role}`) : "";
 
   return (
     <>
@@ -113,7 +116,7 @@ export function ArtistSwitcher() {
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-expanded={open}
-        aria-label={`Switch artist profile. Current: ${name}`}
+        aria-label={t("switchAriaCurrent", { name })}
         className="group flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#180F0F] hover:border-[#C30100]/45 hover:bg-[#1C1010] pl-1.5 pr-2.5 py-1.5 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C30100] max-w-[190px] sm:max-w-[240px]"
       >
         {isPooled ? (
@@ -141,6 +144,7 @@ export function ArtistSwitcher() {
 
 
 function SwitcherOverlay({ onClose }: { onClose: () => void }) {
+  const t = useTranslations("dashboard.analyticsV2.switcher");
   const ctx = useAnalyticsV2Optional();
   const [query, setQuery] = useState("");
   const searchRef = useRef<HTMLInputElement>(null);
@@ -192,7 +196,7 @@ function SwitcherOverlay({ onClose }: { onClose: () => void }) {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Switch artist profile"
+      aria-label={t("switchAria")}
       className="fixed inset-0 z-[70] flex items-start sm:items-center justify-center p-4 sm:p-6 overflow-y-auto"
     >
       <div
@@ -216,7 +220,7 @@ function SwitcherOverlay({ onClose }: { onClose: () => void }) {
           <div className="flex items-start justify-between gap-4 mb-5">
             <div className="min-w-0">
               <h2 className="font-heading text-white uppercase text-base sm:text-lg tracking-wide">
-                Switch Profile
+                {t("title")}
               </h2>
               <p className="font-body text-white/40 text-xs mt-1">
                 Analytics, tracks and coverage all follow your selection.
@@ -225,7 +229,7 @@ function SwitcherOverlay({ onClose }: { onClose: () => void }) {
 
             <button
               onClick={onClose}
-              aria-label="Close"
+              aria-label={t("close")}
               className="text-white/40 hover:text-white transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C30100] rounded"
             >
               <X size={20} />
@@ -244,7 +248,7 @@ function SwitcherOverlay({ onClose }: { onClose: () => void }) {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder={`Search ${profiles.length} profiles`}
+                placeholder={t("search", { count: profiles.length })}
                 className="w-full bg-[#0E0808] border border-white/[0.08] rounded-xl pl-9 pr-3 py-2.5 font-body text-white text-sm placeholder:text-white/25 outline-none focus:border-[#C30100]/50 transition-colors"
               />
             </div>
@@ -257,9 +261,9 @@ function SwitcherOverlay({ onClose }: { onClose: () => void }) {
                 active={ctx.isPooled}
                 onClick={() => choose(null)}
                 avatar={<PooledAvatar size={44} />}
-                title="All profiles"
-                meta={`${profiles.length} profiles pooled into one view`}
-                badge="Pooled"
+                title={t("allProfiles")}
+                meta={t("pooledMeta", { count: profiles.length })}
+                badge={t("pooled")}
               />
             )}
 
@@ -276,7 +280,7 @@ function SwitcherOverlay({ onClose }: { onClose: () => void }) {
                 <div key={key} className="flex flex-col gap-2">
                   {showGroupHeadings && (
                     <p className="font-body text-[10px] uppercase tracking-wider text-white/30 px-1 pt-1">
-                      {label}
+                      {t(`groups.${label}`)}
                     </p>
                   )}
 
@@ -286,10 +290,10 @@ function SwitcherOverlay({ onClose }: { onClose: () => void }) {
                       active={ctx.activeId === profile.id}
                       onClick={() => choose(profile.id)}
                       avatar={<Avatar profile={profile} size={44} />}
-                      title={profile.display_name ?? `Profile ${profile.id}`}
+                      title={profile.display_name ?? t("profileFallback", { id: String(profile.id) })}
                       meta={
                         formatGrantedAt(profile.granted_at)
-                          ? `Access since ${formatGrantedAt(profile.granted_at)}`
+                          ? t("accessSince", { date: formatGrantedAt(profile.granted_at) })
                           : undefined
                       }
                       role={profile.role}
@@ -301,7 +305,7 @@ function SwitcherOverlay({ onClose }: { onClose: () => void }) {
 
             {filtered.length === 0 && (
               <p className="font-body text-white/35 text-sm text-center py-8">
-                No profile matches &ldquo;{query}&rdquo;.
+                {t("noMatch", { query })}
               </p>
             )}
           </div>
@@ -332,12 +336,13 @@ function ProfileRow({
   role?: string;
   badge?: string;
 }) {
+  const t = useTranslations("dashboard.analyticsV2.switcher");
   return (
     <button
       onClick={onClick}
       aria-current={active ? "true" : undefined}
       className={[
-        "w-full text-left flex items-center gap-3 rounded-xl border p-3 transition-all duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C30100]",
+        "w-full text-start flex items-center gap-3 rounded-xl border p-3 transition-all duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C30100]",
         active
           ? "border-[#C30100]/45 bg-[#C30100]/[0.08]"
           : "border-white/[0.06] bg-[#180F0F] hover:border-white/[0.14] hover:bg-[#1C1010]",
@@ -361,7 +366,7 @@ function ProfileRow({
       {active && (
         <span
           className="shrink-0 w-5 h-5 rounded-full flex items-center justify-center bg-[#C30100]"
-          aria-label="Selected"
+          aria-label={t("selected")}
         >
           <Check size={12} className="text-white" />
         </span>

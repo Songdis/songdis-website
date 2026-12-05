@@ -12,6 +12,7 @@ import {
   type PeriodTotal,
 } from "@/lib/api/analytics-v2";
 import { INK, STATUS } from "./theme";
+import { useTranslations } from "next-intl";
 
 
 export function PeriodTotalNote({
@@ -21,6 +22,7 @@ export function PeriodTotalNote({
   periodTotals: PeriodTotal[] | null | undefined;
   className?: string;
 }) {
+  const t = useTranslations("dashboard.analyticsV2");
   if (!periodTotals || periodTotals.length === 0) return null;
 
   const streams = periodTotals.reduce((sum, p) => sum + (p.streams ?? 0), 0);
@@ -33,9 +35,7 @@ export function PeriodTotalNote({
     >
       <Info size={12} className="mt-0.5 shrink-0" style={{ color: STATUS.warning }} aria-hidden />
       <span>
-        <span className="text-white/70">{streams.toLocaleString()}</span> streams from an
-        earlier period are counted in your total but not shown here — the daily dates
-        weren&rsquo;t recorded for them.
+        {t.rich("prim.periodTotal", { count: streams, value: streams.toLocaleString(), b: (c) => <span className="text-white/70">{c}</span> })}
       </span>
     </p>
   );

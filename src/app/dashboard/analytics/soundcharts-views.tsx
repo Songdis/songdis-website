@@ -7,6 +7,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import type { AnalyticsPageData } from "@/lib/hooks/useAnalytics";
+import { useLocale, useTranslations } from "next-intl";
 
 /* ─── Helpers ─────────────────────────────────────────────────── */
 function fmt(n: number | null | undefined): string {
@@ -16,14 +17,23 @@ function fmt(n: number | null | undefined): string {
   return n.toLocaleString();
 }
 
-function fmtDate(d: string) {
-  if (!d) return "";
-  return new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+function safeLocale(locale: string): string {
+  try {
+    new Intl.DateTimeFormat(locale);
+    return locale;
+  } catch {
+    return "en-US";
+  }
 }
 
-function fmtDateFull(d?: string) {
+function fmtDate(d: string, locale = "en-US") {
   if (!d) return "";
-  return new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  return new Date(d).toLocaleDateString(safeLocale(locale), { month: "short", day: "numeric" });
+}
+
+function fmtDateFull(d: string | undefined, locale = "en-US") {
+  if (!d) return "";
+  return new Date(d).toLocaleDateString(safeLocale(locale), { month: "short", day: "numeric", year: "numeric" });
 }
 
 /* ─── Platform configs ────────────────────────────────────────── */
@@ -48,10 +58,11 @@ const SOCIAL_PLATFORMS: { id: string; label: string; color: string }[] = [
 
 /* ─── Dark chart tooltip ──────────────────────────────────────── */
 function DarkTooltip({ active, payload, label }: { active?: boolean; payload?: Array<{ value: number; name?: string }>; label?: string }) {
+  const locale = useLocale();
   if (!active || !payload?.length) return null;
   return (
     <div className="bg-[#1A0808] rounded-xl border border-white/[0.08] shadow-xl p-3">
-      <p className="font-body text-white/50 text-[10px] mb-0.5">{label ? fmtDate(label) : ""}</p>
+      <p className="font-body text-white/50 text-[10px] mb-0.5">{label ? fmtDate(label, locale) : ""}</p>
       <p className="font-heading text-white text-sm font-bold">{fmt(payload[0].value)}</p>
       {payload[0].name && <p className="font-body text-white/40 text-[10px]">{payload[0].name}</p>}
     </div>
@@ -73,6 +84,7 @@ function EmptyState({ icon, title, sub }: { icon: React.ReactNode; title: string
 
 /* ─── Stat row (Latest/Peak/Avg) ─────────────────────────────── */
 function StatRow({ items, dataKey }: { items: Record<string, unknown>[]; dataKey: string }) {
+  const t = useTranslations("dashboard.analytics.sc");
   if (!items.length) return null;
   const vals = items.map((d) => d[dataKey]).filter((v) => v != null) as number[];
   if (!vals.length) return null;
@@ -81,7 +93,7 @@ function StatRow({ items, dataKey }: { items: Record<string, unknown>[]; dataKey
   const avg = Math.round(vals.reduce((s, v) => s + v, 0) / vals.length);
   return (
     <div className="mt-4 pt-4 border-t border-white/[0.06] grid grid-cols-3 gap-2">
-      {([ { label: "Latest", v: latest }, { label: "Peak", v: peak }, { label: "Avg", v: avg }] as const).map(({ label, v }) => (
+      {([ { label: t("latest"), v: latest }, { label: t("peak"), v: peak }, { label: t("avg"), v: avg }]).map(({ label, v }) => (
         <div key={label} className="text-center">
           <p className="font-body text-white/30 text-[10px] uppercase tracking-wider mb-0.5">{label}</p>
           <p className="font-heading text-white text-sm font-bold">{fmt(v)}</p>
@@ -95,6 +107,8 @@ function StatRow({ items, dataKey }: { items: Record<string, unknown>[]; dataKey
 /*  TRENDS VIEW — per-platform stream history area chart           */
 /* ═══════════════════════════════════════════════════════════════ */
 export function TrendsView({ data }: { data: AnalyticsPageData | null }) {
+  const t = useTranslations("dashboard.analytics.sc");
+  const locale = useLocale();
   const platforms = data?.streamHistoryByPlatform ?? {};
   const availableIds = STREAM_PLATFORMS.filter((p) => platforms[p.id]?.length);
   const [active, setActive] = useState(availableIds[0]?.id ?? "spotify");
@@ -108,8 +122,8 @@ export function TrendsView({ data }: { data: AnalyticsPageData | null }) {
       <div className="rounded-2xl border border-white/[0.06] bg-[#180F0F] p-5">
         <EmptyState
           icon={<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="1.5"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>}
-          title="No streaming trends yet"
-          sub="Stream history will appear once Soundcharts has crawled this artist across platforms."
+          title={t("trendsEmpty")}
+          sub={t("trendsEmptyHint")}
         />
       </div>
     );
@@ -119,9 +133,9 @@ export function TrendsView({ data }: { data: AnalyticsPageData | null }) {
     <div className="rounded-2xl border border-white/[0.06] bg-[#180F0F] p-5">
       <div className="flex flex-col gap-2 mb-4">
         <p className="font-body text-green-400 text-xs uppercase tracking-widest flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-green-500" /> Streaming Trends
+          <span className="w-1.5 h-1.5 rounded-full bg-green-500" /> {t("trendsTitle")}
         </p>
-        <p className="font-body text-white/40 text-xs">Platform listener history</p>
+        <p className="font-body text-white/40 text-xs">{t("trendsSubtitle")}</p>
       </div>
 
       {/* Platform switcher */}
@@ -155,12 +169,12 @@ export function TrendsView({ data }: { data: AnalyticsPageData | null }) {
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" vertical={false} />
-              <XAxis dataKey="date" tick={{ fontSize: 9, fill: "rgba(255,255,255,0.3)" }} tickFormatter={fmtDate}
+              <XAxis dataKey="date" tick={{ fontSize: 9, fill: "rgba(255,255,255,0.3)" }} tickFormatter={(d: string) => fmtDate(d, locale)}
                 axisLine={false} tickLine={false} interval="preserveStartEnd" />
               <YAxis tick={{ fontSize: 9, fill: "rgba(255,255,255,0.3)" }} axisLine={false} tickLine={false}
                 tickFormatter={(v: number) => fmt(v)} width={36} />
               <Tooltip content={<DarkTooltip />} />
-              <Area type="monotone" dataKey="value" name="Listeners"
+              <Area type="monotone" dataKey="value" name={t("listeners")}
                 stroke={color} fill="url(#trendGrad)" strokeWidth={2}
                 dot={false} activeDot={{ r: 3, fill: color, stroke: "#180F0F", strokeWidth: 2 }} />
             </AreaChart>
@@ -168,8 +182,8 @@ export function TrendsView({ data }: { data: AnalyticsPageData | null }) {
         ) : (
           <EmptyState
             icon={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="1.5"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>}
-            title={`No data for ${pConfig?.label ?? ""}`}
-            sub="Try a different platform"
+            title={t("noDataFor", { platform: pConfig?.label ?? "" })}
+            sub={t("tryAnother")}
           />
         )}
       </div>
@@ -183,6 +197,8 @@ export function TrendsView({ data }: { data: AnalyticsPageData | null }) {
 /*  CHARTS VIEW — chart entry positions                           */
 /* ═══════════════════════════════════════════════════════════════ */
 export function ChartsView({ data }: { data: AnalyticsPageData | null }) {
+  const t = useTranslations("dashboard.analytics.sc");
+  const locale = useLocale();
   const entries = data?.chartEntries ?? [];
 
   if (entries.length === 0) {
@@ -190,8 +206,8 @@ export function ChartsView({ data }: { data: AnalyticsPageData | null }) {
       <div className="rounded-2xl border border-white/[0.06] bg-[#180F0F] p-5">
         <EmptyState
           icon={<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="1.5"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>}
-          title="No chart positions"
-          sub="Chart entries will appear once your music is tracked on platform charts."
+          title={t("chartsEmpty")}
+          sub={t("chartsEmptyHint")}
         />
       </div>
     );
@@ -201,8 +217,8 @@ export function ChartsView({ data }: { data: AnalyticsPageData | null }) {
     <div className="rounded-2xl border border-white/[0.06] bg-[#180F0F] p-5">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <p className="font-body text-white text-sm font-medium">Chart Positions</p>
-          <p className="font-body text-white/40 text-xs mt-0.5">{entries.length} active entries</p>
+          <p className="font-body text-white text-sm font-medium">{t("chartsTitle")}</p>
+          <p className="font-body text-white/40 text-xs mt-0.5">{t("activeEntries", { count: entries.length })}</p>
         </div>
       </div>
 
@@ -225,10 +241,10 @@ export function ChartsView({ data }: { data: AnalyticsPageData | null }) {
 
               <div className="flex-1 min-w-0">
                 <p className="font-body text-white text-sm font-medium truncate">
-                  {c.chartName ?? c.chart?.name ?? "Chart"}
+                  {c.chartName ?? c.chart?.name ?? t("chart")}
                 </p>
                 <p className="font-body text-white/40 text-xs mt-0.5 truncate">
-                  {c.platformName ?? c.platform ?? ""}{c.date ? ` · ${fmtDateFull(c.date)}` : ""}
+                  {c.platformName ?? c.platform ?? ""}{c.date ? ` · ${fmtDateFull(c.date, locale)}` : ""}
                 </p>
               </div>
 
@@ -255,6 +271,7 @@ export function ChartsView({ data }: { data: AnalyticsPageData | null }) {
 /*  PLAYLISTS VIEW — playlist placements                          */
 /* ═══════════════════════════════════════════════════════════════ */
 export function PlaylistsView({ data }: { data: AnalyticsPageData | null }) {
+  const t = useTranslations("dashboard.analytics.sc");
   const playlists = data?.playlistEntries ?? [];
 
   if (playlists.length === 0) {
@@ -262,8 +279,8 @@ export function PlaylistsView({ data }: { data: AnalyticsPageData | null }) {
       <div className="rounded-2xl border border-white/[0.06] bg-[#180F0F] p-5">
         <EmptyState
           icon={<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="1.5"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>}
-          title="No active playlists"
-          sub="Playlist placements update daily once your music is pitched."
+          title={t("playlistsEmpty")}
+          sub={t("playlistsEmptyHint")}
         />
       </div>
     );
@@ -273,8 +290,8 @@ export function PlaylistsView({ data }: { data: AnalyticsPageData | null }) {
     <div className="rounded-2xl border border-white/[0.06] bg-[#180F0F] p-5">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <p className="font-body text-white text-sm font-medium">Playlist Placements</p>
-          <p className="font-body text-white/40 text-xs mt-0.5">{playlists.length} active</p>
+          <p className="font-body text-white text-sm font-medium">{t("playlistsTitle")}</p>
+          <p className="font-body text-white/40 text-xs mt-0.5">{t("activeCount", { count: playlists.length })}</p>
         </div>
       </div>
 
@@ -296,12 +313,12 @@ export function PlaylistsView({ data }: { data: AnalyticsPageData | null }) {
 
             <div className="flex-1 min-w-0">
               <p className="font-body text-white text-sm font-medium truncate">
-                {p.playlist?.name ?? "Playlist"}
+                {p.playlist?.name ?? t("playlist")}
               </p>
               <p className="font-body text-white/40 text-xs mt-0.5">
                 <span className="capitalize">{p.platform}</span>
                 {p.playlist?.followersCount != null && (
-                  <span className="ml-1 text-white/25">· {fmt(p.playlist.followersCount)} followers</span>
+                  <span className="ml-1 text-white/25">· {t("followers", { value: fmt(p.playlist.followersCount) })}</span>
                 )}
               </p>
             </div>
@@ -324,6 +341,8 @@ export function PlaylistsView({ data }: { data: AnalyticsPageData | null }) {
 const FLAG_BASE = "https://flagicons.lipis.dev/flags/4x3";
 
 export function RadioView({ data }: { data: AnalyticsPageData | null }) {
+  const t = useTranslations("dashboard.analytics.sc");
+  const locale = useLocale();
   const spins = data?.radioSpins ?? [];
 
   if (spins.length === 0) {
@@ -331,8 +350,8 @@ export function RadioView({ data }: { data: AnalyticsPageData | null }) {
       <div className="rounded-2xl border border-white/[0.06] bg-[#180F0F] p-5">
         <EmptyState
           icon={<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="1.5"><path d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/></svg>}
-          title="No radio spins recorded"
-          sub="Radio broadcast data populates over time as stations add your music."
+          title={t("radioEmpty")}
+          sub={t("radioEmptyHint")}
         />
       </div>
     );
@@ -342,8 +361,8 @@ export function RadioView({ data }: { data: AnalyticsPageData | null }) {
     <div className="rounded-2xl border border-white/[0.06] bg-[#180F0F] p-5">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <p className="font-body text-white text-sm font-medium">Radio Airplay</p>
-          <p className="font-body text-white/40 text-xs mt-0.5">{spins.length} recent spins</p>
+          <p className="font-body text-white text-sm font-medium">{t("radioTitle")}</p>
+          <p className="font-body text-white/40 text-xs mt-0.5">{t("recentSpins", { count: spins.length })}</p>
         </div>
       </div>
 
@@ -360,7 +379,7 @@ export function RadioView({ data }: { data: AnalyticsPageData | null }) {
 
             <div className="flex-1 min-w-0">
               <p className="font-body text-white text-sm font-medium truncate">
-                {r.stationName ?? r.station?.name ?? "Radio Station"}
+                {r.stationName ?? r.station?.name ?? t("station")}
               </p>
               <p className="font-body text-white/40 text-xs mt-0.5">
                 {r.country && (
@@ -374,7 +393,7 @@ export function RadioView({ data }: { data: AnalyticsPageData | null }) {
                     {r.country}
                   </>
                 )}
-                {r.date ? ` · ${fmtDateFull(r.date)}` : ""}
+                {r.date ? ` · ${fmtDateFull(r.date, locale)}` : ""}
               </p>
             </div>
 
@@ -394,6 +413,8 @@ export function RadioView({ data }: { data: AnalyticsPageData | null }) {
 /*  SOCIALS VIEW — per-platform social growth chart               */
 /* ═══════════════════════════════════════════════════════════════ */
 export function SocialsView({ data }: { data: AnalyticsPageData | null }) {
+  const t = useTranslations("dashboard.analytics.sc");
+  const locale = useLocale();
   const platforms = data?.socialHistoryByPlatform ?? {};
   const availableIds = SOCIAL_PLATFORMS.filter((p) => platforms[p.id]?.length);
   const [active, setActive] = useState(availableIds[0]?.id ?? "instagram");
@@ -404,10 +425,10 @@ export function SocialsView({ data }: { data: AnalyticsPageData | null }) {
 
   // Metric selector
   const METRICS = [
-    { key: "followerCount", label: "Followers" },
-    { key: "likeCount", label: "Likes" },
-    { key: "postCount", label: "Posts" },
-    { key: "viewCount", label: "Views" },
+    { key: "followerCount", label: t("metrics.followers") },
+    { key: "likeCount", label: t("metrics.likes") },
+    { key: "postCount", label: t("metrics.posts") },
+    { key: "viewCount", label: t("metrics.views") },
   ] as const;
 
   const availableMetrics = METRICS.filter((m) => rawData.some((d) => d[m.key] != null));
@@ -422,8 +443,8 @@ export function SocialsView({ data }: { data: AnalyticsPageData | null }) {
       <div className="rounded-2xl border border-white/[0.06] bg-[#180F0F] p-5">
         <EmptyState
           icon={<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="1.5"><path d="M17 2h4v4m0 0v4m0-4h-4M3 15v4a2 2 0 002 2h4m-6-6h16"/></svg>}
-          title="No social data yet"
-          sub="Social media tracking will appear once Soundcharts monitors your profiles."
+          title={t("socialEmpty")}
+          sub={t("socialEmptyHint")}
         />
       </div>
     );
@@ -432,8 +453,8 @@ export function SocialsView({ data }: { data: AnalyticsPageData | null }) {
   return (
     <div className="rounded-2xl border border-white/[0.06] bg-[#180F0F] p-5">
       <div className="flex flex-col gap-2 mb-4">
-        <p className="font-body text-white text-sm font-medium">Social Growth</p>
-        <p className="font-body text-white/40 text-xs">Follower &amp; engagement trends</p>
+        <p className="font-body text-white text-sm font-medium">{t("socialTitle")}</p>
+        <p className="font-body text-white/40 text-xs">{t("socialSubtitle")}</p>
       </div>
 
       {/* Platform switcher */}
@@ -482,7 +503,7 @@ export function SocialsView({ data }: { data: AnalyticsPageData | null }) {
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" vertical={false} />
-              <XAxis dataKey="date" tick={{ fontSize: 9, fill: "rgba(255,255,255,0.3)" }} tickFormatter={fmtDate}
+              <XAxis dataKey="date" tick={{ fontSize: 9, fill: "rgba(255,255,255,0.3)" }} tickFormatter={(d: string) => fmtDate(d, locale)}
                 axisLine={false} tickLine={false} interval="preserveStartEnd" />
               <YAxis tick={{ fontSize: 9, fill: "rgba(255,255,255,0.3)" }} axisLine={false} tickLine={false}
                 tickFormatter={(v: number) => fmt(v)} width={36} />
@@ -495,8 +516,8 @@ export function SocialsView({ data }: { data: AnalyticsPageData | null }) {
         ) : (
           <EmptyState
             icon={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="1.5"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>}
-            title={`No data for ${pConfig?.label ?? ""}`}
-            sub="Try a different platform"
+            title={t("noDataFor", { platform: pConfig?.label ?? "" })}
+            sub={t("tryAnother")}
           />
         )}
       </div>

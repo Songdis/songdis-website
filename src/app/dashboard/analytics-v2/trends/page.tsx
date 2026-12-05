@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { useState } from "react";
 import { Clock } from "lucide-react";
 import { METRIC_LABELS, METRICS, RATE_METRICS, type Metric } from "@/lib/api/analytics-v2";
@@ -42,11 +44,13 @@ function formatterFor(metric: Metric) {
   return formatFull;
 }
 
-const METRIC_OPTIONS = METRICS.map((m) => ({ value: m, label: METRIC_LABELS[m] }));
 
 function TrendsContent() {
   const { range, scopeToken } = useAnalyticsV2();
+  const t = useTranslations("dashboard.analyticsV2");
   const [metric, setMetric] = useState<Metric>("streams");
+  const metricLabel = (m: Metric) => (t.has(`metrics.${m}`) ? t(`metrics.${m}`) : METRIC_LABELS[m]);
+  const METRIC_OPTIONS = METRICS.map((m) => ({ value: m, label: metricLabel(m) }));
 
   const series = useTimeseries(metric);
   const hourly = useHourly();
@@ -59,13 +63,13 @@ function TrendsContent() {
       <Card index={0}>
         <div className="p-4 sm:p-5">
           <CardHeader
-            title={METRIC_LABELS[metric]}
-            subtitle={`${grain === "day" ? "Daily" : grain === "week" ? "Weekly" : "Monthly"} · one metric, one axis`}
+            title={metricLabel(metric)}
+            subtitle={`${t(`grain.${grain === "day" ? "daily" : grain === "week" ? "weekly" : "monthly"}`)} · ${t("trends.oneAxis")}`}
           />
 
           <div className="mb-4">
             <SegmentedControl<Metric>
-              ariaLabel="Metric"
+              ariaLabel={t("trends.metric")}
               value={metric}
               options={METRIC_OPTIONS}
               onChange={setMetric}
@@ -77,13 +81,13 @@ function TrendsContent() {
           ) : series.error ? (
             <ErrorPanel error={series.error} errors={series.errors} onRetry={series.refresh} />
           ) : !series.data || series.data.points.length === 0 ? (
-            <EmptyState message={`No ${METRIC_LABELS[metric].toLowerCase()} reported for this range.`} />
+            <EmptyState message={t("trends.noneReported", { metric: metricLabel(metric).toLowerCase() })} />
           ) : (
             <div className={series.isStale ? "av2-stale" : "av2-fresh"}>
               <TimeseriesArea
                 crossfadeKey={`${scopeToken}:${metric}:${range.from}:${range.to}`}
                 points={series.data.points}
-                metricLabel={METRIC_LABELS[metric]}
+                metricLabel={metricLabel(metric)}
                 valueFormat={format}
                 height={260}
               />
@@ -96,27 +100,27 @@ function TrendsContent() {
               <SuppressionNote count={series.data.suppressed?.length ?? 0} />
 
               <TableView
-                caption={`${METRIC_LABELS[metric]} by date`}
+                caption={t("trends.byDate", { metric: metricLabel(metric) })}
                 rows={series.data.points}
                 rowKey={(p) => p.date}
                 columns={[
-                  { key: "date", header: "Date", render: (p) => p.date },
+                  { key: "date", header: t("cols.date"), render: (p) => p.date },
                   {
                     key: "value",
-                    header: METRIC_LABELS[metric],
+                    header: metricLabel(metric),
                     align: "right",
                     render: (p) =>
                       p.value === null ? (
-                        <span className="text-white/35">Hidden</span>
+                        <span className="text-white/35">{t("hidden")}</span>
                       ) : (
                         format(p.value)
                       ),
                   },
                   {
                     key: "provisional",
-                    header: "Status",
+                    header: t("cols.status"),
                     align: "right",
-                    render: (p) => (p.provisional ? "Provisional" : "Settled"),
+                    render: (p) => (p.provisional ? t("prim.provisional") : t("settled")),
                   },
                 ]}
               />
@@ -128,8 +132,8 @@ function TrendsContent() {
       <Card index={1}>
         <div className="p-4 sm:p-5">
           <CardHeader
-            title="Hour of day"
-            subtitle="Stream starts, in UTC"
+            title={t("trends.hourOfDay")}
+            subtitle={t("trends.hourHint")}
             action={<Clock size={15} className="text-white/25" aria-hidden />}
           />
 
@@ -138,7 +142,7 @@ function TrendsContent() {
           ) : hourly.error ? (
             <ErrorPanel error={hourly.error} errors={hourly.errors} onRetry={hourly.refresh} />
           ) : !hourly.data || hourly.data.hours.length === 0 ? (
-            <EmptyState message="No feed reported timestamps for this range." />
+            <EmptyState message={t("trends.noTimestamps")} />
           ) : (
             <div className={hourly.isStale ? "av2-stale" : "av2-fresh"}>
               <div className="grid grid-cols-1 lg:grid-cols-[1fr_260px] gap-4 lg:gap-5">
@@ -152,18 +156,18 @@ function TrendsContent() {
               </div>
 
               <TableView
-                caption="Streams by hour of day, UTC"
+                caption={t("trends.hourCaption")}
                 rows={hourly.data.hours}
                 rowKey={(h) => String(h.hour)}
                 columns={[
                   {
                     key: "hour",
-                    header: "Hour (UTC)",
+                    header: t("cols.hourUtc"),
                     render: (h) => `${String(h.hour).padStart(2, "0")}:00`,
                   },
                   {
                     key: "streams",
-                    header: "Streams",
+                    header: t("cols.streams"),
                     align: "right",
                     render: (h) => formatFull(h.streams),
                   },

@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
+import { useFormatter, useTranslations } from "next-intl";
 
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
 import { usePrivateLinks } from "@/lib/hooks/usePrivateLinks";
@@ -15,7 +16,13 @@ import type { PrivateLink } from "@/lib/api/privateLinks";
  * and which are actually being listened to.
  */
 export default function PrivateLinksPage() {
+  const t = useTranslations("dashboard.privateLinks");
+  const format = useFormatter();
   const { links, isLoading, error, update, reply } = usePrivateLinks();
+  const typeLabel = (type?: string | null) => {
+    const k = (type ?? "").toLowerCase();
+    return k && t.has(`types.${k}`) ? t(`types.${k}`) : type || t("release");
+  };
   const [query, setQuery] = useState("");
   const [copiedId, setCopiedId] = useState<number | null>(null);
   const [openComments, setOpenComments] = useState<number | null>(null);
@@ -44,7 +51,7 @@ export default function PrivateLinksPage() {
       setCopiedId(link.id);
       setTimeout(() => setCopiedId(null), 2000);
     } catch {
-      setActionError("Could not copy. Select the link and copy it by hand.");
+      setActionError(t("copyFailed"));
     }
   };
 
@@ -71,7 +78,7 @@ export default function PrivateLinksPage() {
   };
 
   const makePrivate = async (link: PrivateLink) => {
-    const code = window.prompt("Passcode for this link (at least 4 characters)");
+    const code = window.prompt(t("passcodePrompt"));
     if (!code || code.trim().length < 4) return;
 
     setBusyId(link.id);
@@ -85,10 +92,9 @@ export default function PrivateLinksPage() {
     <DashboardLayout>
       <div className="flex flex-col gap-6">
         <div>
-          <h1 className="font-heading text-white uppercase text-xl tracking-wide">Private Links</h1>
+          <h1 className="font-heading text-white uppercase text-xl tracking-wide">{t("title")}</h1>
           <p className="font-body text-white/50 text-sm mt-1">
-            Share a release before it is out — with a playlist editor, a blog or your manager.
-            No downloads.
+            {t("subtitle")}
           </p>
         </div>
 
@@ -102,28 +108,27 @@ export default function PrivateLinksPage() {
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={`Search ${links.length} links by release or purpose`}
+            placeholder={t("search", { count: links.length })}
             className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors"
           />
         )}
 
         {isLoading ? (
-          <p className="font-body text-white/30 text-sm text-center py-16">Loading your links…</p>
+          <p className="font-body text-white/30 text-sm text-center py-16">{t("loading")}</p>
         ) : error ? (
           <p className="font-body text-white/40 text-sm text-center py-16">{error}</p>
         ) : links.length === 0 ? (
           <div className="rounded-2xl border border-white/[0.06] bg-[#180F0F] p-10 text-center">
             <p className="font-heading text-white uppercase text-sm tracking-widest mb-2">
-              No private links yet
+              {t("emptyTitle")}
             </p>
             <p className="font-body text-white/40 text-sm max-w-md mx-auto leading-relaxed">
-              One is created for you when a release is approved, and you can make your own from
-              any release — open it under Your Music and look for the private listening link.
+              {t("emptyBody")}
             </p>
           </div>
         ) : visible.length === 0 ? (
           <p className="font-body text-white/30 text-sm text-center py-16">
-            Nothing matches “{query}”.
+            {t("noMatch", { query })}
           </p>
         ) : (
           <div className="flex flex-col gap-3">
@@ -147,14 +152,14 @@ export default function PrivateLinksPage() {
 
                   <div className="flex-1 min-w-0">
                     <p className="font-body text-white text-sm truncate">
-                      {link.release?.title ?? "Release"}
+                      {link.release?.title ?? t("release")}
                     </p>
                     <p className="font-body text-white/35 text-[11px] truncate mt-0.5">
-                      {link.release?.upload_type ?? "Release"}
+                      {typeLabel(link.release?.upload_type)}
                       {link.label ? ` · ${link.label}` : ""}
-                      {` · ${link.view_count} ${link.view_count === 1 ? "open" : "opens"}`}
+                      {` · ${t("opens", { count: link.view_count })}`}
                       {link.comments?.length
-                        ? ` · ${link.comments.length} ${link.comments.length === 1 ? "comment" : "comments"}`
+                        ? ` · ${t("comments", { count: link.comments.length })}`
                         : ""}
                     </p>
                   </div>
@@ -167,7 +172,7 @@ export default function PrivateLinksPage() {
                         : "bg-emerald-500/15 text-emerald-300",
                     ].join(" ")}
                   >
-                    {link.has_passcode ? "Passcode" : "Anyone with the link"}
+                    {link.has_passcode ? t("passcode") : t("anyone")}
                   </span>
                 </div>
 
@@ -182,7 +187,7 @@ export default function PrivateLinksPage() {
                     onClick={() => copy(link)}
                     className="shrink-0 font-heading text-white uppercase text-[10px] tracking-widest rounded-lg border border-[#C30100] bg-[#C30100]/10 hover:bg-[#C30100] px-3 py-2.5 transition-colors"
                   >
-                    {copiedId === link.id ? "Copied" : "Copy"}
+                    {copiedId === link.id ? t("copied") : t("copy")}
                   </button>
                 </div>
 
@@ -193,7 +198,7 @@ export default function PrivateLinksPage() {
                     rel="noopener noreferrer"
                     className="font-body text-white/50 hover:text-white text-[11px] underline underline-offset-2"
                   >
-                    Open it
+                    {t("open")}
                   </a>
 
                   <span className="text-white/15">·</span>
@@ -204,7 +209,7 @@ export default function PrivateLinksPage() {
                       disabled={busyId === link.id}
                       className="font-body text-white/50 hover:text-white text-[11px] underline underline-offset-2 disabled:opacity-40"
                     >
-                      Make it open to anyone
+                      {t("makePublic")}
                     </button>
                   ) : (
                     <button
@@ -212,7 +217,7 @@ export default function PrivateLinksPage() {
                       disabled={busyId === link.id}
                       className="font-body text-white/50 hover:text-white text-[11px] underline underline-offset-2 disabled:opacity-40"
                     >
-                      Add a passcode
+                      {t("addPasscode")}
                     </button>
                   )}
 
@@ -224,10 +229,11 @@ export default function PrivateLinksPage() {
                     <>
                       <span className="text-white/15">·</span>
                       <span className="font-body text-white/40 text-[11px]">
-                        Rated{" "}
-                        {link.ratings
-                          .map((r) => `${r.track_title ?? "Track"} ${r.average}/5`)
-                          .join(" · ")}
+                        {t("rated", {
+                          ratings: link.ratings
+                            .map((r) => t("rating", { track: r.track_title ?? t("track"), average: String(r.average) }))
+                            .join(" · "),
+                        })}
                       </span>
                     </>
                   )}
@@ -240,7 +246,7 @@ export default function PrivateLinksPage() {
                         aria-expanded={openComments === link.id}
                         className="font-body text-[#C30100] hover:text-white text-[11px] underline underline-offset-2"
                       >
-                        {openComments === link.id ? "Hide feedback" : `Read ${link.comments.length} comment${link.comments.length === 1 ? "" : "s"}`}
+                        {openComments === link.id ? t("hideFeedback") : t("readComments", { count: link.comments.length })}
                       </button>
                     </>
                   )}
@@ -249,7 +255,7 @@ export default function PrivateLinksPage() {
                     <>
                       <span className="text-white/15">·</span>
                       <span className="font-body text-white/30 text-[11px]">
-                        Last opened {new Date(link.last_viewed_at).toLocaleDateString()}
+                        {t("lastOpened", { date: format.dateTime(new Date(link.last_viewed_at), { dateStyle: "medium" }) })}
                       </span>
                     </>
                   )}
@@ -270,12 +276,11 @@ export default function PrivateLinksPage() {
                         <p className="font-body text-[12px]">
                           <span className="text-white">{comment.author_name}</span>
                           {comment.track_title && (
-                            <span className="text-white/40"> on {comment.track_title}</span>
+                            <span className="text-white/40"> {t("onTrack", { track: comment.track_title })}</span>
                           )}
                           {comment.at_seconds !== null && (
                             <span className="text-[#C30100]">
-                              {" "}at {Math.floor(comment.at_seconds / 60)}:
-                              {String(comment.at_seconds % 60).padStart(2, "0")}
+                              {" "}{t("atTime", { time: `${Math.floor(comment.at_seconds / 60)}:${String(comment.at_seconds % 60).padStart(2, "0")}` })}
                             </span>
                           )}
                         </p>
@@ -286,14 +291,14 @@ export default function PrivateLinksPage() {
 
                         {comment.created_at && (
                           <p className="font-body text-white/25 text-[10px] mt-1.5">
-                            {new Date(comment.created_at).toLocaleString()}
+                            {format.dateTime(new Date(comment.created_at), { dateStyle: "medium", timeStyle: "short" })}
                           </p>
                         )}
 
                         {/* Your answer, which whoever left the comment sees on the link. */}
                         {comment.reply_body && replyTo !== comment.id && (
                           <div className="mt-2.5 pl-3 border-l-2 border-[#C30100]/40">
-                            <p className="font-body text-[#C30100] text-[11px]">You replied</p>
+                            <p className="font-body text-[#C30100] text-[11px]">{t("youReplied")}</p>
                             <p className="font-body text-white/60 text-[12px] leading-relaxed mt-0.5 whitespace-pre-line">
                               {comment.reply_body}
                             </p>
@@ -307,7 +312,7 @@ export default function PrivateLinksPage() {
                               onChange={(e) => setReplyBody(e.target.value)}
                               rows={2}
                               maxLength={2000}
-                              placeholder={`Reply to ${comment.author_name}`}
+                              placeholder={t("replyTo", { name: comment.author_name })}
                               className="w-full bg-[#180F0F] border border-white/10 rounded-lg px-3 py-2 font-body text-white text-[12px] placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors resize-none"
                             />
                             <div className="flex items-center gap-3">
@@ -316,13 +321,13 @@ export default function PrivateLinksPage() {
                                 disabled={replying || !replyBody.trim()}
                                 className="font-heading text-white uppercase text-[10px] tracking-widest rounded-full border border-[#C30100] bg-[#C30100]/10 hover:bg-[#C30100] disabled:opacity-40 px-3.5 py-1.5 transition-colors"
                               >
-                                {replying ? "Sending…" : "Reply"}
+                                {replying ? t("sending") : t("reply")}
                               </button>
                               <button
                                 onClick={() => { setReplyTo(null); setReplyBody(""); }}
                                 className="font-body text-white/40 hover:text-white/70 text-[11px]"
                               >
-                                Cancel
+                                {t("cancel")}
                               </button>
                             </div>
                           </div>
@@ -331,7 +336,7 @@ export default function PrivateLinksPage() {
                             onClick={() => { setReplyTo(comment.id); setReplyBody(comment.reply_body ?? ""); }}
                             className="mt-2 font-body text-white/45 hover:text-white text-[11px] underline underline-offset-2"
                           >
-                            {comment.reply_body ? "Edit your reply" : "Reply"}
+                            {comment.reply_body ? t("editReply") : t("reply")}
                           </button>
                         )}
                       </div>
@@ -342,13 +347,12 @@ export default function PrivateLinksPage() {
                         onClick={() => setExpanded(expanded === link.id ? null : link.id)}
                         className="self-start font-body text-white/45 hover:text-white text-[11px] underline underline-offset-2"
                       >
-                        {expanded === link.id ? "Show less" : `Show ${link.comments.length - 2} more`}
+                        {expanded === link.id ? t("showLess") : t("showMore", { count: link.comments.length - 2 })}
                       </button>
                     )}
 
                     <p className="font-body text-white/25 text-[10px] leading-relaxed">
-                      Anyone you send the link to can leave feedback — the name is whatever they
-                      typed. Contact support if something here should not be.
+                      {t("feedbackNote")}
                     </p>
                   </div>
                 )}
@@ -360,8 +364,7 @@ export default function PrivateLinksPage() {
         {/* Said once, at the bottom, rather than on every row. */}
         {links.length > 0 && (
           <p className="font-body text-white/25 text-[11px] leading-relaxed">
-            These links stay live so anyone you have sent them to keeps access. Contact support
-            if one needs taking down.
+            {t("footer")}
           </p>
         )}
       </div>

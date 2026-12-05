@@ -13,15 +13,16 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BarChart3, LayoutGrid, ListMusic, TrendingUp } from "lucide-react";
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
+import { useTranslations } from "next-intl";
 import { useAnalyticsV2, useSummary } from "@/lib/hooks/useAnalyticsV2";
 import { FilterBar } from "./FilterBar";
 import { Card, ErrorPanel, FreshnessBar, Shimmer } from "./primitives";
 
 const TABS = [
-  { href: "/dashboard/analytics-v2", label: "Overview", icon: LayoutGrid },
-  { href: "/dashboard/analytics-v2/trends", label: "Trends", icon: TrendingUp },
-  { href: "/dashboard/analytics-v2/breakdowns", label: "Breakdowns", icon: BarChart3 },
-  { href: "/dashboard/analytics-v2/tracks", label: "Tracks", icon: ListMusic },
+  { href: "/dashboard/analytics-v2", label: "overview", icon: LayoutGrid },
+  { href: "/dashboard/analytics-v2/trends", label: "trends", icon: TrendingUp },
+  { href: "/dashboard/analytics-v2/breakdowns", label: "breakdowns", icon: BarChart3 },
+  { href: "/dashboard/analytics-v2/tracks", label: "tracks", icon: ListMusic },
 ];
 
 /**
@@ -32,7 +33,7 @@ const TABS = [
  */
 export function AnalyticsV2Shell({
   children,
-  pageTitle = "Analytics",
+  pageTitle,
   pooled = false,
 }: {
   children: React.ReactNode;
@@ -51,21 +52,23 @@ export function AnalyticsV2Shell({
    */
   pooled?: boolean;
 }) {
+  const t = useTranslations("dashboard.analyticsV2");
   return (
-    <DashboardLayout pageTitle={pageTitle}>
+    <DashboardLayout pageTitle={pageTitle ?? t("pageTitle")}>
       <ShellBody pooled={pooled}>{children}</ShellBody>
     </DashboardLayout>
   );
 }
 
 function ShellBody({ children, pooled }: { children: React.ReactNode; pooled: boolean }) {
+  const t = useTranslations("dashboard.analyticsV2");
   const pathname = usePathname();
   const { profiles, profilesLoading, profilesError, scope, activeProfile, isPooled } =
     useAnalyticsV2();
   const summary = useSummary();
 
   const scopeLabel = pooled || isPooled
-    ? `All ${profiles.length} profiles`
+    ? t("shell.allProfiles", { count: profiles.length })
     : activeProfile?.display_name ?? "";
 
   return (
@@ -78,8 +81,7 @@ function ShellBody({ children, pooled }: { children: React.ReactNode; pooled: bo
             ) : (
               scopeLabel && (
                 <p className="font-body text-white/50 text-xs">
-                  Showing{" "}
-                  <span className="text-white/85">{scopeLabel}</span>
+                  {t.rich("shell.showing", { scope: scopeLabel, b: (c) => <span className="text-white/85">{c}</span> })}
                 </p>
               )
             )}
@@ -96,7 +98,7 @@ function ShellBody({ children, pooled }: { children: React.ReactNode; pooled: bo
 
         {/* Tabs */}
         <nav
-          aria-label="Analytics views"
+          aria-label={t("shell.views")}
           className="flex items-center gap-1 overflow-x-auto border-b border-white/[0.06] -mb-px"
         >
           {TABS.map((tab) => {
@@ -115,7 +117,7 @@ function ShellBody({ children, pooled }: { children: React.ReactNode; pooled: bo
                 ].join(" ")}
               >
                 <Icon size={13} aria-hidden />
-                {tab.label}
+                {t(`tabs.${tab.label}`)}
               </Link>
             );
           })}
@@ -136,10 +138,10 @@ function ShellBody({ children, pooled }: { children: React.ReactNode; pooled: bo
           <Card>
             <div className="p-8 text-center">
               <p className="font-body text-white/55 text-sm">
-                No artist profile is linked to this account yet.
+                {t("shell.noProfile")}
               </p>
               <p className="font-body text-white/30 text-xs mt-1.5">
-                Analytics appear once a release has been delivered and attributed.
+                {t("shell.noProfileHint")}
               </p>
             </div>
           </Card>

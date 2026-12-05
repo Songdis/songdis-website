@@ -1,6 +1,7 @@
 "use client";
 
 import { Globe2, ListMusic, Music4, Radio } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { coverageGap, hasCoverageGap, platformLabel } from "@/lib/api/analytics-v2";
 import {
   granularityForRange,
@@ -43,6 +44,7 @@ export default function AnalyticsV2OverviewPage() {
 }
 
 function OverviewContent() {
+  const t = useTranslations("dashboard.analyticsV2");
   const { range, scopeToken } = useAnalyticsV2();
   const summary = useSummary(true);
   const series = useTimeseries("streams");
@@ -67,7 +69,7 @@ function OverviewContent() {
         <StatTile
           index={0}
           highlight
-          label="Streams"
+          label={t("ov.streams")}
           value={s?.streams.total}
           deltaPct={s?.streams.delta_pct}
           previous={s?.streams.previous ?? undefined}
@@ -77,7 +79,7 @@ function OverviewContent() {
         />
         <StatTile
           index={1}
-          label="Tracks streamed"
+          label={t("ov.tracksStreamed")}
           value={s?.tracks_streamed}
           loading={summary.isLoading}
           stale={summary.isStale}
@@ -85,7 +87,7 @@ function OverviewContent() {
         />
         <StatTile
           index={2}
-          label="Countries reached"
+          label={t("ov.countries")}
           value={s?.countries}
           loading={summary.isLoading}
           stale={summary.isStale}
@@ -93,7 +95,7 @@ function OverviewContent() {
         />
         <StatTile
           index={3}
-          label="Avg streams / day"
+          label={t("ov.avgPerDay")}
           value={s?.avg_streams_per_day}
           loading={summary.isLoading}
           stale={summary.isStale}
@@ -112,8 +114,8 @@ function OverviewContent() {
       <Card index={4}>
         <div className="p-4 sm:p-5">
           <CardHeader
-            title="Streams over time"
-            subtitle={`${grain === "day" ? "Daily" : grain === "week" ? "Weekly" : "Monthly"} totals · ${range.from} to ${range.to}`}
+            title={t("ov.overTime")}
+            subtitle={`${t(`ov.${grain === "day" ? "daily" : grain === "week" ? "weekly" : "monthly"}Totals`)} · ${t("rangeLabel", { from: range.from, to: range.to })}`}
           />
 
           {series.isLoading ? (
@@ -127,7 +129,7 @@ function OverviewContent() {
               <TimeseriesArea
                 crossfadeKey={`${scopeToken}:${range.from}:${range.to}:${grain}`}
                 points={series.data.points}
-                metricLabel="Streams"
+                metricLabel={t("ov.streams")}
               />
 
               <div className="mt-3">
@@ -137,27 +139,27 @@ function OverviewContent() {
               <SuppressionNote count={series.data.suppressed?.length ?? 0} />
 
               <TableView
-                caption="Streams by date"
+                caption={t("ov.byDate")}
                 rows={series.data.points}
                 rowKey={(p) => p.date}
                 columns={[
-                  { key: "date", header: "Date", render: (p) => p.date },
+                  { key: "date", header: t("cols.date"), render: (p) => p.date },
                   {
                     key: "value",
-                    header: "Streams",
+                    header: t("cols.streams"),
                     align: "right",
                     render: (p) =>
                       p.value === null ? (
-                        <span className="text-white/35">Hidden</span>
+                        <span className="text-white/35">{t("hidden")}</span>
                       ) : (
                         formatFull(p.value)
                       ),
                   },
                   {
                     key: "provisional",
-                    header: "Status",
+                    header: t("cols.status"),
                     align: "right",
-                    render: (p) => (p.provisional ? "Provisional" : "Settled"),
+                    render: (p) => (p.provisional ? t("prim.provisional") : t("settled")),
                   },
                 ]}
               />
@@ -169,14 +171,14 @@ function OverviewContent() {
       <Card index={5}>
         <div className="p-4 sm:p-5">
           <CardHeader
-            title="Where the streams came from"
-            subtitle="Each platform keeps its colour across every chart on this dashboard"
+            title={t("ov.whereFrom")}
+            subtitle={t("ov.whereFromHint")}
           />
 
           {summary.isLoading ? (
             <ChartSkeleton height={220} />
           ) : platformRows.length === 0 ? (
-            <EmptyState message="No platform reported streams for this range." />
+            <EmptyState message={t("ov.noPlatform")} />
           ) : (
             <div className={summary.isStale ? "av2-stale" : "av2-fresh"}>
               <div className="grid grid-cols-1 lg:grid-cols-[1fr_260px] gap-4 lg:gap-5">
@@ -207,13 +209,13 @@ function OverviewContent() {
               </div>
 
               <TableView
-                caption="Streams by platform"
+                caption={t("ov.byPlatform")}
                 rows={platformRows}
                 rowKey={(r) => r.platform}
                 columns={[
                   {
                     key: "platform",
-                    header: "Platform",
+                    header: t("cols.platform"),
                     render: (r) => (
                       <span className="flex items-center gap-2">
                         <span
@@ -227,13 +229,13 @@ function OverviewContent() {
                   },
                   {
                     key: "streams",
-                    header: "Streams",
+                    header: t("cols.streams"),
                     align: "right",
                     render: (r) => formatFull(r.streams),
                   },
                   {
                     key: "share",
-                    header: "Share of total",
+                    header: t("cols.share"),
                     align: "right",
                     render: (r) =>
                       s && s.streams.total > 0
@@ -245,9 +247,7 @@ function OverviewContent() {
 
               {hasCoverageGap(platformGap) && s && platformShown < s.streams.total && (
                 <p className="font-body text-white/30 text-[10px] mt-2">
-                  Platform rows sum to {formatCompact(platformShown)} against a headline
-                  total of {formatCompact(s.streams.total)}. The total is read from the
-                  rollup, never summed from this table.
+                  {t("ov.rowsSum", { shown: formatCompact(platformShown), total: formatCompact(s.streams.total) })}
                 </p>
               )}
             </div>
@@ -258,8 +258,8 @@ function OverviewContent() {
       <Card index={6}>
         <div className="p-4 sm:p-5">
           <CardHeader
-            title="How people listened"
-            subtitle="Rates are over the streams that carry the signal, not over every stream"
+            title={t("ov.howListened")}
+            subtitle={t("ov.howListenedHint")}
           />
 
           {engagement.isLoading ? (
@@ -276,11 +276,11 @@ function OverviewContent() {
             <div className={engagement.isStale ? "av2-stale" : "av2-fresh"}>
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
                 {[
-                  { label: "Completion", value: engagement.data.overall.completed_rate },
-                  { label: "Shuffle", value: engagement.data.overall.shuffle_rate },
-                  { label: "Repeat", value: engagement.data.overall.repeat_rate },
-                  { label: "Discovery", value: engagement.data.overall.discovery_rate },
-                  { label: "Cached", value: engagement.data.overall.cached_rate },
+                  { label: t("eng.completion"), value: engagement.data.overall.completed_rate },
+                  { label: t("eng.shuffle"), value: engagement.data.overall.shuffle_rate },
+                  { label: t("eng.repeat"), value: engagement.data.overall.repeat_rate },
+                  { label: t("eng.discovery"), value: engagement.data.overall.discovery_rate },
+                  { label: t("eng.cached"), value: engagement.data.overall.cached_rate },
                 ].map((m) => (
                   <div
                     key={m.label}
@@ -297,20 +297,18 @@ function OverviewContent() {
               <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="rounded-lg border border-white/[0.05] bg-white/[0.015] p-3">
                   <p className="font-body text-white/45 text-[10px]">
-                    Skips &amp; saves ({platformLabel(engagement.data.aggregated_feed.platform)})
+                    {t("eng.skipsSaves", { platform: platformLabel(engagement.data.aggregated_feed.platform) })}
                   </p>
                   <p className="font-body text-white text-sm mt-1">
-                    {formatFull(engagement.data.aggregated_feed.skip_count)} skips ·{" "}
-                    {formatFull(engagement.data.aggregated_feed.saves_count)} saves
+                    {t("eng.skipsSavesValue", { skips: formatFull(engagement.data.aggregated_feed.skip_count), saves: formatFull(engagement.data.aggregated_feed.saves_count) })}
                   </p>
                   <p className="font-body text-white/30 text-[10px] mt-1.5">
-                    Only the aggregated feed reports these, and they are not part of any
-                    total.
+                    {t("eng.aggregatedNote")}
                   </p>
                 </div>
 
                 <div className="rounded-lg border border-white/[0.05] bg-white/[0.015] p-3">
-                  <p className="font-body text-white/45 text-[10px]">Coverage</p>
+                  <p className="font-body text-white/45 text-[10px]">{t("eng.coverage")}</p>
                   <div className="mt-1.5">
                     <CoverageNotes
                       coverage={engagement.data.coverage}
@@ -321,8 +319,7 @@ function OverviewContent() {
               </div>
 
               <p className="font-body text-white/25 text-[10px] mt-3">
-                No partner feed carries a listener id, so these are plays and behaviour —
-                never unique listeners.
+                {t("eng.noListenerId")}
               </p>
             </div>
           )}

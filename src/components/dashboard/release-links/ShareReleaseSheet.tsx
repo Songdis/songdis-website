@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { siFacebook, siInstagram, siTelegram, siTiktok, siWhatsapp, siX } from "simple-icons";
+import { useTranslations } from "next-intl";
 import { request } from "@/lib/api/core";
 
 export interface ShareableRelease {
@@ -69,15 +70,14 @@ function shortUrl(url: string) {
 }
 
 /** Added behind the scenes, never shown in the sheet. Pre-save copy until release day. */
-function captionFor(r: ShareableRelease) {
-  const url = fullUrl(r.url);
-  return r.isPresave
-    ? `"${r.title}" by ${r.artist} is coming soon 🎧\n\nPre-save it now so it's in your library the moment it drops, and share it with someone who needs to hear it.\n\nPre-save here: ${url}\n\nDistributed by SongDis ❤️🦢`
-    : `"${r.title}" by ${r.artist} is out now 🎧\n\nIt's finally here. Stream it, add it to your playlists, and share it with someone who needs to hear it.\n\nListen here: ${url}\n\nDistributed by SongDis ❤️🦢`;
+type Caption = (key: "presave" | "outNow", values: { title: string; artist: string; url: string }) => string;
+
+function captionFor(r: ShareableRelease, text: Caption) {
+  return text(r.isPresave ? "presave" : "outNow", { title: r.title, artist: r.artist, url: fullUrl(r.url) });
 }
 
-function captionWithoutLink(r: ShareableRelease) {
-  return captionFor(r)
+function captionWithoutLink(r: ShareableRelease, text: Caption) {
+  return captionFor(r, text)
     .split("\n")
     .filter((line) => !line.includes(fullUrl(r.url)))
     .join("\n")
@@ -242,8 +242,11 @@ function download(file: File) {
 /* ── The sheet ──────────────────────────────────────────────────────── */
 
 export default function ShareReleaseSheet({ release, onClose }: { release: ShareableRelease; onClose: () => void }) {
+  const tr = useTranslations("dashboard.releaseLinks.share");
+  const captionText: Caption = (key, values) => tr(`caption.${key}`, values);
   const url = fullUrl(release.url);
-  const caption = useMemo(() => captionFor(release), [release]);
+  const caption = captionFor(release, captionText);
+  const targetLabel = (t: Target) => (tr.has(`targets.${t.key}`) ? tr(`targets.${t.key}`) : t.label);
   const images = useRef<Partial<Record<Format, Promise<File | null>>>>({});
   const [copied, setCopied] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
@@ -301,7 +304,7 @@ export default function ShareReleaseSheet({ release, onClose }: { release: Share
 
     // Open the app now, inside the tap: a phone blocks it if we wait for anything first.
     if (t.direct) {
-      window.open(t.direct(url, caption, captionWithoutLink(release)), "_blank", "noopener");
+      window.open(t.direct(url, caption, captionWithoutLink(release, captionText)), "_blank", "noopener");
       return;
     }
 
@@ -314,7 +317,7 @@ export default function ShareReleaseSheet({ release, onClose }: { release: Share
     const file = await image(t.format);
     if (file) download(file);
     navigator.clipboard?.writeText(caption).catch(() => undefined);
-    flash(`Image saved and caption copied. Open ${t.label.replace(" Story", "").replace(" Status", "")} and post it.`);
+    flash(tr("imageSaved", { app: t.key === "whatsapp_status" ? "WhatsApp" : t.key === "instagram_story" ? "Instagram" : t.label }));
   };
 
   const shareNative = async () => {
@@ -333,7 +336,7 @@ export default function ShareReleaseSheet({ release, onClose }: { release: Share
     setBusy(null);
     if (!shared && !navigator.share) {
       navigator.clipboard?.writeText(caption).catch(() => undefined);
-      flash("Caption and link copied. Paste it anywhere.");
+      flash(tr("captionCopied"));
     }
   };
 
@@ -343,19 +346,19 @@ export default function ShareReleaseSheet({ release, onClose }: { release: Share
 
       <div
         role="dialog"
-        aria-label="Share your release"
+        aria-label={tr("title")}
         className="relative z-10 w-full sm:max-w-[440px] max-h-[94dvh] overflow-y-auto rounded-t-[28px] sm:rounded-[28px] bg-[#170A09] border border-white/[0.07] px-5 sm:px-6 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl"
       >
         <div className="mx-auto h-1.5 w-11 rounded-full bg-white/15 sm:hidden" />
 
         <div className="flex items-start justify-between gap-3 mt-4">
           <div className="min-w-0">
-            <p className="font-body text-white text-xl font-semibold">Share your release</p>
+            <p className="font-body text-white text-xl font-semibold">{tr("title")}</p>
             <p className="font-body text-white/45 text-sm mt-0.5 truncate">
-              {release.isPresave ? "Pre-save is live" : "Out now"} · {release.title}
+              {release.isPresave ? tr("presaveLive") : tr("outNow")} · {release.title}
             </p>
           </div>
-          <button onClick={onClose} aria-label="Close" className="shrink-0 w-10 h-10 rounded-full bg-white/[0.07] hover:bg-white/[0.12] text-white/80 flex items-center justify-center transition-colors">
+          <button onClick={onClose} aria-label={tr("close")} className="shrink-0 w-10 h-10 rounded-full bg-white/[0.07] hover:bg-white/[0.12] text-white/80 flex items-center justify-center transition-colors">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
           </button>
         </div>
@@ -376,7 +379,7 @@ export default function ShareReleaseSheet({ release, onClose }: { release: Share
             )}
             <p className="font-body text-white text-2xl font-bold mt-5 truncate">{release.title}</p>
             <p className="font-body text-white/80 text-sm mt-1 truncate">{release.artist}</p>
-            <p className="font-body text-white/90 text-xs font-semibold mt-4">Distributed by SongDis</p>
+            <p className="font-body text-white/90 text-xs font-semibold mt-4">{tr("distributedBy")}</p>
           </div>
         </div>
 
@@ -391,12 +394,12 @@ export default function ShareReleaseSheet({ release, onClose }: { release: Share
             onClick={copyLink}
             className={`shrink-0 font-body text-sm font-semibold rounded-xl px-4 py-2.5 min-w-[88px] transition-colors ${copied ? "bg-[#1f3b26] text-[#5BE38A]" : "bg-white/[0.08] text-white hover:bg-white/[0.14]"}`}
           >
-            {copied ? "Copied ✓" : "Copy"}
+            {copied ? tr("copied") : tr("copy")}
           </button>
         </div>
 
         {/* Share to */}
-        <p className="font-body text-white/45 text-xs font-semibold uppercase tracking-[0.12em] mt-6">Share to</p>
+        <p className="font-body text-white/45 text-xs font-semibold uppercase tracking-[0.12em] mt-6">{tr("shareTo")}</p>
         <div className="-mx-5 sm:-mx-6 mt-3 px-5 sm:px-6 flex gap-4 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {TARGETS.map((t) => (
             <button key={t.key} onClick={() => shareTo(t)} disabled={busy !== null} className="shrink-0 w-[70px] flex flex-col items-center gap-2 disabled:opacity-60">
@@ -412,13 +415,13 @@ export default function ShareReleaseSheet({ release, onClose }: { release: Share
                   </svg>
                 )}
               </span>
-              <span className="font-body text-white/70 text-[11px] leading-tight text-center">{t.label}</span>
+              <span className="font-body text-white/70 text-[11px] leading-tight text-center">{targetLabel(t)}</span>
             </button>
           ))}
         </div>
 
         <p className="font-body text-white/45 text-xs text-center mt-3 min-h-[16px]">
-          {note ?? "Status, Story and TikTok open your share menu with the image — pick the app there."}
+          {note ?? tr("hint")}
         </p>
 
         <button
@@ -435,7 +438,7 @@ export default function ShareReleaseSheet({ release, onClose }: { release: Share
               <path d="M12 2v13" />
             </svg>
           )}
-          Share
+          {tr("share")}
         </button>
       </div>
     </div>

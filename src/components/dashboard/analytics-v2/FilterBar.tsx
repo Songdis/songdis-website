@@ -12,6 +12,7 @@
 
 import { useEffect, useState } from "react";
 import { RefreshCw, SlidersHorizontal, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { PLATFORMS, platformLabel } from "@/lib/api/analytics-v2";
 import {
   RANGE_PRESETS,
@@ -22,6 +23,7 @@ import { platformColor } from "./theme";
 import { GhostButton, SegmentedControl } from "./primitives";
 
 export function FilterBar() {
+  const t = useTranslations("dashboard.analyticsV2");
   const {
     preset,
     range,
@@ -51,9 +53,9 @@ export function FilterBar() {
     <div className="av2-enter rounded-xl border border-white/[0.06] bg-[#180F0F] p-3 sm:p-4 flex flex-col gap-3">
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <SegmentedControl<RangePreset>
-          ariaLabel="Date range"
+          ariaLabel={t("filter.dateRange")}
           value={preset}
-          options={RANGE_PRESETS}
+          options={RANGE_PRESETS.map((p) => ({ value: p.value, label: t(`presets.${p.value}`) }))}
           onChange={setPreset}
         />
 
@@ -61,15 +63,15 @@ export function FilterBar() {
           <GhostButton
             active={platforms.length > 0 || showPlatforms}
             onClick={() => setShowPlatforms((s) => !s)}
-            title="Filter by platform"
+            title={t("filter.byPlatform")}
           >
             <SlidersHorizontal size={12} aria-hidden />
-            {platforms.length > 0 ? `${platforms.length} platform${platforms.length > 1 ? "s" : ""}` : "Platforms"}
+            {platforms.length > 0 ? t("filter.platformCount", { count: platforms.length }) : t("filter.platforms")}
           </GhostButton>
 
-          <GhostButton onClick={refreshAll} title="Refetch this range">
+          <GhostButton onClick={refreshAll} title={t("filter.refetch")}>
             <RefreshCw size={12} aria-hidden />
-            <span className="hidden sm:inline">Refresh</span>
+            <span className="hidden sm:inline">{t("filter.refresh")}</span>
           </GhostButton>
         </div>
       </div>
@@ -77,7 +79,7 @@ export function FilterBar() {
       {preset === "custom" && (
         <div className="av2-module flex items-end gap-3 flex-wrap border-t border-white/[0.05] pt-3">
           <label className="flex flex-col gap-1">
-            <span className="font-body text-white/40 text-[10px] uppercase tracking-wider">From</span>
+            <span className="font-body text-white/40 text-[10px] uppercase tracking-wider">{t("filter.from")}</span>
             <input
               type="date"
               value={draft.from}
@@ -88,7 +90,7 @@ export function FilterBar() {
           </label>
 
           <label className="flex flex-col gap-1">
-            <span className="font-body text-white/40 text-[10px] uppercase tracking-wider">To</span>
+            <span className="font-body text-white/40 text-[10px] uppercase tracking-wider">{t("filter.to")}</span>
             <input
               type="date"
               value={draft.to}
@@ -104,7 +106,7 @@ export function FilterBar() {
               if (draft.from && draft.to && draft.from <= draft.to) setCustomRange(draft);
             }}
           >
-            Apply
+            {t("filter.apply")}
           </GhostButton>
         </div>
       )}
@@ -113,7 +115,7 @@ export function FilterBar() {
         <div className="av2-module border-t border-white/[0.05] pt-3 flex flex-col gap-2">
           <div className="flex items-center justify-between">
             <p className="font-body text-white/40 text-[10px] uppercase tracking-wider">
-              Platforms
+              {t("filter.platforms")}
             </p>
             {platforms.length > 0 && (
               <button
@@ -121,7 +123,7 @@ export function FilterBar() {
                 className="font-body text-white/40 hover:text-white text-[11px] flex items-center gap-1 transition-colors"
               >
                 <X size={11} aria-hidden />
-                Clear
+                {t("filter.clear")}
               </button>
             )}
           </div>
@@ -156,14 +158,13 @@ export function FilterBar() {
           </div>
 
           <p className="font-body text-white/25 text-[10px]">
-            Filtering platforms narrows every chart on this page. It does not change a
-            platform&apos;s colour anywhere.
+            {t("filter.platformsNote")}
           </p>
         </div>
       )}
 
       <p className="font-body text-white/25 text-[10px]">
-        {range.from} to {range.to}
+        {t("rangeLabel", { from: range.from, to: range.to })}
       </p>
     </div>
   );

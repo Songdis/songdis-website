@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
 import { request } from "@/lib/api/core";
 import { deleteReleaseLink } from "@/lib/api/releaseLinks";
@@ -47,6 +48,9 @@ function LinkCard({
   onShare: () => void;
   onDelete: () => void;
 }) {
+  const t = useTranslations("dashboard.releaseLinks");
+  const format = useFormatter();
+  const created = link.createdAt ? new Date(link.createdAt) : null;
   return (
     <div className="rounded-xl bg-[#0E0808] border border-white/[0.06] p-4">
       {/* Top row — cover + title + stats */}
@@ -81,7 +85,7 @@ function LinkCard({
           </div>
           <div>
             <p className="font-body text-white text-sm font-medium">
-              {link.trackTitle}
+              {link.trackTitle || t("untitled")}
             </p>
             <p className="font-body text-[#C30100] text-xs mt-0.5">
               {link.url}
@@ -97,13 +101,13 @@ function LinkCard({
                 <p className="font-body text-white text-sm font-medium">
                   {formatCount(link.views)}
                 </p>
-                <p className="font-body text-white/30 text-[10px]">Views</p>
+                <p className="font-body text-white/30 text-[10px]">{t("card.views")}</p>
               </div>
               <div className="text-right">
                 <p className="font-body text-white text-sm font-medium">
                   {formatCount(link.clicks)}
                 </p>
-                <p className="font-body text-white/30 text-[10px]">Clicks</p>
+                <p className="font-body text-white/30 text-[10px]">{t("card.clicks")}</p>
               </div>
               <div className="text-right">
                 <p className="font-body text-white text-sm font-medium">
@@ -111,21 +115,23 @@ function LinkCard({
                     ? `${link.conversionRate.toFixed(1)}%`
                     : "—"}
                 </p>
-                <p className="font-body text-white/30 text-[10px]">Tap-through</p>
+                <p className="font-body text-white/30 text-[10px]">{t("card.tapThrough")}</p>
               </div>
               <div className="text-right">
                 <p className="font-body text-white text-sm font-medium">
                   {link.platforms}
                 </p>
-                <p className="font-body text-white/30 text-[10px]">Platforms</p>
+                <p className="font-body text-white/30 text-[10px]">{t("card.platforms")}</p>
               </div>
             </>
           )}
           <div className="text-right">
             <p className="font-body text-white text-sm font-medium">
-              {link.createdAt}
+              {created && !isNaN(created.getTime())
+                ? format.dateTime(created, { month: "short", day: "numeric", year: "numeric" })
+                : ""}
             </p>
-            <p className="font-body text-white/30 text-[10px]">Created</p>
+            <p className="font-body text-white/30 text-[10px]">{t("card.created")}</p>
           </div>
         </div>
       </div>
@@ -155,7 +161,7 @@ function LinkCard({
           onClick={onShare}
           className="font-body text-white/60 text-xs border border-white/10 hover:border-white/25 rounded-full py-2.5 transition-colors hover:text-white"
         >
-          Share
+          {t("card.share")}
         </button>
         <button
           onClick={onDelete}
@@ -166,7 +172,7 @@ function LinkCard({
             borderColor: "rgba(195,1,0,0.20)",
           }}
         >
-          Delete
+          {t("card.delete")}
         </button>
       </div>
     </div>
@@ -179,20 +185,14 @@ function normaliseLink(raw: Record<string, unknown>, i: number): ReleaseLink {
     trackTitle: (raw.release_title ??
       raw.track_title ??
       raw.title ??
-      "Untitled") as string,
+      "") as string,
     cover: (raw.avatar_url ?? raw.album_art_url ?? raw.cover ?? "") as string,
     url: (raw.release_link ?? raw.url ?? raw.link ?? "") as string,
     clicks: (raw.clicks ?? raw.click_count ?? 0) as number,
     platforms: Array.isArray(raw.platforms)
       ? raw.platforms.length
       : ((raw.platforms ?? 0) as number),
-    createdAt: raw.created_at
-      ? new Date(raw.created_at as string).toLocaleDateString("en-US", {
-          month: "short",
-          day: "numeric",
-          year: "numeric",
-        })
-      : "",
+    createdAt: (raw.created_at ?? "") as string,
     type: (raw.upload_type ?? "") as string,
 
     isSmartLink: Boolean(raw.is_smart_link),
@@ -217,6 +217,7 @@ function formatCount(n: number): string {
 }
 
 export default function ReleaseLinksPage() {
+  const t = useTranslations("dashboard.releaseLinks");
   const [links, setLinks] = useState<ReleaseLink[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [search, setSearch] = useState("");
@@ -287,19 +288,19 @@ export default function ReleaseLinksPage() {
 
   return (
     <DashboardLayout
-      pageTitle="Release Links"
+      pageTitle={t("pageTitle")}
     >
       <div className="flex flex-col gap-5">
         {/* Stat cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="rounded-xl border border-[#C30100]/40 bg-[#C30100]/10 p-4 flex flex-col gap-2 relative overflow-hidden">
             <div className="flex items-center justify-between">
-              <p className="font-body text-white/60 text-xs">Total Links</p>
+              <p className="font-body text-white/60 text-xs">{t("stats.totalLinks")}</p>
 
               <div className="w-12 h-12 rounded-lg  flex items-center justify-center">
                 <Image
                   src="/images/total-links.svg"
-                  alt="Links"
+                  alt=""
                   width={66}
                   height={66}
                   unoptimized
@@ -322,11 +323,11 @@ export default function ReleaseLinksPage() {
 
           <div className="rounded-xl border border-white/[0.06] bg-[#180F0F] p-4 flex flex-col gap-2">
             <div className="flex items-center justify-between">
-              <p className="font-body text-white/60 text-xs">Total Clicks</p>
+              <p className="font-body text-white/60 text-xs">{t("stats.totalClicks")}</p>
               <div className="w-12 h-12 rounded-lg  flex items-center justify-center">
                 <Image
                   src="/images/total-clicks.svg"
-                  alt="Clicks"
+                  alt=""
                   width={66}
                   height={66}
                   unoptimized
@@ -340,21 +341,20 @@ export default function ReleaseLinksPage() {
                 different out of 60 visits than out of 6,000. */}
             {totalViews > 0 && (
               <p className="font-body text-white/35 text-[11px]">
-                from {formatCount(totalViews)} visit
-                {totalViews === 1 ? "" : "s"}
+                {t("stats.fromVisits", { count: totalViews, value: formatCount(totalViews) })}
                 {totalClicks > 0 &&
-                  ` · ${((totalClicks / totalViews) * 100).toFixed(0)}% tapped through`}
+                  ` · ${t("stats.tappedThrough", { pct: ((totalClicks / totalViews) * 100).toFixed(0) })}`}
               </p>
             )}
           </div>
 
           <div className="rounded-xl border border-white/[0.06] bg-[#180F0F] p-4 flex flex-col gap-2">
             <div className="flex items-center justify-between">
-              <p className="font-body text-white/60 text-xs">Best Performer</p>
+              <p className="font-body text-white/60 text-xs">{t("stats.bestPerformer")}</p>
               <div className="w-12 h-12 rounded-lg  flex items-center justify-center">
                 <Image
                   src="/images/money.svg"
-                  alt="Performer"
+                  alt=""
                   width={66}
                   height={66}
                   unoptimized
@@ -362,12 +362,12 @@ export default function ReleaseLinksPage() {
               </div>
             </div>
             <p className="font-heading text-white text-xl font-bold uppercase tracking-wide">
-              {bestPerformer?.trackTitle ?? "—"}
+              {bestPerformer ? bestPerformer.trackTitle || t("untitled") : "—"}
             </p>
             <p className="font-body text-white/35 text-[11px]">
               {bestPerformer
-                ? `${formatCount(bestPerformer.clicks)} click${bestPerformer.clicks === 1 ? "" : "s"}`
-                : "No clicks recorded yet"}
+                ? t("stats.clicksCount", { count: bestPerformer.clicks, value: formatCount(bestPerformer.clicks) })
+                : t("stats.noClicks")}
             </p>
           </div>
         </div>
@@ -381,7 +381,7 @@ export default function ReleaseLinksPage() {
               setSearch(e.target.value);
               setPage(1);
             }}
-            placeholder="Search release links..."
+            placeholder={t("search")}
             className="flex-1 bg-transparent font-body text-white text-sm placeholder:text-white/30 outline-none"
           />
         </div>
@@ -390,11 +390,11 @@ export default function ReleaseLinksPage() {
         <div className="flex flex-col gap-4">
           {isLoading ? (
             <p className="font-body text-white/30 text-sm text-center py-8">
-              Loading release links...
+              {t("loading")}
             </p>
           ) : allFiltered.length === 0 ? (
             <p className="font-body text-white/30 text-sm text-center py-8">
-              No release links found.
+              {t("empty")}
             </p>
           ) : (
             <>
@@ -412,7 +412,7 @@ export default function ReleaseLinksPage() {
               {totalPages > 1 && (
                 <div className="flex items-center justify-between pt-2">
                   <p className="font-body text-white/30 text-xs">
-                    {allFiltered.length} total links
+                    {t("totalCount", { count: allFiltered.length })}
                   </p>
                   <div className="flex items-center gap-3">
                     <button
@@ -420,7 +420,7 @@ export default function ReleaseLinksPage() {
                       disabled={page === 1}
                       className="font-body text-white/50 text-xs border border-white/10 hover:border-white/25 rounded-full px-4 py-1.5 transition-colors disabled:opacity-30"
                     >
-                      Previous
+                      {t("previous")}
                     </button>
                     <span className="font-body text-white/30 text-xs">
                       {page} / {totalPages}
@@ -432,7 +432,7 @@ export default function ReleaseLinksPage() {
                       disabled={page === totalPages}
                       className="font-body text-white/50 text-xs border border-white/10 hover:border-white/25 rounded-full px-4 py-1.5 transition-colors disabled:opacity-30"
                     >
-                      Next
+                      {t("next")}
                     </button>
                   </div>
                 </div>
@@ -446,7 +446,7 @@ export default function ReleaseLinksPage() {
           <ShareReleaseSheet
             release={{
               id: sharing.id,
-              title: sharing.trackTitle,
+              title: sharing.trackTitle || t("untitled"),
               artist: sharing.artist,
               cover: sharing.cover,
               url: sharing.url,
@@ -469,20 +469,18 @@ export default function ReleaseLinksPage() {
 
             <div className="relative z-10 w-full max-w-[420px] rounded-2xl bg-[#1A0808] border border-white/[0.07] p-6">
               <p className="font-body text-white text-sm font-medium mb-2">
-                Delete this link?
+                {t("deleteDialog.title")}
               </p>
 
               <p className="font-body text-white/45 text-xs leading-relaxed mb-1">
-                {confirmingDelete.trackTitle}
+                {confirmingDelete.trackTitle || t("untitled")}
               </p>
               <p className="font-body text-[#C30100] text-xs break-all mb-4">
                 {confirmingDelete.url}
               </p>
 
               <p className="font-body text-white/45 text-xs leading-relaxed mb-4">
-                Anywhere you have already shared this will stop working. Your
-                release itself is not affected and stays on the streaming
-                platforms.
+                {t("deleteDialog.body")}
               </p>
 
               {deleteError && (
@@ -500,14 +498,14 @@ export default function ReleaseLinksPage() {
                   disabled={deletingId !== null}
                   className="flex-1 font-body text-white text-xs border border-white/20 rounded-full py-2.5 hover:border-white/40 transition-colors min-h-[44px] disabled:opacity-40"
                 >
-                  Keep it
+                  {t("deleteDialog.keep")}
                 </button>
                 <button
                   onClick={() => handleDelete(confirmingDelete.id)}
                   disabled={deletingId !== null}
                   className="flex-1 font-body text-white text-xs bg-[#C30100] rounded-full py-2.5 hover:bg-[#a80000] transition-colors min-h-[44px] disabled:opacity-40"
                 >
-                  {deletingId ? "Deleting..." : "Delete link"}
+                  {deletingId ? t("deleteDialog.deleting") : t("deleteDialog.confirm")}
                 </button>
               </div>
             </div>
@@ -537,14 +535,9 @@ function SearchIcon() {
 
 /* ── Who is visiting ── */
 
-const regionNames =
-  typeof Intl !== "undefined" && "DisplayNames" in Intl
-    ? new Intl.DisplayNames(["en"], { type: "region" })
-    : null;
-
-function countryName(code: string) {
+function countryName(code: string, locale: string) {
   try {
-    return regionNames?.of(code.toUpperCase()) ?? code;
+    return new Intl.DisplayNames([locale, "en"], { type: "region" }).of(code.toUpperCase()) ?? code;
   } catch {
     return code;
   }
@@ -555,9 +548,9 @@ function flag(code: string) {
   return String.fromCodePoint(...code.toUpperCase().split("").map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
 }
 
-function sourceName(domain: string) {
+function sourceName(domain: string, direct: string) {
   const d = domain.replace(/^www\./, "").toLowerCase();
-  if (d === "go.songdis.com" || d === "songdis.com") return "Direct / shared link";
+  if (d === "go.songdis.com" || d === "songdis.com") return direct;
   const known: Record<string, string> = {
     "t.co": "X (Twitter)", "x.com": "X (Twitter)", "twitter.com": "X (Twitter)",
     "l.instagram.com": "Instagram", "instagram.com": "Instagram",
@@ -569,30 +562,32 @@ function sourceName(domain: string) {
 }
 
 const SHARE_LABELS: Record<string, string> = {
-  whatsapp: "WhatsApp", whatsapp_status: "WhatsApp Status", instagram_story: "Instagram Story",
+  whatsapp: "WhatsApp",
   tiktok: "TikTok", x: "X", facebook: "Facebook", telegram: "Telegram",
 };
 
 function Audience({ link }: { link: ReleaseLink }) {
+  const t = useTranslations("dashboard.releaseLinks.audience");
+  const locale = useLocale();
   const [open, setOpen] = useState(false);
   const has = link.countries.length + link.devices.length + link.sources.length + Object.keys(link.shares).length > 0;
   if (!has) return null;
 
   const groups: { title: string; rows: { label: string; count: number }[] }[] = [
     {
-      title: "Top countries",
-      rows: link.countries.map((c) => ({ label: `${flag(c.label)} ${countryName(c.label)}`.trim(), count: c.count })),
+      title: t("countries"),
+      rows: link.countries.map((c) => ({ label: `${flag(c.label)} ${countryName(c.label, locale)}`.trim(), count: c.count })),
     },
     {
-      title: "Devices",
-      rows: link.devices.map((d) => ({ label: d.label.charAt(0).toUpperCase() + d.label.slice(1), count: d.count })),
+      title: t("devices"),
+      rows: link.devices.map((d) => ({ label: t.has(`device.${d.label.toLowerCase()}`) ? t(`device.${d.label.toLowerCase()}`) : d.label.charAt(0).toUpperCase() + d.label.slice(1), count: d.count })),
     },
     {
       // Several domains can be one source (l.facebook.com, m.facebook.com…), so fold them.
-      title: "Where they came from",
+      title: t("sources"),
       rows: Object.entries(
         link.sources.reduce<Record<string, number>>((acc, r) => {
-          const k = sourceName(r.label);
+          const k = sourceName(r.label, t("direct"));
           acc[k] = (acc[k] ?? 0) + r.count;
           return acc;
         }, {}),
@@ -601,10 +596,13 @@ function Audience({ link }: { link: ReleaseLink }) {
         .sort((a, b) => b.count - a.count),
     },
     {
-      title: "Where you shared it",
+      title: t("shared"),
       rows: Object.entries(link.shares)
         .filter(([k]) => k !== "copy" && k !== "native")
-        .map(([k, count]) => ({ label: SHARE_LABELS[k] ?? k, count }))
+        .map(([k, count]) => ({
+          label: k === "whatsapp_status" ? t("whatsappStatus") : k === "instagram_story" ? t("instagramStory") : SHARE_LABELS[k] ?? k,
+          count,
+        }))
         .sort((a, b) => b.count - a.count),
     },
   ].filter((g) => g.rows.length > 0);
@@ -616,8 +614,8 @@ function Audience({ link }: { link: ReleaseLink }) {
         className="flex items-center gap-1.5 font-body text-white/50 hover:text-white text-xs transition-colors"
         aria-expanded={open}
       >
-        Who&apos;s listening
-        {link.uniqueViews ? <span className="text-white/30">· {formatCount(link.uniqueViews)} people</span> : null}
+        {t("title")}
+        {link.uniqueViews ? <span className="text-white/30">· {t("people", { count: link.uniqueViews, value: formatCount(link.uniqueViews) })}</span> : null}
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={`transition-transform ${open ? "rotate-180" : ""}`}>
           <path d="m6 9 6 6 6-6" />
         </svg>

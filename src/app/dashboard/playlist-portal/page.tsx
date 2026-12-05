@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
+import { useFormatter, useTranslations } from "next-intl";
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
 import { SuccessModal } from "@/components/auth/SuccessModal";
 import { useBilling } from "@/lib/hooks/useBilling";
@@ -26,10 +27,11 @@ const STYLE_OPTIONS  = ["acoustic", "afrobeats", "afropop", "highlife", "amapian
 
 
 function PitchPortalHero({ onSubmitClick }: { onSubmitClick: () => void }) {
+  const t = useTranslations("dashboard.playlistPortal.hero");
   return (
     <div className="rounded-2xl border border-white/[0.06] bg-[#180F0F] p-6 sm:p-8">
       <h2 className="font-heading text-white text-2xl sm:text-3xl leading-tight mb-6">
-        Get your music<br />featured
+        {t.rich("title", { br: () => <br /> })}
       </h2>
 
       <div className="relative h-40 mb-6 sm:mb-8 flex items-center justify-center scale-75 sm:scale-100">
@@ -42,7 +44,7 @@ function PitchPortalHero({ onSubmitClick }: { onSubmitClick: () => void }) {
             <TidalIcon />
             <div>
               <p className="font-body text-white text-sm font-semibold leading-tight">TIDAL Rising</p>
-              <p className="font-body text-white/30 text-xs mt-0.5">TIDAL · Editorial</p>
+              <p className="font-body text-white/30 text-xs mt-0.5">TIDAL · {t("editorial")}</p>
             </div>
           </div>
         </div>
@@ -55,7 +57,7 @@ function PitchPortalHero({ onSubmitClick }: { onSubmitClick: () => void }) {
             <SpotifyIcon />
             <div>
               <p className="font-body text-white text-sm font-semibold leading-tight">Fresh Finds</p>
-              <p className="font-body text-white/30 text-xs mt-0.5">Spotify · Editorial</p>
+              <p className="font-body text-white/30 text-xs mt-0.5">Spotify · {t("editorial")}</p>
             </div>
           </div>
         </div>
@@ -68,7 +70,7 @@ function PitchPortalHero({ onSubmitClick }: { onSubmitClick: () => void }) {
             <AppleMusicIcon />
             <div>
               <p className="font-body text-white text-xs font-semibold leading-tight">New Music Daily</p>
-              <p className="font-body text-white/30 text-[10px]">Apple Music · Editorial</p>
+              <p className="font-body text-white/30 text-[10px]">Apple Music · {t("editorial")}</p>
             </div>
           </div>
           <div className="flex gap-1.5">
@@ -86,21 +88,20 @@ function PitchPortalHero({ onSubmitClick }: { onSubmitClick: () => void }) {
       </div>
 
       <p className="font-body text-white/50 text-sm leading-relaxed max-w-md mb-6">
-        Submit your tracks to top editorial playlists, sync opportunities, brand
-        partnerships, and media placements — all in one place.
+        {t("body")}
       </p>
 
       <div className="rounded-xl border border-dashed border-white/15 px-5 py-5 flex flex-col items-center gap-4">
         {/* Matches the backend window exactly. This used to say 4–6 weeks, which is the
             opposite of what the portal now accepts. */}
         <p className="font-body text-white/50 text-sm text-center">
-          Pitch between 4 and 3 weeks before your release date.
+          {t("window")}
         </p>
         <button
           onClick={onSubmitClick}
           className="w-full sm:w-auto font-heading text-white uppercase text-xs tracking-widest rounded-full bg-[#C30100] hover:bg-[#a80100] px-8 py-3.5 transition-colors min-h-[48px]"
         >
-          Submit a Release
+          {t("submit")}
         </button>
       </div>
     </div>
@@ -167,13 +168,15 @@ function SubmitPitchModal({
   const [isLoading, setIsLoading] = useState(false);
 
   const { error: toastError } = useToast();
+  const t = useTranslations("dashboard.playlistPortal.modal");
+  const format = useFormatter();
 
   const toggle = <T extends string>(arr: T[], val: T, set: (v: T[]) => void) =>
     set(arr.includes(val) ? arr.filter((x) => x !== val) : [...arr, val]);
 
 
   const handleSubmit = async () => {
-    if (!story.trim()) { toastError("Missing info", "Please write your release story."); return; }
+    if (!story.trim()) { toastError(t("missingTitle"), t("missingBody")); return; }
     setIsLoading(true);
 
     const payload: CreatePitchPayload = {
@@ -197,7 +200,7 @@ function SubmitPitchModal({
 
     const createRes = await createPitch(payload);
     if (createRes.error) {
-      toastError("Submission failed", createRes.error);
+      toastError(t("failed"), createRes.error);
       setIsLoading(false);
       return;
     }
@@ -225,10 +228,9 @@ function SubmitPitchModal({
 
         <div className="p-8">
           <div className="text-center mb-7">
-            <h2 className="font-heading text-white uppercase text-xl tracking-wide">Pitch &ldquo;{release.title}&rdquo;</h2>
+            <h2 className="font-heading text-white uppercase text-xl tracking-wide">{t("title", { title: release.title })}</h2>
             <p className="font-body text-white/50 text-sm mt-2">
-              Out {new Date(release.release_date).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}
-              {" · "}for editorial playlist consideration
+              {t("subtitle", { date: format.dateTime(new Date(release.release_date), { day: "numeric", month: "long", year: "numeric" }) })}
             </p>
           </div>
 
@@ -236,34 +238,34 @@ function SubmitPitchModal({
           {/* Pitch form */}
           {(
             <div className="flex flex-col gap-5">
-              <Field label="Release Story" hint="Share the journey and meaning behind your music (required)">
+              <Field label={t("story")} hint={t("storyHint")}>
                 <textarea value={story} onChange={(e) => setStory(e.target.value.slice(0, 1000))}
-                  placeholder="Share the journey behind your music..."
+                  placeholder={t("storyPlaceholder")}
                   rows={4}
                   className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors resize-none" />
                 <p className="font-body text-white/30 text-[11px] mt-1">{story.length}/1000</p>
               </Field>
 
-              <Field label="Similar Artists" hint="Comma separated — e.g. Burna Boy, Wizkid, Tems">
+              <Field label={t("similar")} hint={t("similarHint")}>
                 <input value={similarArtists} onChange={(e) => setSimilarArtists(e.target.value)}
-                  placeholder="e.g. Burna Boy, Wizkid, Tems"
+                  placeholder={t("similarPlaceholder")}
                   className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors" />
               </Field>
 
-              <TagSelect label="Track Moods" options={MOOD_OPTIONS} selected={moods} onToggle={(v) => toggle(moods, v, setMoods)} />
-              <TagSelect label="Track Attributes" options={ATTR_OPTIONS} selected={attrs} onToggle={(v) => toggle(attrs, v, setAttrs)} />
-              <TagSelect label="Track Style" options={STYLE_OPTIONS} selected={styles} onToggle={(v) => toggle(styles, v, setStyles)} />
+              <TagSelect label={t("moods")} options={MOOD_OPTIONS} selected={moods} onToggle={(v) => toggle(moods, v, setMoods)} />
+              <TagSelect label={t("attributes")} options={ATTR_OPTIONS} selected={attrs} onToggle={(v) => toggle(attrs, v, setAttrs)} />
+              <TagSelect label={t("style")} options={STYLE_OPTIONS} selected={styles} onToggle={(v) => toggle(styles, v, setStyles)} />
 
               <div className="rounded-xl border border-white/[0.06] bg-[#0E0808] p-4">
-                <p className="font-body text-white text-xs font-semibold mb-3">Promotional Activity</p>
+                <p className="font-body text-white text-xs font-semibold mb-3">{t("promo")}</p>
                 <div className="grid grid-cols-2 gap-3">
                   {[
-                    ["Press coverage", hasPress, setHasPress],
-                    ["Upcoming shows", hasShows, setHasShows],
-                    ["Visual assets", hasVisuals, setHasVisuals],
-                    ["Ad campaign", hasAdCampaign, setHasAdCampaign],
-                    ["Radio campaign", hasRadio, setHasRadio],
-                    ["Part of a schedule", isPartOfSchedule, setIsPartOfSchedule],
+                    [t("promoPress"), hasPress, setHasPress],
+                    [t("promoShows"), hasShows, setHasShows],
+                    [t("promoVisuals"), hasVisuals, setHasVisuals],
+                    [t("promoAds"), hasAdCampaign, setHasAdCampaign],
+                    [t("promoRadio"), hasRadio, setHasRadio],
+                    [t("promoSchedule"), isPartOfSchedule, setIsPartOfSchedule],
                   ].map(([label, val, setter]) => (
                     <label key={label as string} className="flex items-center gap-2.5 cursor-pointer">
                       <div
@@ -281,7 +283,7 @@ function SubmitPitchModal({
                 {hasVisuals && (
                   <div className="mt-3">
                     <input value={visualUrl} onChange={(e) => setVisualUrl(e.target.value)}
-                      placeholder="Visual assets URL"
+                      placeholder={t("visualUrl")}
                       className="w-full bg-[#140C0C] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors mt-2" />
                   </div>
                 )}
@@ -289,7 +291,7 @@ function SubmitPitchModal({
                 {isPartOfSchedule && (
                   <div className="mt-3">
                     <textarea value={scheduleNote} onChange={(e) => setScheduleNote(e.target.value)}
-                      placeholder="Describe the larger campaign or schedule..."
+                      placeholder={t("schedulePlaceholder")}
                       rows={2}
                       className="w-full bg-[#140C0C] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors resize-none" />
                   </div>
@@ -298,11 +300,11 @@ function SubmitPitchModal({
 
               <div className="flex gap-3 mt-2">
                 <button onClick={onClose} className="flex-1 font-heading text-white uppercase text-xs tracking-widest rounded-full border border-white/20 py-3.5 hover:border-white/40 transition-colors min-h-[48px]">
-                  Cancel
+                  {t("cancel")}
                 </button>
                 <button onClick={handleSubmit} disabled={isLoading || !story.trim()}
                   className="flex-1 font-heading text-white uppercase text-xs tracking-widest rounded-full border border-[#C30100] bg-[#C30100]/10 hover:bg-[#C30100] py-3.5 transition-all disabled:opacity-40 min-h-[48px] flex items-center justify-center gap-2">
-                  {isLoading ? <><SpinIcon /> Submitting...</> : "Submit Pitch"}
+                  {isLoading ? <><SpinIcon /> {t("submitting")}</> : t("submit")}
                 </button>
               </div>
             </div>
@@ -316,6 +318,7 @@ function SubmitPitchModal({
 function TagSelect({ label, options, selected, onToggle }: {
   label: string; options: string[]; selected: string[]; onToggle: (v: string) => void;
 }) {
+  const t = useTranslations("dashboard.playlistPortal.tags");
   return (
     <div>
       <p className="font-body text-white/70 text-xs mb-2">{label}</p>
@@ -324,7 +327,7 @@ function TagSelect({ label, options, selected, onToggle }: {
           <button key={o} onClick={() => onToggle(o)}
             className={["font-body text-xs rounded-full px-3 py-1.5 border transition-colors",
               selected.includes(o) ? "border-[#C30100] bg-[#C30100]/20 text-white" : "border-white/10 text-white/50 hover:border-white/25 hover:text-white"].join(" ")}>
-            {o}
+            {t.has(o) ? t(o) : o}
           </button>
         ))}
       </div>
@@ -333,6 +336,7 @@ function TagSelect({ label, options, selected, onToggle }: {
 }
 
 function StatusBadge({ status }: { status: string }) {
+  const t = useTranslations("dashboard.playlistPortal.status");
   const map: Record<string, { label: string; color: string; bg: string; border: string }> = {
     approved:     { label: "Approved",     color: "#22c55e", bg: "rgba(34,197,94,0.10)",   border: "rgba(34,197,94,0.25)" },
     submitted:    { label: "Submitted",    color: "#f97316", bg: "rgba(249,115,22,0.10)",  border: "rgba(249,115,22,0.25)" },
@@ -340,11 +344,12 @@ function StatusBadge({ status }: { status: string }) {
     rejected:     { label: "Rejected",     color: "#C30100", bg: "rgba(195,1,0,0.10)",     border: "rgba(195,1,0,0.25)" },
     draft:        { label: "Draft",        color: "#ffffff", bg: "rgba(255,255,255,0.10)", border: "rgba(255,255,255,0.15)" },
   };
-  const s = map[status] ?? map.draft;
+  const key = map[status] ? status : "draft";
+  const s = map[key];
   return (
     <span className="font-body text-[10px] rounded-full px-3 py-1 shrink-0 border"
       style={{ color: s.color, backgroundColor: s.bg, borderColor: s.border }}>
-      {s.label}
+      {t(key)}
     </span>
   );
 }
@@ -361,6 +366,12 @@ export default function AmplifyPage() {
   const isGrowthPlan = can("playlist_pitching");
   const [showUpgrade, setShowUpgrade] = useState(false);
   const router = useRouter();
+  const t = useTranslations("dashboard.playlistPortal");
+  const format = useFormatter();
+  const typeLabel = (type?: string | null) => {
+    const k = (type ?? "").toLowerCase();
+    return k && t.has(`types.${k}`) ? t(`types.${k}`) : type ?? "";
+  };
 
   const load = useCallback(async () => {
     setIsLoading(true);
@@ -390,8 +401,8 @@ export default function AmplifyPage() {
 
   return (
     <DashboardLayout
-      pageTitle="Pitch Portal"
-      customCta={heroVisible ? undefined : { label: "Back", onClick: () => setHeroVisible(true) }}
+      pageTitle={t("pageTitle")}
+      customCta={heroVisible ? undefined : { label: t("back"), onClick: () => setHeroVisible(true) }}
     >
       {heroVisible ? (
         <PitchPortalHero onSubmitClick={startSubmitting} />
@@ -403,20 +414,18 @@ export default function AmplifyPage() {
         */
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-5 items-start">
           <section className="rounded-2xl border border-white/[0.06] bg-[#180F0F] p-5">
-            <h2 className="font-heading text-white uppercase text-base tracking-wide">Releases you can pitch</h2>
+            <h2 className="font-heading text-white uppercase text-base tracking-wide">{t("releasesTitle")}</h2>
             <p className="font-body text-white/45 text-xs mt-1 mb-4 leading-relaxed">
-              Pitching opens 4 weeks before a release date and closes 3 weeks before it.
-              Releases further out will appear here once their window opens.
+              {t("releasesHint")}
             </p>
 
             {isLoading ? (
-              <p className="font-body text-white/30 text-sm text-center py-10">Loading releases…</p>
+              <p className="font-body text-white/30 text-sm text-center py-10">{t("loadingReleases")}</p>
             ) : releases.length === 0 ? (
               <div className="flex flex-col items-center text-center py-10 gap-2">
-                <p className="font-body text-white/50 text-sm">No releases are in the pitch window right now.</p>
+                <p className="font-body text-white/50 text-sm">{t("noneTitle")}</p>
                 <p className="font-body text-white/30 text-xs max-w-sm">
-                  A release becomes pitchable when its release date is between 3 and 4 weeks away,
-                  and each release can be pitched once.
+                  {t("noneBody")}
                 </p>
               </div>
             ) : (
@@ -436,13 +445,13 @@ export default function AmplifyPage() {
                       <p className="font-body text-white text-sm font-medium truncate">{release.title}</p>
                       <p className="font-body text-white/40 text-xs truncate mt-0.5">
                         {release.artist ? `${release.artist} · ` : ""}
-                        {release.upload_type}
-                        {release.track_count > 1 ? ` · ${release.track_count} tracks` : ""}
+                        {typeLabel(release.upload_type)}
+                        {release.track_count > 1 ? ` · ${t("tracks", { count: release.track_count })}` : ""}
                       </p>
                       <p className="font-body text-white/40 text-xs mt-0.5">
-                        Out {new Date(release.release_date).toLocaleDateString(undefined, { day: "numeric", month: "short" })}
+                        {t("out", { date: format.dateTime(new Date(release.release_date), { day: "numeric", month: "short" }) })}
                         {" · "}
-                        <span className="text-amber-300/80">{release.days_until} days away</span>
+                        <span className="text-amber-300/80">{t("daysAway", { count: release.days_until })}</span>
                       </p>
                     </div>
 
@@ -450,7 +459,7 @@ export default function AmplifyPage() {
                       onClick={() => setActiveRelease(release)}
                       className="shrink-0 font-heading text-white uppercase text-[10px] tracking-widest rounded-full border border-[#C30100] bg-[#C30100]/10 hover:bg-[#C30100] px-4 py-2.5 transition-colors"
                     >
-                      {release.draft_pitch_id ? "Continue" : "Pitch"}
+                      {release.draft_pitch_id ? t("continue") : t("pitch")}
                     </button>
                   </li>
                 ))}
@@ -459,12 +468,12 @@ export default function AmplifyPage() {
           </section>
 
           <aside className="rounded-2xl border border-white/[0.06] bg-[#180F0F] p-5">
-            <h2 className="font-heading text-white uppercase text-base tracking-wide mb-4">Your pitches</h2>
+            <h2 className="font-heading text-white uppercase text-base tracking-wide mb-4">{t("yourPitches")}</h2>
 
             {isLoading ? (
-              <p className="font-body text-white/30 text-sm text-center py-6">Loading…</p>
+              <p className="font-body text-white/30 text-sm text-center py-6">{t("loading")}</p>
             ) : submitted.length === 0 ? (
-              <p className="font-body text-white/30 text-sm text-center py-6">Nothing pitched yet.</p>
+              <p className="font-body text-white/30 text-sm text-center py-6">{t("nothingPitched")}</p>
             ) : (
               <ul className="flex flex-col gap-3">
                 {submitted.map((pitch) => (
@@ -488,9 +497,9 @@ export default function AmplifyPage() {
 
       <ConfirmDialog
         open={showUpgrade}
-        title="Pitching is on the Growth plan"
-        confirmLabel="See Growth"
-        cancelLabel="Not now"
+        title={t("upgrade.title")}
+        confirmLabel={t("upgrade.confirm")}
+        cancelLabel={t("upgrade.cancel")}
         onConfirm={() => {
           setShowUpgrade(false);
           router.push("/dashboard/settings?tab=subscription");
@@ -498,8 +507,7 @@ export default function AmplifyPage() {
         onCancel={() => setShowUpgrade(false)}
         message={
           <p>
-            Growth lets you pitch releases for editorial playlist consideration and track each
-            pitch. Your releases and everything else on your plan stay exactly as they are.
+            {t("upgrade.body")}
           </p>
         }
       />
@@ -507,9 +515,9 @@ export default function AmplifyPage() {
       <SuccessModal
         isOpen={showSuccess}
         onClose={() => setShowSuccess(false)}
-        title="Pitch Submitted!"
-        description="Your release has been submitted for editorial consideration. You'll see its status under Your pitches."
-        ctaLabel="Done"
+        title={t("success.title")}
+        description={t("success.body")}
+        ctaLabel={t("success.done")}
         onCta={() => setShowSuccess(false)}
       />
     </DashboardLayout>
@@ -517,7 +525,9 @@ export default function AmplifyPage() {
 }
 
 function PitchCard({ pitch }: { pitch: Pitch }) {
-  const title  = pitch.music_upload?.release_title ?? pitch.music_upload?.track_title ?? `Release #${pitch.music_upload_id}`;
+  const t = useTranslations("dashboard.playlistPortal");
+  const format = useFormatter();
+  const title  = pitch.music_upload?.release_title ?? pitch.music_upload?.track_title ?? t("releaseFallback", { id: String(pitch.music_upload_id) });
   const artist = pitch.music_upload?.primary_artist ?? "";
   const cover  = pitch.music_upload?.album_art_url ?? "";
 
@@ -544,7 +554,7 @@ function PitchCard({ pitch }: { pitch: Pitch }) {
       </div>
       {pitch.created_at && (
         <p className="font-body text-white/30 text-xs mt-3">
-          Submitted {new Date(pitch.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
+          {t("submittedOn", { date: format.dateTime(new Date(pitch.created_at), { month: "short", day: "numeric", year: "numeric" }) })}
         </p>
       )}
     </div>

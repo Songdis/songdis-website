@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
 import { useAnalytics, type AnalyticsPageData } from "@/lib/hooks/useAnalytics";
 import {
@@ -29,16 +30,18 @@ type AnalyticsView =
   | "radio"
   | "socials";
 
-const VIEW_OPTIONS: { label: string; value: AnalyticsView; live?: boolean }[] = [
-  { label: "Overview",  value: "overview" },
-  { label: "Platforms", value: "platforms" },
-  { label: "Tracks",    value: "tracks" },
-  { label: "Geography", value: "geography" },
-  { label: "Trends",    value: "trends",  live: true },
-  { label: "Charts",    value: "charts",  live: true },
-  { label: "Radio",     value: "radio",   live: true },
-  { label: "Socials",   value: "socials", live: true },
+const VIEW_OPTIONS: { value: AnalyticsView; live?: boolean }[] = [
+  { value: "overview" },
+  { value: "platforms" },
+  { value: "tracks" },
+  { value: "geography" },
+  { value: "trends",  live: true },
+  { value: "charts",  live: true },
+  { value: "radio",   live: true },
+  { value: "socials", live: true },
 ];
+
+const PERIOD_KEY: Record<Period, string> = { "30D": "d30", "60D": "d60", "90D": "d90", "1YR": "y1", "Custom Range": "custom" };
 
 /* ─── Shared stat card ────────────────────────────────────────── */
 function StatCard({ label, value, sub, icon, highlight, badge }: {
@@ -93,6 +96,7 @@ function Sparkline({ data, color }: { data: number[]; color: string }) {
 function StreamsChart({ months, streams, revenue, height = 160 }: {
   months: string[]; streams: number[]; revenue?: number[]; height?: number;
 }) {
+  const t = useTranslations("dashboard.analytics");
   const data = months.map((m, i) => ({ month: m, streams: streams[i], revenue: revenue?.[i] ?? 0 }));
   return (
     <ResponsiveContainer width="100%" height={height}>
@@ -111,8 +115,8 @@ function StreamsChart({ months, streams, revenue, height = 160 }: {
         <XAxis dataKey="month" tick={{ fill: "rgba(255,255,255,0.2)", fontSize: 10 }} axisLine={false} tickLine={false} />
         <YAxis tick={{ fill: "rgba(255,255,255,0.2)", fontSize: 10 }} axisLine={false} tickLine={false} />
         <Tooltip contentStyle={{ background: "#1A0808", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, fontSize: 11 }} />
-        {revenue && <Area type="monotone" dataKey="revenue" stroke="#8B6A4B" strokeWidth={2} fill="url(#revenueGrad)" dot={false} />}
-        <Area type="monotone" dataKey="streams" stroke="#C30100" strokeWidth={2.5} fill="url(#streamsGrad)" dot={false} />
+        {revenue && <Area type="monotone" dataKey="revenue" name={t("overview.revenue")} stroke="#8B6A4B" strokeWidth={2} fill="url(#revenueGrad)" dot={false} />}
+        <Area type="monotone" dataKey="streams" name={t("overview.streams")} stroke="#C30100" strokeWidth={2.5} fill="url(#streamsGrad)" dot={false} />
       </AreaChart>
     </ResponsiveContainer>
   );
@@ -120,6 +124,7 @@ function StreamsChart({ months, streams, revenue, height = 160 }: {
 
 /* ─── Empty / coming soon ─────────────────────────────────────── */
 function ComingSoonView({ title }: { title: string }) {
+  const t = useTranslations("dashboard.analytics");
   return (
     <div className="rounded-2xl border border-dashed border-white/[0.06] bg-[#180F0F] p-5">
       <p className="font-body text-white text-sm font-medium mb-6">{title}</p>
@@ -127,8 +132,8 @@ function ComingSoonView({ title }: { title: string }) {
         <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-white/15">
           <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
         </svg>
-        <p className="font-body text-white/30 text-sm">No data available</p>
-        <p className="font-body text-white/20 text-xs text-center max-w-xs">This section will populate once the backend analytics endpoint is available.</p>
+        <p className="font-body text-white/30 text-sm">{t("noData")}</p>
+        <p className="font-body text-white/20 text-xs text-center max-w-xs">{t("comingSoon")}</p>
       </div>
     </div>
   );
@@ -136,6 +141,7 @@ function ComingSoonView({ title }: { title: string }) {
 
 /* ─── Overview view ───────────────────────────────────────────── */
 function OverviewView({ data }: { data: AnalyticsPageData | null }) {
+  const t = useTranslations("dashboard.analytics");
   const streamsOverTime = data?.streamsOverTime ?? { months: [], streams: [], revenue: [] };
   const topSongs = data?.topReleases ?? [];
   const platformBreakdown = data?.platformBreakdown ?? [];
@@ -147,7 +153,7 @@ function OverviewView({ data }: { data: AnalyticsPageData | null }) {
       <div className="rounded-2xl border border-white/[0.06] bg-[#180F0F] p-5">
         <div className="flex items-center justify-between mb-3">
           <p className="font-body text-green-400 text-xs uppercase tracking-widest flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-green-500" /> Streaming Activity
+            <span className="w-1.5 h-1.5 rounded-full bg-green-500" /> {t("overview.activity")}
           </p>
           {data?.monthlyListeners.available && data.monthlyListeners.change && (
             <span className="font-body text-xs rounded-full px-3 py-1"
@@ -163,10 +169,10 @@ function OverviewView({ data }: { data: AnalyticsPageData | null }) {
           <div className="flex items-end justify-between gap-4 flex-wrap">
             <div>
               <p className="font-heading text-white text-4xl font-bold">{data.monthlyListeners.value}</p>
-              <p className="font-body text-white/40 text-xs mt-1">{data.monthlyListeners.platform} streams · {data.monthlyListeners.period}</p>
+              <p className="font-body text-white/40 text-xs mt-1">{t("overview.platformStreams", { platform: data.monthlyListeners.platform })} · {t("overview.mostRecent")}</p>
               {data.monthlyListeners.followerCount && (
                 <p className="font-body text-white/30 text-[11px] mt-1">
-                  {data.monthlyListeners.followerCount} followers
+                  {t("overview.followers", { value: String(data.monthlyListeners.followerCount) })}
                   {data.monthlyListeners.followerChange && ` (${data.monthlyListeners.followerChange})`}
                 </p>
               )}
@@ -179,8 +185,8 @@ function OverviewView({ data }: { data: AnalyticsPageData | null }) {
           </div>
         ) : (
           <div className="flex flex-col items-center justify-center py-4 gap-1">
-            <p className="font-body text-white/30 text-sm">No data available</p>
-            <p className="font-body text-white/20 text-xs">Streaming activity will appear once Soundcharts has crawled this artist&apos;s catalog.</p>
+            <p className="font-body text-white/30 text-sm">{t("noData")}</p>
+            <p className="font-body text-white/20 text-xs">{t("overview.activityEmpty")}</p>
           </div>
         )}
       </div>
@@ -188,11 +194,11 @@ function OverviewView({ data }: { data: AnalyticsPageData | null }) {
       {/* Streams over time */}
       <div className="rounded-2xl border border-white/[0.06] bg-[#180F0F] p-5">
         <div className="flex items-center justify-between mb-4">
-          <p className="font-body text-white text-sm font-medium">Streams Over Time</p>
+          <p className="font-body text-white text-sm font-medium">{t("overview.overTime")}</p>
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-3">
-              <div className="flex items-center gap-1.5"><div className="w-2.5 h-2.5 rounded-full bg-[#C30100]" /><span className="font-body text-white/50 text-xs">Streams</span></div>
-              <div className="flex items-center gap-1.5"><div className="w-2.5 h-2.5 rounded-full bg-[#8B6A4B]" /><span className="font-body text-white/50 text-xs">Revenue</span></div>
+              <div className="flex items-center gap-1.5"><div className="w-2.5 h-2.5 rounded-full bg-[#C30100]" /><span className="font-body text-white/50 text-xs">{t("overview.streams")}</span></div>
+              <div className="flex items-center gap-1.5"><div className="w-2.5 h-2.5 rounded-full bg-[#8B6A4B]" /><span className="font-body text-white/50 text-xs">{t("overview.revenue")}</span></div>
             </div>
           </div>
         </div>
@@ -203,12 +209,12 @@ function OverviewView({ data }: { data: AnalyticsPageData | null }) {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="rounded-2xl border border-dashed border-[#C30100]/25 bg-[#180F0F] p-5">
           <div className="flex items-center justify-between mb-1">
-            <p className="font-body text-white text-sm font-medium">Top Songs</p>
-            <button className="font-body text-white/50 text-xs flex items-center gap-1 hover:text-white transition-colors">View All <span>→</span></button>
+            <p className="font-body text-white text-sm font-medium">{t("overview.topSongs")}</p>
+            <button className="font-body text-white/50 text-xs flex items-center gap-1 hover:text-white transition-colors">{t("overview.viewAll")} <span>→</span></button>
           </div>
           <div className="flex flex-col gap-2">
             {topSongs.length === 0 ? (
-              <p className="font-body text-white/30 text-sm text-center py-6">No data available</p>
+              <p className="font-body text-white/30 text-sm text-center py-6">{t("noData")}</p>
             ) : topSongs.map((song) => (
               <div key={song.id} className="flex items-center gap-3 py-2 border-b border-white/[0.04] last:border-0">
                 <span className="font-body text-white/30 text-xs w-4 shrink-0">{song.rank}</span>
@@ -238,11 +244,11 @@ function OverviewView({ data }: { data: AnalyticsPageData | null }) {
 
         <div className="rounded-2xl border border-dashed border-[#C30100]/25 bg-[#180F0F] p-5">
           <div className="flex items-center justify-between mb-4">
-            <p className="font-body text-white text-sm font-medium">Platform Breakdown</p>
-            <button className="font-body text-white/50 text-xs flex items-center gap-1 hover:text-white transition-colors">All Platforms <span>→</span></button>
+            <p className="font-body text-white text-sm font-medium">{t("overview.platformBreakdown")}</p>
+            <button className="font-body text-white/50 text-xs flex items-center gap-1 hover:text-white transition-colors">{t("overview.allPlatforms")} <span>→</span></button>
           </div>
           {barData.length === 0 ? (
-            <p className="font-body text-white/30 text-sm text-center py-10">No data available</p>
+            <p className="font-body text-white/30 text-sm text-center py-10">{t("noData")}</p>
           ) : (
             <ResponsiveContainer width="100%" height={220}>
               <BarChart data={barData} margin={{ top: 5, right: 5, bottom: 20, left: -20 }}>
@@ -250,7 +256,7 @@ function OverviewView({ data }: { data: AnalyticsPageData | null }) {
                 <XAxis dataKey="name" tick={{ fill: "rgba(255,255,255,0.3)", fontSize: 9 }} axisLine={false} tickLine={false} />
                 <YAxis tick={{ fill: "rgba(255,255,255,0.2)", fontSize: 9 }} axisLine={false} tickLine={false} tickFormatter={(v) => `${(v/1000).toFixed(0)}k`} />
                 <Tooltip contentStyle={{ background: "#1A0808", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, fontSize: 11 }} />
-                <Bar dataKey="streams" radius={[4, 4, 0, 0]}>
+                <Bar dataKey="streams" name={t("overview.streams")} radius={[4, 4, 0, 0]}>
                   {barData.map((_, i) => <Cell key={i} fill={platformBreakdown[i]?.color ?? "#C30100"} />)}
                 </Bar>
               </BarChart>
@@ -263,11 +269,12 @@ function OverviewView({ data }: { data: AnalyticsPageData | null }) {
 }
 
 function TracksView({ data }: { data: AnalyticsPageData | null }) {
+  const t = useTranslations("dashboard.analytics");
   const topSongs = data?.topReleases ?? [];
-  if (topSongs.length === 0) return <ComingSoonView title="Top Tracks" />;
+  if (topSongs.length === 0) return <ComingSoonView title={t("views.topTracks")} />;
   return (
     <div className="rounded-2xl border border-dashed border-[#C30100]/25 bg-[#180F0F] p-5">
-      <p className="font-body text-white text-sm font-medium mb-4">Top Tracks</p>
+      <p className="font-body text-white text-sm font-medium mb-4">{t("views.topTracks")}</p>
       <div className="flex flex-col gap-2">
         {topSongs.map((song) => (
           <div key={song.id} className="flex items-center gap-3 py-2 border-b border-white/[0.04] last:border-0">
@@ -296,12 +303,13 @@ function TracksView({ data }: { data: AnalyticsPageData | null }) {
 }
 
 function PlatformsView({ data }: { data: AnalyticsPageData | null }) {
+  const t = useTranslations("dashboard.analytics");
   const platforms = data?.platformBreakdown ?? [];
-  if (platforms.length === 0) return <ComingSoonView title="Streams by Platform" />;
+  if (platforms.length === 0) return <ComingSoonView title={t("views.byPlatform")} />;
   const total = platforms.reduce((s, p) => s + p.streams, 0);
   return (
     <div className="rounded-2xl border border-dashed border-[#C30100]/25 bg-[#180F0F] p-5">
-      <p className="font-body text-white text-sm font-medium mb-4">Streams by Platform</p>
+      <p className="font-body text-white text-sm font-medium mb-4">{t("views.byPlatform")}</p>
       <div className="flex flex-col gap-3">
         {platforms.map((p, i) => (
           <div key={i} className="flex items-center gap-3">
@@ -320,11 +328,12 @@ function PlatformsView({ data }: { data: AnalyticsPageData | null }) {
 }
 
 function GeographyView({ data }: { data: AnalyticsPageData | null }) {
+  const t = useTranslations("dashboard.analytics");
   const geo = data?.geographic ?? [];
-  if (geo.length === 0) return <ComingSoonView title="Streams by Geography" />;
+  if (geo.length === 0) return <ComingSoonView title={t("views.byGeography")} />;
   return (
     <div className="rounded-2xl border border-dashed border-[#C30100]/25 bg-[#180F0F] p-5">
-      <p className="font-body text-white text-sm font-medium mb-4">Streams by Geography</p>
+      <p className="font-body text-white text-sm font-medium mb-4">{t("views.byGeography")}</p>
       <div className="flex flex-col gap-3">
         {geo.map((g, i) => (
           <div key={i} className="flex items-center gap-3 py-2 border-b border-white/[0.04] last:border-0">
@@ -358,26 +367,27 @@ function SocialsView({ data }: { data: AnalyticsPageData | null }) {
 
 /* ─── View dropdown ───────────────────────────────────────────── */
 function ViewDropdown({ value, onChange }: { value: AnalyticsView; onChange: (v: AnalyticsView) => void }) {
+  const t = useTranslations("dashboard.analytics");
   const [open, setOpen] = useState(false);
-  const current = VIEW_OPTIONS.find((o: { label: string; value: AnalyticsView; live?: boolean }) => o.value === value);
+  const current = VIEW_OPTIONS.find((o) => o.value === value);
   return (
     <div className="relative">
       <button onClick={() => setOpen(!open)}
         className="flex items-center gap-2 font-body text-white/70 text-xs border border-white/10 bg-[#0E0808] rounded-lg px-3 py-2 hover:border-white/20 transition-colors min-w-[120px] justify-between">
-        <span>{current?.label}{current?.live ? " (Live)" : ""}</span>
+        <span>{current ? t(`viewOptions.${current.value}`) : ""}{current?.live ? ` (${t("live")})` : ""}</span>
         <ChevronIcon />
       </button>
       {open && (
         <>
           <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
           <div className="absolute right-0 top-full mt-1 z-20 bg-[#1A0808] border border-white/[0.08] rounded-xl overflow-hidden shadow-xl min-w-[160px]">
-            {VIEW_OPTIONS.map((opt: { label: string; value: AnalyticsView; live?: boolean }) => (
+            {VIEW_OPTIONS.map((opt) => (
               <button key={opt.value}
                 onClick={() => { onChange(opt.value); setOpen(false); }}
-                className={["w-full text-left px-4 py-2.5 font-body text-sm transition-colors hover:bg-white/[0.05] flex items-center justify-between gap-2",
+                className={["w-full text-start px-4 py-2.5 font-body text-sm transition-colors hover:bg-white/[0.05] flex items-center justify-between gap-2",
                   opt.value === value ? "text-white" : "text-white/60"].join(" ")}>
-                {opt.label}
-                {opt.live && <span className="font-body text-[9px] text-orange-400 bg-orange-400/10 rounded-full px-1.5 py-0.5">Live</span>}
+                {t(`viewOptions.${opt.value}`)}
+                {opt.live && <span className="font-body text-[9px] text-orange-400 bg-orange-400/10 rounded-full px-1.5 py-0.5">{t("live")}</span>}
               </button>
             ))}
           </div>
@@ -389,6 +399,7 @@ function ViewDropdown({ value, onChange }: { value: AnalyticsView; onChange: (v:
 
 /* ─── Page ────────────────────────────────────────────────────── */
 export default function AnalyticsPage() {
+  const t = useTranslations("dashboard.analytics");
   const [period, setPeriod] = useState<Period>("1YR");
   const [view, setView] = useState<AnalyticsView>("overview");
   // DES-006: custom date range state
@@ -414,15 +425,15 @@ export default function AnalyticsPage() {
   };
 
   return (
-    <DashboardLayout pageTitle="Analytics" customCta={{ label: "Refresh", onClick: refresh }}>
+    <DashboardLayout pageTitle={t("pageTitle")} customCta={{ label: t("refresh"), onClick: refresh }}>
       <div className="flex flex-col gap-5">
 
         {/* Stat rows */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-          <StatCard label="Total Streams" value={isLoading ? "..." : (s?.totalStreams.value ?? "0")} sub={s?.totalStreams.sub ?? "All DSPs"} icon={s?.totalStreams.icon ?? "/images/streams.svg"} highlight badge={s?.totalStreams.change || undefined} />
-          <StatCard label="Releases"      value={isLoading ? "..." : (s?.releases.value ?? "0")}     sub={s?.releases.sub ?? "With data"}  icon={s?.releases.icon ?? "/images/releases.svg"} />
-          <StatCard label="Countries"  value={isLoading ? "..." : (s?.countries.value ?? "0")}  sub={s?.countries.sub ?? "Territories"} icon={s?.countries.icon ?? "/images/countries.svg"} />
-          <StatCard label="Platforms"  value={isLoading ? "..." : (s?.platforms.value ?? "0")}  sub={s?.platforms.sub ?? "DSPs"}        icon={s?.platforms.icon ?? "/images/platforms.svg"} />
+          <StatCard label={t("stats.totalStreams")} value={isLoading ? "..." : (s?.totalStreams.value ?? "0")} sub={t("stats.allDsps")} icon={s?.totalStreams.icon ?? "/images/streams.svg"} highlight badge={s?.totalStreams.change || undefined} />
+          <StatCard label={t("stats.releases")}      value={isLoading ? "..." : (s?.releases.value ?? "0")}     sub={t("stats.withData")}  icon={s?.releases.icon ?? "/images/releases.svg"} />
+          <StatCard label={t("stats.countries")}  value={isLoading ? "..." : (s?.countries.value ?? "0")}  sub={t("stats.territories")} icon={s?.countries.icon ?? "/images/countries.svg"} />
+          <StatCard label={t("stats.platforms")}  value={isLoading ? "..." : (s?.platforms.value ?? "0")}  sub={t("stats.dsps")}        icon={s?.platforms.icon ?? "/images/platforms.svg"} />
         </div>
 
         {/* Period + view controls */}
@@ -434,7 +445,7 @@ export default function AnalyticsPage() {
                 <button key={p} onClick={() => setPeriod(p)}
                   className={["font-body text-xs px-3 py-1.5 rounded-full transition-colors whitespace-nowrap",
                     period === p ? "text-white border-b-2 border-[#C30100]" : "text-white/40 hover:text-white/70"].join(" ")}>
-                  {p}
+                  {t(`periods.${PERIOD_KEY[p]}`)}
                 </button>
               ))}
             </div>
@@ -448,7 +459,7 @@ export default function AnalyticsPage() {
           {period === "Custom Range" && (
             <div className="flex items-center gap-3 rounded-xl border border-dashed border-[#C30100]/30 bg-[#0E0808] px-4 py-3 flex-wrap">
               <div className="flex items-center gap-2">
-                <label className="font-body text-white/50 text-xs whitespace-nowrap">From</label>
+                <label className="font-body text-white/50 text-xs whitespace-nowrap">{t("from")}</label>
                 <input
                   type="date"
                   value={customStart}
@@ -457,7 +468,7 @@ export default function AnalyticsPage() {
                 />
               </div>
               <div className="flex items-center gap-2">
-                <label className="font-body text-white/50 text-xs whitespace-nowrap">To</label>
+                <label className="font-body text-white/50 text-xs whitespace-nowrap">{t("to")}</label>
                 <input
                   type="date"
                   value={customEnd}
@@ -470,10 +481,10 @@ export default function AnalyticsPage() {
                 disabled={!customStart || !customEnd}
                 className="font-body text-white text-xs bg-[#C30100]/20 border border-[#C30100]/40 hover:bg-[#C30100]/40 rounded-full px-4 py-1.5 transition-colors disabled:opacity-40"
               >
-                Apply
+                {t("apply")}
               </button>
               {(!customStart || !customEnd) && (
-                <p className="font-body text-white/30 text-xs">Select both dates then apply</p>
+                <p className="font-body text-white/30 text-xs">{t("selectBoth")}</p>
               )}
             </div>
           )}
