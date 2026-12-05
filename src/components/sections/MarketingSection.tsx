@@ -54,7 +54,6 @@ const MarketingSection: React.FC = () => {
         className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] pointer-events-none opacity-20"
         style={{
           background: "radial-gradient(ellipse at top, rgba(195,1,0,0.6) 0%, transparent 70%)",
-          filter: "blur(80px)",
         }}
       />
 
@@ -87,10 +86,11 @@ const MarketingSection: React.FC = () => {
           {/* Desktop image — hidden on mobile */}
           <div className="hidden sm:block relative w-full">
             <Image
-              src="/images/card-stack.svg"
+              src="/images/card-stack.webp"
               alt="Marketing solutions — Digital Marketing, Influencer Marketing, Radio Promotion, Fanbase Activation"
               width={1200}
-              height={900}
+              height={1080}
+              sizes="(max-width: 1280px) 90vw, 1200px"
               className="w-full h-auto object-contain"
               loading="lazy"
             />
@@ -99,10 +99,11 @@ const MarketingSection: React.FC = () => {
           {/* Mobile image — hidden on sm and above */}
           <div className="block sm:hidden relative w-full">
             <Image
-              src="/images/card-stack-mobile.svg"
+              src="/images/card-stack-mobile.webp"
               alt="Marketing solutions — Digital Marketing, Influencer Marketing, Radio Promotion, Fanbase Activation"
               width={600}
-              height={800}
+              height={687}
+              sizes="100vw"
               className="w-full h-auto object-contain"
               loading="lazy"
             />

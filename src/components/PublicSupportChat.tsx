@@ -24,12 +24,19 @@ export default function PublicSupportChat() {
   useEffect(() => {
     if (skip || !onSongDisSite()) return;
     let cancelled = false;
-    getPublicSupportWidget().then((res) => {
-      const d = res.data;
-      if (cancelled || !d?.configured || d.provider !== "eusate" || !d.api_key || !d.sdk_url) return;
-      void loadEusate({ provider: "eusate", configured: true, api_key: d.api_key, sdk_url: d.sdk_url, environment: d.environment });
-    });
-    return () => { cancelled = true; };
+    const start = () => {
+      if (cancelled) return;
+      getPublicSupportWidget().then((res) => {
+        const d = res.data;
+        if (cancelled || !d?.configured || d.provider !== "eusate" || !d.api_key || !d.sdk_url) return;
+        void loadEusate({ provider: "eusate", configured: true, api_key: d.api_key, sdk_url: d.sdk_url, environment: d.environment });
+      });
+    };
+    const timer = window.setTimeout(() => {
+      if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(start, { timeout: 4000 });
+      else start();
+    }, 6000);
+    return () => { cancelled = true; window.clearTimeout(timer); };
   }, [skip]);
 
   return null;

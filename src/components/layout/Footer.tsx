@@ -75,11 +75,7 @@ const Footer: React.FC = () => {
               >
                 <Link
                   href="/sign-up"
-                  className="inline-flex items-center justify-center font-heading text-white uppercase tracking-widest text-xs lg:text-[18px] rounded-full bg-[#140C0C] px-8 py-4 transition-all duration-300 hover:bg-white hover:text-[#140C0C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white whitespace-nowrap"
-                  style={{
-                    backdropFilter: "blur(4.45px)",
-                    WebkitBackdropFilter: "blur(4.45px)",
-                  }}
+                  className="inline-flex items-center justify-center font-heading text-white uppercase tracking-widest text-xs lg:text-[18px] rounded-full bg-[#140C0C] px-8 py-4 transition-all duration-300 hover:bg-white hover:text-[#140C0C] active:bg-white active:text-[#140C0C] [touch-action:manipulation] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white whitespace-nowrap"
                 >
                   Get Started
                 </Link>

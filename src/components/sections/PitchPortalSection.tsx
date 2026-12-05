@@ -41,7 +41,6 @@ const PitchPortalSection: React.FC = () => {
         className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] pointer-events-none opacity-20"
         style={{
           background: "radial-gradient(ellipse at top, rgba(195,1,0,0.6) 0%, transparent 70%)",
-          filter: "blur(80px)",
         }}
       />
 
@@ -116,11 +115,7 @@ const PitchPortalSection: React.FC = () => {
                 >
                   <Link
                     href="/pitch"
-                    className="inline-flex items-center justify-center w-full font-heading text-white uppercase tracking-widest rounded-full bg-[#140C0C] px-8 py-4 transition-all duration-300 hover:bg-white hover:text-[#140C0C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white whitespace-nowrap text-[20px]"
-                    style={{
-                      backdropFilter: "blur(4.45px)",
-                      WebkitBackdropFilter: "blur(4.45px)",
-                    }}
+                    className="inline-flex items-center justify-center w-full font-heading text-white uppercase tracking-widest rounded-full bg-[#140C0C] px-8 py-4 transition-all duration-300 hover:bg-white hover:text-[#140C0C] active:bg-white active:text-[#140C0C] [touch-action:manipulation] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white whitespace-nowrap text-[20px]"
                   >
                     Start Pitching
                   </Link>

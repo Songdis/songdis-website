@@ -185,21 +185,17 @@ const HeroSection: React.FC = () => {
         }}
       />
 
-      {/* ── SMALL RED ELLIPSE
-           Figma: w=887 h=258, top=247, #C30100 20%, blur=365px, plus-lighter ── */}
       <div
         aria-hidden="true"
         style={{
           position: "absolute",
-          width: "887px",
-          height: "258px",
-          top: "247px",
+          width: "1400px",
+          height: "780px",
+          top: "0px",
           left: "50%",
-          transform: "translateX(-20%)",
-          background: "rgba(195, 1, 0, 0.20)",
-          borderRadius: "50%",
-          filter: "blur(130px)",
-          mixBlendMode: "plus-lighter",
+          transform: "translateX(-38%)",
+          background:
+            "radial-gradient(closest-side, rgba(195,1,0,0.22), rgba(195,1,0,0.08) 55%, rgba(195,1,0,0) 100%)",
           zIndex: 2,
           pointerEvents: "none",
         }}
@@ -278,31 +274,13 @@ const HeroSection: React.FC = () => {
             {/* ── Inner button — filled with page bg so gradient border shows ── */}
             <Link
               href="/sign-up"
-              className="font-heading"
+              className="font-heading inline-block whitespace-nowrap rounded-full bg-[#140C0C] text-white transition-colors duration-200 hover:bg-white hover:text-[#140C0C] active:bg-white active:text-[#140C0C] [touch-action:manipulation] [-webkit-tap-highlight-color:transparent]"
               style={{
-                display: "inline-block",
-                color: "#FFFFFF",
                 textTransform: "uppercase",
                 letterSpacing: "0.18em",
                 fontSize: "clamp(10px, 0.85vw, 13px)",
-                padding: "clamp(12px, 1vw, 16px) clamp(32px, 3.5vw, 52px)",
-                borderRadius: "9999px",
-                cursor: "pointer",
-                /* Page background — makes the 1.34px shell visible as the border */
-                background: "#140C0C",
-                backdropFilter: "blur(4.45px)",
-                WebkitBackdropFilter: "blur(4.45px)",
+                padding: "clamp(14px, 1vw, 16px) clamp(32px, 3.5vw, 52px)",
                 textDecoration: "none",
-                transition: "background 0.3s, color 0.3s",
-                whiteSpace: "nowrap",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = "#ffffff";
-                e.currentTarget.style.color = "#140C0C";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = "#140C0C";
-                e.currentTarget.style.color = "#FFFFFF";
               }}
             >
               GET STARTED

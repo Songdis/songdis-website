@@ -99,7 +99,7 @@ export default function AuthLayout({ children, heroImage = "singer" }: AuthLayou
       {/* RIGHT PANEL */}
       <div className="hidden lg:flex w-[60%] p-4">
         <div className="flex-1 relative rounded-2xl overflow-hidden">
-          <Image src={imageSrc} alt="" fill className="object-cover object-center" priority aria-hidden="true" />
+          <Image src={imageSrc} alt="" fill sizes="60vw" className="object-cover object-center" aria-hidden="true" />
 
           <div
             aria-hidden
@@ -124,7 +124,7 @@ export default function AuthLayout({ children, heroImage = "singer" }: AuthLayou
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="relative w-10 h-10 rounded-full overflow-hidden border border-white/20 shrink-0">
-                  <Image src={t.avatar} alt={t.name} fill className="object-cover object-top" unoptimized />
+                  <Image src={t.avatar} alt={t.name} fill sizes="40px" className="object-cover object-top" />
                 </div>
                 <span className="font-heading text-white uppercase text-sm tracking-wide">{t.name}</span>
               </div>

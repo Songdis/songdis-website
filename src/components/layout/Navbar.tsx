@@ -48,14 +48,11 @@ const GradientBorderButton: React.FC<{
       className={[
         "inline-block font-heading text-white uppercase tracking-widest",
         "rounded-full bg-[#140C0C] transition-all duration-300",
-        "hover:bg-white hover:text-[#140C0C]",
+        "hover:bg-white hover:text-[#140C0C] active:bg-white active:text-[#140C0C]",
+        "[touch-action:manipulation] [-webkit-tap-highlight-color:transparent]",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white",
         className,
       ].join(" ")}
-      style={{
-        backdropFilter: "blur(4.45px)",
-        WebkitBackdropFilter: "blur(4.45px)",
-      }}
     >
       {children}
     </Link>
@@ -80,16 +77,11 @@ const Navbar: React.FC = () => {
   /* ── Close on outside click ── */
   useEffect(() => {
     if (!mobileOpen) return;
-    const handler = (e: MouseEvent) => {
-      if (
-        mobileMenuRef.current &&
-        !mobileMenuRef.current.contains(e.target as Node)
-      ) {
-        setMobileOpen(false);
-      }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
     };
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
   }, [mobileOpen]);
 
   /* ── Lock body scroll ── */
@@ -211,11 +203,10 @@ const Navbar: React.FC = () => {
             : "opacity-0 pointer-events-none",
         ].join(" ")}
       >
-        {/* Backdrop */}
         <div
           aria-hidden="true"
           onClick={() => setMobileOpen(false)}
-          className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+          className="absolute inset-0 bg-black/70"
         />
 
         {/* Slide-in drawer */}
@@ -254,7 +245,8 @@ const Navbar: React.FC = () => {
               className="
                 font-heading text-xs text-center text-white/80 tracking-widest uppercase
                 py-3 rounded-full border border-white/20
-                hover:border-white hover:text-white transition-all duration-200
+                hover:border-white hover:text-white active:border-white active:bg-white/10 transition-all duration-200
+                [touch-action:manipulation] [-webkit-tap-highlight-color:transparent]
                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C30100]
               "
             >

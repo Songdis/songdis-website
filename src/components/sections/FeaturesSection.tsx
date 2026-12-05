@@ -54,10 +54,6 @@ const GradientBorderButton: React.FC<{
           "whitespace-nowrap", 
           className,
         ].join(" ")}
-        style={{
-          backdropFilter: "blur(4.45px)",
-          WebkitBackdropFilter: "blur(4.45px)",
-        }}
       >
         {children}
       </Link>
@@ -128,7 +124,6 @@ const PlatformIconsDisplay: React.FC = () => (
         inset: 0,
         background:
           "radial-gradient(ellipse 70% 70% at 50% 50%, rgba(195,1,0,0.32) 0%, rgba(195,1,0,0.06) 55%, transparent 75%)",
-        filter: "blur(28px)",
         pointerEvents: "none",
         zIndex: 0,
       }}
@@ -262,7 +257,6 @@ const FeaturesSection: React.FC = () => {
         style={{
           background:
             "radial-gradient(ellipse at top, rgba(195,1,0,0.5) 0%, transparent 65%)",
-          filter: "blur(90px)",
         }}
         aria-hidden="true"
       />
@@ -323,7 +317,7 @@ const FeaturesSection: React.FC = () => {
               {/* Image */}
               <div className="relative w-full h-[240px] sm:h-full flex items-center justify-center">
                 <Image
-                  src="/images/new-analytics.webp"
+                  src="/images/analytics-preview.webp"
                   alt="Analytics dashboard"
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 40vw"
@@ -349,7 +343,7 @@ const FeaturesSection: React.FC = () => {
           <FeatureCard delay={200} bg="bg-[#201515]" className="sm:col-span-2">
             <div className="relative w-full h-[320px] sm:h-[380px] overflow-hidden">
               <Image
-                src="/images/linemap.svg"
+                src="/images/linemap.webp"
                 alt="Pro tools diagram"
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 40vw"
