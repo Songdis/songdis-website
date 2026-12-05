@@ -1,0 +1,216 @@
+{
+  "language": {
+    "label": "Asụsụ",
+    "choose": "Họrọ asụsụ gị",
+    "beta": "Nnwale"
+  },
+  "nav": {
+    "home": "Ụlọ",
+    "about": "Banyere anyị",
+    "community": "Obodo",
+    "pricing": "Ọnụahịa",
+    "marketing": "Mgbasa ozi",
+    "publishing": "Mbipụta",
+    "contact": "Kpọtụrụ anyị",
+    "logIn": "Banye",
+    "getStarted": "Malite",
+    "openMenu": "Mepee menu",
+    "closeMenu": "Mechie menu",
+    "mainNavigation": "Nduzi isi",
+    "homeLink": "Ibe ụlọ Songdis"
+  },
+  "hero": {
+    "title": "Sistemụ arụmọrụ maka ndị egwu na ụlọ ọrụ egwu.",
+    "subtitle": "Bulite egwu gị na Spotify, Apple Music na ndị ọzọ, jiri ngwaọrụ ndị ọkachamara, nọgide na-enwe egwu gị pasent 100, ma nweta ego n'ego ọ bụla.",
+    "cta": "Malite",
+    "coverAlt": "Mkpuchi album onye egwu {number}",
+    "distributedTo": "A na-ekesa ya n'ihe karịrị nyiwe 200",
+    "pills": {
+      "distributionTitle": "Nkesa n'ụwa niile",
+      "distributionText": "Kesaa egwu gị n'ụwa niile",
+      "toolsTitle": "Ngwaọrụ ọkachamara",
+      "toolsText": "Ngwaọrụ AI, njikọ nzuzo na ohere ịbanye n'ọnụ ụzọ ntinye egwu maka playlist",
+      "publishingTitle": "Mbipụta",
+      "publishingText": "Chekwaa ikike gị dị ka onye na-ede abụ",
+      "monetizationTitle": "Inweta ego",
+      "monetizationText": "Akụkọ royalty doro anya."
+    }
+  },
+  "features": {
+    "eyebrow": "— Atụmatụ —",
+    "title": "Ihe niile ị chọrọ iji nwee ihe ịga nke ọma",
+    "global": {
+      "title": "Nkesa n'ụwa niile",
+      "text": "Kesaa egwu gị n'ụwa niile ka ị ka nwe ya ma na-achịkwa ya kpamkpam. Wepụta egwu n'oge masịrị gị ma gafee oke ala.",
+      "cta": "Malite mwepụta gị n'ụwa niile",
+      "imageAlt": "Nyiwe egwu — Spotify, Apple Music, Meta, YouTube Music na ndị ọzọ"
+    },
+    "analytics": {
+      "title": "Ọnụ ọgụgụ",
+      "text": "Soro otu egwu gị si arụ ọrụ ozugbo. Ghọta ndị na-ege gị ntị ma were data mee mkpebi ka mma maka uto.",
+      "imageAlt": "Dashboard ọnụ ọgụgụ"
+    },
+    "tools": {
+      "title": "Ngwaọrụ ọkachamara",
+      "text": "Ngwaọrụ AI, Njikọ Nzuzo, ohere ịbanye n'Ọnụ Ụzọ Ntinye Playlist, na njikwa mwepụta nke ọkachamara — ihe niile ị chọrọ iji rụọ ọrụ dị ka ụlọ ọrụ egwu.",
+      "imageAlt": "Eserese ngwaọrụ ọkachamara"
+    },
+    "publishing": {
+      "title": "Mbipụta",
+      "text": "Chekwaa ikike gị dị ka onye na-ede abụ ma nakọta royalty mbipụta n'ụwa niile. Nweta ego oge ọ bụla e jiri egwu gị mee ihe.",
+      "imageAlt": "Onye egwu na-akpọ guitar"
+    },
+    "revenue": {
+      "title": "Ego na inweta uru",
+      "text": "Akụkọ royalty doro anya, ohere enyemaka ego, na iwepụ ego n'ụzọ dị mfe — gụnyere ịkwụ ụgwọ n'ego Afrịka anyị na-akwado, ozugbo n'akaụntụ ụlọ akụ gị dị n'obodo gị.",
+      "imageAlt": "Ihe nkwụnye ntị na ekwentị"
+    },
+    "splits": {
+      "title": "Nkekọrịta royalty",
+      "text": "Nkekọrịta royalty dị n'ime ya maka egwu unu rụkọrọ ọnụ. Ọ na-ekekọrịta ego n'etiti ndị rụkọrọ ọrụ n'onwe ya, na-enweghị izipu ego n'aka ma ọ bụ esemokwu.",
+      "tagline": "· Nweta ego n'ụwa niile. Nata ya n'ụlọ. Rụkọọ ọrụ ọnụ n'enweghị nsogbu.",
+      "imageAlt": "Ego a gbasapụrụ dị ka fan"
+    },
+    "community": {
+      "title": "Obodo na nkwado",
+      "text": "Nweta mmụta, ngosipụta ndị egwu, ọmụmụ ihe, na nkwado sitere n'aka ezigbo mmadụ. Wulite ọrụ gị na netwọk ndị egwu nọọrọ onwe ha na-eto eto.",
+      "imageAlt": "Aka obodo jikọrọ ọnụ"
+    },
+    "links": {
+      "title": "Njikọ mwepụta smart",
+      "text": "Mepụta njikọ mwepụta siri ike nke na-eweta pre-save, na-eso ntinye aka, ma na-achịkọta ndị na-ege gị ntị n'otu ebe. Mee ka mwepụta ọ bụla bụrụ ngwa mgbasa ozi.",
+      "availableOn": "Ọ dị n'ihe karịrị nyiwe 25",
+      "copyLink": "Detuo njikọ"
+    }
+  },
+  "marketing": {
+    "title": "Ngwọta mgbasa ozi",
+    "subtitle": "Kwalite ọrụ egwu gị site na ọrụ mgbasa ozi anyị na-elekwasị anya na ndị kwesịrị ekwesị",
+    "imageAlt": "Ngwọta mgbasa ozi — mgbasa ozi dijitalụ, mgbasa ozi site n'aka ndị influencer, mgbasa ozi redio, ịkpalite ndị fan"
+  },
+  "pitch": {
+    "title": "Ọnụ Ụzọ Ntinye",
+    "subtitle": "Jikọọ na ndị na-ahazi playlist na ndị mmekọ",
+    "cardTitle": "Mee ka e gosipụta egwu gị",
+    "text": "Zipu egwu gị na playlist ndị editọ kachasị, ohere sync, mmekọ ya na brand, na ohere na mgbasa ozi — ha niile n'otu ebe.",
+    "cta": "Malite ntinye",
+    "imageAlt": "Ndị egwu — Ọnụ Ụzọ Ntinye"
+  },
+  "testimonials": {
+    "title": "Sonye na ndị egwu Songdis karịrị 10K",
+    "subtitle": "Anyị na-enye ngwaọrụ na ọrụ ị chọrọ iji nwee ihe ịga nke ọma n'ọkwa ọ bụla nke ọrụ gị.",
+    "cta": "Bụrụ akụkọ ihe ịga nke ọma na-esote",
+    "countries": {
+      "nigeria": "Naịjirịa",
+      "ghana": "Ghana"
+    },
+    "quotes": {
+      "reechdee": "Otú Songdis si kwalite egwu m n'akụkụ dị iche iche tụrụ m n'anya nke ukwuu. Ha etinyeghị naanị egwu m na nyiwe: ha nyeere m aka ịgbasa ya nye ndị kwesịrị ekwesị. Site n'enyemaka ha, ahụrụ m ndị fan na-etinye aka karịa na UK, Naịjirịa na South Africa. Atụmatụ mgbasa ozi ha mere ka a hụ m n'ezie.",
+      "kdiv": "Songdis nyeere m aka iwulite ezigbo ọrụ, ọ bụghị naanị iwepụta egwu. Ha mere ọrụ na mụ n'ihe gbasara onyonyo m, ụda m na atụmatụ m. Ihe m na-echebatụghị mbụ dị ka onye egwu nọọrọ onwe ya. Agaghị m ebu ibu niile naanị m ọzọ. Ha na-elekọta ọrụ azụ ka m wee lekwasị anya n'ide abụ, ịdekọ na ito eto.",
+      "switorla": "Ha na-emeso gị dị ka ezinụlọ, ọ bụghị naanị dị ka onye ahịa. Ihe kacha metụ m n'obi bụ otú Songdis si kwado m n'usoro ọ bụla. Site n'inyere m aka na mkpuchi egwu, inye m ndụmọdụ, ruo otú m ga-esi gbasaa egwu m, ha nọ ebe ahụ. Maka onye dị ka m ka na-amụ ihe, ụdị nduzi ahụ bụ ihe niile.",
+      "emmybrown": "Songdis enyela m enyemaka m chọrọ iji bulie ọrụ m gaa n'ọkwa ọzọ. Ugbu a enwere m usoro nkwado na-arụ ọrụ nke mere ka iru ihe mgbaru ọsọ m dịkwuo mfe.",
+      "bri": "Songdis mere ka ọ dị nnọọ mfe iwepụta egwu mbụ m na nyiwe niile. Obi tọrọ m ụtọ n'ezie ịhụ egwu m ebe niile, n'ihi na amaghị m otú e si eme ya na mbụ. Ejupụtara m ozi niile dị mkpa, gụnyere metadata egwu m, ma naanị ihe m mere bụ ịnọdụ ala chere ụbọchị mwepụta m. 10/10, a ga m atụ aro Songdis nye onye ọ bụla chọrọ ikesa egwu ya n'enweghị nsogbu.",
+      "r33nzo": "Tupu Songdis, enwere m egwu ole na ole, mana ọ dịghị nke gara n'ihu. Ha batara, nye m ndụmọdụ, kwalite egwu m gaa n'ebe kwesịrị ekwesị, ugbu a ọnụ ọgụgụ ndị na-ege egwu m na-arị elu kwa ọnwa. Ọ bụghị naanị nkesa, ha na-eche banyere egwu na onye egwu nọ n'azụ ya."
+    },
+    "short": {
+      "kdiv": "Songdis nyeere m aka iwulite ezigbo ọrụ, ọ bụghị naanị iwepụta egwu. Ha mere ọrụ na mụ n'ihe gbasara onyonyo m, ụda m na atụmatụ m. Agaghị m ebu ibu niile naanị m ọzọ: ha na-elekọta ọrụ azụ ka m wee lekwasị anya n'ide abụ, ịdekọ na ito eto.",
+      "reechdee": "Otú Songdis si kwalite egwu m n'akụkụ dị iche iche tụrụ m n'anya nke ukwuu. Ha etinyeghị naanị egwu m na nyiwe: ha nyeere m aka ịgbasa ya nye ndị kwesịrị ekwesị. Ahụrụ m ndị fan na-etinye aka karịa na UK, Naịjirịa na South Africa.",
+      "emmybrown": "Songdis enyela m enyemaka m chọrọ iji bulie ọrụ m gaa n'ọkwa ọzọ. Ugbu a enwere m usoro nkwado na-arụ ọrụ nke mere ka iru ihe mgbaru ọsọ m dịkwuo mfe.",
+      "switorla": "Ha na-emeso gị dị ka ezinụlọ, ọ bụghị naanị dị ka onye ahịa. Site n'inyere m aka na mkpuchi egwu, inye m ndụmọdụ, ruo otú m ga-esi gbasaa egwu m, ha nọ ebe ahụ. Maka onye ka na-amụ ihe, ụdị nduzi ahụ bụ ihe niile.",
+      "bri": "Songdis mere ka ọ dị nnọọ mfe iwepụta egwu mbụ m na nyiwe niile. Ejupụtara m ozi dị mkpa ma naanị ihe m mere bụ ichere ụbọchị mwepụta m. 10/10, a na m atụ aro ya."
+    },
+    "dot": "Akaebe {number}"
+  },
+  "footer": {
+    "ctaTitle": "Ị dị njikere ka egwu gị ruo ebe niile?",
+    "ctaText": "Sonye na puku kwuru puku ndị egwu na-eji Songdis ekesa, gbasaa ma too. Were njikwa njem egwu gị taa.",
+    "ctaButton": "Malite",
+    "newsletterTitle": "Debanye aha maka akwụkwọ ozi anyị",
+    "newsletterText": "Nọgide na-anụ akụkọ na ihe ọhụrụ na-eme n'ụlọ ọrụ ntụrụndụ Naịjirịa na Afrịka!",
+    "emailPlaceholder": "Email",
+    "signUp": "Debanye aha",
+    "usefulLinks": "Njikọ bara uru",
+    "socials": "Mgbasa ozi ọha",
+    "privacy": "Iwu nzuzo",
+    "terms": "Usoro na ọnọdụ",
+    "twitter": "X (nke bụbu Twitter)"
+  },
+  "auth": {
+    "loading": "Ọ na-ebunye",
+    "emailLabel": "Adreesị email",
+    "emailPlaceholder": "gi@gmail.com",
+    "passwordLabel": "Okwuntughe",
+    "passwordPlaceholder": "Tinye okwuntughe",
+    "confirmPasswordLabel": "Kwado okwuntughe",
+    "newPasswordLabel": "Okwuntughe ọhụrụ",
+    "showPassword": "Gosi okwuntughe",
+    "hidePassword": "Zoo okwuntughe",
+    "orContinueWith": "Ma ọ bụ gaa n'ihu site na",
+    "continueWithGoogle": "Gaa n'ihu site na Google",
+    "backToSignIn": "Laghachi na mbanye",
+    "closeModal": "Mechie",
+    "errors": {
+      "emailRequired": "Ị ga-etinye email.",
+      "emailInvalid": "Tinye adreesị email ziri ezi.",
+      "passwordRequired": "Ị ga-etinye okwuntughe.",
+      "passwordTooShort": "Okwuntughe ga-enwerịrị opekata mpe mkpụrụedemede 8.",
+      "confirmRequired": "Biko kwado okwuntughe gị.",
+      "passwordsMismatch": "Okwuntughe abụọ ahụ adabaghị.",
+      "nameRequired": "Ị ga-etinye aha gị zuru ezu.",
+      "termsRequired": "Ị ga-anabatarịrị Nkwekọrịta Nkesa na Usoro Ọrụ tupu ị gaa n'ihu.",
+      "resetLinkIncomplete": "Njikọ ntọgharị a ezughị ezu. Biko rịọ nke ọhụrụ site n'ibe mbanye.",
+      "codeIncomplete": "Tinye koodu ọnụọgụ 6 ahụ zuru ezu."
+    },
+    "signIn": {
+      "eyebrow": "Nnọọ ọzọ",
+      "title": "Jikwaa egwu gị, soro otú ọ na-arụ ọrụ, ma nweta nduzi n'aka Ayo, onye inyeaka AI gị dị n'ime ya.",
+      "forgot": "Ichefuru okwuntughe?",
+      "submit": "Banye",
+      "firstTime": "Nke a ọ bụ oge mbụ gị na Songdis?",
+      "signUp": "Debanye aha"
+    },
+    "signUp": {
+      "eyebrow": "Sistemụ arụmọrụ ka mma",
+      "title": "Kesaa egwu gị n'ụwa niile, soro ego ị na-enweta, ma jiri Ayo AI mepụta ihe.",
+      "signInWithEmail": "Banye site na email a",
+      "nameLabel": "Aha zuru ezu",
+      "namePlaceholder": "dịka: Chinedu Okafor",
+      "codeLabel": "Koodu ntụaka ma ọ bụ koodu mgbasa ozi (ọ bụghị iwu)",
+      "codePlaceholder": "dịka: songdisrocks ma ọ bụ NOV24",
+      "checkingCode": "Anyị na-enyocha koodu…",
+      "agreement": "Agụọla m ma kwenye na <agreement>Nkwekọrịta Nkesa Songdis</agreement> na <terms>Usoro Ọrụ</terms>. Site n'imepụta akaụntụ, ana m ekwenye na agụọla m ma ghọta nkwekọrịta ahụ, gụnyere onye nwe ọdịnaya, nkekọrịta ego, na iwu nkesa.",
+      "submit": "Debanye aha",
+      "haveAccount": "Ị nweelarị akaụntụ?",
+      "signIn": "Banye"
+    },
+    "forgot": {
+      "eyebrow": "Ichefuru okwuntughe",
+      "title": "Tinye adreesị email gị, anyị ga-ezitere gị njikọ iji tọgharịa okwuntughe gị",
+      "submit": "Zipu njikọ",
+      "sentEyebrow": "Lelee email gị",
+      "sentTitle": "Anyị ezitela njikọ ntọgharị",
+      "sentText": "Ọ bụrụ na akaụntụ dị maka <b>{email}</b>, njikọ iji tọgharịa okwuntughe gị na-abịa.",
+      "sentHint": "Njikọ ahụ ga-arụ ọrụ awa 24. Ọ bụrụ na ọ bịaghị n'ime nkeji ole na ole, lelee folda spam gị.",
+      "differentEmail": "Jiri adreesị email ọzọ"
+    },
+    "reset": {
+      "eyebrow": "Tọgharịa okwuntughe",
+      "title": "Okwuntughe ọhụrụ gị ga-adị iche na nke ị jiburu",
+      "submit": "Tọgharịa okwuntughe",
+      "successTitle": "Agbanwela okwuntughe!",
+      "successText": "Emelitela okwuntughe gị. Ị nwere ike ịbanye ugbu a site na nke ọhụrụ.",
+      "successCta": "Laghachi na mbanye"
+    },
+    "verify": {
+      "eyebrow": "Kwado email",
+      "title": "Tinye koodu nkwenye",
+      "text": "Anyị ezitela koodu nkwenye ọnụọgụ 6 na <b>{email}</b>. Ịhụghị ya? Biko lelee spam gị.",
+      "yourEmail": "email gị",
+      "submit": "Kwado",
+      "noCode": "Ịnataghị koodu?",
+      "resendIn": "Zipu ọzọ mgbe sekọnd {seconds} gachara",
+      "sending": "Ọ na-ezipu…",
+      "resend": "Zipu koodu ọzọ"
+    }
+  }
+}

@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import InfiniteMarquee from "../ui/InfinteMarquee";
 
 /* ─────────────────────────────────────────────────────────
@@ -11,7 +12,6 @@ import InfiniteMarquee from "../ui/InfinteMarquee";
 interface CoverArt {
   id: string;
   src: string;
-  alt: string;
 }
 
 interface Platform {
@@ -23,19 +23,19 @@ interface Platform {
 interface FeatureItem {
   id: string;
   title: string;
-  description: string;
+  text: string;
 }
 
 /* ─────────────────────────────────────────────────────────
    DATA
 ───────────────────────────────────────────────────────── */
 const COVER_ARTS: CoverArt[] = [
-  { id: "c1", src: "/images/cover-one.webp", alt: "Artist album cover 1" },
-  { id: "c2", src: "/images/cover-two.webp", alt: "Artist album cover 2" },
-  { id: "c3", src: "/images/cover-three.webp", alt: "Artist album cover 3" },
-  { id: "c4", src: "/images/cover-four.webp", alt: "Artist album cover 4" },
-  { id: "c5", src: "/images/cover-five.webp", alt: "Artist album cover 5" },
-  { id: "c6", src: "/images/cover-six.webp", alt: "Artist album cover 6" },
+  { id: "c1", src: "/images/cover-one.webp" },
+  { id: "c2", src: "/images/cover-two.webp" },
+  { id: "c3", src: "/images/cover-three.webp" },
+  { id: "c4", src: "/images/cover-four.webp" },
+  { id: "c5", src: "/images/cover-five.webp" },
+  { id: "c6", src: "/images/cover-six.webp" },
 ];
 
 const PLATFORMS: Platform[] = [
@@ -47,26 +47,10 @@ const PLATFORMS: Platform[] = [
 ];
 
 const FEATURES: FeatureItem[] = [
-  {
-    id: "f1",
-    title: "GLOBAL DISTRIBUTION",
-    description: "Distribute music worldwide",
-  },
-  {
-    id: "f2",
-    title: "PRO TOOLS",
-    description: "A.I tools, private links and playlist pitch portal access",
-  },
-  {
-    id: "f3",
-    title: "PUBLISHING",
-    description: "Protect your songwriting rights",
-  },
-  {
-    id: "f4",
-    title: "MONETIZATION",
-    description: "Transparent royalty refunding.",
-  },
+  { id: "f1", title: "distributionTitle", text: "distributionText" },
+  { id: "f2", title: "toolsTitle", text: "toolsText" },
+  { id: "f3", title: "publishingTitle", text: "publishingText" },
+  { id: "f4", title: "monetizationTitle", text: "monetizationText" },
 ];
 
 /* ─────────────────────────────────────────────────────────
@@ -77,7 +61,7 @@ const ROTATIONS = [-4, -2, -5, 0, 3, -1, 4, -3, 2, -4];
 /* ─────────────────────────────────────────────────────────
    COVER CARD
 ───────────────────────────────────────────────────────── */
-const CoverCard: React.FC<CoverArt & { index: number }> = ({
+const CoverCard: React.FC<CoverArt & { index: number; alt: string }> = ({
   src,
   alt,
   index,
@@ -160,6 +144,7 @@ const PlatformLogo: React.FC<Platform> = ({ name, logoSrc }) => (
    HERO SECTION
 ───────────────────────────────────────────────────────── */
 const HeroSection: React.FC = () => {
+  const t = useTranslations("hero");
   return (
     <section
       style={{
@@ -231,7 +216,7 @@ const HeroSection: React.FC = () => {
             animationDelay: "0.1s",
           }}
         >
-          The Operating System for Artists &amp; Labels.
+          {t("title")}
         </h1>
 
         {/* ── DESCRIPTION
@@ -249,8 +234,7 @@ const HeroSection: React.FC = () => {
             animationDelay: "0.25s",
           }}
         >
-          Upload your music on Spotify, Apple Music &amp; more, access pro
-          tools, keep 100% ownership, and earn in any currency.
+          {t("subtitle")}
         </p>
 
         {/* ── CTA BUTTON ── */}
@@ -283,7 +267,7 @@ const HeroSection: React.FC = () => {
                 textDecoration: "none",
               }}
             >
-              GET STARTED
+              {t("cta")}
             </Link>
           </div>
         </div>
@@ -291,6 +275,7 @@ const HeroSection: React.FC = () => {
 
       {/* ── COVER ART MARQUEE ── */}
       <div
+        dir="ltr"
         style={{
           position: "relative",
           zIndex: 5,
@@ -306,7 +291,7 @@ const HeroSection: React.FC = () => {
           pauseOnHover
         >
           {COVER_ARTS.map((cover, i) => (
-            <CoverCard key={cover.id} {...cover} index={i} />
+            <CoverCard key={cover.id} {...cover} alt={t("coverAlt", { number: i + 1 })} index={i} />
           ))}
         </InfiniteMarquee>
       </div>
@@ -339,7 +324,7 @@ const HeroSection: React.FC = () => {
                   marginBottom: "8px",
                 }}
               >
-                {f.title}
+                {t(`pills.${f.title}` as "pills.distributionTitle")}
               </h3>
               <p
                 className="font-body text-[15px] font-medium text-[#FFFFFF]"
@@ -349,7 +334,7 @@ const HeroSection: React.FC = () => {
                   margin: "0 auto",
                 }}
               >
-                {f.description}
+                {t(`pills.${f.text}` as "pills.distributionText")}
               </p>
             </div>
           ))}
@@ -389,14 +374,16 @@ const HeroSection: React.FC = () => {
             animationDelay: "0.7s",
           }}
         >
-          Distributed to 200+ Platforms
+          {t("distributedTo")}
         </p>
 
+        <div dir="ltr">
         <InfiniteMarquee duration={48} gap={96} pauseOnHover>
           {PLATFORMS.map((p) => (
             <PlatformLogo key={p.id} {...p} />
           ))}
         </InfiniteMarquee>
+        </div>
       </div>
 
       {/* ── KEYFRAMES — defined once in the section ── */}

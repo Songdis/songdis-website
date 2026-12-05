@@ -4,17 +4,18 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import NeonWordmark from "../ui/NeonWordmark";
+import { useTranslations } from "next-intl";
 
 
 const USEFUL_LINKS = [
-  { label: "About", href: "/about" },
-  { label: "Community", href: "/community" },
-  { label: "Marketing", href: "/marketing" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "Publishing", href: "/publishing" },
-  { label: "Privacy Policy", href: "/privacy-policy" },
-  { label: "Terms & Conditions", href: "/terms" },
-];
+  { key: "nav.about", href: "/about" },
+  { key: "nav.community", href: "/community" },
+  { key: "nav.marketing", href: "/marketing" },
+  { key: "nav.pricing", href: "/pricing" },
+  { key: "nav.publishing", href: "/publishing" },
+  { key: "footer.privacy", href: "/privacy-policy" },
+  { key: "footer.terms", href: "/terms" },
+] as const;
 
 const SOCIALS = [
   {
@@ -28,7 +29,7 @@ const SOCIALS = [
     icon: "/images/linkedin.svg",
   },
   {
-    label: "X (Formerly twitter)",
+    label: "twitter",
     href: "https://x.com",
     icon: "/images/twitter.svg",
   },
@@ -36,6 +37,8 @@ const SOCIALS = [
 
 
 const Footer: React.FC = () => {
+  const tr = useTranslations();
+  const t = useTranslations("footer");
   const [email, setEmail] = useState("");
 
   const handleSignUp = (e: React.FormEvent) => {
@@ -59,11 +62,10 @@ const Footer: React.FC = () => {
             {/* Left — heading + body + button */}
             <div className="flex flex-col justify-center p-8 sm:p-10 lg:p-14 flex-1 relative z-10">
               <h2 className="font-heading text-white uppercase text-3xl sm:text-4xl lg:text-[52px] leading-tight lg:leading-[60px] mb-5 max-w-[480px]">
-                Ready to Get Your Music Everywhere?
+                {t("ctaTitle")}
               </h2>
               <p className="font-body text-white text-sm sm:text-base leading-relaxed mb-8">
-                Join thousands of artists who use Songdis to distribute,
-                promote, and grow. Take control of your music journey today.
+                {t("ctaText")}
               </p>
 
               <div
@@ -77,7 +79,7 @@ const Footer: React.FC = () => {
                   href="/sign-up"
                   className="inline-flex items-center justify-center font-heading text-white uppercase tracking-widest text-xs lg:text-[18px] rounded-full bg-[#140C0C] px-8 py-4 transition-all duration-300 hover:bg-white hover:text-[#140C0C] active:bg-white active:text-[#140C0C] [touch-action:manipulation] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white whitespace-nowrap"
                 >
-                  Get Started
+                  {t("ctaButton")}
                 </Link>
               </div>
             </div>
@@ -102,11 +104,10 @@ const Footer: React.FC = () => {
           {/* Col 1 — Newsletter (wider) */}
           <div className="sm:col-span-1 lg:col-span-2">
             <h3 className="font-heading text-white uppercase text-xl sm:text-2xl leading-tight tracking-wide mb-4">
-              Subscribe to Our Newsletter
+              {t("newsletterTitle")}
             </h3>
             <p className="font-body text-white text-sm leading-relaxed mb-6">
-              Stay updated with the latest news and trends in Nigeria and
-              Africa's entertainment industry!
+              {t("newsletterText")}
             </p>
 
             {/* Email pill */}
@@ -118,7 +119,7 @@ const Footer: React.FC = () => {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Email"
+                placeholder={t("emailPlaceholder")}
                 required
                 className="flex-1 min-w-0 bg-transparent font-body text-white text-sm placeholder:text-white/30 outline-none px-4 py-2"
               />
@@ -126,7 +127,7 @@ const Footer: React.FC = () => {
                 type="submit"
                 className="shrink-0 font-heading text-white uppercase tracking-widest text-xs rounded-full bg-white/10 hover:bg-[#C30100] transition-colors duration-300 px-6 py-3 whitespace-nowrap"
               >
-                Sign Up
+                {t("signUp")}
               </button>
             </form>
           </div>
@@ -134,7 +135,7 @@ const Footer: React.FC = () => {
           {/* Col 2 — Useful Links */}
           <div className="lg:col-span-2">
             <h4 className="font-heading text-white uppercase text-sm tracking-[0.3em] mb-6">
-              Useful Links
+              {t("usefulLinks")}
             </h4>
             <ul className="flex flex-col gap-3">
               {USEFUL_LINKS.map((link) => (
@@ -143,7 +144,7 @@ const Footer: React.FC = () => {
                     href={link.href}
                     className="font-body text-white text-sm hover:text-white transition-colors duration-200"
                   >
-                    {link.label}
+                    {tr(link.key)}
                   </Link>
                 </li>
               ))}
@@ -153,7 +154,7 @@ const Footer: React.FC = () => {
           {/* Col 3 — Socials */}
           <div className="lg:col-span-1">
             <h4 className="font-heading text-white uppercase text-sm tracking-[0.3em] mb-6">
-              Socials
+              {t("socials")}
             </h4>
             <ul className="flex flex-col gap-4">
               {SOCIALS.map((s) => (
@@ -167,7 +168,7 @@ const Footer: React.FC = () => {
                     <div className="relative w-6 h-6 shrink-0">
                       <Image
                         src={s.icon}
-                        alt={s.label}
+                        alt={s.label === "twitter" ? t("twitter") : s.label}
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 40vw"
                         className="object-contain"
@@ -175,7 +176,7 @@ const Footer: React.FC = () => {
                       />
                     </div>
                     <span className="font-body text-white text-sm group-hover:text-white transition-colors duration-200">
-                      {s.label}
+                      {s.label === "twitter" ? t("twitter") : s.label}
                     </span>
                   </a>
                 </li>

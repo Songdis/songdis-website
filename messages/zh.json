@@ -1,0 +1,216 @@
+{
+  "language": {
+    "label": "语言",
+    "choose": "选择语言",
+    "beta": "测试版"
+  },
+  "nav": {
+    "home": "首页",
+    "about": "关于我们",
+    "community": "社区",
+    "pricing": "价格",
+    "marketing": "营销",
+    "publishing": "版权发行",
+    "contact": "联系我们",
+    "logIn": "登录",
+    "getStarted": "立即开始",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单",
+    "mainNavigation": "主导航",
+    "homeLink": "Songdis 首页"
+  },
+  "hero": {
+    "title": "为艺人和厂牌打造的操作系统。",
+    "subtitle": "将你的音乐发布到 Spotify、Apple Music 等平台，使用专业工具，保留 100% 所有权，并以任意货币获得收益。",
+    "cta": "立即开始",
+    "coverAlt": "艺人专辑封面 {number}",
+    "distributedTo": "发行至 200 多个平台",
+    "pills": {
+      "distributionTitle": "全球发行",
+      "distributionText": "将音乐发行到全世界",
+      "toolsTitle": "专业工具",
+      "toolsText": "AI 工具、私密链接和歌单推荐门户",
+      "publishingTitle": "版权发行",
+      "publishingText": "保护你的词曲著作权",
+      "monetizationTitle": "变现",
+      "monetizationText": "透明的版税报告。"
+    }
+  },
+  "features": {
+    "eyebrow": "— 功能 —",
+    "title": "成功所需的一切",
+    "global": {
+      "title": "全球发行",
+      "text": "在保留完整所有权和控制权的同时，将你的音乐发行到全世界。按你的节奏发布，突破国界。",
+      "cta": "开启你的全球发行",
+      "imageAlt": "音乐平台 — Spotify、Apple Music、Meta、YouTube Music 等"
+    },
+    "analytics": {
+      "title": "数据分析",
+      "text": "实时追踪表现。了解你的听众，用数据做出更明智的增长决策。",
+      "imageAlt": "数据分析面板"
+    },
+    "tools": {
+      "title": "专业工具",
+      "text": "AI 工具、私密链接、歌单推荐门户以及专业的发行管理 —— 像厂牌一样运作所需的一切。",
+      "imageAlt": "专业工具示意图"
+    },
+    "publishing": {
+      "title": "版权发行",
+      "text": "保护你的词曲著作权，在全球范围内收取版权版税。你的音乐每被使用一次，你都能获得报酬。",
+      "imageAlt": "弹吉他的艺人"
+    },
+    "revenue": {
+      "title": "收入与变现",
+      "text": "透明的版税报告、融资机会和灵活的提现方式 —— 包括以支持的非洲货币直接打款到你的本地银行账户。",
+      "imageAlt": "耳机和手机"
+    },
+    "splits": {
+      "title": "版税分成",
+      "text": "内置的版税分成功能，专为合作打造。收益自动在合作者之间分配，无需手动转账，也不会产生纠纷。",
+      "tagline": "· 全球变现，本地收款，轻松合作。",
+      "imageAlt": "扇形展开的钞票"
+    },
+    "community": {
+      "title": "社区与支持",
+      "text": "获取学习资源、艺人推荐、工作坊和真人支持。与不断壮大的独立音乐人网络一起发展你的事业。",
+      "imageAlt": "社区成员手牵手"
+    },
+    "links": {
+      "title": "智能发行链接",
+      "text": "创建强大的发行链接，推动预存、追踪互动，并把你的听众集中在一个地方。让每一次发行都成为营销资产。",
+      "availableOn": "已上线 25 多个平台",
+      "copyLink": "复制链接"
+    }
+  },
+  "marketing": {
+    "title": "营销方案",
+    "subtitle": "通过我们的精准推广服务助力你的音乐事业",
+    "imageAlt": "营销方案 — 数字营销、网红营销、电台推广、粉丝激活"
+  },
+  "pitch": {
+    "title": "推荐门户",
+    "subtitle": "与策展人和合作伙伴建立联系",
+    "cardTitle": "让你的音乐获得推荐",
+    "text": "将你的作品提交给顶级编辑歌单、同步授权机会、品牌合作和媒体投放 —— 一站完成。",
+    "cta": "开始推荐",
+    "imageAlt": "艺人 — 推荐门户"
+  },
+  "testimonials": {
+    "title": "加入 1 万多名 Songdis 艺人",
+    "subtitle": "我们为你职业生涯的每个阶段提供所需的工具和服务。",
+    "cta": "成为下一个成功故事",
+    "countries": {
+      "nigeria": "尼日利亚",
+      "ghana": "加纳"
+    },
+    "quotes": {
+      "reechdee": "Songdis 在各个地区推广我的单曲的力度太惊人了。他们不只是把我的音乐放上平台，还帮我推向了合适的听众。在他们的帮助下，我看到英国、尼日利亚和南非的粉丝互动明显增加。他们的推广计划让我真正被看见。",
+      "kdiv": "Songdis 帮我打造的是一份事业，而不只是发几首歌。他们和我一起打磨形象、声音和策略，这些都是我作为独立艺人从没想过的。我不用再什么都自己扛了。他们处理好幕后工作，让我能专心写歌、录音和成长。",
+      "switorla": "他们把你当家人，而不只是客户。最让我感动的是 Songdis 在每一步都支持我。从帮我做封面，到给我建议，再到教我如何推广歌曲，他们一直都在。对于像我这样还在摸索的人来说，这样的指导就是一切。",
+      "emmybrown": "Songdis 给了我把事业推向新高度所需的帮助。现在我有了一个真正有效的支持系统，实现目标变得容易多了。",
+      "bri": "Songdis 让我把首支单曲发布到所有平台变得超级简单。看到我的音乐出现在各个平台上，我真的很激动，因为我之前完全不知道该怎么操作。我填好了必要的信息，包括歌曲的元数据，然后只需等待发行日。10 分满分，推荐给所有想轻松发行音乐的人。",
+      "r33nzo": "在 Songdis 之前，我发过几首歌，但都没什么反响。他们介入后给了我建议，把我的音乐推到了合适的地方，现在我的播放量每个月都在增长。这不只是发行，他们真正在乎音乐和背后的艺人。"
+    },
+    "short": {
+      "kdiv": "Songdis 帮我打造的是一份事业，而不只是发几首歌。他们和我一起打磨形象、声音和策略。我不用再什么都自己扛了：他们处理好幕后工作，让我能专心写歌、录音和成长。",
+      "reechdee": "Songdis 在各个地区推广我的单曲的力度太惊人了。他们不只是把我的音乐放上平台，还帮我推向了合适的听众。我看到英国、尼日利亚和南非的粉丝互动明显增加。",
+      "emmybrown": "Songdis 给了我把事业推向新高度所需的帮助。现在我有了一个真正有效的支持系统，实现目标变得容易多了。",
+      "switorla": "他们把你当家人，而不只是客户。从帮我做封面，到给我建议，再到教我如何推广歌曲，他们一直都在。对还在摸索的人来说，这样的指导就是一切。",
+      "bri": "Songdis 让我把首支单曲发布到所有平台变得超级简单。我填好必要的信息，然后只需等待发行日。10 分满分，强烈推荐。"
+    },
+    "dot": "评价 {number}"
+  },
+  "footer": {
+    "ctaTitle": "准备好让你的音乐无处不在了吗？",
+    "ctaText": "加入成千上万使用 Songdis 发行、推广和成长的艺人。今天就掌控你的音乐之路。",
+    "ctaButton": "立即开始",
+    "newsletterTitle": "订阅我们的新闻简报",
+    "newsletterText": "随时了解尼日利亚和非洲娱乐产业的最新动态和趋势！",
+    "emailPlaceholder": "电子邮箱",
+    "signUp": "订阅",
+    "usefulLinks": "常用链接",
+    "socials": "社交媒体",
+    "privacy": "隐私政策",
+    "terms": "条款与条件",
+    "twitter": "X（原 Twitter）"
+  },
+  "auth": {
+    "loading": "加载中",
+    "emailLabel": "电子邮箱",
+    "emailPlaceholder": "you@gmail.com",
+    "passwordLabel": "密码",
+    "passwordPlaceholder": "输入密码",
+    "confirmPasswordLabel": "确认密码",
+    "newPasswordLabel": "新密码",
+    "showPassword": "显示密码",
+    "hidePassword": "隐藏密码",
+    "orContinueWith": "或使用以下方式继续",
+    "continueWithGoogle": "使用 Google 继续",
+    "backToSignIn": "返回登录",
+    "closeModal": "关闭",
+    "errors": {
+      "emailRequired": "请填写电子邮箱。",
+      "emailInvalid": "请输入有效的电子邮箱。",
+      "passwordRequired": "请填写密码。",
+      "passwordTooShort": "密码至少需要 8 个字符。",
+      "confirmRequired": "请确认你的密码。",
+      "passwordsMismatch": "两次输入的密码不一致。",
+      "nameRequired": "请填写全名。",
+      "termsRequired": "你必须同意发行协议和服务条款才能继续。",
+      "resetLinkIncomplete": "此重置链接不完整。请在登录页面重新申请。",
+      "codeIncomplete": "请输入完整的 6 位验证码。"
+    },
+    "signIn": {
+      "eyebrow": "欢迎回来",
+      "title": "管理你的音乐，追踪表现，并获得内置 AI 助手 Ayo 的指导。",
+      "forgot": "忘记密码？",
+      "submit": "登录",
+      "firstTime": "第一次使用 Songdis？",
+      "signUp": "注册"
+    },
+    "signUp": {
+      "eyebrow": "更智能的操作系统",
+      "title": "在全球发行你的音乐，追踪收益，并与 Ayo AI 一起创作。",
+      "signInWithEmail": "使用此邮箱登录",
+      "nameLabel": "全名",
+      "namePlaceholder": "例如：张伟",
+      "codeLabel": "推荐码或优惠码（可选）",
+      "codePlaceholder": "例如：songdisrocks 或 NOV24",
+      "checkingCode": "正在验证…",
+      "agreement": "我已阅读并同意<agreement>Songdis 发行协议</agreement>和<terms>服务条款</terms>。创建账户即表示我确认已阅读并理解该协议，包括内容所有权、收益分成和发行政策。",
+      "submit": "注册",
+      "haveAccount": "已有账户？",
+      "signIn": "登录"
+    },
+    "forgot": {
+      "eyebrow": "忘记密码",
+      "title": "输入你的电子邮箱，我们会发送一个重置密码的链接",
+      "submit": "发送重置链接",
+      "sentEyebrow": "请查收邮件",
+      "sentTitle": "重置链接已发送",
+      "sentText": "如果 <b>{email}</b> 存在账户，重置密码的链接正在发送中。",
+      "sentHint": "链接 24 小时内有效。如果几分钟内没有收到，请检查垃圾邮件文件夹。",
+      "differentEmail": "使用其他电子邮箱"
+    },
+    "reset": {
+      "eyebrow": "重置密码",
+      "title": "新密码必须与之前使用过的密码不同",
+      "submit": "重置密码",
+      "successTitle": "密码修改成功！",
+      "successText": "你的密码已更新。现在可以使用新密码登录。",
+      "successCta": "返回登录"
+    },
+    "verify": {
+      "eyebrow": "验证邮箱",
+      "title": "输入验证码",
+      "text": "我们已向 <b>{email}</b> 发送了 6 位验证码。找不到？请检查垃圾邮件文件夹。",
+      "yourEmail": "你的邮箱",
+      "submit": "验证",
+      "noCode": "没有收到验证码？",
+      "resendIn": "{seconds} 秒后重新发送",
+      "sending": "发送中…",
+      "resend": "重新发送"
+    }
+  }
+}

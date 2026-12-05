@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useCallback } from "react";
+import { useTranslations } from "next-intl";
 
 
 interface AuthInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
@@ -53,6 +54,7 @@ export const PasswordInput = React.forwardRef<
   HTMLInputElement,
   PasswordInputProps
 >(({ label, error, id, className = "", ...props }, ref) => {
+  const t = useTranslations("auth");
   const [show, setShow] = useState(false);
   const inputId = id ?? label.toLowerCase().replace(/\s+/g, "-");
 
@@ -67,7 +69,7 @@ export const PasswordInput = React.forwardRef<
           id={inputId}
           type={show ? "text" : "password"}
           className={[
-            "w-full bg-[#1A0808] border rounded-lg px-4 py-3 pr-11",
+            "w-full bg-[#1A0808] border rounded-lg px-4 py-3 pe-11",
             "font-body text-white text-sm placeholder:text-white/30",
             "outline-none transition-colors duration-200",
             "focus:border-[#C30100]",
@@ -78,9 +80,9 @@ export const PasswordInput = React.forwardRef<
         />
         <button
           type="button"
-          aria-label={show ? "Hide password" : "Show password"}
+          aria-label={show ? t("hidePassword") : t("showPassword")}
           onClick={() => setShow((v) => !v)}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white/70 transition-colors duration-200 focus-visible:outline-none"
+          className="absolute end-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white/70 transition-colors duration-200 focus-visible:outline-none"
         >
           {show ? <EyeOffIcon /> : <EyeIcon />}
         </button>

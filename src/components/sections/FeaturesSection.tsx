@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 
 function useInView(threshold = 0.12) {
@@ -101,7 +102,9 @@ const FLOAT_ICONS = [
 ];
 
 
-const PlatformIconsDisplay: React.FC = () => (
+const PlatformIconsDisplay: React.FC = () => {
+  const t = useTranslations("features");
+  return (
   <div
     className="relative w-full flex items-center justify-center overflow-hidden"
     style={{ height: "clamp(340px, 36vw, 460px)" }}
@@ -139,17 +142,20 @@ const PlatformIconsDisplay: React.FC = () => (
     >
       <Image
         src="/images/platforms.webp"
-        alt="Music platforms — Spotify, Apple Music, Meta, YouTube Music and more"
+        alt={t("global.imageAlt")}
         fill
         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 40vw"
         className="object-contain"
       />
     </div>
   </div>
-);
+  );
+};
 
 
-const SmartLinkCard: React.FC = () => (
+const SmartLinkCard: React.FC = () => {
+  const t = useTranslations("features");
+  return (
   <div className="w-full max-w-[480px] rounded-2xl bg-[#1A0A0A] border border-white/10 p-6 sm:p-8">
     {/* Album row */}
     <div className="flex items-center gap-4 mb-6">
@@ -172,7 +178,7 @@ const SmartLinkCard: React.FC = () => (
 
     {/* Platform label */}
     <p className="font-body text-white/60 text-sm mb-4">
-      Available On 25+ Platforms
+      {t("links.availableOn")}
     </p>
 
     {/* Platform icons */}
@@ -215,11 +221,12 @@ const SmartLinkCard: React.FC = () => (
       }}
     >
       <button className="w-full font-heading text-white text-xs lg:text-[20px] uppercase tracking-[0.2em] py-4 rounded-full bg-[#140C0C] hover:bg-white hover:text-[#140C0C] transition-all duration-300">
-        Copy Link
+        {t("links.copyLink")}
       </button>
     </div>
   </div>
-);
+  );
+};
 
 
 const FeatureCard: React.FC<{
@@ -247,6 +254,7 @@ const FeatureCard: React.FC<{
 
 
 const FeaturesSection: React.FC = () => {
+  const t = useTranslations("features");
   const { ref: headRef, inView: headInView } = useInView(0.3);
 
   return (
@@ -273,10 +281,10 @@ const FeaturesSection: React.FC = () => {
           ].join(" ")}
         >
           <p className="font-body text-white/40 text-xs sm:text-sm tracking-[0.4em] uppercase mb-4">
-            — Features —
+            {t("eyebrow")}
           </p>
           <h2 className="font-heading text-white uppercase text-3xl sm:text-4xl lg:text-5xl xl:text-[56px] leading-tight max-w-3xl mx-auto">
-            Everything You Need to Succeed
+            {t("title")}
           </h2>
         </div>
 
@@ -286,19 +294,18 @@ const FeaturesSection: React.FC = () => {
             {/* Left — text block */}
             <div className="flex-1 p-6 sm:p-10 lg:p-14 flex flex-col items-start text-center lg:text-left max-w-[520px] mx-auto lg:mx-0">
               <h3 className="font-heading text-white uppercase text-2xl sm:text-3xl lg:text-4xl tracking-wide mb-4">
-                Global Distribution
+                {t("global.title")}
               </h3>
 
               <p className="font-body text-white/70 text-sm sm:text-base leading-relaxed mb-8">
-                Distribute your music worldwide with full ownership and control.
-                Release on your schedule and expand beyond borders.
+                {t("global.text")}
               </p>
 
               <GradientBorderButton
                 href="/sign-up"
                 className="self-center lg:self-start text-sm sm:text-base tracking-wide px-5 sm:px-7 py-3"
               >
-                Start Your Global Release
+                {t("global.cta")}
               </GradientBorderButton>
             </div>
 
@@ -318,7 +325,7 @@ const FeaturesSection: React.FC = () => {
               <div className="relative w-full h-[240px] sm:h-full flex items-center justify-center">
                 <Image
                   src="/images/analytics-preview.webp"
-                  alt="Analytics dashboard"
+                  alt={t("analytics.imageAlt")}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 40vw"
                   className="object-contain p-2"
@@ -329,11 +336,10 @@ const FeaturesSection: React.FC = () => {
               {/* Content */}
               <div className="px-6 pb-8 text-center mt-auto">
                 <h3 className="font-heading text-white uppercase text-xl sm:text-2xl tracking-wide mb-3">
-                  Analytics
+                  {t("analytics.title")}
                 </h3>
                 <p className="font-body text-white text-sm leading-relaxed">
-                  Track performance in real time. Understand your audience and
-                  make smarter growth decisions backed by data.
+                  {t("analytics.text")}
                 </p>
               </div>
             </div>
@@ -344,7 +350,7 @@ const FeaturesSection: React.FC = () => {
             <div className="relative w-full h-[320px] sm:h-[380px] overflow-hidden">
               <Image
                 src="/images/linemap.webp"
-                alt="Pro tools diagram"
+                alt={t("tools.imageAlt")}
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 40vw"
                 className="object-contain p-2"
@@ -353,12 +359,10 @@ const FeaturesSection: React.FC = () => {
             </div>
             <div className="px-6 pb-8 text-center">
               <h3 className="font-heading text-white uppercase text-xl sm:text-2xl tracking-wide mb-4">
-                Pro Tools
+                {t("tools.title")}
               </h3>
               <p className="font-body text-white text-sm leading-relaxed max-w-[480px] mx-auto">
-                A.I. tools, Private Links, Playlist Pitch Portal access, and
-                professional release management — everything you need to operate
-                like a label.
+                {t("tools.text")}
               </p>
             </div>
           </FeatureCard>
@@ -371,18 +375,17 @@ const FeaturesSection: React.FC = () => {
               {/* Text */}
               <div className="flex flex-col justify-center p-6 sm:p-8 sm:w-1/2 shrink-0">
                 <h3 className="font-heading text-white uppercase text-xl sm:text-2xl tracking-wide mb-3">
-                  Publishing
+                  {t("publishing.title")}
                 </h3>
                 <p className="font-body text-white text-sm leading-relaxed">
-                  Protect your songwriting rights and collect publishing
-                  royalties globally. Get paid for every use of your music.
+                  {t("publishing.text")}
                 </p>
               </div>
               {/* Image — fills remaining height/width */}
               <div className="relative flex-1 min-h-[240px] sm:min-h-0 overflow-hidden">
                 <Image
                   src="/images/publishing.webp"
-                  alt="Artist playing guitar"
+                  alt={t("publishing.imageAlt")}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 40vw"
                   className="object-cover object-center"
@@ -397,12 +400,10 @@ const FeaturesSection: React.FC = () => {
               {/* Text — top, centered */}
               <div className="flex flex-col items-center text-center p-6 sm:p-8">
                 <h3 className="font-heading text-white uppercase text-xl sm:text-2xl tracking-wide mb-3">
-                  Revenue & Monetization
+                  {t("revenue.title")}
                 </h3>
                 <p className="font-body text-white text-sm leading-relaxed max-w-[380px]">
-                  Transparent royalty reporting, funding opportunities, and
-                  flexible withdrawals — including payouts in supported African
-                  currencies directly to your local bank account.
+                  {t("revenue.text")}
                 </p>
               </div>
 
@@ -410,7 +411,7 @@ const FeaturesSection: React.FC = () => {
               <div className="relative flex-1 min-h-[260px] overflow-hidden">
                 <Image
                   src="/images/revenue.webp"
-                  alt="Headphones and phone"
+                  alt={t("revenue.imageAlt")}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 40vw"
                   className="object-contain p-6"
@@ -429,7 +430,7 @@ const FeaturesSection: React.FC = () => {
               <div className="relative w-full h-[280px] sm:h-[320px] overflow-hidden shrink-0">
                 <Image
                   src="/images/new-split.webp"
-                  alt="Money fan"
+                  alt={t("splits.imageAlt")}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 40vw"
                   className="object-contain"
@@ -439,15 +440,13 @@ const FeaturesSection: React.FC = () => {
               
               <div className="flex flex-col items-center text-center p-6 sm:p-8">
                 <h3 className="font-heading text-white uppercase text-xl sm:text-2xl tracking-wide mb-3">
-                  Split Royalties
+                  {t("splits.title")}
                 </h3>
                 <p className="font-body text-white/55 text-sm leading-relaxed mb-4 max-w-[340px]">
-                  Built-in Split Royalties for collaborations. Automatically
-                  divide earnings between collaborators without manual transfers
-                  or disputes.
+                  {t("splits.text")}
                 </p>
                 <p className="font-body text-white/35 text-xs tracking-wide">
-                  · Monetize globally. Get paid locally. Collaborate seamlessly.
+                  {t("splits.tagline")}
                 </p>
               </div>
             </div>
@@ -460,7 +459,7 @@ const FeaturesSection: React.FC = () => {
               <div className="relative w-full lg:w-1/2 h-[280px] lg:h-auto overflow-hidden shrink-0">
                 <Image
                   src="/images/communitysupport.webp"
-                  alt="Community hands together"
+                  alt={t("community.imageAlt")}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 40vw"
                   className="object-cover object-center"
@@ -470,12 +469,10 @@ const FeaturesSection: React.FC = () => {
               {/* Text — centered vertically on desktop */}
               <div className="flex flex-col justify-center items-center text-center p-6 sm:p-8 lg:w-1/2">
                 <h3 className="font-heading text-white uppercase text-xl sm:text-2xl tracking-wide mb-3">
-                  Community & Support
+                  {t("community.title")}
                 </h3>
                 <p className="font-body text-white/55 text-sm leading-relaxed max-w-[280px]">
-                  Access education, Artist spotlight, workshops, and real human
-                  support. Build your career alongside a growing independent
-                  network.
+                  {t("community.text")}
                 </p>
               </div>
             </div>
@@ -490,12 +487,10 @@ const FeaturesSection: React.FC = () => {
             {/* Left — text */}
             <div className="flex-1">
               <h3 className="font-heading text-white uppercase text-2xl sm:text-3xl lg:text-4xl tracking-wide mb-5 text-center">
-                Smart Release Links
+                {t("links.title")}
               </h3>
               <p className="font-body text-white text-sm sm:text-base leading-relaxed text-center">
-                Create powerful release links that drive pre-saves, track
-                engagement, and centralize your audience in one place. Turn
-                every release into a marketing asset.
+                {t("links.text")}
               </p>
             </div>
 

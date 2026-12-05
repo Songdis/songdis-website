@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 /* ─────────────────────────────────────────────────────────
    SCROLL-REVEAL HOOK
@@ -28,6 +29,7 @@ function useInView(threshold = 0.1) {
    MARKETING SECTION
 ───────────────────────────────────────────────────────── */
 const MarketingSection: React.FC = () => {
+  const t = useTranslations("marketing");
   const { ref: headRef, inView: headInView } = useInView(0.2);
   const { ref: cardRef, inView: cardInView } = useInView(0.1);
 
@@ -68,10 +70,10 @@ const MarketingSection: React.FC = () => {
           ].join(" ")}
         >
           <h2 className="font-heading text-white uppercase text-3xl sm:text-4xl lg:text-5xl xl:text-[56px] leading-tight mb-5">
-            Marketing Solutions
+            {t("title")}
           </h2>
           <p className="font-body text-white/60 text-sm sm:text-base lg:text-lg leading-relaxed max-w-[560px] mx-auto">
-            Boost your music career with our targeted promotion services
+            {t("subtitle")}
           </p>
         </div>
 
@@ -87,7 +89,7 @@ const MarketingSection: React.FC = () => {
           <div className="hidden sm:block relative w-full">
             <Image
               src="/images/card-stack.webp"
-              alt="Marketing solutions — Digital Marketing, Influencer Marketing, Radio Promotion, Fanbase Activation"
+              alt={t("imageAlt")}
               width={1200}
               height={1080}
               sizes="(max-width: 1280px) 90vw, 1200px"
@@ -100,7 +102,7 @@ const MarketingSection: React.FC = () => {
           <div className="block sm:hidden relative w-full">
             <Image
               src="/images/card-stack-mobile.webp"
-              alt="Marketing solutions — Digital Marketing, Influencer Marketing, Radio Promotion, Fanbase Activation"
+              alt={t("imageAlt")}
               width={600}
               height={687}
               sizes="100vw"

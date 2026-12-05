@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import AuthLayout from "@/components/auth/AuthLayout";
 import {
   AuthInput,
@@ -24,7 +25,9 @@ interface FieldErrors {
   agreedToTerms?: string;
 }
 
-function validate(fields: {
+type Translate = ReturnType<typeof useTranslations<"auth">>;
+
+function validate(t: Translate, fields: {
   fullName: string;
   email: string;
   password: string;
@@ -33,35 +36,35 @@ function validate(fields: {
 }): FieldErrors {
   const errors: FieldErrors = {};
 
-  if (!fields.fullName.trim()) errors.fullName = "Full name is required.";
+  if (!fields.fullName.trim()) errors.fullName = t("errors.nameRequired");
 
   if (!fields.email.trim()) {
-    errors.email = "Email is required.";
+    errors.email = t("errors.emailRequired");
   } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) {
-    errors.email = "Enter a valid email address.";
+    errors.email = t("errors.emailInvalid");
   }
 
   if (!fields.password) {
-    errors.password = "Password is required.";
+    errors.password = t("errors.passwordRequired");
   } else if (fields.password.length < 8) {
-    errors.password = "Password must be at least 8 characters.";
+    errors.password = t("errors.passwordTooShort");
   }
 
   if (!fields.confirmPassword) {
-    errors.confirmPassword = "Please confirm your password.";
+    errors.confirmPassword = t("errors.confirmRequired");
   } else if (fields.password !== fields.confirmPassword) {
-    errors.confirmPassword = "Passwords do not match.";
+    errors.confirmPassword = t("errors.passwordsMismatch");
   }
 
   if (!fields.agreedToTerms) {
-    errors.agreedToTerms =
-      "You must accept the Distribution Agreement and Terms of Service to continue.";
+    errors.agreedToTerms = t("errors.termsRequired");
   }
 
   return errors;
 }
 
 export default function SignUpPage() {
+  const t = useTranslations("auth");
   const router = useRouter();
   const { mutate, isLoading, error } = useSignUp();
   const { isLoading: googleLoading, trigger: googleSignIn } = useGoogleSignIn();
@@ -125,7 +128,7 @@ export default function SignUpPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    const errors = validate({ ...fields, agreedToTerms });
+    const errors = validate(t, { ...fields, agreedToTerms });
     if (Object.keys(errors).length) {
       setFieldErrors(errors);
       return;
@@ -162,12 +165,12 @@ export default function SignUpPage() {
     <AuthLayout heroImage="guitar">
       {/* Label */}
       <p className="font-heading text-[#C30100] uppercase text-xs tracking-[0.3em] mb-3">
-        A Smarter Operating System
+        {t("signUp.eyebrow")}
       </p>
 
       {/* Heading */}
       <h1 className="font-heading text-white uppercase text-2xl sm:text-3xl leading-tight mb-8">
-        Distribute Your Music Globally, Track Earnings, and Create with Ayo AI.
+        {t("signUp.title")}
       </h1>
 
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
@@ -177,14 +180,14 @@ export default function SignUpPage() {
             href={`/sign-in?email=${encodeURIComponent(fields.email)}`}
             className="font-body text-center text-sm font-semibold text-white underline underline-offset-4"
           >
-            Sign in with this email
+            {t("signUp.signInWithEmail")}
           </Link>
         )}
 
         <AuthInput
-          label="Full Name"
+          label={t("signUp.nameLabel")}
           type="text"
-          placeholder="e.g John Doe"
+          placeholder={t("signUp.namePlaceholder")}
           value={fields.fullName}
           onChange={set("fullName")}
           error={fieldErrors.fullName}
@@ -192,9 +195,9 @@ export default function SignUpPage() {
         />
 
         <AuthInput
-          label="Email Address"
+          label={t("emailLabel")}
           type="email"
-          placeholder="you@gmail.com"
+          placeholder={t("emailPlaceholder")}
           value={fields.email}
           onChange={set("email")}
           error={fieldErrors.email}
@@ -202,8 +205,8 @@ export default function SignUpPage() {
         />
 
         <PasswordInput
-          label="Password"
-          placeholder="Enter password"
+          label={t("passwordLabel")}
+          placeholder={t("passwordPlaceholder")}
           value={fields.password}
           onChange={set("password")}
           error={fieldErrors.password}
@@ -211,8 +214,8 @@ export default function SignUpPage() {
         />
 
         <PasswordInput
-          label="Confirm Password"
-          placeholder="Enter password"
+          label={t("confirmPasswordLabel")}
+          placeholder={t("passwordPlaceholder")}
           value={fields.confirmPassword}
           onChange={set("confirmPassword")}
           error={fieldErrors.confirmPassword}
@@ -221,16 +224,16 @@ export default function SignUpPage() {
 
         <div>
           <AuthInput
-            label="Referral or Promo Code (Optional)"
+            label={t("signUp.codeLabel")}
             type="text"
-            placeholder="e.g songdisrocks or NOV24"
+            placeholder={t("signUp.codePlaceholder")}
             value={fields.referralCode}
             onChange={(e) => changeCode(e.target.value)}
             error={codeCheck && !codeCheck.valid ? codeCheck.message : undefined}
             autoCapitalize="characters"
           />
           {checkingCode && (
-            <p className="font-body text-white/40 text-xs mt-1.5">Checking code…</p>
+            <p className="font-body text-white/40 text-xs mt-1.5">{t("signUp.checkingCode")}</p>
           )}
           {codeCheck?.valid && (
             <p className="font-body text-green-400 text-xs mt-1.5 flex items-start gap-1.5">
@@ -270,23 +273,26 @@ export default function SignUpPage() {
               {agreedToTerms && <CheckIcon />}
             </div>
             <p className="font-body text-white/60 text-xs leading-relaxed">
-              I have read and agree to the{" "}
-              <a
-                href="/agreements/songdis-distribution-agreement.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#C30100] hover:text-red-400 underline underline-offset-2 transition-colors"
-              >
-                Songdis Distribution Agreement
-              </a>{" "}
-              and{" "}
-              <Link
-                href="/terms"
-                className="text-[#C30100] hover:text-red-400 underline underline-offset-2 transition-colors"
-              >
-                Terms of Service
-              </Link>
-              . By creating an account, I confirm that I have read and understood the agreement, including content ownership, revenue sharing, and distribution policies.
+              {t.rich("signUp.agreement", {
+                agreement: (chunks) => (
+                  <a
+                    href="/agreements/songdis-distribution-agreement.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#C30100] hover:text-red-400 underline underline-offset-2 transition-colors"
+                  >
+                    {chunks}
+                  </a>
+                ),
+                terms: (chunks) => (
+                  <Link
+                    href="/terms"
+                    className="text-[#C30100] hover:text-red-400 underline underline-offset-2 transition-colors"
+                  >
+                    {chunks}
+                  </Link>
+                ),
+              })}
             </p>
           </label>
           {fieldErrors.agreedToTerms && (
@@ -298,24 +304,24 @@ export default function SignUpPage() {
 
         <div className="mt-2">
           <AuthButton type="submit" isLoading={isLoading}>
-            Sign Up
+            {t("signUp.submit")}
           </AuthButton>
         </div>
 
         <p className="font-body text-white/50 text-sm text-center">
-          Already have an account?{" "}
+          {t("signUp.haveAccount")}{" "}
           <Link
             href="/sign-in"
             className="text-[#C30100] hover:text-red-400 transition-colors inline-flex items-center min-h-[44px] px-2"
           >
-            Sign in
+            {t("signUp.signIn")}
           </Link>
         </p>
 
         <div className="flex items-center gap-3 my-1">
           <div className="flex-1 h-px bg-white/10" />
           <span className="font-body text-white/30 text-xs uppercase tracking-widest">
-            Or continue with
+            {t("orContinueWith")}
           </span>
           <div className="flex-1 h-px bg-white/10" />
         </div>
@@ -327,7 +333,7 @@ export default function SignUpPage() {
           onClick={googleSignIn}
         >
           <GoogleIcon />
-          Continue with Google
+          {t("continueWithGoogle")}
         </AuthButton>
       </form>
     </AuthLayout>

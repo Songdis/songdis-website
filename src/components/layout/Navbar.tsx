@@ -4,24 +4,21 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { RiMenu3Line, RiCloseLine } from "react-icons/ri";
+import { useTranslations } from "next-intl";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 
 /* ─────────────────────────────────────────────────────────
    TYPES & DATA
 ───────────────────────────────────────────────────────── */
-interface NavItem {
-  label: string;
-  href: string;
-}
-
-const NAV_ITEMS: NavItem[] = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Community", href: "/community" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "Marketing", href: "/marketing" },
-  { label: "Publishing", href: "/publishing" },
-  { label: "Contact", href: "/contact" },
-];
+const NAV_ITEMS = [
+  { key: "home", href: "/" },
+  { key: "about", href: "/about" },
+  { key: "community", href: "/community" },
+  { key: "pricing", href: "/pricing" },
+  { key: "marketing", href: "/marketing" },
+  { key: "publishing", href: "/publishing" },
+  { key: "contact", href: "/contact" },
+] as const;
 
 /* ─────────────────────────────────────────────────────────
    GRADIENT BORDER BUTTON
@@ -63,6 +60,7 @@ const GradientBorderButton: React.FC<{
    NAVBAR
 ───────────────────────────────────────────────────────── */
 const Navbar: React.FC = () => {
+  const t = useTranslations("nav");
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
@@ -107,13 +105,13 @@ const Navbar: React.FC = () => {
         ].join(" ")}
       >
         <nav
-          aria-label="Main navigation"
+          aria-label={t("mainNavigation")}
           className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between h-[72px]"
         >
           {/* ── LOGO ── */}
           <Link
             href="/"
-            aria-label="Songdis home"
+            aria-label={t("homeLink")}
             className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C30100] rounded"
           >
             <Image
@@ -145,7 +143,7 @@ const Navbar: React.FC = () => {
                     hover:after:scale-x-100
                   "
                 >
-                  {item.label}
+                  {t(item.key)}
                 </Link>
               </li>
             ))}
@@ -153,6 +151,7 @@ const Navbar: React.FC = () => {
 
           {/* ── DESKTOP CTA — only at xl and above ── */}
           <div className="hidden xl:flex items-center gap-4">
+            <LanguageSwitcher />
             <Link
               href="/sign-in"
               className="
@@ -161,31 +160,34 @@ const Navbar: React.FC = () => {
                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C30100] rounded
               "
             >
-              LOG IN
+              {t("logIn")}
             </Link>
 
             <GradientBorderButton
               href="/sign-up"
               className="text-xs tracking-widest px-5 py-2.5"
             >
-              GET STARTED
+              {t("getStarted")}
             </GradientBorderButton>
           </div>
 
           {/* ── HAMBURGER — visible on mobile AND tablet (below xl) ── */}
+          <div className="xl:hidden flex items-center gap-2">
+          <LanguageSwitcher />
           <button
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-label={mobileOpen ? t("closeMenu") : t("openMenu")}
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             onClick={() => setMobileOpen((o) => !o)}
             className="
-              xl:hidden p-2 text-white rounded transition-colors duration-200
+              p-2 text-white rounded transition-colors duration-200
               hover:text-[#C30100] focus-visible:outline-none
               focus-visible:ring-2 focus-visible:ring-[#C30100]
             "
           >
             {mobileOpen ? <RiCloseLine size={26} /> : <RiMenu3Line size={26} />}
           </button>
+          </div>
         </nav>
       </header>
 
@@ -233,7 +235,7 @@ const Navbar: React.FC = () => {
                 focus-visible:ring-[#C30100] rounded
               "
             >
-              {item.label}
+              {t(item.key)}
             </Link>
           ))}
 
@@ -250,7 +252,7 @@ const Navbar: React.FC = () => {
                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C30100]
               "
             >
-              LOG IN
+              {t("logIn")}
             </Link>
 
             {/* Gradient border button in mobile drawer */}
@@ -259,7 +261,7 @@ const Navbar: React.FC = () => {
               onClick={() => setMobileOpen(false)}
               className="text-xs tracking-widest py-3 w-full text-center"
             >
-              GET STARTED
+              {t("getStarted")}
             </GradientBorderButton>
           </div>
         </div>

@@ -3,49 +3,16 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 
 const TESTIMONIALS = [
-  {
-    quote:
-      "Songdis helped me build a career, not just drop sounds. They worked with me on my image, sound and strategy. Things I never thought about as an indie artist. I don't have to juggle everything anymore. They managed the backend so I can stay focused on writing, recording and growing.",
-    name: "Kdiv Coco",
-    country: "Nigeria",
-    flag: "🇳🇬",
-    avatar: "/images/kdiv.webp",
-  },
-  {
-    quote:
-      "The way Songdis pushed my single across regions was crazy. They didn't just put my music on platforms: they helped market it to the right audience. With their help I saw more engagement from fans in the UK, Nigeria and South Africa.",
-    name: "Reechdee",
-    country: "Nigeria",
-    flag: "🇳🇬",
-    avatar: "/images/rechdee.webp",
-  },
-  {
-    quote:
-      "Songdis has given me the necessary help needed to take my career to the next level. Now I have a working support system that makes reaching my goals much easier and effective.",
-    name: "Emmybrown",
-    country: "Nigeria",
-    flag: "🇳🇬",
-    avatar: "/images/emmy.webp",
-  },
-  {
-    quote:
-      "They treat you like family, and not just a client. From helping me with cover art, to giving me tips, to how to promote my song, they were there. For someone like me still figuring things out, that kind of guidance is everything.",
-    name: "Switorla",
-    country: "Ghana",
-    flag: "🇬🇭",
-    avatar: "/images/swirtola.webp",
-  },
-  {
-    quote:
-      "Songdis made it super easy to drop my debut single on every platform there is. I fixed in the necessary information and all I did was sit back till my release date. 10/10 would recommend.",
-    name: "Bri Tse",
-    country: "Nigeria",
-    flag: "🇳🇬",
-    avatar: "/images/bri.webp",
-  },
-];
+  { quote: "kdiv", name: "Kdiv Coco", country: "nigeria", flag: "🇳🇬", avatar: "/images/kdiv.webp" },
+  { quote: "reechdee", name: "Reechdee", country: "nigeria", flag: "🇳🇬", avatar: "/images/rechdee.webp" },
+  { quote: "emmybrown", name: "Emmybrown", country: "nigeria", flag: "🇳🇬", avatar: "/images/emmy.webp" },
+  { quote: "switorla", name: "Switorla", country: "ghana", flag: "🇬🇭", avatar: "/images/swirtola.webp" },
+  { quote: "bri", name: "Bri Tse", country: "nigeria", flag: "🇳🇬", avatar: "/images/bri.webp" },
+] as const;
 
 interface AuthLayoutProps {
   children: React.ReactNode;
@@ -55,6 +22,7 @@ interface AuthLayoutProps {
 export default function AuthLayout({ children, heroImage = "singer" }: AuthLayoutProps) {
   const imageSrc = heroImage === "singer" ? "/images/new-singer.webp" : "/images/new-guitar.webp";
 
+  const t = useTranslations("testimonials");
   const [activeIndex, setActiveIndex] = useState(0);
 
   // Rotate testimonials every 6s
@@ -65,7 +33,7 @@ export default function AuthLayout({ children, heroImage = "singer" }: AuthLayou
     return () => clearInterval(timer);
   }, []);
 
-  const t = TESTIMONIALS[activeIndex];
+  const current = TESTIMONIALS[activeIndex];
 
   return (
     <div className="min-h-screen w-full flex bg-[#0E0808]">
@@ -87,9 +55,12 @@ export default function AuthLayout({ children, heroImage = "singer" }: AuthLayou
         />
 
         <div className="relative z-10 flex flex-col flex-1 px-10 sm:px-12 py-8">
-          <Link href="/" className="inline-flex items-center gap-2.5 mb-10 self-start group">
-            <Image src="/images/logo.svg" alt="Songdis logo" width={120} height={32} className="object-contain h-12 w-auto" priority />
-          </Link>
+          <div className="flex items-center justify-between gap-4 mb-10">
+            <Link href="/" className="inline-flex items-center gap-2.5 group">
+              <Image src="/images/logo.svg" alt="Songdis logo" width={120} height={32} className="object-contain h-12 w-auto" priority />
+            </Link>
+            <LanguageSwitcher />
+          </div>
           <div className="flex-1 flex flex-col justify-center">
             {children}
           </div>
@@ -118,19 +89,19 @@ export default function AuthLayout({ children, heroImage = "singer" }: AuthLayou
               key={activeIndex}
               className="font-body text-white/90 text-sm leading-relaxed mb-5 transition-opacity duration-500"
             >
-              {t.quote}
+              {t(`short.${current.quote}`)}
             </p>
 
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="relative w-10 h-10 rounded-full overflow-hidden border border-white/20 shrink-0">
-                  <Image src={t.avatar} alt={t.name} fill sizes="40px" className="object-cover object-top" />
+                  <Image src={current.avatar} alt={current.name} fill sizes="40px" className="object-cover object-top" />
                 </div>
-                <span className="font-heading text-white uppercase text-sm tracking-wide">{t.name}</span>
+                <span className="font-heading text-white uppercase text-sm tracking-wide">{current.name}</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-xl">{t.flag}</span>
-                <span className="font-body text-white/60 text-xs">{t.country}</span>
+                <span className="text-xl">{current.flag}</span>
+                <span className="font-body text-white/60 text-xs">{t(`countries.${current.country}`)}</span>
               </div>
             </div>
 
@@ -144,7 +115,7 @@ export default function AuthLayout({ children, heroImage = "singer" }: AuthLayou
                     "rounded-full transition-all duration-300",
                     i === activeIndex ? "w-4 h-1.5 bg-white" : "w-1.5 h-1.5 bg-white/30",
                   ].join(" ")}
-                  aria-label={`Testimonial ${i + 1}`}
+                  aria-label={t("dot", { number: i + 1 })}
                 />
               ))}
             </div>

@@ -1,0 +1,216 @@
+{
+  "language": {
+    "label": "Èdè",
+    "choose": "Yan èdè rẹ",
+    "beta": "Àdánwò"
+  },
+  "nav": {
+    "home": "Ilé",
+    "about": "Nípa wa",
+    "community": "Àwùjọ",
+    "pricing": "Iye owó",
+    "marketing": "Ìpolówó",
+    "publishing": "Ìtẹ̀jáde",
+    "contact": "Kàn sí wa",
+    "logIn": "Wọlé",
+    "getStarted": "Bẹ̀rẹ̀",
+    "openMenu": "Ṣí àkójọ",
+    "closeMenu": "Pa àkójọ dé",
+    "mainNavigation": "Ìtọ́sọ́nà pàtàkì",
+    "homeLink": "Ojú-ìwé ilé Songdis"
+  },
+  "hero": {
+    "title": "Ẹ̀rọ ìṣiṣẹ́ fún àwọn olórin àti àwọn ilé-iṣẹ́ orin.",
+    "subtitle": "Gbé orin rẹ sí Spotify, Apple Music àti àwọn míràn, lo àwọn irinṣẹ́ amọ̀ja, ní ìní rẹ ní ìdá ọgọ́rùn-ún, kí o sì gba owó ní owó-ilẹ̀ èyíkéyìí.",
+    "cta": "Bẹ̀rẹ̀",
+    "coverAlt": "Èèpo àwo orin olórin {number}",
+    "distributedTo": "A ń pín in sí ju 200 pèpéle lọ",
+    "pills": {
+      "distributionTitle": "Ìpínkiri káàkiri àgbáyé",
+      "distributionText": "Pín orin rẹ káàkiri àgbáyé",
+      "toolsTitle": "Irinṣẹ́ amọ̀ja",
+      "toolsText": "Àwọn irinṣẹ́ AI, ìjápọ̀ àdáni àti àyè sí pèpéle ìfirúgbìn orin fún playlist",
+      "publishingTitle": "Ìtẹ̀jáde",
+      "publishingText": "Dáàbò bo ẹ̀tọ́ rẹ gẹ́gẹ́ bí akọrin",
+      "monetizationTitle": "Owó wíwọlé",
+      "monetizationText": "Ìjábọ̀ owó-ẹ̀tọ́ tí ó hàn kedere."
+    }
+  },
+  "features": {
+    "eyebrow": "— Àwọn ẹ̀yà —",
+    "title": "Gbogbo ohun tí o nílò láti ṣàṣeyọrí",
+    "global": {
+      "title": "Ìpínkiri káàkiri àgbáyé",
+      "text": "Pín orin rẹ káàkiri àgbáyé pẹ̀lú ìní àti àṣẹ ní kíkún. Gbé orin jáde nígbà tí ó bá wù ọ́, kí o sì kọjá ààlà.",
+      "cta": "Bẹ̀rẹ̀ ìgbéjáde rẹ sí àgbáyé",
+      "imageAlt": "Àwọn pèpéle orin — Spotify, Apple Music, Meta, YouTube Music àti àwọn míràn"
+    },
+    "analytics": {
+      "title": "Ìṣirò",
+      "text": "Tọpa bí orin rẹ ṣe ń ṣe ní àkókò gangan. Mọ àwọn olùgbọ́ rẹ, kí o sì ṣe ìpinnu ìdàgbàsókè tí ó dára jù pẹ̀lú dátà.",
+      "imageAlt": "Pátákó ìṣirò"
+    },
+    "tools": {
+      "title": "Irinṣẹ́ amọ̀ja",
+      "text": "Àwọn irinṣẹ́ AI, Ìjápọ̀ Àdáni, àyè sí Pèpéle Ìfirúgbìn Playlist, àti ìṣàkóso ìgbéjáde amọ̀ja — gbogbo ohun tí o nílò láti ṣiṣẹ́ bí ilé-iṣẹ́ orin.",
+      "imageAlt": "Àwòrán àwọn irinṣẹ́ amọ̀ja"
+    },
+    "publishing": {
+      "title": "Ìtẹ̀jáde",
+      "text": "Dáàbò bo ẹ̀tọ́ rẹ gẹ́gẹ́ bí akọrin, kí o sì gba owó-ẹ̀tọ́ ìtẹ̀jáde káàkiri àgbáyé. Gba owó ní gbogbo ìgbà tí wọ́n bá lo orin rẹ.",
+      "imageAlt": "Olórin tí ń ta gìtá"
+    },
+    "revenue": {
+      "title": "Owó wíwọlé àti èrè",
+      "text": "Ìjábọ̀ owó-ẹ̀tọ́ tí ó hàn kedere, àǹfààní ìrànlọ́wọ́ owó, àti ọ̀nà tí ó rọrùn láti gba owó jáde — títí kan sísan owó ní àwọn owó-ilẹ̀ Áfíríkà tí a ṣàtìlẹ́yìn, tààrà sí àkáǹtì báǹkì rẹ ní ìlú rẹ.",
+      "imageAlt": "Agbékọ́rí àti fóònù"
+    },
+    "splits": {
+      "title": "Pínpín owó-ẹ̀tọ́",
+      "text": "Pínpín owó-ẹ̀tọ́ tí a ti kọ́ sínú rẹ̀ fún iṣẹ́ àjùmọ̀ṣe. Ó ń pín owó láàárín àwọn alábàáṣiṣẹ́pọ̀ fúnra rẹ̀, láìsí gbígbé owó lọ́wọ́ tàbí ìjà.",
+      "tagline": "· Jèrè káàkiri àgbáyé. Gba owó nílé. Ṣiṣẹ́ pọ̀ láìsí wàhálà.",
+      "imageAlt": "Owó tí a tẹ́ bí abẹ̀bẹ̀"
+    },
+    "community": {
+      "title": "Àwùjọ àti ìrànlọ́wọ́",
+      "text": "Rí ẹ̀kọ́, àfihàn olórin, ìdánilẹ́kọ̀ọ́, àti ìrànlọ́wọ́ láti ọ̀dọ̀ ènìyàn gidi. Kọ́ iṣẹ́ rẹ pẹ̀lú àwùjọ olórin olómìnira tí ń dàgbà.",
+      "imageAlt": "Ọwọ́ àwùjọ tí ó papọ̀"
+    },
+    "links": {
+      "title": "Ìjápọ̀ ìgbéjáde ọlọ́gbọ́n",
+      "text": "Ṣẹ̀dá ìjápọ̀ ìgbéjáde alágbára tí ń mú pre-save pọ̀ sí i, tí ń tọpa ìbáṣepọ̀, tí ó sì ń kó àwọn olùgbọ́ rẹ jọ sí ibì kan. Sọ gbogbo ìgbéjáde di irinṣẹ́ ìpolówó.",
+      "availableOn": "Ó wà lórí ju 25 pèpéle lọ",
+      "copyLink": "Da ìjápọ̀ kọ"
+    }
+  },
+  "marketing": {
+    "title": "Ojútùú ìpolówó",
+    "subtitle": "Gbé iṣẹ́ orin rẹ ga pẹ̀lú àwọn iṣẹ́ ìpolówó wa tí ó dojúkọ àwọn ènìyàn tó tọ́",
+    "imageAlt": "Ojútùú ìpolówó — ìpolówó orí ayélujára, ìpolówó nípasẹ̀ influencer, ìpolówó lórí rédíò, mímú àwọn olólùfẹ́ ṣiṣẹ́"
+  },
+  "pitch": {
+    "title": "Pèpéle Ìfirúgbìn",
+    "subtitle": "Bá àwọn olùṣètò playlist àti alábàáṣiṣẹ́pọ̀ pàdé",
+    "cardTitle": "Jẹ́ kí wọ́n ṣàfihàn orin rẹ",
+    "text": "Fi orin rẹ ránṣẹ́ sí àwọn playlist olóòtú ńlá, àǹfààní sync, àjọṣepọ̀ pẹ̀lú àwọn ilé-iṣẹ́, àti àyè lórí ìkànnì ìròyìn — gbogbo rẹ̀ ní ibì kan.",
+    "cta": "Bẹ̀rẹ̀ ìfirúgbìn",
+    "imageAlt": "Àwọn olórin — Pèpéle Ìfirúgbìn"
+  },
+  "testimonials": {
+    "title": "Darapọ̀ mọ́ ju 10K olórin Songdis lọ",
+    "subtitle": "A ń pèsè àwọn irinṣẹ́ àti iṣẹ́ tí o nílò láti ṣàṣeyọrí ní gbogbo ìpele iṣẹ́ rẹ.",
+    "cta": "Jẹ́ ìtàn àṣeyọrí tó kàn",
+    "countries": {
+      "nigeria": "Nàìjíríà",
+      "ghana": "Gánà"
+    },
+    "quotes": {
+      "reechdee": "Bí Songdis ṣe ti orin mi káàkiri àwọn agbègbè yà mí lẹ́nu gan-an. Wọn kò kàn gbé orin mi sórí àwọn pèpéle nìkan: wọ́n ràn mí lọ́wọ́ láti polówó rẹ̀ fún àwọn olùgbọ́ tó tọ́. Pẹ̀lú ìrànlọ́wọ́ wọn, mo rí ìbáṣepọ̀ púpọ̀ sí i láti ọ̀dọ̀ àwọn olólùfẹ́ ní UK, Nàìjíríà àti South Africa. Ètò ìpolówó wọn jẹ́ kí wọ́n rí mi lóòótọ́.",
+      "kdiv": "Songdis ràn mí lọ́wọ́ láti kọ́ iṣẹ́ gidi, kì í ṣe láti kàn gbé orin jáde nìkan. Wọ́n bá mi ṣiṣẹ́ lórí àwòrán mi, ohùn mi àti ètò mi. Àwọn nǹkan tí n kò ronú nípa rẹ̀ rí gẹ́gẹ́ bí olórin olómìnira. N kò tún ní láti gbé gbogbo ẹrù náà nìkan mọ́. Wọ́n ń bójú tó iṣẹ́ ẹ̀yìn kí n lè fọkàn sí kíkọ orin, gbígbà sílẹ̀ àti dídàgbà.",
+      "switorla": "Wọ́n ń ṣe ọ́ bí ẹbí, kì í ṣe bí oníbàárà lásán. Ohun tí ó wú mi lórí jù ni bí Songdis ṣe tì mí lẹ́yìn ní gbogbo ìgbésẹ̀. Láti ìrànlọ́wọ́ lórí èèpo àwo orin, sí ìmọ̀ràn, sí bí mo ṣe lè polówó orin mi, wọ́n wà níbẹ̀. Fún ẹni bí èmi tí ó ṣì ń kọ́ ẹ̀kọ́, irú ìtọ́sọ́nà bẹ́ẹ̀ ni ohun gbogbo.",
+      "emmybrown": "Songdis ti fún mi ní ìrànlọ́wọ́ tí mo nílò láti gbé iṣẹ́ mi dé ìpele tó kàn. Báyìí mo ní ètò ìtìlẹ́yìn tí ó ń ṣiṣẹ́, tí ó mú kí ó rọrùn púpọ̀ láti dé àwọn àfojúsùn mi.",
+      "bri": "Songdis jẹ́ kí ó rọrùn gan-an láti gbé orin àkọ́kọ́ mi jáde sórí gbogbo pèpéle. Inú mi dùn gan-an láti rí orin mi níbi gbogbo, nítorí n kò mọ bí a ṣe ń ṣe é tẹ́lẹ̀. Mo kún àwọn ìsọfúnni tí ó yẹ, títí kan metadata orin mi, mo sì kàn jókòó dúró de ọjọ́ ìgbéjáde mi. 10/10, mo gba ẹnikẹ́ni tí ó fẹ́ pín orin rẹ̀ láìsí wàhálà nímọ̀ràn láti lo Songdis.",
+      "r33nzo": "Kí n tó mọ Songdis, mo ti gbé orin díẹ̀ jáde, ṣùgbọ́n kò sí èyí tí ó gbéra. Wọ́n dá sí i, wọ́n gbà mí nímọ̀ràn, wọ́n ti orin mi lọ sí àwọn ibi tó tọ́, báyìí iye ìgbà tí wọ́n ń gbọ́ orin mi ń pọ̀ sí i lóṣooṣù. Kì í ṣe ìpínkiri nìkan, wọ́n bìkítà nípa orin àti olórin tí ó wà lẹ́yìn rẹ̀."
+    },
+    "short": {
+      "kdiv": "Songdis ràn mí lọ́wọ́ láti kọ́ iṣẹ́ gidi, kì í ṣe láti kàn gbé orin jáde nìkan. Wọ́n bá mi ṣiṣẹ́ lórí àwòrán mi, ohùn mi àti ètò mi. N kò tún ní láti gbé gbogbo ẹrù náà nìkan mọ́: wọ́n ń bójú tó iṣẹ́ ẹ̀yìn kí n lè fọkàn sí kíkọ orin, gbígbà sílẹ̀ àti dídàgbà.",
+      "reechdee": "Bí Songdis ṣe ti orin mi káàkiri àwọn agbègbè yà mí lẹ́nu gan-an. Wọn kò kàn gbé orin mi sórí àwọn pèpéle nìkan: wọ́n ràn mí lọ́wọ́ láti polówó rẹ̀ fún àwọn olùgbọ́ tó tọ́. Mo rí ìbáṣepọ̀ púpọ̀ sí i ní UK, Nàìjíríà àti South Africa.",
+      "emmybrown": "Songdis ti fún mi ní ìrànlọ́wọ́ tí mo nílò láti gbé iṣẹ́ mi dé ìpele tó kàn. Báyìí mo ní ètò ìtìlẹ́yìn tí ó ń ṣiṣẹ́, tí ó mú kí ó rọrùn púpọ̀ láti dé àwọn àfojúsùn mi.",
+      "switorla": "Wọ́n ń ṣe ọ́ bí ẹbí, kì í ṣe bí oníbàárà lásán. Láti ìrànlọ́wọ́ lórí èèpo àwo orin, sí ìmọ̀ràn, sí bí mo ṣe lè polówó orin mi, wọ́n wà níbẹ̀. Fún ẹni tí ó ṣì ń kọ́ ẹ̀kọ́, irú ìtọ́sọ́nà bẹ́ẹ̀ ni ohun gbogbo.",
+      "bri": "Songdis jẹ́ kí ó rọrùn gan-an láti gbé orin àkọ́kọ́ mi jáde sórí gbogbo pèpéle. Mo kún àwọn ìsọfúnni tí ó yẹ, mo sì kàn jókòó dúró de ọjọ́ ìgbéjáde mi. 10/10, mo gbà ọ́ nímọ̀ràn."
+    },
+    "dot": "Ẹ̀rí {number}"
+  },
+  "footer": {
+    "ctaTitle": "Ṣé o ti ṣetán kí orin rẹ dé ibi gbogbo?",
+    "ctaText": "Darapọ̀ mọ́ ẹgbẹẹgbẹ̀rún olórin tí ń lo Songdis láti pín orin, polówó, àti dàgbà. Gba àṣẹ lórí ìrìn-àjò orin rẹ lónìí.",
+    "ctaButton": "Bẹ̀rẹ̀",
+    "newsletterTitle": "Forúkọ sílẹ̀ fún ìwé ìròyìn wa",
+    "newsletterText": "Máa gbọ́ ìròyìn àti àṣà tuntun nínú ilé-iṣẹ́ eré ìdárayá Nàìjíríà àti Áfíríkà!",
+    "emailPlaceholder": "Ímeèlì",
+    "signUp": "Forúkọ sílẹ̀",
+    "usefulLinks": "Àwọn ìjápọ̀ tó wúlò",
+    "socials": "Ìkànnì àjọlò",
+    "privacy": "Ìlànà àṣírí",
+    "terms": "Àwọn òfin àti àdéhùn",
+    "twitter": "X (Twitter tẹ́lẹ̀)"
+  },
+  "auth": {
+    "loading": "Ó ń gbé e wá",
+    "emailLabel": "Àdírẹ́sì ímeèlì",
+    "emailPlaceholder": "iwo@gmail.com",
+    "passwordLabel": "Ọ̀rọ̀ aṣínà",
+    "passwordPlaceholder": "Tẹ ọ̀rọ̀ aṣínà",
+    "confirmPasswordLabel": "Jẹ́rìí ọ̀rọ̀ aṣínà",
+    "newPasswordLabel": "Ọ̀rọ̀ aṣínà tuntun",
+    "showPassword": "Fi ọ̀rọ̀ aṣínà hàn",
+    "hidePassword": "Fi ọ̀rọ̀ aṣínà pamọ́",
+    "orContinueWith": "Tàbí tẹ̀síwájú pẹ̀lú",
+    "continueWithGoogle": "Tẹ̀síwájú pẹ̀lú Google",
+    "backToSignIn": "Padà sí ibi ìwọlé",
+    "closeModal": "Pa á dé",
+    "errors": {
+      "emailRequired": "O gbọ́dọ̀ tẹ ímeèlì.",
+      "emailInvalid": "Tẹ àdírẹ́sì ímeèlì tó tọ́.",
+      "passwordRequired": "O gbọ́dọ̀ tẹ ọ̀rọ̀ aṣínà.",
+      "passwordTooShort": "Ọ̀rọ̀ aṣínà gbọ́dọ̀ ní ó kéré tán lẹ́tà 8.",
+      "confirmRequired": "Jọ̀wọ́ jẹ́rìí ọ̀rọ̀ aṣínà rẹ.",
+      "passwordsMismatch": "Àwọn ọ̀rọ̀ aṣínà náà kò bára mu.",
+      "nameRequired": "O gbọ́dọ̀ tẹ orúkọ rẹ ní kíkún.",
+      "termsRequired": "O gbọ́dọ̀ gba Àdéhùn Ìpínkiri àti Àwọn Òfin Iṣẹ́ kí o tó lè tẹ̀síwájú.",
+      "resetLinkIncomplete": "Ìjápọ̀ àtúnṣe yìí kò pé. Jọ̀wọ́ béèrè fún tuntun láti ojú-ìwé ìwọlé.",
+      "codeIncomplete": "Tẹ kóòdù oní-nọ́ńbà 6 náà ní kíkún."
+    },
+    "signIn": {
+      "eyebrow": "Kú àbọ̀",
+      "title": "Ṣàkóso orin rẹ, tọpa bí ó ṣe ń ṣe, kí o sì gba ìtọ́sọ́nà láti ọ̀dọ̀ Ayo, olùrànlọ́wọ́ AI rẹ tí ó wà nínú rẹ̀.",
+      "forgot": "Ṣé o gbàgbé ọ̀rọ̀ aṣínà?",
+      "submit": "Wọlé",
+      "firstTime": "Ṣé ìgbà àkọ́kọ́ rẹ nìyí lórí Songdis?",
+      "signUp": "Forúkọ sílẹ̀"
+    },
+    "signUp": {
+      "eyebrow": "Ẹ̀rọ ìṣiṣẹ́ tí ó gbọ́n jù",
+      "title": "Pín orin rẹ káàkiri àgbáyé, tọpa owó tí o ń rí, kí o sì ṣẹ̀dá pẹ̀lú Ayo AI.",
+      "signInWithEmail": "Wọlé pẹ̀lú ímeèlì yìí",
+      "nameLabel": "Orúkọ ní kíkún",
+      "namePlaceholder": "àpẹẹrẹ: Tunde Adebayo",
+      "codeLabel": "Kóòdù ìtọ́kasí tàbí kóòdù ìpolówó (kò pọndandan)",
+      "codePlaceholder": "àpẹẹrẹ: songdisrocks tàbí NOV24",
+      "checkingCode": "A ń ṣàyẹ̀wò kóòdù…",
+      "agreement": "Mo ti ka, mo sì gba <agreement>Àdéhùn Ìpínkiri Songdis</agreement> àti <terms>Àwọn Òfin Iṣẹ́</terms>. Bí mo ṣe ń ṣẹ̀dá àkáǹtì, mo jẹ́rìí pé mo ti ka àdéhùn náà, mo sì yé e, títí kan ìní àkóónú, pínpín owó-wíwọlé, àti àwọn ìlànà ìpínkiri.",
+      "submit": "Forúkọ sílẹ̀",
+      "haveAccount": "Ṣé o ti ní àkáǹtì?",
+      "signIn": "Wọlé"
+    },
+    "forgot": {
+      "eyebrow": "Ọ̀rọ̀ aṣínà tí o gbàgbé",
+      "title": "Tẹ àdírẹ́sì ímeèlì rẹ, a ó sì fi ìjápọ̀ ránṣẹ́ sí ọ láti ṣe àtúnṣe ọ̀rọ̀ aṣínà rẹ",
+      "submit": "Fi ìjápọ̀ ránṣẹ́",
+      "sentEyebrow": "Ṣàyẹ̀wò ímeèlì rẹ",
+      "sentTitle": "A ti fi ìjápọ̀ àtúnṣe ránṣẹ́",
+      "sentText": "Bí àkáǹtì bá wà fún <b>{email}</b>, ìjápọ̀ láti ṣe àtúnṣe ọ̀rọ̀ aṣínà rẹ ti ń bọ̀.",
+      "sentHint": "Ìjápọ̀ náà wà fún wákàtí 24. Bí kò bá dé láàárín ìṣẹ́jú díẹ̀, ṣàyẹ̀wò fóldà spam rẹ.",
+      "differentEmail": "Lo àdírẹ́sì ímeèlì míràn"
+    },
+    "reset": {
+      "eyebrow": "Ṣe àtúnṣe ọ̀rọ̀ aṣínà",
+      "title": "Ọ̀rọ̀ aṣínà tuntun rẹ gbọ́dọ̀ yàtọ̀ sí èyí tí o ti lò tẹ́lẹ̀",
+      "submit": "Ṣe àtúnṣe ọ̀rọ̀ aṣínà",
+      "successTitle": "A ti yí ọ̀rọ̀ aṣínà padà!",
+      "successText": "A ti ṣe àtúnṣe ọ̀rọ̀ aṣínà rẹ. O lè wọlé báyìí pẹ̀lú èyí tuntun.",
+      "successCta": "Padà sí ibi ìwọlé"
+    },
+    "verify": {
+      "eyebrow": "Jẹ́rìí ímeèlì",
+      "title": "Tẹ kóòdù ìjẹ́rìí",
+      "text": "A ti fi kóòdù ìjẹ́rìí oní-nọ́ńbà 6 ránṣẹ́ sí <b>{email}</b>. O kò rí i? Jọ̀wọ́ ṣàyẹ̀wò spam rẹ.",
+      "yourEmail": "ímeèlì rẹ",
+      "submit": "Jẹ́rìí",
+      "noCode": "O kò gba kóòdù?",
+      "resendIn": "Tún fi ránṣẹ́ lẹ́yìn ìṣẹ́jú-àáyá {seconds}",
+      "sending": "A ń fi ránṣẹ́…",
+      "resend": "Tún kóòdù fi ránṣẹ́"
+    }
+  }
+}

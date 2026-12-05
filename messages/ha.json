@@ -1,0 +1,216 @@
+{
+  "language": {
+    "label": "Harshe",
+    "choose": "Zaɓi harshenka",
+    "beta": "Gwaji"
+  },
+  "nav": {
+    "home": "Gida",
+    "about": "Game da mu",
+    "community": "Al'umma",
+    "pricing": "Farashi",
+    "marketing": "Tallace-tallace",
+    "publishing": "Wallafawa",
+    "contact": "Tuntuɓe mu",
+    "logIn": "Shiga",
+    "getStarted": "Fara yanzu",
+    "openMenu": "Buɗe menu",
+    "closeMenu": "Rufe menu",
+    "mainNavigation": "Babban kewayawa",
+    "homeLink": "Shafin farko na Songdis"
+  },
+  "hero": {
+    "title": "Tsarin aiki ga mawaƙa da kamfanonin waƙa.",
+    "subtitle": "Ɗora waƙarka a Spotify, Apple Music da sauransu, yi amfani da kayan aiki na ƙwararru, ka ci gaba da mallakar kashi 100, kuma ka sami kuɗi da kowace irin kuɗi.",
+    "cta": "Fara yanzu",
+    "coverAlt": "Bangon kundin mawaƙi {number}",
+    "distributedTo": "Ana rarraba shi zuwa dandali fiye da 200",
+    "pills": {
+      "distributionTitle": "Rarrabawa a duniya",
+      "distributionText": "Rarraba waƙarka a duk duniya",
+      "toolsTitle": "Kayan aiki na ƙwararru",
+      "toolsText": "Kayan aikin AI, hanyoyin sirri da damar shiga ƙofar gabatar da waƙa ga playlist",
+      "publishingTitle": "Wallafawa",
+      "publishingText": "Kare haƙƙinka na marubucin waƙa",
+      "monetizationTitle": "Samun kuɗi",
+      "monetizationText": "Rahoton kuɗin haƙƙi a bayyane."
+    }
+  },
+  "features": {
+    "eyebrow": "— Siffofi —",
+    "title": "Duk abin da kake buƙata don samun nasara",
+    "global": {
+      "title": "Rarrabawa a duniya",
+      "text": "Rarraba waƙarka a duk duniya tare da cikakken mallaka da iko. Fitar da waƙa a lokacin da kake so kuma ka ƙetare iyakoki.",
+      "cta": "Fara fitar da waƙarka a duniya",
+      "imageAlt": "Dandalin waƙa — Spotify, Apple Music, Meta, YouTube Music da sauransu"
+    },
+    "analytics": {
+      "title": "Ƙididdiga",
+      "text": "Bi diddigin yadda waƙarka ke tafiya nan take. Fahimci masu sauraronka kuma ka yanke shawarar bunƙasa mafi kyau da bayanai.",
+      "imageAlt": "Allon ƙididdiga"
+    },
+    "tools": {
+      "title": "Kayan aiki na ƙwararru",
+      "text": "Kayan aikin AI, Hanyoyin Sirri, damar shiga Ƙofar Gabatarwa ga Playlist, da kula da fitar da waƙa irin ta ƙwararru — duk abin da kake buƙata don yin aiki kamar kamfanin waƙa.",
+      "imageAlt": "Zanen kayan aiki na ƙwararru"
+    },
+    "publishing": {
+      "title": "Wallafawa",
+      "text": "Kare haƙƙinka na marubucin waƙa kuma ka tara kuɗin haƙƙin wallafawa a duk duniya. Ka sami kuɗi duk lokacin da aka yi amfani da waƙarka.",
+      "imageAlt": "Mawaƙi yana kaɗa gita"
+    },
+    "revenue": {
+      "title": "Kuɗin shiga da riba",
+      "text": "Rahoton kuɗin haƙƙi a bayyane, damar samun tallafin kuɗi, da cire kuɗi cikin sauƙi — har da biya a kuɗaɗen Afirka da muke tallafawa kai tsaye zuwa asusun bankinka na gida.",
+      "imageAlt": "Abin sauraro na kunne da waya"
+    },
+    "splits": {
+      "title": "Raba kuɗin haƙƙi",
+      "text": "Raba kuɗin haƙƙi da aka gina a ciki don haɗin gwiwa. Yana raba kuɗi tsakanin abokan aiki da kansa, ba tare da tura kuɗi da hannu ko rikici ba.",
+      "tagline": "· Sami kuɗi a duniya. Karɓa a gida. Yi aiki tare cikin sauƙi.",
+      "imageAlt": "Kuɗi da aka shimfiɗa kamar fanka"
+    },
+    "community": {
+      "title": "Al'umma da tallafi",
+      "text": "Sami ilimi, haskaka mawaƙa, bitoci, da tallafi daga mutane na gaske. Gina sana'arka tare da cibiyar mawaƙa masu zaman kansu da ke ƙaruwa.",
+      "imageAlt": "Hannayen al'umma a haɗe"
+    },
+    "links": {
+      "title": "Hanyoyin fitarwa masu wayo",
+      "text": "Ƙirƙiri hanyoyin fitarwa masu ƙarfi da ke ƙara pre-save, bin diddigin hulɗa, da tara masu sauraronka a wuri ɗaya. Mai da kowace fitarwa kayan talla.",
+      "availableOn": "Akwai shi a dandali fiye da 25",
+      "copyLink": "Kwafi hanya"
+    }
+  },
+  "marketing": {
+    "title": "Hanyoyin talla",
+    "subtitle": "Ɗaga sana'arka ta waƙa da ayyukan tallanmu da ke nufar mutanen da suka dace",
+    "imageAlt": "Hanyoyin talla — tallan dijital, tallan ta hannun masu tasiri, tallan rediyo, farfaɗo da masoya"
+  },
+  "pitch": {
+    "title": "Ƙofar Gabatarwa",
+    "subtitle": "Haɗu da masu tsara playlist da abokan hulɗa",
+    "cardTitle": "Sa a fito da waƙarka",
+    "text": "Aika waƙoƙinka zuwa manyan playlist na editoci, damar sync, haɗin gwiwa da kamfanoni, da wurare a kafafen yaɗa labarai — duka a wuri ɗaya.",
+    "cta": "Fara gabatarwa",
+    "imageAlt": "Mawaƙa — Ƙofar Gabatarwa"
+  },
+  "testimonials": {
+    "title": "Shiga cikin mawaƙa fiye da 10K na Songdis",
+    "subtitle": "Muna ba da kayan aiki da ayyukan da kake buƙata don samun nasara a kowane mataki na sana'arka.",
+    "cta": "Zama labarin nasara na gaba",
+    "countries": {
+      "nigeria": "Najeriya",
+      "ghana": "Ghana"
+    },
+    "quotes": {
+      "reechdee": "Yadda Songdis ta tura waƙata a yankuna daban-daban abin mamaki ne. Ba wai kawai sun saka waƙata a dandali ba: sun taimaka wajen tallata ta ga masu sauraron da suka dace. Da taimakonsu na ga ƙarin hulɗa daga masoya a UK, Najeriya da Afirka ta Kudu. Shirin tallansu ya sa aka gan ni da gaske.",
+      "kdiv": "Songdis ta taimaka min gina sana'a, ba wai kawai fitar da waƙoƙi ba. Sun yi aiki tare da ni kan kamannina, sautina da dabaruna. Abubuwan da ban taɓa tunani a kai ba a matsayina na mawaƙi mai zaman kansa. Ba sai na ɗauki komai ni kaɗai ba yanzu. Suna kula da ayyukan bayan fage don na mai da hankali kan rubutu, rikodi da bunƙasa.",
+      "switorla": "Suna ɗaukar ka kamar ɗan uwa, ba kawai abokin ciniki ba. Abin da ya fi burge ni shi ne yadda Songdis ta tallafa min a kowane mataki. Daga taimaka min da bangon waƙa, zuwa ba ni shawarwari, zuwa yadda zan tallata waƙata, suna nan. Ga wanda kamar ni da har yanzu yake koyo, irin wannan jagora shi ne komai.",
+      "emmybrown": "Songdis ta ba ni taimakon da nake buƙata don kai sana'ata mataki na gaba. Yanzu ina da tsarin tallafi mai aiki wanda ya sauƙaƙa min cimma burina sosai.",
+      "bri": "Songdis ta sauƙaƙa min sosai wajen fitar da waƙata ta farko a kowane dandali. Na yi farin ciki ƙwarai ganin waƙata ko'ina, domin ban san yadda ake yi ba a da. Na cike bayanan da ake buƙata, har da metadata na waƙata, sai kawai na zauna ina jiran ranar fitarwa. 10/10, zan ba da shawarar Songdis ga duk wanda ke son rarraba waƙarsa ba tare da wahala ba.",
+      "r33nzo": "Kafin Songdis, ina da 'yan waƙoƙi da suka fita, amma babu wadda ta yi tasiri. Sun shigo, sun ba ni shawara, sun tura waƙata zuwa wuraren da suka dace, kuma yanzu yawan masu sauraro na ƙaruwa kowane wata. Ba rarrabawa kawai ba ne, suna damuwa da waƙar da mawaƙin da ke bayanta."
+    },
+    "short": {
+      "kdiv": "Songdis ta taimaka min gina sana'a, ba wai kawai fitar da waƙoƙi ba. Sun yi aiki tare da ni kan kamannina, sautina da dabaruna. Ba sai na ɗauki komai ni kaɗai ba yanzu: suna kula da ayyukan bayan fage don na mai da hankali kan rubutu, rikodi da bunƙasa.",
+      "reechdee": "Yadda Songdis ta tura waƙata a yankuna daban-daban abin mamaki ne. Ba wai kawai sun saka waƙata a dandali ba: sun taimaka wajen tallata ta ga masu sauraron da suka dace. Na ga ƙarin hulɗa daga masoya a UK, Najeriya da Afirka ta Kudu.",
+      "emmybrown": "Songdis ta ba ni taimakon da nake buƙata don kai sana'ata mataki na gaba. Yanzu ina da tsarin tallafi mai aiki wanda ya sauƙaƙa min cimma burina sosai.",
+      "switorla": "Suna ɗaukar ka kamar ɗan uwa, ba kawai abokin ciniki ba. Daga taimaka min da bangon waƙa, zuwa ba ni shawarwari, zuwa yadda zan tallata waƙata, suna nan. Ga wanda har yanzu yake koyo, irin wannan jagora shi ne komai.",
+      "bri": "Songdis ta sauƙaƙa min sosai wajen fitar da waƙata ta farko a kowane dandali. Na cike bayanan da ake buƙata sai kawai na jira ranar fitarwa. 10/10, ina ba da shawara."
+    },
+    "dot": "Shaida {number}"
+  },
+  "footer": {
+    "ctaTitle": "Kana shirye waƙarka ta isa ko'ina?",
+    "ctaText": "Shiga cikin dubban mawaƙa da ke amfani da Songdis don rarrabawa, tallatawa, da bunƙasa. Ka karɓi ikon tafiyarka ta waƙa yau.",
+    "ctaButton": "Fara yanzu",
+    "newsletterTitle": "Yi rajista don wasiƙar labaranmu",
+    "newsletterText": "Ka kasance da sabbin labarai da yanayin masana'antar nishaɗi ta Najeriya da Afirka!",
+    "emailPlaceholder": "Imel",
+    "signUp": "Yi rajista",
+    "usefulLinks": "Hanyoyi masu amfani",
+    "socials": "Kafafen sada zumunta",
+    "privacy": "Manufar sirri",
+    "terms": "Sharuɗɗa da ka'idoji",
+    "twitter": "X (a da Twitter)"
+  },
+  "auth": {
+    "loading": "Ana lodawa",
+    "emailLabel": "Adireshin imel",
+    "emailPlaceholder": "kai@gmail.com",
+    "passwordLabel": "Kalmar sirri",
+    "passwordPlaceholder": "Shigar da kalmar sirri",
+    "confirmPasswordLabel": "Tabbatar da kalmar sirri",
+    "newPasswordLabel": "Sabuwar kalmar sirri",
+    "showPassword": "Nuna kalmar sirri",
+    "hidePassword": "Ɓoye kalmar sirri",
+    "orContinueWith": "Ko ci gaba da",
+    "continueWithGoogle": "Ci gaba da Google",
+    "backToSignIn": "Koma wurin shiga",
+    "closeModal": "Rufe",
+    "errors": {
+      "emailRequired": "Dole ne ka shigar da imel.",
+      "emailInvalid": "Shigar da ingantaccen adireshin imel.",
+      "passwordRequired": "Dole ne ka shigar da kalmar sirri.",
+      "passwordTooShort": "Kalmar sirri dole ta kasance aƙalla haruffa 8.",
+      "confirmRequired": "Don Allah tabbatar da kalmar sirrinka.",
+      "passwordsMismatch": "Kalmomin sirrin ba su yi daidai ba.",
+      "nameRequired": "Dole ne ka shigar da cikakken sunanka.",
+      "termsRequired": "Dole ne ka amince da Yarjejeniyar Rarrabawa da Sharuɗɗan Sabis kafin ka ci gaba.",
+      "resetLinkIncomplete": "Wannan hanyar sake saitawa ba ta cika ba. Don Allah nemi sabuwa daga shafin shiga.",
+      "codeIncomplete": "Shigar da cikakkiyar lambar lamba 6."
+    },
+    "signIn": {
+      "eyebrow": "Barka da dawowa",
+      "title": "Kula da waƙarka, bi diddigin yadda take tafiya, kuma ka sami jagora daga Ayo, mataimakinka na AI da ke ciki.",
+      "forgot": "Ka manta kalmar sirri?",
+      "submit": "Shiga",
+      "firstTime": "Karo na farko a Songdis?",
+      "signUp": "Yi rajista"
+    },
+    "signUp": {
+      "eyebrow": "Tsarin aiki mafi wayo",
+      "title": "Rarraba waƙarka a duniya, bi diddigin kuɗin da kake samu, kuma ka ƙirƙira tare da Ayo AI.",
+      "signInWithEmail": "Shiga da wannan imel",
+      "nameLabel": "Cikakken suna",
+      "namePlaceholder": "misali: Musa Abdullahi",
+      "codeLabel": "Lambar gayyata ko lambar tallace (ba dole ba)",
+      "codePlaceholder": "misali: songdisrocks ko NOV24",
+      "checkingCode": "Ana duba lambar…",
+      "agreement": "Na karanta kuma na amince da <agreement>Yarjejeniyar Rarrabawa ta Songdis</agreement> da <terms>Sharuɗɗan Sabis</terms>. Ta hanyar ƙirƙirar asusu, na tabbatar cewa na karanta kuma na fahimci yarjejeniyar, har da mallakar abun ciki, raba kuɗin shiga, da manufofin rarrabawa.",
+      "submit": "Yi rajista",
+      "haveAccount": "Kana da asusu tuni?",
+      "signIn": "Shiga"
+    },
+    "forgot": {
+      "eyebrow": "Manta kalmar sirri",
+      "title": "Shigar da adireshin imel ɗinka, za mu aiko maka da hanyar sake saita kalmar sirrinka",
+      "submit": "Aika hanyar sake saitawa",
+      "sentEyebrow": "Duba imel ɗinka",
+      "sentTitle": "Mun aika hanyar sake saitawa",
+      "sentText": "Idan akwai asusu na <b>{email}</b>, hanyar sake saita kalmar sirrinka tana kan hanya.",
+      "sentHint": "Hanyar tana aiki na awa 24. Idan ba ta iso cikin 'yan mintoci ba, duba fayil ɗin spam ɗinka.",
+      "differentEmail": "Yi amfani da wani adireshin imel"
+    },
+    "reset": {
+      "eyebrow": "Sake saita kalmar sirri",
+      "title": "Sabuwar kalmar sirrinka dole ta bambanta da wadda ka yi amfani da ita a baya",
+      "submit": "Sake saita kalmar sirri",
+      "successTitle": "An canza kalmar sirri!",
+      "successText": "An sabunta kalmar sirrinka. Yanzu za ka iya shiga da sabuwar.",
+      "successCta": "Koma wurin shiga"
+    },
+    "verify": {
+      "eyebrow": "Tabbatar da imel",
+      "title": "Shigar da lambar tabbatarwa",
+      "text": "Mun aika lambar tabbatarwa mai lamba 6 zuwa <b>{email}</b>. Ba ka gan ta ba? Don Allah duba spam ɗinka.",
+      "yourEmail": "imel ɗinka",
+      "submit": "Tabbatar",
+      "noCode": "Ba ka sami lamba ba?",
+      "resendIn": "Sake aikawa bayan daƙiƙa {seconds}",
+      "sending": "Ana aikawa…",
+      "resend": "Sake aika lamba"
+    }
+  }
+}

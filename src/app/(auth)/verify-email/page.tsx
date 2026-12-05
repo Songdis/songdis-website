@@ -6,10 +6,12 @@ import { useRouter, useSearchParams } from "next/navigation";
 import AuthLayout from "@/components/auth/AuthLayout";
 import { OtpInput, AuthButton, FormError } from "@/components/auth/AuthPrimitives";
 import { useVerifyOtp, useResendOtp } from "@/lib/hooks/useAuth";
+import { useTranslations } from "next-intl";
 
 const RESEND_COOLDOWN = 60;
 
 function VerifyEmailForm() {
+  const t = useTranslations("auth");
   const router = useRouter();
   const params = useSearchParams();
 
@@ -32,7 +34,7 @@ function VerifyEmailForm() {
   const handleVerify = (e: React.FormEvent) => {
     e.preventDefault();
     if (otp.length < 6) {
-      setOtpError("Enter the full 6-digit code.");
+      setOtpError(t("errors.codeIncomplete"));
       return;
     }
     setOtpError(undefined);
@@ -52,17 +54,18 @@ function VerifyEmailForm() {
   return (
     <AuthLayout heroImage="guitar">
       <p className="font-heading text-[#C30100] uppercase text-xs tracking-[0.3em] mb-3">
-        Verify Email
+        {t("verify.eyebrow")}
       </p>
 
       <h1 className="font-heading text-white uppercase text-2xl sm:text-3xl leading-tight mb-4">
-        Enter Verification Code
+        {t("verify.title")}
       </h1>
 
       <p className="font-body text-white/60 text-sm leading-relaxed mb-8 max-w-xs">
-        We've sent a 6-digit verification code to{" "}
-        <span className="text-white">{email || "your email"}</span>. Can't find
-        it? Please check your spam.
+        {t.rich("verify.text", {
+          email: email || t("verify.yourEmail"),
+          b: (chunks) => <span className="text-white">{chunks}</span>,
+        })}
       </p>
 
       <form onSubmit={handleVerify} noValidate className="flex flex-col gap-6">
@@ -78,13 +81,13 @@ function VerifyEmailForm() {
         />
 
         <AuthButton type="submit" isLoading={isLoading}>
-          Verify
+          {t("verify.submit")}
         </AuthButton>
 
         <p className="font-body text-white/50 text-sm text-center">
-          Didn't receive a code?{" "}
+          {t("verify.noCode")}{" "}
           {cooldown > 0 ? (
-            <span className="text-white/30">Resend in {cooldown}s</span>
+            <span className="text-white/30">{t("verify.resendIn", { seconds: cooldown })}</span>
           ) : (
             <button
               type="button"
@@ -92,7 +95,7 @@ function VerifyEmailForm() {
               disabled={resendLoading}
               className="text-[#C30100] hover:text-red-400 transition-colors disabled:opacity-50"
             >
-              {resendLoading ? "Sending..." : "Resend code"}
+              {resendLoading ? t("verify.sending") : t("verify.resend")}
             </button>
           )}
         </p>
@@ -103,7 +106,7 @@ function VerifyEmailForm() {
             className="inline-flex items-center gap-2 font-body text-[#C30100] text-sm hover:text-red-400 transition-colors"
           >
             <ArrowLeftIcon />
-            Back to Sign In
+            {t("backToSignIn")}
           </Link>
         </div>
       </form>

@@ -7,8 +7,10 @@ import AuthLayout from "@/components/auth/AuthLayout";
 import { PasswordInput, AuthButton, FormError } from "@/components/auth/AuthPrimitives";
 import { useResetPassword } from "@/lib/hooks/useAuth";
 import { SuccessModal } from "@/components/auth/SuccessModal";
+import { useTranslations } from "next-intl";
 
 function ResetPasswordForm() {
+  const t = useTranslations("auth");
   const router = useRouter();
   const params = useSearchParams();
 
@@ -39,20 +41,20 @@ function ResetPasswordForm() {
 
     if (!email || !token) {
       setFieldErrors({
-        newPassword: "This reset link is incomplete. Please request a new one from the sign-in page.",
+        newPassword: t("errors.resetLinkIncomplete"),
       });
       return;
     }
 
     if (!newPassword) {
-      errors.newPassword = "Password is required.";
+      errors.newPassword = t("errors.passwordRequired");
     } else if (newPassword.length < 8) {
-      errors.newPassword = "Password must be at least 8 characters.";
+      errors.newPassword = t("errors.passwordTooShort");
     }
     if (!confirmPassword) {
-      errors.confirmPassword = "Please confirm your password.";
+      errors.confirmPassword = t("errors.confirmRequired");
     } else if (newPassword !== confirmPassword) {
-      errors.confirmPassword = "Passwords do not match.";
+      errors.confirmPassword = t("errors.passwordsMismatch");
     }
 
     if (Object.keys(errors).length) {
@@ -70,19 +72,19 @@ function ResetPasswordForm() {
     <>
       <AuthLayout heroImage="guitar">
         <p className="font-heading text-[#C30100] uppercase text-xs mb-3 text-center">
-          Reset Password
+          {t("reset.eyebrow")}
         </p>
 
         <h1 className="font-heading text-white text-center uppercase text-xl sm:text-2xl leading-[36px] mb-8">
-          Your New Password Must Be Different from Your Previously Used Password
+          {t("reset.title")}
         </h1>
 
         <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
           <FormError message={error} />
 
           <PasswordInput
-            label="New Password"
-            placeholder="Enter password"
+            label={t("newPasswordLabel")}
+            placeholder={t("passwordPlaceholder")}
             value={newPassword}
             onChange={(e) => {
               setNewPassword(e.target.value);
@@ -93,8 +95,8 @@ function ResetPasswordForm() {
           />
 
           <PasswordInput
-            label="Confirm Password"
-            placeholder="Enter password"
+            label={t("confirmPasswordLabel")}
+            placeholder={t("passwordPlaceholder")}
             value={confirmPassword}
             onChange={(e) => {
               setConfirmPassword(e.target.value);
@@ -106,7 +108,7 @@ function ResetPasswordForm() {
 
           <div className="mt-2">
             <AuthButton type="submit" isLoading={isLoading}>
-              Reset Password
+              {t("reset.submit")}
             </AuthButton>
           </div>
 
@@ -116,7 +118,7 @@ function ResetPasswordForm() {
               className="inline-flex items-center gap-2 font-body text-[#C30100] text-sm hover:text-red-400 transition-colors min-h-[44px] px-3"
             >
               <ArrowLeftIcon />
-              Back to Sign In
+              {t("backToSignIn")}
             </Link>
           </div>
         </form>
@@ -128,9 +130,9 @@ function ResetPasswordForm() {
           setShowSuccess(false);
           router.push("/sign-in");
         }}
-        title="Password Changed Successfully!"
-        description="Your password has been updated. You can now log in with your new credentials."
-        ctaLabel="Back to Login"
+        title={t("reset.successTitle")}
+        description={t("reset.successText")}
+        ctaLabel={t("reset.successCta")}
         onCta={() => router.push("/sign-in")}
       />
     </>

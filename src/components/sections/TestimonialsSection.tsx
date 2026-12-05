@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 
 function useInView(threshold = 0.1) {
@@ -28,103 +29,31 @@ function useInView(threshold = 0.1) {
 
 
 interface Testimonial {
-  quote: string;
+  quote: "reechdee" | "kdiv" | "switorla" | "emmybrown" | "bri" | "r33nzo";
   name: string;
   flag: string;
-  country: string;
+  country: "nigeria" | "ghana";
   avatar?: string;
 }
 
-
 const LEFT_TESTIMONIALS: Testimonial[] = [
-  {
-    quote:
-      "The way Songdis pushed my single across regions was crazy. They didn't just put my music on platforms: they helped market it to the right audience. With their help I saw more engagement from fans in the UK, Nigeria and South Africa. Their promo plan gave me real visibility.",
-    name: "Reechdee",
-    flag: "🇳🇬",
-    country: "Nigeria",
-    avatar: "/images/rechdee.webp",
-  },
-  {
-    quote:
-      "Songdis helped me build a career, not just drop sounds. They worked with me on my image, sound and strategy. Things I never thought about as an indie artist. I don't have to juggle everything anymore. They managed the backend so I can stay focused on writing, recording and growing.",
-    name: "Kdiv Coco",
-    flag: "🇳🇬",
-    country: "Nigeria",
-    avatar: "/images/kdiv.webp",
-  },
-  {
-    quote:
-      "They treat you like family, and not just a client. What really stood out to me was how Songdis supported me through every step. From helping me with cover art, to giving me tips, to how to promote my song, they were there. For someone like me still figuring things out, that kind of guidance is everything.",
-    name: "Switorla",
-    flag: "🇬🇭",
-    country: "Ghana",
-    avatar: "/images/swirtola.webp",
-  },
+  { quote: "reechdee", name: "Reechdee", flag: "🇳🇬", country: "nigeria", avatar: "/images/rechdee.webp" },
+  { quote: "kdiv", name: "Kdiv Coco", flag: "🇳🇬", country: "nigeria", avatar: "/images/kdiv.webp" },
+  { quote: "switorla", name: "Switorla", flag: "🇬🇭", country: "ghana", avatar: "/images/swirtola.webp" },
 ];
 
 const CENTER_TESTIMONIALS: Testimonial[] = [
-  {
-    quote:
-      "Songdis has given me the necessary help needed to take my career to the next level. Now I have a working support system that makes reaching my goals much easier and effective.",
-    name: "Emmybrown",
-    flag: "🇳🇬",
-    country: "Nigeria",
-    avatar: "/images/emmy.webp",
-  },
-  {
-    quote:
-      "They treat you like family, and not just a client. What really stood out to me was how Songdis supported me through every step. From helping me with cover art, to giving me tips, to how to promote my song, they were there. For someone like me still figuring things out, that kind of guidance is everything.",
-    name: "Switorla",
-    flag: "🇬🇭",
-    country: "Ghana",
-    avatar: "/images/swirtola.webp",
-  },
-  {
-    quote:
-      "Songdis made it super easy to drop my debut single on every platform there is. I was genuinely excited to see my music everywhere because I had no prior knowledge about how to navigate it. I fixed in the necessary information, including my song's metadata, and all I did was sit back till my release date. 10/10 would recommend Songdis to anyone who is looking to distribute their music without stress.",
-    name: "Bri Tse",
-    flag: "🇳🇬",
-    country: "Nigeria",
-    avatar: "/images/bri.webp",
-  },
-  {
-    quote:
-      "Songdis has given me the necessary help needed to take my career to the next level. Now I have a working support system that makes reaching my goals much easier and effective.",
-    name: "Emmybrown",
-    flag: "🇳🇬",
-    country: "Nigeria",
-    avatar: "/images/emmy.webp",
-  },
+  { quote: "emmybrown", name: "Emmybrown", flag: "🇳🇬", country: "nigeria", avatar: "/images/emmy.webp" },
+  { quote: "switorla", name: "Switorla", flag: "🇬🇭", country: "ghana", avatar: "/images/swirtola.webp" },
+  { quote: "bri", name: "Bri Tse", flag: "🇳🇬", country: "nigeria", avatar: "/images/bri.webp" },
+  { quote: "emmybrown", name: "Emmybrown", flag: "🇳🇬", country: "nigeria", avatar: "/images/emmy.webp" },
 ];
 
 const RIGHT_TESTIMONIALS: Testimonial[] = [
-  {
-    quote:
-      "Before Songdis, I had a few tracks out, but nothing took off. They stepped in, gave me advice, pushed my music to the right places, and now my streams are climbing every month. It's not just distribution, they care about the music and the artist behind it.",
-    name: "R33nzo",
-    flag: "🇳🇬",
-    country: "Nigeria",
-    avatar: "/images/rezzno.jpg",
-  },
-  {
-    quote:
-      "Before Songdis, I had a few tracks out, but nothing took off. They stepped in, gave me advice, pushed my music to the right places, and now my streams are climbing every month. It's not just distribution, they care about the music and the artist behind it.",
-    name: "Reechdee",
-    flag: "🇳🇬",
-    country: "Nigeria",
-    avatar: "/images/rechdee.webp",
-  },
-  {
-    quote:
-      "Before Songdis, I had a few tracks out, but nothing took off. They stepped in, gave me advice, pushed my music to the right places, and now my streams are climbing every month. It's not just distribution, they care about the music and the artist behind it.",
-    name: "Reechdee",
-    flag: "🇳🇬",
-    country: "Nigeria",
-    avatar: "/images/rechdee.webp",
-  },
+  { quote: "r33nzo", name: "R33nzo", flag: "🇳🇬", country: "nigeria", avatar: "/images/rezzno.jpg" },
+  { quote: "r33nzo", name: "Reechdee", flag: "🇳🇬", country: "nigeria", avatar: "/images/rechdee.webp" },
+  { quote: "r33nzo", name: "Reechdee", flag: "🇳🇬", country: "nigeria", avatar: "/images/rechdee.webp" },
 ];
-
 
 const QuoteIcon: React.FC<{ size?: "sm" | "md" }> = ({ size = "md" }) => (
   <div
@@ -152,11 +81,13 @@ const QuoteIcon: React.FC<{ size?: "sm" | "md" }> = ({ size = "md" }) => (
 
 const TestimonialCard: React.FC<{ testimonial: Testimonial }> = ({
   testimonial,
-}) => (
+}) => {
+  const t = useTranslations("testimonials");
+  return (
   <div className="rounded-2xl bg-[#180F0F] border border-white/[0.07] p-5 sm:p-6 flex flex-col gap-4 w-full">
     <QuoteIcon />
     <p className="font-body text-white/70 text-sm leading-relaxed flex-1">
-      "{testimonial.quote}"
+      “{t(`quotes.${testimonial.quote}`)}”
     </p>
     <div className="flex items-center justify-between gap-3 mt-2">
       <div className="flex items-center gap-3">
@@ -177,12 +108,13 @@ const TestimonialCard: React.FC<{ testimonial: Testimonial }> = ({
       <div className="flex items-center gap-1.5 shrink-0">
         <span className="text-lg leading-none">{testimonial.flag}</span>
         <span className="font-body text-white/50 text-xs">
-          {testimonial.country}
+          {t(`countries.${testimonial.country}`)}
         </span>
       </div>
     </div>
   </div>
-);
+  );
+};
 
 
 const ScrollingColumn: React.FC<{
@@ -244,6 +176,7 @@ const ScrollingColumn: React.FC<{
 };
 
 const TestimonialsSection: React.FC = () => {
+  const t = useTranslations("testimonials");
   const { ref: headRef, inView: headInView } = useInView(0.2);
   const { ref: colsRef, inView: colsInView } = useInView(0.05);
 
@@ -269,11 +202,10 @@ const TestimonialsSection: React.FC = () => {
           ].join(" ")}
         >
           <h2 className="font-heading text-white uppercase text-3xl sm:text-4xl lg:text-5xl xl:text-[56px] leading-tight mb-5">
-            Join 10K+ Songdis Artists
+            {t("title")}
           </h2>
           <p className="font-body text-white/60 text-sm sm:text-base lg:text-lg leading-relaxed max-w-[680px] mx-auto">
-            We provide the tools and services you need to succeed in all stages
-            of your career.
+            {t("subtitle")}
           </p>
         </div>
 
@@ -329,7 +261,7 @@ const TestimonialsSection: React.FC = () => {
               href="/sign-up"
               className="inline-flex items-center justify-center font-heading text-white uppercase tracking-widest text-xs rounded-full bg-[#140C0C] px-10 py-4 transition-all duration-300 hover:bg-white hover:text-[#140C0C] active:bg-white active:text-[#140C0C] [touch-action:manipulation] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white whitespace-nowrap"
             >
-              Be The Next Success Story
+              {t("cta")}
             </Link>
           </div>
         </div>

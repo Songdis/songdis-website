@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 /* ─────────────────────────────────────────────────────────
    SCROLL-REVEAL HOOK
@@ -29,6 +30,7 @@ function useInView(threshold = 0.1) {
    PITCH PORTAL SECTION
 ───────────────────────────────────────────────────────── */
 const PitchPortalSection: React.FC = () => {
+  const t = useTranslations("pitch");
   const { ref: headRef, inView: headInView } = useInView(0.2);
   const { ref: cardRef, inView: cardInView } = useInView(0.1);
 
@@ -55,10 +57,10 @@ const PitchPortalSection: React.FC = () => {
           ].join(" ")}
         >
           <h2 className="font-heading text-white uppercase text-3xl sm:text-4xl lg:text-5xl xl:text-[56px] leading-tight mb-5">
-            Pitch Portal
+            {t("title")}
           </h2>
           <p className="font-body text-white/60 text-sm sm:text-base lg:text-lg">
-            Connect with curators and partners
+            {t("subtitle")}
           </p>
         </div>
 
@@ -79,7 +81,7 @@ const PitchPortalSection: React.FC = () => {
             {/* ── "GET YOUR MUSIC FEATURED" — top of card ── */}
             <div className="px-8 sm:px-10 lg:px-14 pt-8 sm:pt-10 lg:pt-12 pb-6">
               <h3 className="font-heading text-white uppercase text-2xl sm:text-4xl lg:text-5xl xl:text-[52px] leading-tight">
-                Get Your Music Featured
+                {t("cardTitle")}
               </h3>
             </div>
 
@@ -90,7 +92,7 @@ const PitchPortalSection: React.FC = () => {
               <div className="relative w-full lg:w-[62%] min-h-[320px] lg:min-h-0 overflow-hidden">
                 <Image
                   src="/images/music-combo.webp"
-                  alt="Artists — Pitch Portal"
+                  alt={t("imageAlt")}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 40vw"
                   className="object-cover object-center"
@@ -101,9 +103,7 @@ const PitchPortalSection: React.FC = () => {
               {/* Right — text + CTA, vertically centered */}
               <div className="flex flex-col justify-center px-8 sm:px-10 lg:px-12 py-10 lg:py-0 lg:w-[38%] shrink-0">
                 <p className="font-body text-white text-sm sm:text-base leading-relaxed mb-10">
-                  Submit your tracks to top editorial playlists, sync
-                  opportunities, brand partnerships, and media placements
-                  — all in one place.
+                  {t("text")}
                 </p>
 
                 {/* Gradient border button */}
@@ -117,7 +117,7 @@ const PitchPortalSection: React.FC = () => {
                     href="/pitch"
                     className="inline-flex items-center justify-center w-full font-heading text-white uppercase tracking-widest rounded-full bg-[#140C0C] px-8 py-4 transition-all duration-300 hover:bg-white hover:text-[#140C0C] active:bg-white active:text-[#140C0C] [touch-action:manipulation] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white whitespace-nowrap text-[20px]"
                   >
-                    Start Pitching
+                    {t("cta")}
                   </Link>
                 </div>
               </div>

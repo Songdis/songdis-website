@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import localFont from "next/font/local";
 import "./globals.css";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getMessages } from "next-intl/server";
+import { isRtl } from "@/i18n/config";
 import { ToastProvider } from "@/components/ui/Toast";
 import PublicSupportChat from "@/components/PublicSupportChat";
 import PromoCapture from "@/components/PromoCapture";
@@ -50,13 +53,16 @@ export const viewport: Viewport = {
   themeColor: "#140C0C",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const locale = await getLocale();
+  const messages = await getMessages();
+
   return (
-    <html lang="en" className={montserrat.variable} data-scroll-behavior="smooth">
+    <html lang={locale} dir={isRtl(locale) ? "rtl" : "ltr"} className={montserrat.variable} data-scroll-behavior="smooth">
       <head>
         <link
           rel="preload"
@@ -113,10 +119,12 @@ fbq('track', 'PageView');`}
           />
         </noscript>
 
-        <ToastProvider>
-          {children}
-          <PublicSupportChat />
-        </ToastProvider>
+        <NextIntlClientProvider locale={locale} messages={messages}>
+          <ToastProvider>
+            {children}
+            <PublicSupportChat />
+          </ToastProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

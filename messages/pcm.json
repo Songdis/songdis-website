@@ -1,0 +1,216 @@
+{
+  "language": {
+    "label": "Language",
+    "choose": "Pick your language",
+    "beta": "Beta"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About us",
+    "community": "Community",
+    "pricing": "Price",
+    "marketing": "Marketing",
+    "publishing": "Publishing",
+    "contact": "Contact us",
+    "logIn": "Log in",
+    "getStarted": "Make we start",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mainNavigation": "Main navigation",
+    "homeLink": "Songdis home"
+  },
+  "hero": {
+    "title": "The Operating System wey Artists & Labels dey use.",
+    "subtitle": "Upload your music for Spotify, Apple Music and plenty more, use pro tools, keep 100% of wetin be your own, and collect your money for any currency.",
+    "cta": "Make we start",
+    "coverAlt": "Artist album cover {number}",
+    "distributedTo": "We dey push am go 200+ platforms",
+    "pills": {
+      "distributionTitle": "Distribution for everywhere",
+      "distributionText": "Push your music reach the whole world",
+      "toolsTitle": "Pro tools",
+      "toolsText": "A.I tools, private links and access to playlist pitch portal",
+      "publishingTitle": "Publishing",
+      "publishingText": "Protect your songwriting right",
+      "monetizationTitle": "Make money",
+      "monetizationText": "Royalty report wey clear well well."
+    }
+  },
+  "features": {
+    "eyebrow": "— Wetin we get —",
+    "title": "Everything wey you need to blow",
+    "global": {
+      "title": "Distribution for everywhere",
+      "text": "Push your music go the whole world, and na you still get am, na you dey control am. Release am anytime wey you want, make e cross border.",
+      "cta": "Start your worldwide release",
+      "imageAlt": "Music platforms — Spotify, Apple Music, Meta, YouTube Music and others"
+    },
+    "analytics": {
+      "title": "Analytics",
+      "text": "See how your music dey perform as e dey happen. Know your fans well and use data take make better moves.",
+      "imageAlt": "Analytics dashboard"
+    },
+    "tools": {
+      "title": "Pro tools",
+      "text": "A.I. tools, Private Links, Playlist Pitch Portal access, and proper release management — everything wey you need to run am like label.",
+      "imageAlt": "Pro tools diagram"
+    },
+    "publishing": {
+      "title": "Publishing",
+      "text": "Protect your songwriting right and collect publishing royalty from everywhere for the world. Anytime dem use your music, you go chop.",
+      "imageAlt": "Artist wey dey play guitar"
+    },
+    "revenue": {
+      "title": "Money & monetization",
+      "text": "Royalty report wey clear, funding opportunity, and withdrawal wey easy — even payment for African currency wey we support, straight enter your local bank account.",
+      "imageAlt": "Headphone and phone"
+    },
+    "splits": {
+      "title": "Split royalties",
+      "text": "Split Royalties dey inside already for when una do song together. E go share the money between everybody by itself, no need to dey transfer by hand, no wahala.",
+      "tagline": "· Make money for everywhere. Collect am for house. Work together without stress.",
+      "imageAlt": "Money wey spread like fan"
+    },
+    "community": {
+      "title": "Community & support",
+      "text": "Learn new things, get artist spotlight, attend workshops, and talk to real human being wey go help you. Build your career with plenty independent artists wey dey grow.",
+      "imageAlt": "Community hands wey join together"
+    },
+    "links": {
+      "title": "Smart release links",
+      "text": "Create release links wey get power: dem dey bring pre-saves, dem dey track engagement, and dem dey gather all your fans for one place. Make every release work as marketing for you.",
+      "availableOn": "E dey 25+ platforms",
+      "copyLink": "Copy link"
+    }
+  },
+  "marketing": {
+    "title": "Marketing solutions",
+    "subtitle": "Push your music career up with our promotion services wey target the right people",
+    "imageAlt": "Marketing solutions — Digital Marketing, Influencer Marketing, Radio Promotion, Fanbase Activation"
+  },
+  "pitch": {
+    "title": "Pitch Portal",
+    "subtitle": "Connect with curators and partners",
+    "cardTitle": "Make dem feature your music",
+    "text": "Send your songs go big editorial playlists, sync opportunity, brand partnership, and media placement — all for one place.",
+    "cta": "Start to pitch",
+    "imageAlt": "Artists — Pitch Portal"
+  },
+  "testimonials": {
+    "title": "Join 10K+ Songdis Artists",
+    "subtitle": "We dey give you the tools and services wey you need to win for every level of your career.",
+    "cta": "Be the next success story",
+    "countries": {
+      "nigeria": "Nigeria",
+      "ghana": "Ghana"
+    },
+    "quotes": {
+      "reechdee": "The way Songdis push my single for different regions no be here. Dem no just put my music for platforms: dem help me market am reach the correct audience. With their help, fans for UK, Nigeria and South Africa dey engage pass before. Their promo plan make people really see me.",
+      "kdiv": "Songdis help me build career, no be just to drop sound. Dem work with me for my image, my sound and my strategy. Things wey I never even think about as indie artist. I no need dey carry everything for my head again. Dem dey handle the backend so I fit focus on writing, recording and growing.",
+      "switorla": "Dem dey treat you like family, no be just client. Wetin really touch me na how Songdis support me for every step. From helping me with cover art, to giving me tips, to how to promote my song, dem dey there. For person like me wey still dey learn, that kind guidance na everything.",
+      "emmybrown": "Songdis don give me the help wey I need to carry my career go next level. Now I get support system wey dey work, and e make am easier to reach my goals.",
+      "bri": "Songdis make am very easy for me to drop my first single for every platform. I really happy to see my music everywhere because I no sabi how to do am before. I fill the information wey dem need, including my song metadata, and all I do na to siddon wait till my release date. 10/10, I go recommend Songdis for anybody wey wan distribute music without stress.",
+      "r33nzo": "Before Songdis, I get some songs out but nothing dey move. Dem come in, give me advice, push my music go the correct places, and now my streams dey climb every month. E no be just distribution, dem care about the music and the artist wey dey behind am."
+    },
+    "short": {
+      "kdiv": "Songdis help me build career, no be just to drop sound. Dem work with me for my image, my sound and my strategy. I no need dey carry everything for my head again: dem dey handle the backend so I fit focus on writing, recording and growing.",
+      "reechdee": "The way Songdis push my single for different regions no be here. Dem no just put my music for platforms: dem help me market am reach the correct audience. Fans for UK, Nigeria and South Africa dey engage pass before.",
+      "emmybrown": "Songdis don give me the help wey I need to carry my career go next level. Now I get support system wey dey work, and e make am easier to reach my goals.",
+      "switorla": "Dem dey treat you like family, no be just client. From helping me with cover art, to giving me tips, to how to promote my song, dem dey there. For person wey still dey learn, that kind guidance na everything.",
+      "bri": "Songdis make am very easy for me to drop my first single for every platform. I fill the information wey dem need and all I do na to siddon wait till my release date. 10/10, I recommend."
+    },
+    "dot": "Testimonial {number}"
+  },
+  "footer": {
+    "ctaTitle": "You ready make your music reach everywhere?",
+    "ctaText": "Join thousands of artists wey dey use Songdis to distribute, promote and grow. Take control of your music journey today.",
+    "ctaButton": "Make we start",
+    "newsletterTitle": "Subscribe to our newsletter",
+    "newsletterText": "Dey up to date with the latest gist and trends for Nigeria and Africa entertainment industry!",
+    "emailPlaceholder": "Email",
+    "signUp": "Sign up",
+    "usefulLinks": "Useful links",
+    "socials": "Socials",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions",
+    "twitter": "X (wey be Twitter before)"
+  },
+  "auth": {
+    "loading": "E dey load",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "you@gmail.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Put your password",
+    "confirmPasswordLabel": "Confirm password",
+    "newPasswordLabel": "New password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "orContinueWith": "Or continue with",
+    "continueWithGoogle": "Continue with Google",
+    "backToSignIn": "Go back to Sign In",
+    "closeModal": "Close",
+    "errors": {
+      "emailRequired": "You need put your email.",
+      "emailInvalid": "Put correct email address.",
+      "passwordRequired": "You need put password.",
+      "passwordTooShort": "Password suppose reach at least 8 characters.",
+      "confirmRequired": "Abeg confirm your password.",
+      "passwordsMismatch": "The two passwords no be the same.",
+      "nameRequired": "You need put your full name.",
+      "termsRequired": "You must agree to the Distribution Agreement and Terms of Service before you fit continue.",
+      "resetLinkIncomplete": "This reset link no complete. Abeg request new one from the sign-in page.",
+      "codeIncomplete": "Put the full 6-digit code."
+    },
+    "signIn": {
+      "eyebrow": "Welcome back",
+      "title": "Manage your music, see how e dey perform, and get guidance from Ayo, your AI assistant wey dey inside already.",
+      "forgot": "You forget password?",
+      "submit": "Sign In",
+      "firstTime": "Na your first time for Songdis?",
+      "signUp": "Sign up"
+    },
+    "signUp": {
+      "eyebrow": "Operating system wey sabi pass",
+      "title": "Push your music go the whole world, track your money, and create with Ayo AI.",
+      "signInWithEmail": "Sign in with this email",
+      "nameLabel": "Full name",
+      "namePlaceholder": "e.g Chinedu Okafor",
+      "codeLabel": "Referral or promo code (if you get)",
+      "codePlaceholder": "e.g songdisrocks or NOV24",
+      "checkingCode": "We dey check the code…",
+      "agreement": "I don read and I agree to the <agreement>Songdis Distribution Agreement</agreement> and <terms>Terms of Service</terms>. As I dey create account, I confirm say I don read and understand the agreement, including who get the content, how una go share money, and the distribution rules.",
+      "submit": "Sign Up",
+      "haveAccount": "You get account already?",
+      "signIn": "Sign in"
+    },
+    "forgot": {
+      "eyebrow": "Forget password",
+      "title": "Put your email address and we go send you link to reset your password",
+      "submit": "Send reset link",
+      "sentEyebrow": "Check your email",
+      "sentTitle": "We don send reset link",
+      "sentText": "If account dey for <b>{email}</b>, the link to reset your password dey come.",
+      "sentHint": "The link go work for 24 hours. If e no land after some minutes, check your spam folder.",
+      "differentEmail": "Use another email"
+    },
+    "reset": {
+      "eyebrow": "Reset password",
+      "title": "Your new password no suppose be the same with the one wey you don use before",
+      "submit": "Reset password",
+      "successTitle": "Password don change!",
+      "successText": "We don update your password. You fit log in now with the new one.",
+      "successCta": "Go back to Login"
+    },
+    "verify": {
+      "eyebrow": "Confirm email",
+      "title": "Put the verification code",
+      "text": "We don send 6-digit verification code go <b>{email}</b>. You no see am? Abeg check your spam.",
+      "yourEmail": "your email",
+      "submit": "Verify",
+      "noCode": "Code never reach you?",
+      "resendIn": "Send again after {seconds}s",
+      "sending": "E dey send...",
+      "resend": "Send code again"
+    }
+  }
+}

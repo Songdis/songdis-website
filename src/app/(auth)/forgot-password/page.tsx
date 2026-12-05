@@ -5,8 +5,10 @@ import Link from "next/link";
 import AuthLayout from "@/components/auth/AuthLayout";
 import { AuthInput, AuthButton, FormError } from "@/components/auth/AuthPrimitives";
 import { useForgotPassword } from "@/lib/hooks/useAuth";
+import { useTranslations } from "next-intl";
 
 export default function ForgotPasswordPage() {
+  const t = useTranslations("auth");
   const { mutate, isLoading, error } = useForgotPassword();
   const [email, setEmail] = useState("");
   const [emailError, setEmailError] = useState<string>();
@@ -20,11 +22,11 @@ export default function ForgotPasswordPage() {
     e.preventDefault();
 
     if (!email.trim()) {
-      setEmailError("Email is required.");
+      setEmailError(t("errors.emailRequired"));
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setEmailError("Enter a valid email address.");
+      setEmailError(t("errors.emailInvalid"));
       return;
     }
 
@@ -35,21 +37,22 @@ export default function ForgotPasswordPage() {
     return (
       <AuthLayout heroImage="guitar">
         <p className="font-heading text-[#C30100] uppercase text-xs tracking-[0.3em] mb-3">
-          Check Your Email
+          {t("forgot.sentEyebrow")}
         </p>
 
         <h1 className="font-heading text-white uppercase text-2xl sm:text-3xl leading-tight mb-6">
-          We&apos;ve Sent a Reset Link
+          {t("forgot.sentTitle")}
         </h1>
 
         <p className="font-body text-white/60 text-sm leading-relaxed mb-2">
-          If an account exists for <span className="text-white">{email}</span>,
-          a link to reset your password is on its way.
+          {t.rich("forgot.sentText", {
+            email,
+            b: (chunks) => <span className="text-white">{chunks}</span>,
+          })}
         </p>
 
         <p className="font-body text-white/40 text-xs leading-relaxed mb-8">
-          The link works for 24 hours. If it does not arrive within a few
-          minutes, check your spam folder.
+          {t("forgot.sentHint")}
         </p>
 
         <div className="flex flex-col gap-3">
@@ -57,7 +60,7 @@ export default function ForgotPasswordPage() {
             onClick={() => setSent(false)}
             className="font-body text-[#C30100] text-sm hover:text-red-400 transition-colors self-start min-h-[44px] px-3 -ml-3"
           >
-            Use a different email address
+            {t("forgot.differentEmail")}
           </button>
 
           <Link
@@ -65,7 +68,7 @@ export default function ForgotPasswordPage() {
             className="inline-flex items-center gap-2 font-body text-white/60 text-sm hover:text-white transition-colors self-start min-h-[44px] px-3 -ml-3"
           >
             <ArrowLeftIcon />
-            Back to Sign In
+            {t("backToSignIn")}
           </Link>
         </div>
       </AuthLayout>
@@ -75,20 +78,19 @@ export default function ForgotPasswordPage() {
   return (
     <AuthLayout heroImage="guitar">
       <p className="font-heading text-[#C30100] uppercase text-xs tracking-[0.3em] mb-3">
-        Forgot Password
+        {t("forgot.eyebrow")}
       </p>
 
       <h1 className="font-heading text-white uppercase text-2xl sm:text-3xl leading-tight mb-8">
-        Enter Your Email Address and We&apos;ll Send You a Link to Reset Your
-        Password
+        {t("forgot.title")}
       </h1>
 
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
         <FormError message={error} />
         <AuthInput
-          label="Email Address"
+          label={t("emailLabel")}
           type="email"
-          placeholder="you@gmail.com"
+          placeholder={t("emailPlaceholder")}
           value={email}
           onChange={(e) => {
             setEmail(e.target.value);
@@ -99,7 +101,7 @@ export default function ForgotPasswordPage() {
         />
         <div className="mt-2">
           <AuthButton type="submit" isLoading={isLoading}>
-            Send Reset Link
+            {t("forgot.submit")}
           </AuthButton>
         </div>
 
@@ -109,7 +111,7 @@ export default function ForgotPasswordPage() {
             className="inline-flex items-center gap-2 font-body text-[#C30100] text-sm hover:text-red-400 transition-colors min-h-[44px] px-3"
           >
             <ArrowLeftIcon />
-            Back to Sign In
+            {t("backToSignIn")}
           </Link>
         </div>
       </form>

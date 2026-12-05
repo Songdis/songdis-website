@@ -3,6 +3,7 @@
 import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 import AuthLayout from "@/components/auth/AuthLayout";
 import {
   AuthInput,
@@ -14,6 +15,7 @@ import { useSignIn, useGoogleSignIn } from "@/lib/hooks/useAuth";
 import { GoogleIcon } from "@/components/auth/GoogleIcon";
 
 function SignInInner() {
+  const t = useTranslations("auth");
   const router = useRouter();
   const params = useSearchParams();
 
@@ -35,8 +37,8 @@ function SignInInner() {
     e.preventDefault();
 
     const errors: typeof fieldErrors = {};
-    if (!email.trim()) errors.email = "Email is required.";
-    if (!password) errors.password = "Password is required.";
+    if (!email.trim()) errors.email = t("errors.emailRequired");
+    if (!password) errors.password = t("errors.passwordRequired");
     if (Object.keys(errors).length) {
       setFieldErrors(errors);
       return;
@@ -58,21 +60,20 @@ function SignInInner() {
   return (
     <AuthLayout heroImage="guitar">
       <p className="font-heading text-[#C30100] uppercase text-xs text-center  mb-3">
-        Welcome Back
+        {t("signIn.eyebrow")}
       </p>
 
       <h1 className="font-heading text-white text-center uppercase text-xl sm:text-2xl leading-[36px] mb-8">
-        Manage Your Music, Track Performance, and Get Guidance from Ayo, Your
-        Built-in AI Assistant.
+        {t("signIn.title")}
       </h1>
 
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
         <FormError message={error} />
 
         <AuthInput
-          label="Email Address"
+          label={t("emailLabel")}
           type="email"
-          placeholder="you@gmail.com"
+          placeholder={t("emailPlaceholder")}
           value={email}
           onChange={(e) => {
             setEmail(e.target.value);
@@ -83,8 +84,8 @@ function SignInInner() {
         />
         <div className="flex flex-col gap-1.5">
           <PasswordInput
-            label="Password"
-            placeholder="Enter password"
+            label={t("passwordLabel")}
+            placeholder={t("passwordPlaceholder")}
             value={password}
             onChange={(e) => {
               setPassword(e.target.value);
@@ -98,31 +99,31 @@ function SignInInner() {
               href="/forgot-password"
               className="font-body text-[#C30100] text-xs hover:text-red-400 transition-colors inline-flex items-center min-h-[44px] px-2 -mr-2"
             >
-              Forgot password?
+              {t("signIn.forgot")}
             </Link>
           </div>
         </div>
 
         <div className="mt-2">
           <AuthButton type="submit" isLoading={isLoading}>
-            Sign In
+            {t("signIn.submit")}
           </AuthButton>
         </div>
 
         <p className="font-body text-white/50 text-sm text-center">
-          First time using Songdis?{" "}
+          {t("signIn.firstTime")}{" "}
           <Link
             href="/sign-up"
             className="text-[#C30100] hover:text-red-400 transition-colors inline-flex items-center min-h-[44px] px-2"
           >
-            Sign up
+            {t("signIn.signUp")}
           </Link>
         </p>
 
         <div className="flex items-center gap-3 my-1">
           <div className="flex-1 h-px bg-white/10" />
           <span className="font-body text-white/30 text-xs uppercase tracking-widest">
-            Or continue with
+            {t("orContinueWith")}
           </span>
           <div className="flex-1 h-px bg-white/10" />
         </div>
@@ -134,7 +135,7 @@ function SignInInner() {
           onClick={googleSignIn}
         >
           <GoogleIcon />
-          Continue with Google
+          {t("continueWithGoogle")}
         </AuthButton>
       </form>
     </AuthLayout>

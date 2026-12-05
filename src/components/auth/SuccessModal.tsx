@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { useTranslations } from "next-intl";
 import { AuthButton } from "@/components/auth/AuthPrimitives";
 
 interface SuccessModalProps {
@@ -20,6 +21,7 @@ export function SuccessModal({
   ctaLabel,
   onCta,
 }: SuccessModalProps) {
+  const t = useTranslations("auth");
   /* Lock body scroll while open */
   useEffect(() => {
     if (isOpen) document.body.style.overflow = "hidden";
@@ -64,8 +66,8 @@ export function SuccessModal({
         {/* Close button */}
         <button
           onClick={onClose}
-          aria-label="Close modal"
-          className="absolute top-4 right-4 text-white/40 hover:text-white transition-colors focus-visible:outline-none"
+          aria-label={t("closeModal")}
+          className="absolute top-4 end-4 text-white/40 hover:text-white transition-colors focus-visible:outline-none"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <line x1="18" y1="6" x2="6" y2="18" />

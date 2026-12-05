@@ -1,0 +1,216 @@
+{
+  "language": {
+    "label": "Idioma",
+    "choose": "Elige tu idioma",
+    "beta": "Beta"
+  },
+  "nav": {
+    "home": "Inicio",
+    "about": "Nosotros",
+    "community": "Comunidad",
+    "pricing": "Precios",
+    "marketing": "Marketing",
+    "publishing": "Publishing",
+    "contact": "Contacto",
+    "logIn": "Iniciar sesión",
+    "getStarted": "Empezar",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "mainNavigation": "Navegación principal",
+    "homeLink": "Inicio de Songdis"
+  },
+  "hero": {
+    "title": "El sistema operativo para artistas y sellos.",
+    "subtitle": "Sube tu música a Spotify, Apple Music y más, accede a herramientas profesionales, conserva el 100 % de tus derechos y cobra en cualquier moneda.",
+    "cta": "Empezar",
+    "coverAlt": "Portada de álbum de artista {number}",
+    "distributedTo": "Distribuido en más de 200 plataformas",
+    "pills": {
+      "distributionTitle": "Distribución global",
+      "distributionText": "Distribuye tu música en todo el mundo",
+      "toolsTitle": "Herramientas pro",
+      "toolsText": "Herramientas de IA, enlaces privados y acceso al portal de pitch para playlists",
+      "publishingTitle": "Publishing",
+      "publishingText": "Protege tus derechos como compositor",
+      "monetizationTitle": "Monetización",
+      "monetizationText": "Reportes de regalías transparentes."
+    }
+  },
+  "features": {
+    "eyebrow": "— Funciones —",
+    "title": "Todo lo que necesitas para triunfar",
+    "global": {
+      "title": "Distribución global",
+      "text": "Distribuye tu música en todo el mundo con total propiedad y control. Lanza cuando tú quieras y llega más allá de las fronteras.",
+      "cta": "Haz tu lanzamiento global",
+      "imageAlt": "Plataformas musicales — Spotify, Apple Music, Meta, YouTube Music y más"
+    },
+    "analytics": {
+      "title": "Estadísticas",
+      "text": "Sigue tu rendimiento en tiempo real. Conoce a tu público y toma mejores decisiones de crecimiento basadas en datos.",
+      "imageAlt": "Panel de estadísticas"
+    },
+    "tools": {
+      "title": "Herramientas pro",
+      "text": "Herramientas de IA, enlaces privados, acceso al portal de pitch para playlists y gestión profesional de lanzamientos: todo lo que necesitas para operar como un sello.",
+      "imageAlt": "Diagrama de herramientas pro"
+    },
+    "publishing": {
+      "title": "Publishing",
+      "text": "Protege tus derechos como compositor y cobra regalías editoriales en todo el mundo. Cobra por cada uso de tu música.",
+      "imageAlt": "Artista tocando la guitarra"
+    },
+    "revenue": {
+      "title": "Ingresos y monetización",
+      "text": "Reportes de regalías transparentes, oportunidades de financiación y retiros flexibles, incluidos pagos en las monedas africanas disponibles directamente a tu cuenta bancaria local.",
+      "imageAlt": "Auriculares y teléfono"
+    },
+    "splits": {
+      "title": "Reparto de regalías",
+      "text": "Reparto de regalías integrado para colaboraciones. Divide automáticamente las ganancias entre colaboradores, sin transferencias manuales ni disputas.",
+      "tagline": "· Monetiza en todo el mundo. Cobra en tu país. Colabora sin complicaciones.",
+      "imageAlt": "Abanico de billetes"
+    },
+    "community": {
+      "title": "Comunidad y soporte",
+      "text": "Formación, artistas destacados, talleres y soporte de personas reales. Construye tu carrera junto a una red independiente en crecimiento.",
+      "imageAlt": "Manos unidas de la comunidad"
+    },
+    "links": {
+      "title": "Enlaces de lanzamiento inteligentes",
+      "text": "Crea enlaces de lanzamiento potentes que impulsan los pre-saves, miden la interacción y reúnen a tu público en un solo lugar. Convierte cada lanzamiento en una herramienta de marketing.",
+      "availableOn": "Disponible en más de 25 plataformas",
+      "copyLink": "Copiar enlace"
+    }
+  },
+  "marketing": {
+    "title": "Soluciones de marketing",
+    "subtitle": "Impulsa tu carrera musical con nuestros servicios de promoción dirigida",
+    "imageAlt": "Soluciones de marketing — marketing digital, marketing de influencers, promoción en radio, activación de fans"
+  },
+  "pitch": {
+    "title": "Portal de pitch",
+    "subtitle": "Conecta con curadores y socios",
+    "cardTitle": "Haz que tu música destaque",
+    "text": "Envía tus temas a las mejores playlists editoriales, oportunidades de sincronización, alianzas con marcas y espacios en medios, todo en un solo lugar.",
+    "cta": "Empieza a enviar",
+    "imageAlt": "Artistas — Portal de pitch"
+  },
+  "testimonials": {
+    "title": "Únete a más de 10 000 artistas de Songdis",
+    "subtitle": "Te damos las herramientas y los servicios que necesitas para triunfar en cada etapa de tu carrera.",
+    "cta": "Sé la próxima historia de éxito",
+    "countries": {
+      "nigeria": "Nigeria",
+      "ghana": "Ghana"
+    },
+    "quotes": {
+      "reechdee": "Fue increíble cómo Songdis impulsó mi sencillo en distintas regiones. No solo pusieron mi música en las plataformas: ayudaron a llevarla al público adecuado. Con su ayuda vi más interacción de fans en el Reino Unido, Nigeria y Sudáfrica. Su plan de promoción me dio visibilidad real.",
+      "kdiv": "Songdis me ayudó a construir una carrera, no solo a sacar canciones. Trabajaron conmigo en mi imagen, mi sonido y mi estrategia. Cosas en las que nunca había pensado como artista independiente. Ya no tengo que encargarme de todo. Ellos gestionan la parte técnica para que yo me concentre en escribir, grabar y crecer.",
+      "switorla": "Te tratan como familia, no solo como un cliente. Lo que más me impresionó fue cómo Songdis me apoyó en cada paso. Desde ayudarme con la portada hasta darme consejos y enseñarme a promocionar mi canción, siempre estuvieron ahí. Para alguien como yo, que todavía está aprendiendo, ese tipo de guía lo es todo.",
+      "emmybrown": "Songdis me ha dado la ayuda necesaria para llevar mi carrera al siguiente nivel. Ahora tengo un sistema de apoyo que funciona y que hace mucho más fácil alcanzar mis metas.",
+      "bri": "Songdis hizo que fuera facilísimo lanzar mi primer sencillo en todas las plataformas. Me emocionó muchísimo ver mi música en todas partes, porque no tenía ni idea de cómo hacerlo. Llené la información necesaria, incluidos los metadatos de mi canción, y solo tuve que esperar a la fecha de lanzamiento. 10/10, recomiendo Songdis a cualquiera que quiera distribuir su música sin estrés.",
+      "r33nzo": "Antes de Songdis tenía algunos temas publicados, pero ninguno despegaba. Ellos intervinieron, me aconsejaron, llevaron mi música a los lugares correctos y ahora mis reproducciones suben cada mes. No es solo distribución: les importan la música y el artista que hay detrás."
+    },
+    "short": {
+      "kdiv": "Songdis me ayudó a construir una carrera, no solo a sacar canciones. Trabajaron conmigo en mi imagen, mi sonido y mi estrategia. Ya no tengo que encargarme de todo: ellos gestionan la parte técnica para que yo me concentre en escribir, grabar y crecer.",
+      "reechdee": "Fue increíble cómo Songdis impulsó mi sencillo en distintas regiones. No solo pusieron mi música en las plataformas: ayudaron a llevarla al público adecuado. Vi más interacción de fans en el Reino Unido, Nigeria y Sudáfrica.",
+      "emmybrown": "Songdis me ha dado la ayuda necesaria para llevar mi carrera al siguiente nivel. Ahora tengo un sistema de apoyo que funciona y que hace mucho más fácil alcanzar mis metas.",
+      "switorla": "Te tratan como familia, no solo como un cliente. Desde ayudarme con la portada hasta darme consejos y enseñarme a promocionar mi canción, siempre estuvieron ahí. Para alguien que todavía está aprendiendo, esa guía lo es todo.",
+      "bri": "Songdis hizo que fuera facilísimo lanzar mi primer sencillo en todas las plataformas. Llené la información necesaria y solo tuve que esperar a la fecha de lanzamiento. 10/10, lo recomiendo."
+    },
+    "dot": "Testimonio {number}"
+  },
+  "footer": {
+    "ctaTitle": "¿Listo para llevar tu música a todas partes?",
+    "ctaText": "Únete a miles de artistas que usan Songdis para distribuir, promocionar y crecer. Toma hoy el control de tu camino musical.",
+    "ctaButton": "Empezar",
+    "newsletterTitle": "Suscríbete a nuestro boletín",
+    "newsletterText": "¡Mantente al día con las últimas noticias y tendencias de la industria del entretenimiento en Nigeria y África!",
+    "emailPlaceholder": "Correo electrónico",
+    "signUp": "Suscribirme",
+    "usefulLinks": "Enlaces útiles",
+    "socials": "Redes sociales",
+    "privacy": "Política de privacidad",
+    "terms": "Términos y condiciones",
+    "twitter": "X (antes Twitter)"
+  },
+  "auth": {
+    "loading": "Cargando",
+    "emailLabel": "Correo electrónico",
+    "emailPlaceholder": "tu@gmail.com",
+    "passwordLabel": "Contraseña",
+    "passwordPlaceholder": "Escribe la contraseña",
+    "confirmPasswordLabel": "Confirmar contraseña",
+    "newPasswordLabel": "Nueva contraseña",
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña",
+    "orContinueWith": "O continúa con",
+    "continueWithGoogle": "Continuar con Google",
+    "backToSignIn": "Volver a iniciar sesión",
+    "closeModal": "Cerrar",
+    "errors": {
+      "emailRequired": "El correo electrónico es obligatorio.",
+      "emailInvalid": "Escribe un correo electrónico válido.",
+      "passwordRequired": "La contraseña es obligatoria.",
+      "passwordTooShort": "La contraseña debe tener al menos 8 caracteres.",
+      "confirmRequired": "Confirma tu contraseña.",
+      "passwordsMismatch": "Las contraseñas no coinciden.",
+      "nameRequired": "El nombre completo es obligatorio.",
+      "termsRequired": "Debes aceptar el Contrato de distribución y los Términos del servicio para continuar.",
+      "resetLinkIncomplete": "Este enlace de restablecimiento está incompleto. Solicita uno nuevo desde la página de inicio de sesión.",
+      "codeIncomplete": "Escribe el código completo de 6 dígitos."
+    },
+    "signIn": {
+      "eyebrow": "Bienvenido de nuevo",
+      "title": "Gestiona tu música, sigue tu rendimiento y recibe orientación de Ayo, tu asistente de IA integrado.",
+      "forgot": "¿Olvidaste tu contraseña?",
+      "submit": "Iniciar sesión",
+      "firstTime": "¿Primera vez en Songdis?",
+      "signUp": "Regístrate"
+    },
+    "signUp": {
+      "eyebrow": "Un sistema operativo más inteligente",
+      "title": "Distribuye tu música en todo el mundo, controla tus ganancias y crea con Ayo AI.",
+      "signInWithEmail": "Inicia sesión con este correo",
+      "nameLabel": "Nombre completo",
+      "namePlaceholder": "p. ej. Juan Pérez",
+      "codeLabel": "Código de referido o promocional (opcional)",
+      "codePlaceholder": "p. ej. songdisrocks o NOV24",
+      "checkingCode": "Comprobando código…",
+      "agreement": "He leído y acepto el <agreement>Contrato de distribución de Songdis</agreement> y los <terms>Términos del servicio</terms>. Al crear una cuenta, confirmo que he leído y entendido el contrato, incluidos la propiedad del contenido, el reparto de ingresos y las políticas de distribución.",
+      "submit": "Registrarme",
+      "haveAccount": "¿Ya tienes una cuenta?",
+      "signIn": "Inicia sesión"
+    },
+    "forgot": {
+      "eyebrow": "Contraseña olvidada",
+      "title": "Escribe tu correo electrónico y te enviaremos un enlace para restablecer tu contraseña",
+      "submit": "Enviar enlace",
+      "sentEyebrow": "Revisa tu correo",
+      "sentTitle": "Te hemos enviado un enlace",
+      "sentText": "Si existe una cuenta para <b>{email}</b>, recibirás un enlace para restablecer tu contraseña.",
+      "sentHint": "El enlace es válido durante 24 horas. Si no llega en unos minutos, revisa tu carpeta de spam.",
+      "differentEmail": "Usar otro correo electrónico"
+    },
+    "reset": {
+      "eyebrow": "Restablecer contraseña",
+      "title": "Tu nueva contraseña debe ser distinta de la anterior",
+      "submit": "Restablecer contraseña",
+      "successTitle": "¡Contraseña cambiada!",
+      "successText": "Tu contraseña se ha actualizado. Ya puedes iniciar sesión con tus nuevos datos.",
+      "successCta": "Volver a iniciar sesión"
+    },
+    "verify": {
+      "eyebrow": "Verificar correo",
+      "title": "Escribe el código de verificación",
+      "text": "Hemos enviado un código de verificación de 6 dígitos a <b>{email}</b>. ¿No lo encuentras? Revisa tu carpeta de spam.",
+      "yourEmail": "tu correo",
+      "submit": "Verificar",
+      "noCode": "¿No recibiste el código?",
+      "resendIn": "Reenviar en {seconds} s",
+      "sending": "Enviando…",
+      "resend": "Reenviar código"
+    }
+  }
+}

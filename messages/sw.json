@@ -1,0 +1,216 @@
+{
+  "language": {
+    "label": "Lugha",
+    "choose": "Chagua lugha yako",
+    "beta": "Majaribio"
+  },
+  "nav": {
+    "home": "Nyumbani",
+    "about": "Kuhusu",
+    "community": "Jumuiya",
+    "pricing": "Bei",
+    "marketing": "Masoko",
+    "publishing": "Uchapishaji",
+    "contact": "Wasiliana",
+    "logIn": "Ingia",
+    "getStarted": "Anza sasa",
+    "openMenu": "Fungua menyu",
+    "closeMenu": "Funga menyu",
+    "mainNavigation": "Urambazaji mkuu",
+    "homeLink": "Ukurasa wa nyumbani wa Songdis"
+  },
+  "hero": {
+    "title": "Mfumo wa uendeshaji kwa wasanii na lebo.",
+    "subtitle": "Pakia muziki wako kwenye Spotify, Apple Music na mengineyo, tumia zana za kitaalamu, baki na umiliki wa 100%, na upate mapato kwa sarafu yoyote.",
+    "cta": "Anza sasa",
+    "coverAlt": "Jalada la albamu la msanii {number}",
+    "distributedTo": "Inasambazwa kwenye majukwaa zaidi ya 200",
+    "pills": {
+      "distributionTitle": "Usambazaji wa kimataifa",
+      "distributionText": "Sambaza muziki duniani kote",
+      "toolsTitle": "Zana za kitaalamu",
+      "toolsText": "Zana za AI, viungo binafsi na lango la kupendekeza muziki kwa orodha za nyimbo",
+      "publishingTitle": "Uchapishaji",
+      "publishingText": "Linda haki zako za utunzi",
+      "monetizationTitle": "Mapato",
+      "monetizationText": "Ripoti za mirabaha zilizo wazi."
+    }
+  },
+  "features": {
+    "eyebrow": "— Vipengele —",
+    "title": "Kila kitu unachohitaji ili kufanikiwa",
+    "global": {
+      "title": "Usambazaji wa kimataifa",
+      "text": "Sambaza muziki wako duniani kote ukiwa na umiliki na udhibiti kamili. Toa nyimbo kwa ratiba yako na uvuke mipaka.",
+      "cta": "Anza utoaji wako wa kimataifa",
+      "imageAlt": "Majukwaa ya muziki — Spotify, Apple Music, Meta, YouTube Music na mengineyo"
+    },
+    "analytics": {
+      "title": "Takwimu",
+      "text": "Fuatilia utendaji kwa wakati halisi. Elewa wasikilizaji wako na ufanye maamuzi bora ya ukuaji kwa kutumia data.",
+      "imageAlt": "Dashibodi ya takwimu"
+    },
+    "tools": {
+      "title": "Zana za kitaalamu",
+      "text": "Zana za AI, viungo binafsi, lango la kupendekeza muziki kwa orodha za nyimbo, na usimamizi wa kitaalamu wa matoleo — kila kitu unachohitaji kufanya kazi kama lebo.",
+      "imageAlt": "Mchoro wa zana za kitaalamu"
+    },
+    "publishing": {
+      "title": "Uchapishaji",
+      "text": "Linda haki zako za utunzi na kusanya mirabaha ya uchapishaji duniani kote. Lipwa kila muziki wako unapotumika.",
+      "imageAlt": "Msanii akipiga gitaa"
+    },
+    "revenue": {
+      "title": "Mapato na uchumaji",
+      "text": "Ripoti za mirabaha zilizo wazi, fursa za ufadhili, na utoaji pesa unaonyumbulika — ikiwemo malipo kwa sarafu za Afrika zinazotumika moja kwa moja kwenye akaunti yako ya benki ya ndani.",
+      "imageAlt": "Vipokea sauti na simu"
+    },
+    "splits": {
+      "title": "Kugawana mirabaha",
+      "text": "Kugawana mirabaha kumejengwa ndani kwa ajili ya ushirikiano. Mapato hugawanywa moja kwa moja kati ya washirika bila uhamisho wa mkono wala migogoro.",
+      "tagline": "· Pata mapato duniani. Lipwa nyumbani. Shirikiana kwa urahisi.",
+      "imageAlt": "Noti za pesa zilizopangwa"
+    },
+    "community": {
+      "title": "Jumuiya na msaada",
+      "text": "Pata elimu, kutangazwa kama msanii, warsha, na msaada wa watu halisi. Jenga taaluma yako pamoja na mtandao huru unaokua.",
+      "imageAlt": "Mikono ya jumuiya ikiwa pamoja"
+    },
+    "links": {
+      "title": "Viungo mahiri vya matoleo",
+      "text": "Unda viungo vya matoleo vyenye nguvu vinavyoongeza pre-save, kufuatilia ushiriki, na kuwakusanya wasikilizaji wako mahali pamoja. Fanya kila toleo kuwa chombo cha masoko.",
+      "availableOn": "Inapatikana kwenye majukwaa zaidi ya 25",
+      "copyLink": "Nakili kiungo"
+    }
+  },
+  "marketing": {
+    "title": "Suluhisho za masoko",
+    "subtitle": "Inua taaluma yako ya muziki kwa huduma zetu za matangazo zinazolenga",
+    "imageAlt": "Suluhisho za masoko — masoko ya kidijitali, masoko kupitia washawishi, matangazo ya redio, kuamsha mashabiki"
+  },
+  "pitch": {
+    "title": "Lango la mapendekezo",
+    "subtitle": "Ungana na wasimamizi wa orodha za nyimbo na washirika",
+    "cardTitle": "Fanya muziki wako uangaziwe",
+    "text": "Wasilisha nyimbo zako kwa orodha kuu za nyimbo za wahariri, fursa za sync, ushirikiano na chapa, na nafasi kwenye vyombo vya habari — vyote mahali pamoja.",
+    "cta": "Anza kupendekeza",
+    "imageAlt": "Wasanii — Lango la mapendekezo"
+  },
+  "testimonials": {
+    "title": "Jiunge na wasanii 10K+ wa Songdis",
+    "subtitle": "Tunakupa zana na huduma unazohitaji ili kufanikiwa katika kila hatua ya taaluma yako.",
+    "cta": "Kuwa hadithi inayofuata ya mafanikio",
+    "countries": {
+      "nigeria": "Nigeria",
+      "ghana": "Ghana"
+    },
+    "quotes": {
+      "reechdee": "Jinsi Songdis ilivyosukuma wimbo wangu katika maeneo mbalimbali ilikuwa ya ajabu. Hawakuweka tu muziki wangu kwenye majukwaa: walisaidia kuufikisha kwa wasikilizaji sahihi. Kwa msaada wao niliona mashabiki wengi zaidi wakishiriki kutoka Uingereza, Nigeria na Afrika Kusini. Mpango wao wa matangazo ulinipa umaarufu halisi.",
+      "kdiv": "Songdis ilinisaidia kujenga taaluma, si kutoa nyimbo tu. Walifanya kazi nami kuhusu taswira yangu, sauti yangu na mkakati wangu. Mambo ambayo sikuwahi kuyafikiria kama msanii huru. Sihitaji tena kushughulikia kila kitu peke yangu. Wanasimamia kazi za nyuma ili niweze kuzingatia kuandika, kurekodi na kukua.",
+      "switorla": "Wanakutendea kama familia, si mteja tu. Kilichonigusa zaidi ni jinsi Songdis ilivyoniunga mkono katika kila hatua. Kuanzia kunisaidia na jalada, kunipa ushauri, hadi jinsi ya kutangaza wimbo wangu, walikuwepo. Kwa mtu kama mimi ambaye bado anajifunza, mwongozo wa aina hiyo ni kila kitu.",
+      "emmybrown": "Songdis imenipa msaada niliohitaji kupeleka taaluma yangu ngazi inayofuata. Sasa nina mfumo wa msaada unaofanya kazi, unaorahisisha sana kufikia malengo yangu.",
+      "bri": "Songdis ilifanya iwe rahisi sana kutoa wimbo wangu wa kwanza kwenye kila jukwaa. Nilifurahi kweli kuona muziki wangu kila mahali, kwa sababu sikuwa na ujuzi wowote wa jinsi ya kufanya hivyo. Nilijaza taarifa zinazohitajika, ikiwemo metadata ya wimbo wangu, kisha nikasubiri tu tarehe ya kutoa. 10/10, ningependekeza Songdis kwa yeyote anayetaka kusambaza muziki wake bila usumbufu.",
+      "r33nzo": "Kabla ya Songdis nilikuwa na nyimbo chache, lakini hakuna iliyovuma. Waliingilia kati, wakanishauri, wakapeleka muziki wangu mahali sahihi, na sasa idadi ya usikilizaji inapanda kila mwezi. Si usambazaji tu, wanajali muziki na msanii aliye nyuma yake."
+    },
+    "short": {
+      "kdiv": "Songdis ilinisaidia kujenga taaluma, si kutoa nyimbo tu. Walifanya kazi nami kuhusu taswira yangu, sauti yangu na mkakati wangu. Sihitaji tena kushughulikia kila kitu: wanasimamia kazi za nyuma ili nizingatie kuandika, kurekodi na kukua.",
+      "reechdee": "Jinsi Songdis ilivyosukuma wimbo wangu katika maeneo mbalimbali ilikuwa ya ajabu. Hawakuweka tu muziki wangu kwenye majukwaa: walisaidia kuufikisha kwa wasikilizaji sahihi. Niliona mashabiki wengi zaidi Uingereza, Nigeria na Afrika Kusini.",
+      "emmybrown": "Songdis imenipa msaada niliohitaji kupeleka taaluma yangu ngazi inayofuata. Sasa nina mfumo wa msaada unaofanya kazi, unaorahisisha sana kufikia malengo yangu.",
+      "switorla": "Wanakutendea kama familia, si mteja tu. Kuanzia kunisaidia na jalada, kunipa ushauri, hadi jinsi ya kutangaza wimbo wangu, walikuwepo. Kwa mtu ambaye bado anajifunza, mwongozo huo ni kila kitu.",
+      "bri": "Songdis ilifanya iwe rahisi sana kutoa wimbo wangu wa kwanza kwenye kila jukwaa. Nilijaza taarifa zinazohitajika kisha nikasubiri tu tarehe ya kutoa. 10/10, ninapendekeza."
+    },
+    "dot": "Ushuhuda {number}"
+  },
+  "footer": {
+    "ctaTitle": "Uko tayari muziki wako usikike kila mahali?",
+    "ctaText": "Jiunge na maelfu ya wasanii wanaotumia Songdis kusambaza, kutangaza na kukua. Chukua udhibiti wa safari yako ya muziki leo.",
+    "ctaButton": "Anza sasa",
+    "newsletterTitle": "Jiandikishe kwa jarida letu",
+    "newsletterText": "Pata habari na mitindo mipya ya tasnia ya burudani ya Nigeria na Afrika!",
+    "emailPlaceholder": "Barua pepe",
+    "signUp": "Jiandikishe",
+    "usefulLinks": "Viungo muhimu",
+    "socials": "Mitandao ya kijamii",
+    "privacy": "Sera ya faragha",
+    "terms": "Sheria na masharti",
+    "twitter": "X (zamani Twitter)"
+  },
+  "auth": {
+    "loading": "Inapakia",
+    "emailLabel": "Anwani ya barua pepe",
+    "emailPlaceholder": "wewe@gmail.com",
+    "passwordLabel": "Nenosiri",
+    "passwordPlaceholder": "Weka nenosiri",
+    "confirmPasswordLabel": "Thibitisha nenosiri",
+    "newPasswordLabel": "Nenosiri jipya",
+    "showPassword": "Onyesha nenosiri",
+    "hidePassword": "Ficha nenosiri",
+    "orContinueWith": "Au endelea kwa",
+    "continueWithGoogle": "Endelea na Google",
+    "backToSignIn": "Rudi kwenye kuingia",
+    "closeModal": "Funga",
+    "errors": {
+      "emailRequired": "Barua pepe inahitajika.",
+      "emailInvalid": "Weka barua pepe sahihi.",
+      "passwordRequired": "Nenosiri linahitajika.",
+      "passwordTooShort": "Nenosiri lazima liwe na herufi 8 au zaidi.",
+      "confirmRequired": "Tafadhali thibitisha nenosiri lako.",
+      "passwordsMismatch": "Manenosiri hayalingani.",
+      "nameRequired": "Jina kamili linahitajika.",
+      "termsRequired": "Lazima ukubali Mkataba wa Usambazaji na Masharti ya Huduma ili kuendelea.",
+      "resetLinkIncomplete": "Kiungo hiki cha kubadilisha nenosiri hakijakamilika. Tafadhali omba kingine kutoka ukurasa wa kuingia.",
+      "codeIncomplete": "Weka msimbo kamili wa tarakimu 6."
+    },
+    "signIn": {
+      "eyebrow": "Karibu tena",
+      "title": "Simamia muziki wako, fuatilia utendaji, na upate mwongozo kutoka kwa Ayo, msaidizi wako wa AI aliyejengwa ndani.",
+      "forgot": "Umesahau nenosiri?",
+      "submit": "Ingia",
+      "firstTime": "Mara yako ya kwanza kutumia Songdis?",
+      "signUp": "Jisajili"
+    },
+    "signUp": {
+      "eyebrow": "Mfumo wa uendeshaji wenye akili zaidi",
+      "title": "Sambaza muziki wako duniani, fuatilia mapato, na ubunifu ukiwa na Ayo AI.",
+      "signInWithEmail": "Ingia kwa barua pepe hii",
+      "nameLabel": "Jina kamili",
+      "namePlaceholder": "mf. Juma Hamisi",
+      "codeLabel": "Msimbo wa rufaa au ofa (si lazima)",
+      "codePlaceholder": "mf. songdisrocks au NOV24",
+      "checkingCode": "Inakagua msimbo…",
+      "agreement": "Nimesoma na ninakubali <agreement>Mkataba wa Usambazaji wa Songdis</agreement> na <terms>Masharti ya Huduma</terms>. Kwa kufungua akaunti, ninathibitisha kuwa nimesoma na kuelewa mkataba, ikiwemo umiliki wa maudhui, kugawana mapato, na sera za usambazaji.",
+      "submit": "Jisajili",
+      "haveAccount": "Tayari una akaunti?",
+      "signIn": "Ingia"
+    },
+    "forgot": {
+      "eyebrow": "Umesahau nenosiri",
+      "title": "Weka barua pepe yako nasi tutakutumia kiungo cha kubadilisha nenosiri lako",
+      "submit": "Tuma kiungo",
+      "sentEyebrow": "Angalia barua pepe yako",
+      "sentTitle": "Tumekutumia kiungo",
+      "sentText": "Ikiwa kuna akaunti ya <b>{email}</b>, kiungo cha kubadilisha nenosiri lako kiko njiani.",
+      "sentHint": "Kiungo kinafanya kazi kwa saa 24. Kisipofika ndani ya dakika chache, angalia folda ya barua taka.",
+      "differentEmail": "Tumia barua pepe nyingine"
+    },
+    "reset": {
+      "eyebrow": "Badilisha nenosiri",
+      "title": "Nenosiri lako jipya lazima liwe tofauti na ulilotumia awali",
+      "submit": "Badilisha nenosiri",
+      "successTitle": "Nenosiri limebadilishwa!",
+      "successText": "Nenosiri lako limesasishwa. Sasa unaweza kuingia kwa taarifa zako mpya.",
+      "successCta": "Rudi kwenye kuingia"
+    },
+    "verify": {
+      "eyebrow": "Thibitisha barua pepe",
+      "title": "Weka msimbo wa uthibitisho",
+      "text": "Tumetuma msimbo wa tarakimu 6 kwa <b>{email}</b>. Huuoni? Tafadhali angalia barua taka.",
+      "yourEmail": "barua pepe yako",
+      "submit": "Thibitisha",
+      "noCode": "Hukupokea msimbo?",
+      "resendIn": "Tuma tena baada ya sekunde {seconds}",
+      "sending": "Inatuma…",
+      "resend": "Tuma msimbo tena"
+    }
+  }
+}

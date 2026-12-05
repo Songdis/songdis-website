@@ -1,0 +1,216 @@
+{
+  "language": {
+    "label": "Language",
+    "choose": "Choose your language",
+    "beta": "Beta"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "community": "Community",
+    "pricing": "Pricing",
+    "marketing": "Marketing",
+    "publishing": "Publishing",
+    "contact": "Contact",
+    "logIn": "Log in",
+    "getStarted": "Get started",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mainNavigation": "Main navigation",
+    "homeLink": "Songdis home"
+  },
+  "hero": {
+    "title": "The Operating System for Artists & Labels.",
+    "subtitle": "Upload your music on Spotify, Apple Music & more, access pro tools, keep 100% ownership, and earn in any currency.",
+    "cta": "Get started",
+    "coverAlt": "Artist album cover {number}",
+    "distributedTo": "Distributed to 200+ Platforms",
+    "pills": {
+      "distributionTitle": "Global distribution",
+      "distributionText": "Distribute music worldwide",
+      "toolsTitle": "Pro tools",
+      "toolsText": "A.I tools, private links and playlist pitch portal access",
+      "publishingTitle": "Publishing",
+      "publishingText": "Protect your songwriting rights",
+      "monetizationTitle": "Monetization",
+      "monetizationText": "Transparent royalty reporting."
+    }
+  },
+  "features": {
+    "eyebrow": "— Features —",
+    "title": "Everything You Need to Succeed",
+    "global": {
+      "title": "Global Distribution",
+      "text": "Distribute your music worldwide with full ownership and control. Release on your schedule and expand beyond borders.",
+      "cta": "Start Your Global Release",
+      "imageAlt": "Music platforms — Spotify, Apple Music, Meta, YouTube Music and more"
+    },
+    "analytics": {
+      "title": "Analytics",
+      "text": "Track performance in real time. Understand your audience and make smarter growth decisions backed by data.",
+      "imageAlt": "Analytics dashboard"
+    },
+    "tools": {
+      "title": "Pro Tools",
+      "text": "A.I. tools, Private Links, Playlist Pitch Portal access, and professional release management — everything you need to operate like a label.",
+      "imageAlt": "Pro tools diagram"
+    },
+    "publishing": {
+      "title": "Publishing",
+      "text": "Protect your songwriting rights and collect publishing royalties globally. Get paid for every use of your music.",
+      "imageAlt": "Artist playing guitar"
+    },
+    "revenue": {
+      "title": "Revenue & Monetization",
+      "text": "Transparent royalty reporting, funding opportunities, and flexible withdrawals — including payouts in supported African currencies directly to your local bank account.",
+      "imageAlt": "Headphones and phone"
+    },
+    "splits": {
+      "title": "Split Royalties",
+      "text": "Built-in Split Royalties for collaborations. Automatically divide earnings between collaborators without manual transfers or disputes.",
+      "tagline": "· Monetize globally. Get paid locally. Collaborate seamlessly.",
+      "imageAlt": "Money fan"
+    },
+    "community": {
+      "title": "Community & Support",
+      "text": "Access education, Artist spotlight, workshops, and real human support. Build your career alongside a growing independent network.",
+      "imageAlt": "Community hands together"
+    },
+    "links": {
+      "title": "Smart Release Links",
+      "text": "Create powerful release links that drive pre-saves, track engagement, and centralize your audience in one place. Turn every release into a marketing asset.",
+      "availableOn": "Available On 25+ Platforms",
+      "copyLink": "Copy Link"
+    }
+  },
+  "marketing": {
+    "title": "Marketing Solutions",
+    "subtitle": "Boost your music career with our targeted promotion services",
+    "imageAlt": "Marketing solutions — Digital Marketing, Influencer Marketing, Radio Promotion, Fanbase Activation"
+  },
+  "pitch": {
+    "title": "Pitch Portal",
+    "subtitle": "Connect with curators and partners",
+    "cardTitle": "Get Your Music Featured",
+    "text": "Submit your tracks to top editorial playlists, sync opportunities, brand partnerships, and media placements — all in one place.",
+    "cta": "Start Pitching",
+    "imageAlt": "Artists — Pitch Portal"
+  },
+  "testimonials": {
+    "title": "Join 10K+ Songdis Artists",
+    "subtitle": "We provide the tools and services you need to succeed in all stages of your career.",
+    "cta": "Be The Next Success Story",
+    "countries": {
+      "nigeria": "Nigeria",
+      "ghana": "Ghana"
+    },
+    "quotes": {
+      "reechdee": "The way Songdis pushed my single across regions was crazy. They didn't just put my music on platforms: they helped market it to the right audience. With their help I saw more engagement from fans in the UK, Nigeria and South Africa. Their promo plan gave me real visibility.",
+      "kdiv": "Songdis helped me build a career, not just drop sounds. They worked with me on my image, sound and strategy. Things I never thought about as an indie artist. I don't have to juggle everything anymore. They managed the backend so I can stay focused on writing, recording and growing.",
+      "switorla": "They treat you like family, and not just a client. What really stood out to me was how Songdis supported me through every step. From helping me with cover art, to giving me tips, to how to promote my song, they were there. For someone like me still figuring things out, that kind of guidance is everything.",
+      "emmybrown": "Songdis has given me the necessary help needed to take my career to the next level. Now I have a working support system that makes reaching my goals much easier and effective.",
+      "bri": "Songdis made it super easy to drop my debut single on every platform there is. I was genuinely excited to see my music everywhere because I had no prior knowledge about how to navigate it. I filled in the necessary information, including my song's metadata, and all I did was sit back till my release date. 10/10 would recommend Songdis to anyone who is looking to distribute their music without stress.",
+      "r33nzo": "Before Songdis, I had a few tracks out, but nothing took off. They stepped in, gave me advice, pushed my music to the right places, and now my streams are climbing every month. It's not just distribution, they care about the music and the artist behind it."
+    },
+    "short": {
+      "kdiv": "Songdis helped me build a career, not just drop sounds. They worked with me on my image, sound and strategy. Things I never thought about as an indie artist. I don't have to juggle everything anymore. They managed the backend so I can stay focused on writing, recording and growing.",
+      "reechdee": "The way Songdis pushed my single across regions was crazy. They didn't just put my music on platforms: they helped market it to the right audience. With their help I saw more engagement from fans in the UK, Nigeria and South Africa.",
+      "emmybrown": "Songdis has given me the necessary help needed to take my career to the next level. Now I have a working support system that makes reaching my goals much easier and effective.",
+      "switorla": "They treat you like family, and not just a client. From helping me with cover art, to giving me tips, to how to promote my song, they were there. For someone like me still figuring things out, that kind of guidance is everything.",
+      "bri": "Songdis made it super easy to drop my debut single on every platform there is. I filled in the necessary information and all I did was sit back till my release date. 10/10 would recommend."
+    },
+    "dot": "Testimonial {number}"
+  },
+  "footer": {
+    "ctaTitle": "Ready to Get Your Music Everywhere?",
+    "ctaText": "Join thousands of artists who use Songdis to distribute, promote, and grow. Take control of your music journey today.",
+    "ctaButton": "Get Started",
+    "newsletterTitle": "Subscribe to Our Newsletter",
+    "newsletterText": "Stay updated with the latest news and trends in Nigeria and Africa's entertainment industry!",
+    "emailPlaceholder": "Email",
+    "signUp": "Sign Up",
+    "usefulLinks": "Useful Links",
+    "socials": "Socials",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions",
+    "twitter": "X (Formerly twitter)"
+  },
+  "auth": {
+    "loading": "Loading",
+    "emailLabel": "Email Address",
+    "emailPlaceholder": "you@gmail.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Enter password",
+    "confirmPasswordLabel": "Confirm Password",
+    "newPasswordLabel": "New Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "orContinueWith": "Or continue with",
+    "continueWithGoogle": "Continue with Google",
+    "backToSignIn": "Back to Sign In",
+    "closeModal": "Close modal",
+    "errors": {
+      "emailRequired": "Email is required.",
+      "emailInvalid": "Enter a valid email address.",
+      "passwordRequired": "Password is required.",
+      "passwordTooShort": "Password must be at least 8 characters.",
+      "confirmRequired": "Please confirm your password.",
+      "passwordsMismatch": "Passwords do not match.",
+      "nameRequired": "Full name is required.",
+      "termsRequired": "You must accept the Distribution Agreement and Terms of Service to continue.",
+      "resetLinkIncomplete": "This reset link is incomplete. Please request a new one from the sign-in page.",
+      "codeIncomplete": "Enter the full 6-digit code."
+    },
+    "signIn": {
+      "eyebrow": "Welcome Back",
+      "title": "Manage Your Music, Track Performance, and Get Guidance from Ayo, Your Built-in AI Assistant.",
+      "forgot": "Forgot password?",
+      "submit": "Sign In",
+      "firstTime": "First time using Songdis?",
+      "signUp": "Sign up"
+    },
+    "signUp": {
+      "eyebrow": "A Smarter Operating System",
+      "title": "Distribute Your Music Globally, Track Earnings, and Create with Ayo AI.",
+      "signInWithEmail": "Sign in with this email",
+      "nameLabel": "Full Name",
+      "namePlaceholder": "e.g John Doe",
+      "codeLabel": "Referral or Promo Code (Optional)",
+      "codePlaceholder": "e.g songdisrocks or NOV24",
+      "checkingCode": "Checking code…",
+      "agreement": "I have read and agree to the <agreement>Songdis Distribution Agreement</agreement> and <terms>Terms of Service</terms>. By creating an account, I confirm that I have read and understood the agreement, including content ownership, revenue sharing, and distribution policies.",
+      "submit": "Sign Up",
+      "haveAccount": "Already have an account?",
+      "signIn": "Sign in"
+    },
+    "forgot": {
+      "eyebrow": "Forgot Password",
+      "title": "Enter Your Email Address and We'll Send You a Link to Reset Your Password",
+      "submit": "Send Reset Link",
+      "sentEyebrow": "Check Your Email",
+      "sentTitle": "We've Sent a Reset Link",
+      "sentText": "If an account exists for <b>{email}</b>, a link to reset your password is on its way.",
+      "sentHint": "The link works for 24 hours. If it does not arrive within a few minutes, check your spam folder.",
+      "differentEmail": "Use a different email address"
+    },
+    "reset": {
+      "eyebrow": "Reset Password",
+      "title": "Your New Password Must Be Different from Your Previously Used Password",
+      "submit": "Reset Password",
+      "successTitle": "Password Changed Successfully!",
+      "successText": "Your password has been updated. You can now log in with your new credentials.",
+      "successCta": "Back to Login"
+    },
+    "verify": {
+      "eyebrow": "Verify Email",
+      "title": "Enter Verification Code",
+      "text": "We've sent a 6-digit verification code to <b>{email}</b>. Can't find it? Please check your spam.",
+      "yourEmail": "your email",
+      "submit": "Verify",
+      "noCode": "Didn't receive a code?",
+      "resendIn": "Resend in {seconds}s",
+      "sending": "Sending...",
+      "resend": "Resend code"
+    }
+  }
+}
