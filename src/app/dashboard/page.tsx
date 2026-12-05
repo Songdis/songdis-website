@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormatter, useTranslations } from "next-intl";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -18,11 +19,13 @@ export default function DashboardPage() {
   const [activeReleaseMeta, setActiveReleaseMeta] = useState<{ cover?: string; title?: string; artist?: string }>({});
   const [ayoInput, setAyoInput] = useState("");
   const router = useRouter();
+  const t = useTranslations("dashboard.home");
+  const format = useFormatter();
+  const usd = (n: number) => format.number(n, { style: "currency", currency: "USD" });
   const { isLocked, isExpired, hasSubscription, needsFirstArtist } = useBilling(0);
 
   const lapsed = isExpired || hasSubscription;
-  const lockLabel = lapsed ? "Renew your subscription" : "Subscribe to unlock";
-  const lockVerb  = lapsed ? "Renew your subscription" : "Subscribe";
+  const lockLabel = lapsed ? t("renewSubscription") : t("subscribeToUnlock");
 
   const { stats, wallet, recentReleases, features } =
     data ?? {
@@ -43,13 +46,13 @@ export default function DashboardPage() {
           <div className="col-span-1 md:col-span-3 grid grid-rows-2 gap-4">
             <div className="rounded-2xl border border-white/[0.06] bg-[#180F0F] p-5 relative overflow-hidden">
               <div className="flex items-center justify-between mb-3">
-                <p className="font-body text-white/60 text-sm">Active Releases</p>
+                <p className="font-body text-white/60 text-sm">{t("activeReleases")}</p>
                 <button className="text-white/30 hover:text-white transition-colors"><ShareIcon /></button>
               </div>
               <p className="font-heading text-white text-4xl font-bold">{stats.activeReleases}</p>
               <div className="flex items-center gap-2 mt-2">
                 <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                <p className="font-body text-white/40 text-xs">On all platforms</p>
+                <p className="font-body text-white/40 text-xs">{t("onAllPlatforms")}</p>
               </div>
               <div aria-hidden className="absolute bottom-0 right-0 w-32 h-32 rounded-full opacity-20 pointer-events-none"
                 style={{ background: "radial-gradient(circle, rgba(195,1,0,0.8) 0%, transparent 70%)", filter: "blur(20px)" }} />
@@ -66,11 +69,11 @@ export default function DashboardPage() {
               )}
               <div className={isLocked ? "opacity-30 pointer-events-none" : ""}>
                 <div className="flex items-center justify-between mb-3">
-                  <p className="font-body text-white/60 text-sm">Total Earnings</p>
+                  <p className="font-body text-white/60 text-sm">{t("totalEarnings")}</p>
                   <button className="text-white/30 hover:text-white transition-colors"><DollarIcon /></button>
                 </div>
                 <p className="font-heading text-white text-3xl font-bold">
-                  ${stats.totalEarnings.toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                  {usd(stats.totalEarnings)}
                 </p>
               </div>
             </div>
@@ -82,16 +85,16 @@ export default function DashboardPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="rounded-2xl border border-white/[0.06] bg-[#180F0F] p-5 flex flex-col">
             <div className="flex items-center justify-between mb-4">
-              <p className="font-body text-white text-sm font-medium">Recent Releases</p>
+              <p className="font-body text-white text-sm font-medium">{t("recentReleases")}</p>
               <Link href="/dashboard/music" className="font-body text-white/50 text-xs hover:text-white transition-colors flex items-center gap-1">
-                View All <span>→</span>
+                {t("viewAll")} <span>→</span>
               </Link>
             </div>
 
             <div className="overflow-x-auto -mx-1 px-1 pb-1 scrollbar-none">
               <div className="flex gap-3" style={{ minWidth: "max-content" }}>
                 {recentReleases.length === 0 ? (
-                  <p className="font-body text-white/30 text-sm py-6">No releases yet.</p>
+                  <p className="font-body text-white/30 text-sm py-6">{t("noReleases")}</p>
                 ) : recentReleases.map((release) => (
                   <button
                     key={String(release.id)}
@@ -119,7 +122,7 @@ export default function DashboardPage() {
                     {normaliseStatus(release.status) === "live" && (
                       <div className="absolute top-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-black/50 backdrop-blur-sm border border-white/10 rounded-full px-2.5 py-1">
                         <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse shrink-0" />
-                        <span className="font-body text-white text-[10px]">Live</span>
+                        <span className="font-body text-white text-[10px]">{t("live")}</span>
                       </div>
                     )}
                     <div className="absolute bottom-0 left-0 right-0 p-3">
@@ -138,30 +141,30 @@ export default function DashboardPage() {
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                   <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>
                 </svg>
-                <p className="font-body text-white/50 text-sm text-center">{lockVerb} to view earnings</p>
+                <p className="font-body text-white/50 text-sm text-center">{lapsed ? t("renewToViewEarnings") : t("subscribeToViewEarnings")}</p>
                 <Link href="/dashboard/settings?tab=subscription" className="font-heading text-white uppercase text-[10px] tracking-widest rounded-full bg-[#C30100] hover:bg-[#a80000] px-4 py-2 transition-colors">
-                  Renew Now
+                  {t("renewNow")}
                 </Link>
               </div>
             )}
             <div className={isLocked ? "flex-1 flex flex-col opacity-30 pointer-events-none" : "flex-1 flex flex-col"}>
               <div className="flex items-center justify-between mb-4 shrink-0">
-                <p className="font-body text-white text-sm font-medium">Earnings</p>
+                <p className="font-body text-white text-sm font-medium">{t("earnings")}</p>
                 <Link href="/dashboard/earnings" className="font-body text-white/50 text-xs hover:text-white transition-colors flex items-center gap-1">
-                  Manage <span>→</span>
+                  {t("manage")} <span>→</span>
                 </Link>
               </div>
               <div className="flex-1 rounded-xl bg-[#0E0808] border border-white/[0.06] p-5 relative overflow-hidden flex flex-col justify-between">
                 <div aria-hidden className="pointer-events-none absolute bottom-0 right-0 w-64 h-64 opacity-60"
                   style={{ background: "radial-gradient(circle at bottom right, rgba(195,1,0,0.55) 0%, transparent 65%)", filter: "blur(20px)" }} />
                 <div className="relative z-10">
-                  <p className="font-body text-white/60 text-sm mb-2">Total Earnings</p>
+                  <p className="font-body text-white/60 text-sm mb-2">{t("totalEarnings")}</p>
                   <p className="font-heading text-white text-4xl font-bold">
-                    ${wallet.totalEarnings.toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                    {usd(wallet.totalEarnings)}
                   </p>
                 </div>
                 <Link href="/dashboard/earnings" className="relative z-10 block w-full mt-5 font-heading text-white uppercase text-xs tracking-widest rounded-full border border-[#C30100] bg-transparent hover:bg-[#C30100] py-3.5 transition-all duration-300 text-center">
-                  Withdraw
+                  {t("withdraw")}
                 </Link>
               </div>
             </div>
@@ -175,9 +178,9 @@ export default function DashboardPage() {
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>
               </svg>
-              <p className="font-body text-white/50 text-sm text-center">{lockVerb} to use Ayo AI</p>
+              <p className="font-body text-white/50 text-sm text-center">{lapsed ? t("renewToUseAyo") : t("subscribeToUseAyo")}</p>
               <Link href="/dashboard/settings?tab=subscription" className="font-heading text-white uppercase text-[10px] tracking-widest rounded-full bg-[#C30100] hover:bg-[#a80000] px-4 py-2 transition-colors">
-                Renew Now
+                {t("renewNow")}
               </Link>
             </div>
           )}
@@ -188,16 +191,16 @@ export default function DashboardPage() {
             </div>
             <div className="flex-1">
               <p className="font-body text-white text-sm font-medium">Ayo AI</p>
-              <p className="font-body text-white/40 text-xs">Ask Ayo anything · English, Pidgin, Igbo, Hausa & Yoruba</p>
+              <p className="font-body text-white/40 text-xs">{t("ayoSubtitle")}</p>
             </div>
             <Link href="/dashboard/ayo" className="font-body text-white/40 text-xs hover:text-white transition-colors">
-              Open full chat →
+              {t("openFullChat")} →
             </Link>
           </div>
 
           {/* Suggested prompts */}
           <div className="flex flex-wrap gap-2 mb-3">
-            {["How are my streams doing?", "Plan my next release", "Generate bio"].map((s) => (
+            {[t("prompts.streams"), t("prompts.nextRelease"), t("prompts.bio")].map((s) => (
               <button
                 key={s}
                 onClick={() => router.push(`/dashboard/ayo?msg=${encodeURIComponent(s)}`)}
@@ -220,7 +223,7 @@ export default function DashboardPage() {
             <input
               value={ayoInput}
               onChange={(e) => setAyoInput(e.target.value)}
-              placeholder="Ask Ayo anything..."
+              placeholder={t("askAyo")}
               className="flex-1 bg-transparent font-body text-white text-base placeholder:text-white/25 outline-none"
             />
             <button
@@ -238,15 +241,15 @@ export default function DashboardPage() {
 
         {/* Features grid */}
         <div>
-          <p className="font-body text-white text-sm font-medium mb-4">Features</p>
+          <p className="font-body text-white text-sm font-medium mb-4">{t("features")}</p>
           <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-3">
             {features.map((f) => (
               <div key={f.id} className="rounded-xl border border-white/[0.06] bg-[#180F0F] p-4 hover:border-white/[0.12] transition-colors">
                 <div className="w-8 h-8 rounded-lg bg-white/[0.05] flex items-center justify-center mb-3">
                   <FeatureIcon id={f.icon} />
                 </div>
-                <p className="font-body text-white text-xs font-semibold mb-1">{f.title}</p>
-                <p className="font-body text-white/40 text-[11px] leading-relaxed">{f.description}</p>
+                <p className="font-body text-white text-xs font-semibold mb-1">{t.has(`featureCards.${f.id}.title`) ? t(`featureCards.${f.id}.title`) : f.title}</p>
+                <p className="font-body text-white/40 text-[11px] leading-relaxed">{t.has(`featureCards.${f.id}.text`) ? t(`featureCards.${f.id}.text`) : f.description}</p>
               </div>
             ))}
           </div>
@@ -271,6 +274,7 @@ export default function DashboardPage() {
 const SPOTLIGHT_INTERVAL_MS = 7000;
 
 function SpotlightCard() {
+  const t = useTranslations("dashboard.home");
   const [spotlights, setSpotlights] = useState<Spotlight[]>([]);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -354,7 +358,7 @@ function SpotlightCard() {
             <button
               key={s.id}
               onClick={() => setIndex(i)}
-              aria-label={`Show spotlight ${i + 1} of ${spotlights.length}`}
+              aria-label={t("showSpotlight", { number: i + 1, total: spotlights.length })}
               aria-current={i === index % spotlights.length}
               className={[
                 "rounded-full transition-all duration-300",
@@ -378,6 +382,7 @@ function SpotlightCard() {
 }
 
 function FirstArtistCard({ locked }: { locked: boolean }) {
+  const t = useTranslations("dashboard.home");
   return (
     <div className="rounded-2xl border border-[#C30100]/30 bg-gradient-to-br from-[#1A0808] to-[#180F0F] p-5 sm:p-6">
       <div className="flex flex-col sm:flex-row sm:items-center gap-4">
@@ -390,10 +395,10 @@ function FirstArtistCard({ locked }: { locked: boolean }) {
 
         <div className="flex-1 min-w-0">
           <p className="font-heading text-white uppercase text-sm tracking-wide">
-            Create your artist profile
+            {t("firstArtist.title")}
           </p>
           <p className="font-body text-white/50 text-xs sm:text-sm mt-1 leading-relaxed">
-            This is the name your music is released under. Set it up first
+            {t("firstArtist.text")}
           </p>
         </div>
 
@@ -401,13 +406,13 @@ function FirstArtistCard({ locked }: { locked: boolean }) {
           href="/dashboard/settings?tab=artist-profile"
           className="shrink-0 font-heading text-white uppercase text-[10px] tracking-widest rounded-full border border-[#C30100] bg-[#C30100]/10 hover:bg-[#C30100] px-6 py-3 transition-all text-center min-h-[44px] flex items-center justify-center"
         >
-          Get Started
+          {t("firstArtist.cta")}
         </Link>
       </div>
 
       {locked && (
         <p className="font-body text-white/30 text-[11px] mt-3 sm:pl-16">
-          A plan is needed to drop your first release, and you&apos;ll be asked to pick one when you create a profile.
+          {t("firstArtist.planNote")}
         </p>
       )}
     </div>

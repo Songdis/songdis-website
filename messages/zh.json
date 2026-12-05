@@ -212,5 +212,168 @@
       "sending": "发送中…",
       "resend": "重新发送"
     }
+  },
+  "dashboard": {
+    "shell": {
+      "openMenu": "打开菜单",
+      "welcome": "欢迎回来，{name}！",
+      "today": "看看今天有什么新动态。",
+      "openNotifications": "打开通知",
+      "closeNotifications": "关闭通知",
+      "uploadNewRelease": "上传新作品",
+      "upload": "上传"
+    },
+    "sidebar": {
+      "main": "主菜单",
+      "release": "发行",
+      "aiTools": "AI 工具",
+      "artistTools": "艺人工具",
+      "settings": "设置",
+      "roster": "艺人列表",
+      "dashboard": "控制台",
+      "publishing": "版权管理",
+      "earnings": "收入",
+      "splitr": "Splitr",
+      "analytics": "数据分析",
+      "royaltyReport": "版税报告",
+      "yourMusic": "我的音乐",
+      "videos": "视频",
+      "migrations": "迁移",
+      "ayo": "Ayo",
+      "releaseLinks": "发行链接",
+      "privateLinks": "私密链接",
+      "shoutOut": "Shout Out",
+      "pressKit": "媒体资料包",
+      "links": "链接",
+      "playlistPortal": "歌单投递",
+      "new": "新",
+      "beta": "测试版",
+      "expand": "展开侧边栏",
+      "collapse": "收起侧边栏",
+      "support": "帮助",
+      "logOut": "退出登录",
+      "artist": "艺人",
+      "freePlan": "免费版",
+      "expired": "已过期",
+      "noPlan": "未订阅",
+      "expiresInDays": "{days} 天后到期"
+    },
+    "banner": {
+      "contractEnded": "你与 Songdis 的合约已结束",
+      "contractEndedOn": "你与 Songdis 的合约已于 {date} 结束",
+      "contractEndedBody": "你的音乐仍在各流媒体平台上线。联系我们续签合约，即可恢复你的工具。",
+      "expired": "你的订阅已过期",
+      "expiredOn": "你的订阅已于 {date} 过期",
+      "expiredBody": "续订后即可继续发行音乐、查看数据并使用全部功能。",
+      "choosePlanTitle": "选择一个套餐开始使用",
+      "choosePlanBody": "订阅后即可解锁发行、数据分析和艺人工具。",
+      "renewNow": "立即续订",
+      "viewPlans": "查看套餐",
+      "trialEnds": "{days, plural, =0 {你的免费试用今天结束} =1 {你的免费试用明天结束} other {你的免费试用将在 # 天后结束}}",
+      "trialBody": "选择一个套餐，让你的作品保持上线、工具保持可用。",
+      "choosePlan": "选择套餐",
+      "expiresSoon": "{days, plural, =0 {你的订阅今天到期} =1 {你的订阅明天到期} other {你的订阅将在 # 天后到期}}",
+      "expiresSoonOn": "{days, plural, =0 {你的订阅今天到期（{date}）} =1 {你的订阅明天到期（{date}）} other {你的订阅将在 # 天后到期（{date}）}}",
+      "expiresSoonBody": "立即续订，以免影响你的作品和数据。",
+      "renew": "续订"
+    },
+    "profileSetup": {
+      "title": "完善你的艺人资料",
+      "importantBody": "提现前还需要补充几项信息。",
+      "optionalBody": "再补充几项信息，你的资料就完整了。",
+      "finishNow": "立即完善",
+      "needed": "必填",
+      "finish": "完善",
+      "moreArtists": "{count, plural, other {以及另外 # 位艺人}}",
+      "remindNextWeek": "下周提醒我"
+    },
+    "notifications": {
+      "title": "通知",
+      "marking": "正在标记...",
+      "markAllRead": "全部标为已读",
+      "empty": "暂无通知",
+      "loading": "加载中...",
+      "loadMore": "加载更多"
+    },
+    "home": {
+      "renewSubscription": "续订你的订阅",
+      "subscribeToUnlock": "订阅以解锁",
+      "activeReleases": "在线作品",
+      "onAllPlatforms": "覆盖所有平台",
+      "totalEarnings": "总收入",
+      "recentReleases": "最近发行",
+      "viewAll": "查看全部",
+      "noReleases": "还没有作品。",
+      "live": "已上线",
+      "renewToViewEarnings": "续订后即可查看收入",
+      "subscribeToViewEarnings": "订阅后即可查看收入",
+      "renewNow": "立即续订",
+      "earnings": "收入",
+      "manage": "管理",
+      "withdraw": "提现",
+      "renewToUseAyo": "续订后即可使用 Ayo AI",
+      "subscribeToUseAyo": "订阅后即可使用 Ayo AI",
+      "ayoSubtitle": "有问题尽管问 Ayo · 支持英语、皮钦语、伊博语、豪萨语和约鲁巴语",
+      "openFullChat": "打开完整对话",
+      "prompts": {
+        "streams": "我的播放量怎么样？",
+        "nextRelease": "帮我规划下一次发行",
+        "bio": "生成艺人简介"
+      },
+      "askAyo": "有问题尽管问 Ayo...",
+      "features": "功能",
+      "featureCards": {
+        "royalty": {
+          "title": "版税报告",
+          "text": "接入 50 多家版权集体管理组织，最大化你的版税"
+        },
+        "links": {
+          "title": "发行链接",
+          "text": "用预存链接把你的音乐分享到各个地方。"
+        },
+        "pitch": {
+          "title": "优先推荐",
+          "text": "提交你的作品，获得更多推广和编辑歌单机会。"
+        },
+        "ayo": {
+          "title": "Ayo AI",
+          "text": "由 Ayo AI 提供智能、顺畅的数据洞察"
+        },
+        "splitr": {
+          "title": "Splitr",
+          "text": "自动在合作者之间分配音乐收入"
+        },
+        "amplify": {
+          "title": "Amplify",
+          "text": "把你的声音带给全球更多听众。"
+        }
+      },
+      "showSpotlight": "显示第 {number} 个推荐（共 {total} 个）",
+      "firstArtist": {
+        "title": "创建你的艺人资料",
+        "text": "这是你发行音乐时使用的名字，请先设置它。",
+        "cta": "开始",
+        "planNote": "发行第一首作品需要订阅套餐，创建资料时会请你选择一个。"
+      }
+    },
+    "settings": {
+      "tabs": {
+        "pageTitle": "设置",
+        "subtitle": "管理你的账户和偏好",
+        "createProfile": "+ 创建新资料",
+        "general": "通用",
+        "artistProfile": "艺人资料",
+        "ayo": "Ayo AI 偏好",
+        "notification": "通知",
+        "security": "安全",
+        "subscription": "订阅",
+        "language": "语言"
+      },
+      "language": {
+        "title": "语言",
+        "text": "选择 Songdis 的显示语言。它会跟随你的账户同步到所有设备。",
+        "note": "歌曲名、艺人名和发行信息始终保持你输入时的原样。"
+      }
+    }
   }
 }

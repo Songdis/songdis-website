@@ -8,18 +8,8 @@ import {
   type Notification,
   type NotificationType,
 } from "@/lib/api/notifications";
+import { useFormatter, useTranslations } from "next-intl";
 
-function timeAgo(dateStr: string): string {
-  const now = Date.now();
-  const then = new Date(dateStr).getTime();
-  const diff = Math.floor((now - then) / 1000);
-
-  if (diff < 60) return "just now";
-  if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
-  if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
-  if (diff < 604800) return `${Math.floor(diff / 86400)}d ago`;
-  return new Date(dateStr).toLocaleDateString("en-US", { month: "short", day: "numeric" });
-}
 
 function TypeIcon({ type }: { type: NotificationType }) {
   const iconClass = "w-4 h-4";
@@ -104,6 +94,8 @@ interface NotificationPanelProps {
 }
 
 export default function NotificationPanel({ isOpen, onClose, onCountChange }: NotificationPanelProps) {
+  const t = useTranslations("dashboard.notifications");
+  const format = useFormatter();
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
@@ -197,14 +189,14 @@ export default function NotificationPanel({ isOpen, onClose, onCountChange }: No
     >
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.07]">
-        <h3 className="font-heading text-white uppercase text-xs tracking-widest">Notifications</h3>
+        <h3 className="font-heading text-white uppercase text-xs tracking-widest">{t("title")}</h3>
         {unreadCount > 0 && (
           <button
             onClick={handleMarkAllRead}
             disabled={markingAll}
             className="font-body text-[#C30100] text-xs hover:text-[#C30100]/80 transition-colors disabled:opacity-50"
           >
-            {markingAll ? "Marking..." : "Mark all read"}
+            {markingAll ? t("marking") : t("markAllRead")}
           </button>
         )}
       </div>
@@ -232,7 +224,7 @@ export default function NotificationPanel({ isOpen, onClose, onCountChange }: No
                 <path d="M13.73 21a2 2 0 01-3.46 0" />
               </svg>
             </div>
-            <p className="font-body text-white/40 text-sm">No notifications yet</p>
+            <p className="font-body text-white/40 text-sm">{t("empty")}</p>
           </div>
         ) : (
           <div className="divide-y divide-white/[0.05]">
@@ -258,7 +250,7 @@ export default function NotificationPanel({ isOpen, onClose, onCountChange }: No
                   ].join(" ")}>
                     {n.message}
                   </p>
-                  <p className="font-body text-white/30 text-[10px] mt-1">{timeAgo(n.created_at)}</p>
+                  <p className="font-body text-white/30 text-[10px] mt-1">{format.relativeTime(new Date(n.created_at))}</p>
                 </div>
                 {!n.read_at && (
                   <div className="w-2 h-2 rounded-full bg-[#C30100] shrink-0 mt-1.5" />
@@ -277,7 +269,7 @@ export default function NotificationPanel({ isOpen, onClose, onCountChange }: No
             disabled={loading}
             className="w-full font-body text-white/40 text-xs hover:text-white/60 transition-colors disabled:opacity-50"
           >
-            {loading ? "Loading..." : "Load more"}
+            {loading ? t("loading") : t("loadMore")}
           </button>
         </div>
       )}

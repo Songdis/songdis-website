@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import { removeToken } from "@/lib/api/auth";
@@ -21,7 +22,7 @@ function SupportIcon() {
   );
 }
 
-const ROSTER_NAV = { label: "Roster", href: "/dashboard/label", svgIcon: <RosterIcon /> };
+const ROSTER_NAV = { label: "roster", href: "/dashboard/label", svgIcon: <RosterIcon /> };
 
 /*
  * NOTE: this array is not rendered in order.
@@ -32,14 +33,14 @@ const ROSTER_NAV = { label: "Roster", href: "/dashboard/label", svgIcon: <Roster
  * song. Anything reordered here has to be read against the render block below.
  */
 const MAIN_NAV = [
-  { label: "Dashboard", href: "/dashboard", icon: "/images/home.svg" },
+  { label: "dashboard", href: "/dashboard", icon: "/images/home.svg" },
   // Sits under Release. Main nav rather than Artist Tools because publishing is a second
   // income stream, not a utility beside Splitr and Release Links.
-  { label: "Publishing", href: "/dashboard/publishing", badge: "NEW", svgIcon: <PublishingIcon /> },
-  { label: "Earnings", href: "/dashboard/earnings", icon: "/images/money.svg" },
+  { label: "publishing", href: "/dashboard/publishing", badge: "new", svgIcon: <PublishingIcon /> },
+  { label: "earnings", href: "/dashboard/earnings", icon: "/images/money.svg" },
   // Directly under Earnings, and in Main rather than Artist Tools: a split is how the money
   // is divided, so it belongs beside the money and not beside the utilities.
-  { label: "Splitr", href: "/dashboard/splitr", icon: "/images/splitr.svg" },
+  { label: "splitr", href: "/dashboard/splitr", icon: "/images/splitr.svg" },
   /*
    * Analytics points at v2 once the flag is on, and falls back to v1 otherwise.
    *
@@ -52,13 +53,13 @@ const MAIN_NAV = [
    * otherwise un-highlight as soon as the artist opened one of its tabs.
    */
   {
-    label: "Analytics",
+    label: "analytics",
     href: ANALYTICS_V2_ENABLED ? "/dashboard/analytics-v2" : "/dashboard/analytics",
-    badge: ANALYTICS_V2_ENABLED ? "BETA" : undefined,
+    badge: ANALYTICS_V2_ENABLED ? "beta" : undefined,
     matchPrefix: ANALYTICS_V2_ENABLED,
     icon: "/images/analytics-dashboard.svg",
   },
-  { label: "Royalty Report", href: "/dashboard/royalties", icon: "/images/document.svg" },
+  { label: "royaltyReport", href: "/dashboard/royalties", icon: "/images/document.svg" },
 ];
 
 function HeadphoneIcon() {
@@ -99,13 +100,13 @@ type NavEntry = NavLeaf | NavGroup;
 const isGroup = (entry: NavEntry): entry is NavGroup => "children" in entry;
 
 const RELEASE_CHILDREN: NavLeaf[] = [
-  { label: "Your Music", href: "/dashboard/music", icon: "/images/dashboard-music.svg" },
-  { label: "Videos", href: "/dashboard/videos", svgIcon: <VideoIcon /> },
-  { label: "Migrations", href: "/dashboard/migrations", badge: "NEW", svgIcon: <MigrationsIcon /> },
+  { label: "yourMusic", href: "/dashboard/music", icon: "/images/dashboard-music.svg" },
+  { label: "videos", href: "/dashboard/videos", svgIcon: <VideoIcon /> },
+  { label: "migrations", href: "/dashboard/migrations", badge: "new", svgIcon: <MigrationsIcon /> },
 ];
 
 const AI_TOOLS = [
-  { label: "Ayo", href: "/dashboard/ayo", icon: "/images/ayo.svg", highlight: true },
+  { label: "ayo", href: "/dashboard/ayo", icon: "/images/ayo.svg", highlight: true },
 ];
 
 /**
@@ -117,8 +118,8 @@ const AI_TOOLS = [
  * before it is.
  */
 const LINK_CHILDREN: NavLeaf[] = [
-  { label: "Release Links", href: "/dashboard/release-links", icon: "/images/link.svg" },
-  { label: "Private Links", href: "/dashboard/private-links", badge: "NEW", svgIcon: <HeadphoneIcon /> },
+  { label: "releaseLinks", href: "/dashboard/release-links", icon: "/images/link.svg" },
+  { label: "privateLinks", href: "/dashboard/private-links", badge: "new", svgIcon: <HeadphoneIcon /> },
 ];
 
 /*
@@ -131,15 +132,15 @@ const LINK_CHILDREN: NavLeaf[] = [
  *   { label: "Amplify", href: "/dashboard/amplify", icon: "/images/megaphone.svg" },
  */
 const ARTIST_TOOLS: NavEntry[] = [
-  { label: "Shout Out", href: "/dashboard/shout-out", badge: "NEW", svgIcon: <ShoutOutIcon /> },
-  { label: "Press Kit", href: "/dashboard/press-kit", badge: "NEW", svgIcon: <PressKitIcon /> },
+  { label: "shoutOut", href: "/dashboard/shout-out", badge: "new", svgIcon: <ShoutOutIcon /> },
+  { label: "pressKit", href: "/dashboard/press-kit", badge: "new", svgIcon: <PressKitIcon /> },
   // Sits where the two link rows used to, so the habit of reaching here still works.
-  { label: "Links", icon: "/images/link.svg", children: LINK_CHILDREN },
-  { label: "Playlist Portal", href: "/dashboard/playlist-portal", icon: "/images/playlist-broken.svg" },
+  { label: "links", icon: "/images/link.svg", children: LINK_CHILDREN },
+  { label: "playlistPortal", href: "/dashboard/playlist-portal", icon: "/images/playlist-broken.svg" },
 ];
 
 const SETTINGS_NAV = [
-  { label: "Settings", href: "/dashboard/settings", icon: "/images/settings.svg" },
+  { label: "settings", href: "/dashboard/settings", icon: "/images/settings.svg" },
 ];
 
 
@@ -154,6 +155,7 @@ function NavItem({
   collapsed: boolean;
   isLocked?: boolean;
 }) {
+  const t = useTranslations("dashboard.sidebar");
   /*
    * Exact match by default. Opt-in prefix matching for items whose route has children, so
    * the item stays lit while the artist is inside one of its tabs. Left off by default
@@ -175,12 +177,12 @@ function NavItem({
         >
           <span className="shrink-0 w-4 h-4 relative flex items-center justify-center opacity-40">
             {item.svgIcon ?? (
-              item.icon ? <Image src={item.icon} alt={item.label} fill className="object-contain" unoptimized /> : null
+              item.icon ? <Image src={item.icon} alt={t(item.label)} fill className="object-contain" unoptimized /> : null
             )}
           </span>
           {!collapsed && (
             <span className="font-body text-[13px] flex items-center gap-1.5 truncate">
-              {item.label}
+              {t(item.label)}
             </span>
           )}
         </span>
@@ -202,15 +204,15 @@ function NavItem({
             active ? "opacity-100" : "opacity-40 group-hover/item:opacity-70",
           ].join(" ")}>
             {item.svgIcon ?? (
-              item.icon ? <Image src={item.icon} alt={item.label} fill className="object-contain" unoptimized /> : null
+              item.icon ? <Image src={item.icon} alt={t(item.label)} fill className="object-contain" unoptimized /> : null
             )}
           </span>
           {!collapsed && (
             <span className="font-body text-[13px] flex items-center gap-1.5 truncate">
-              {item.label}
+              {t(item.label)}
               {item.badge && (
                 <span className="text-[8px] font-heading tracking-widest px-1 py-px rounded-sm bg-[#C30100]/20 text-[#C30100] leading-none">
-                  {item.badge}
+                  {t(item.badge)}
                 </span>
               )}
             </span>
@@ -223,7 +225,7 @@ function NavItem({
             <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-0 h-0"
               style={{ borderTop: "5px solid transparent", borderBottom: "5px solid transparent", borderRight: "6px solid #1A0808" }} />
             <span className="block whitespace-nowrap bg-[#1A0808] border border-white/[0.08] text-white font-body text-xs rounded-lg px-3 py-2 shadow-xl">
-              {item.label}
+              {t(item.label)}
             </span>
           </div>
         </div>
@@ -246,13 +248,14 @@ function NavSection({
   collapsed: boolean;
   isLocked?: boolean;
 }) {
+  const t = useTranslations("dashboard.sidebar");
   return (
     <div>
       {collapsed ? (
         <div className="h-px bg-white/[0.06] mx-2 mb-1.5" />
       ) : (
         <p className="font-heading text-white/30 uppercase text-[10px] tracking-[0.25em] px-2.5 mb-1.5">
-          {label}
+          {t(label)}
         </p>
       )}
       <ul className="flex flex-col gap-px">
@@ -260,7 +263,7 @@ function NavSection({
         {items.map((item) =>
           isGroup(item) ? (
             <NavDropdown
-              key={item.label}
+              key={t(item.label)}
               label={item.label}
               icon={item.icon}
               svgIcon={item.svgIcon}
@@ -304,6 +307,7 @@ function NavDropdown({
   collapsed: boolean;
   isLocked?: boolean;
 }) {
+  const t = useTranslations("dashboard.sidebar");
   const isActive = items.some((c) => pathname === c.href || pathname.startsWith(c.href + "/"));
   const [open, setOpen] = useState(isActive);
 
@@ -324,7 +328,7 @@ function NavDropdown({
             {parentIcon}
           </span>
           {!collapsed && (
-            <span className="font-body text-[13px] flex-1">{label}</span>
+            <span className="font-body text-[13px] flex-1">{t(label)}</span>
           )}
         </span>
       </li>
@@ -349,7 +353,7 @@ function NavDropdown({
         </span>
         {!collapsed && (
           <>
-            <span className="font-body text-[13px] flex-1">{label}</span>
+            <span className="font-body text-[13px] flex-1">{t(label)}</span>
             <span className="text-white/25 transition-transform">
               {open ? <ChevronUpIcon /> : <ChevronDownIcon />}
             </span>
@@ -364,7 +368,7 @@ function NavDropdown({
             <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-0 h-0"
               style={{ borderTop: "5px solid transparent", borderBottom: "5px solid transparent", borderRight: "6px solid #1A0808" }} />
             <div className="bg-[#1A0808] border border-white/[0.08] rounded-lg px-3 py-2 shadow-xl whitespace-nowrap">
-              <p className="font-heading text-white text-[10px] uppercase tracking-widest mb-1.5">{label}</p>
+              <p className="font-heading text-white text-[10px] uppercase tracking-widest mb-1.5">{t(label)}</p>
               {items.map((child) => (
                 <Link key={child.href} href={child.href}
                   className={[
@@ -376,7 +380,7 @@ function NavDropdown({
                       "icon" in child && child.icon ? <Image src={child.icon} alt="" width={12} height={12} className="object-contain" unoptimized /> : null
                     )}
                   </span>
-                  <span className="font-body text-[11px]">{child.label}</span>
+                  <span className="font-body text-[11px]">{t(child.label)}</span>
                 </Link>
               ))}
             </div>
@@ -403,14 +407,14 @@ function NavDropdown({
                   pathname === child.href ? "opacity-100" : "opacity-40 group-hover/child:opacity-70",
                 ].join(" ")}>
                   {"svgIcon" in child && child.svgIcon ? child.svgIcon : (
-                    "icon" in child && child.icon ? <Image src={child.icon} alt={child.label} fill className="object-contain" unoptimized /> : null
+                    "icon" in child && child.icon ? <Image src={child.icon} alt={t(child.label)} fill className="object-contain" unoptimized /> : null
                   )}
                 </span>
                 <span className="font-body text-[12px] flex items-center gap-1.5 truncate">
-                  {child.label}
+                  {t(child.label)}
                   {child.badge && (
                     <span className="text-[7px] font-heading tracking-widest px-1 py-px rounded-sm bg-[#C30100]/20 text-[#C30100] leading-none">
-                      {child.badge}
+                      {t(child.badge)}
                     </span>
                   )}
                 </span>
@@ -522,15 +526,16 @@ interface SidebarProps {
 }
 
 export default function Sidebar({ onClose, isMobile, user, isLocked = false }: SidebarProps) {
-  const displayName = user ? `${user.first_name} ${user.last_name}`.trim() : "Artist";
+  const t = useTranslations("dashboard.sidebar");
+  const displayName = user ? `${user.first_name} ${user.last_name}`.trim() : t("artist");
   const avatar = user?.avatar_url || "/images/avatar-artiste.svg";
   const { planName, isExpired, hasSubscription, endDate, isLabel } = useBilling(0);
   const showRoster = ANALYTICS_V2_ENABLED && isLabel;
-  const plan = planName ?? "Free Plan";
+  const plan = planName ?? t("freePlan");
   const expiryLabel = isLocked
-    ? (isExpired || hasSubscription ? "Expired" : "No plan")
+    ? (isExpired || hasSubscription ? t("expired") : t("noPlan"))
     : endDate && Math.ceil((new Date(endDate).getTime() - Date.now()) / 86400000) <= 3
-      ? `Expires ${Math.max(0, Math.ceil((new Date(endDate).getTime() - Date.now()) / 86400000))}d`
+      ? t("expiresInDays", { days: Math.max(0, Math.ceil((new Date(endDate).getTime() - Date.now()) / 86400000)) })
       : null;
   const pathname = usePathname();
   const router = useRouter();
@@ -579,7 +584,7 @@ export default function Sidebar({ onClose, isMobile, user, isLocked = false }: S
         <div className="flex items-center gap-1 shrink-0">
           <button
             onClick={() => setCollapsed((c) => !c)}
-            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            aria-label={collapsed ? t("expand") : t("collapse")}
             className="text-white/30 hover:text-white transition-colors focus-visible:outline-none p-1 rounded"
           >
             {collapsed ? <ExpandIcon /> : <CollapseIcon />}
@@ -595,14 +600,14 @@ export default function Sidebar({ onClose, isMobile, user, isLocked = false }: S
       {/* Nav */}
       <nav className="flex-1 overflow-y-auto overflow-x-hidden px-2 flex flex-col gap-4">
         <div>
-          <p className="font-heading text-white/30 uppercase text-[10px] tracking-[0.25em] px-2.5 mb-1.5">Main</p>
+          <p className="font-heading text-white/30 uppercase text-[10px] tracking-[0.25em] px-2.5 mb-1.5">{t("main")}</p>
           <ul className="flex flex-col gap-px">
             <NavItem item={MAIN_NAV[0]} pathname={pathname} collapsed={collapsed} isLocked={isLocked} />
             {showRoster && (
               <NavItem item={ROSTER_NAV} pathname={pathname} collapsed={collapsed} isLocked={isLocked} />
             )}
             <NavDropdown
-              label="Release"
+              label="release"
               svgIcon={<ReleaseIcon />}
               items={RELEASE_CHILDREN}
               pathname={pathname}
@@ -614,9 +619,9 @@ export default function Sidebar({ onClose, isMobile, user, isLocked = false }: S
             ))}
           </ul>
         </div>
-        <NavSection label="AI Tools"     items={AI_TOOLS}     pathname={pathname} collapsed={collapsed} isLocked={isLocked} />
-        <NavSection label="Artist Tools" items={ARTIST_TOOLS} pathname={pathname} collapsed={collapsed} isLocked={isLocked} />
-        <NavSection label="Settings"     items={SETTINGS_NAV} pathname={pathname} collapsed={collapsed} isLocked={isLocked} />
+        <NavSection label="aiTools"      items={AI_TOOLS}     pathname={pathname} collapsed={collapsed} isLocked={isLocked} />
+        <NavSection label="artistTools" items={ARTIST_TOOLS} pathname={pathname} collapsed={collapsed} isLocked={isLocked} />
+        <NavSection label="settings"     items={SETTINGS_NAV} pathname={pathname} collapsed={collapsed} isLocked={isLocked} />
       </nav>
 
       {/* Bottom */}
@@ -633,12 +638,12 @@ export default function Sidebar({ onClose, isMobile, user, isLocked = false }: S
               <span className="shrink-0 w-4 h-4 relative opacity-40 group-hover/support:opacity-70 transition-opacity">
                 <SupportIcon />
               </span>
-              {!collapsed && <span className="font-body text-[13px]">Support</span>}
+              {!collapsed && <span className="font-body text-[13px]">{t("support")}</span>}
             </button>
             {collapsed && (
               <div className="pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-3 z-50 opacity-0 group-hover/support:opacity-100 transition-opacity duration-150">
                 <span className="block whitespace-nowrap bg-[#1A0808] border border-white/[0.08] text-white font-body text-xs rounded-lg px-3 py-2 shadow-xl">
-                  Support
+                  {t("support")}
                 </span>
               </div>
             )}
@@ -654,14 +659,14 @@ export default function Sidebar({ onClose, isMobile, user, isLocked = false }: S
             ].join(" ")}
           >
             <span className="shrink-0 w-4 h-4 relative">
-              <Image src="/images/logout.svg" alt="Log Out" fill className="object-contain" unoptimized />
+              <Image src="/images/logout.svg" alt={t("logOut")} fill className="object-contain" unoptimized />
             </span>
-            {!collapsed && <span className="font-body text-[13px]">Log Out</span>}
+            {!collapsed && <span className="font-body text-[13px]">{t("logOut")}</span>}
           </button>
           {collapsed && (
             <div className="pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-3 z-50 opacity-0 group-hover/logout:opacity-100 transition-opacity duration-150">
               <span className="block whitespace-nowrap bg-[#1A0808] border border-white/[0.08] text-white font-body text-xs rounded-lg px-3 py-2 shadow-xl">
-                Log Out
+                {t("logOut")}
               </span>
             </div>
           )}

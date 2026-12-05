@@ -212,5 +212,168 @@
       "sending": "جارٍ الإرسال…",
       "resend": "إعادة إرسال الرمز"
     }
+  },
+  "dashboard": {
+    "shell": {
+      "openMenu": "فتح القائمة",
+      "welcome": "مرحبًا بعودتك، {name}!",
+      "today": "إليك ما يحدث اليوم.",
+      "openNotifications": "فتح الإشعارات",
+      "closeNotifications": "إغلاق الإشعارات",
+      "uploadNewRelease": "رفع إصدار جديد",
+      "upload": "رفع"
+    },
+    "sidebar": {
+      "main": "الرئيسية",
+      "release": "الإصدارات",
+      "aiTools": "أدوات الذكاء الاصطناعي",
+      "artistTools": "أدوات الفنان",
+      "settings": "الإعدادات",
+      "roster": "الفنانون",
+      "dashboard": "لوحة التحكم",
+      "publishing": "النشر",
+      "earnings": "الأرباح",
+      "splitr": "Splitr",
+      "analytics": "الإحصائيات",
+      "royaltyReport": "تقرير العائدات",
+      "yourMusic": "موسيقاك",
+      "videos": "الفيديوهات",
+      "migrations": "النقل",
+      "ayo": "Ayo",
+      "releaseLinks": "روابط الإصدار",
+      "privateLinks": "روابط خاصة",
+      "shoutOut": "Shout Out",
+      "pressKit": "الملف الصحفي",
+      "links": "الروابط",
+      "playlistPortal": "بوابة قوائم التشغيل",
+      "new": "جديد",
+      "beta": "تجريبي",
+      "expand": "توسيع الشريط الجانبي",
+      "collapse": "طي الشريط الجانبي",
+      "support": "الدعم",
+      "logOut": "تسجيل الخروج",
+      "artist": "فنان",
+      "freePlan": "الخطة المجانية",
+      "expired": "منتهي",
+      "noPlan": "بلا خطة",
+      "expiresInDays": "ينتهي خلال {days} يوم"
+    },
+    "banner": {
+      "contractEnded": "انتهى عقدك مع Songdis",
+      "contractEndedOn": "انتهى عقدك مع Songdis في {date}",
+      "contractEndedBody": "تبقى موسيقاك متاحة على منصات البث. تواصل معنا لتجديد عقدك واستعادة أدواتك.",
+      "expired": "انتهى اشتراكك",
+      "expiredOn": "انتهى اشتراكك في {date}",
+      "expiredBody": "جدّد اشتراكك لمواصلة توزيع الموسيقى ومتابعة الإحصائيات واستخدام جميع الميزات.",
+      "choosePlanTitle": "اختر خطة للبدء",
+      "choosePlanBody": "يُفتح التوزيع والإحصائيات وأدوات الفنان فور اشتراكك.",
+      "renewNow": "جدّد الآن",
+      "viewPlans": "عرض الخطط",
+      "trialEnds": "{days, plural, =0 {تنتهي تجربتك المجانية اليوم} =1 {تنتهي تجربتك المجانية غدًا} =2 {تنتهي تجربتك المجانية خلال يومين} few {تنتهي تجربتك المجانية خلال # أيام} many {تنتهي تجربتك المجانية خلال # يومًا} other {تنتهي تجربتك المجانية خلال # يوم}}",
+      "trialBody": "اختر خطة لتبقى إصداراتك متاحة وأدواتك مفتوحة.",
+      "choosePlan": "اختر خطة",
+      "expiresSoon": "{days, plural, =0 {ينتهي اشتراكك اليوم} =1 {ينتهي اشتراكك غدًا} =2 {ينتهي اشتراكك خلال يومين} few {ينتهي اشتراكك خلال # أيام} many {ينتهي اشتراكك خلال # يومًا} other {ينتهي اشتراكك خلال # يوم}}",
+      "expiresSoonOn": "{days, plural, =0 {ينتهي اشتراكك اليوم ({date})} =1 {ينتهي اشتراكك غدًا ({date})} =2 {ينتهي اشتراكك خلال يومين ({date})} few {ينتهي اشتراكك خلال # أيام ({date})} many {ينتهي اشتراكك خلال # يومًا ({date})} other {ينتهي اشتراكك خلال # يوم ({date})}}",
+      "expiresSoonBody": "جدّد الآن لتجنّب أي انقطاع في إصداراتك وإحصائياتك.",
+      "renew": "تجديد"
+    },
+    "profileSetup": {
+      "title": "أكمل ملفك كفنان",
+      "importantBody": "ما زالت هناك بعض التفاصيل المطلوبة قبل صرف الأرباح.",
+      "optionalBody": "بعض التفاصيل ستجعل ملفك مكتملًا.",
+      "finishNow": "أكمل الآن",
+      "needed": "مطلوب",
+      "finish": "إكمال",
+      "moreArtists": "{count, plural, one {وفنان آخر} two {وفنانان آخران} few {و# فنانين آخرين} many {و# فنانًا آخر} other {و# فنان آخر}}",
+      "remindNextWeek": "ذكّرني الأسبوع القادم"
+    },
+    "notifications": {
+      "title": "الإشعارات",
+      "marking": "جارٍ التحديد...",
+      "markAllRead": "تحديد الكل كمقروء",
+      "empty": "لا توجد إشعارات بعد",
+      "loading": "جارٍ التحميل...",
+      "loadMore": "تحميل المزيد"
+    },
+    "home": {
+      "renewSubscription": "جدّد اشتراكك",
+      "subscribeToUnlock": "اشترك لفتح الميزات",
+      "activeReleases": "الإصدارات النشطة",
+      "onAllPlatforms": "على جميع المنصات",
+      "totalEarnings": "إجمالي الأرباح",
+      "recentReleases": "أحدث الإصدارات",
+      "viewAll": "عرض الكل",
+      "noReleases": "لا توجد إصدارات بعد.",
+      "live": "متاح",
+      "renewToViewEarnings": "جدّد اشتراكك لعرض أرباحك",
+      "subscribeToViewEarnings": "اشترك لعرض أرباحك",
+      "renewNow": "جدّد الآن",
+      "earnings": "الأرباح",
+      "manage": "إدارة",
+      "withdraw": "سحب",
+      "renewToUseAyo": "جدّد اشتراكك لاستخدام Ayo AI",
+      "subscribeToUseAyo": "اشترك لاستخدام Ayo AI",
+      "ayoSubtitle": "اسأل Ayo أي شيء · الإنجليزية والبيدجن والإيغبو والهوسا واليوروبا",
+      "openFullChat": "فتح المحادثة كاملة",
+      "prompts": {
+        "streams": "كيف حال استماعاتي؟",
+        "nextRelease": "خطّط لإصداري القادم",
+        "bio": "اكتب نبذتي التعريفية"
+      },
+      "askAyo": "اسأل Ayo أي شيء...",
+      "features": "الميزات",
+      "featureCards": {
+        "royalty": {
+          "title": "تقرير العائدات",
+          "text": "زِد عائداتك عبر الوصول إلى أكثر من 50 جمعية لتحصيل الحقوق"
+        },
+        "links": {
+          "title": "روابط الإصدار",
+          "text": "شارك موسيقاك في كل مكان عبر روابط الحفظ المسبق."
+        },
+        "pitch": {
+          "title": "الترشيح المميز",
+          "text": "قدّم إصداراتك للحصول على ترويج أكبر وقوائم تشغيل تحريرية."
+        },
+        "ayo": {
+          "title": "Ayo AI",
+          "text": "رؤى ذكية وسلسة بدعم من Ayo AI"
+        },
+        "splitr": {
+          "title": "Splitr",
+          "text": "قسّم إيرادات موسيقاك تلقائيًا بين المتعاونين"
+        },
+        "amplify": {
+          "title": "Amplify",
+          "text": "أوصل صوتك إلى جمهور أوسع حول العالم."
+        }
+      },
+      "showSpotlight": "عرض البطاقة {number} من {total}",
+      "firstArtist": {
+        "title": "أنشئ ملفك كفنان",
+        "text": "هذا هو الاسم الذي تصدر به موسيقاك. ابدأ بإعداده.",
+        "cta": "ابدأ",
+        "planNote": "تحتاج إلى خطة لإصدار أول أعمالك، وسنطلب منك اختيار واحدة عند إنشاء ملفك."
+      }
+    },
+    "settings": {
+      "tabs": {
+        "pageTitle": "الإعدادات",
+        "subtitle": "أدر حسابك وتفضيلاتك",
+        "createProfile": "+ إنشاء ملف جديد",
+        "general": "عام",
+        "artistProfile": "ملف الفنان",
+        "ayo": "تفضيلات Ayo AI",
+        "notification": "الإشعارات",
+        "security": "الأمان",
+        "subscription": "الاشتراك",
+        "language": "اللغة"
+      },
+      "language": {
+        "title": "اللغة",
+        "text": "اختر لغة Songdis. تُحفظ في حسابك وتظهر على جميع أجهزتك.",
+        "note": "تبقى أسماء الأغاني والفنانين وتفاصيل الإصدار كما كتبتها تمامًا."
+      }
+    }
   }
 }

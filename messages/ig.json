@@ -212,5 +212,168 @@
       "sending": "Ọ na-ezipu…",
       "resend": "Zipu koodu ọzọ"
     }
+  },
+  "dashboard": {
+    "shell": {
+      "openMenu": "Mepee menu",
+      "welcome": "Nnọọ ọzọ, {name}!",
+      "today": "Lee ihe na-eme taa.",
+      "openNotifications": "Mepee ọkwa",
+      "closeNotifications": "Mechie ọkwa",
+      "uploadNewRelease": "Bulite egwu ọhụrụ",
+      "upload": "Bulite"
+    },
+    "sidebar": {
+      "main": "Isi",
+      "release": "Egwu",
+      "aiTools": "Ngwá AI",
+      "artistTools": "Ngwá onye egwu",
+      "settings": "Ntọala",
+      "roster": "Ndị egwu",
+      "dashboard": "Dashboard",
+      "publishing": "Publishing",
+      "earnings": "Ego enwetara",
+      "splitr": "Splitr",
+      "analytics": "Ọnụ ọgụgụ",
+      "royaltyReport": "Akụkọ royalty",
+      "yourMusic": "Egwu gị",
+      "videos": "Vidiyo",
+      "migrations": "Mbugharị",
+      "ayo": "Ayo",
+      "releaseLinks": "Njikọ egwu",
+      "privateLinks": "Njikọ nzuzo",
+      "shoutOut": "Shout Out",
+      "pressKit": "Press Kit",
+      "links": "Njikọ",
+      "playlistPortal": "Playlist Portal",
+      "new": "Ọhụrụ",
+      "beta": "Beta",
+      "expand": "Gbasaa akụkụ",
+      "collapse": "Mechie akụkụ",
+      "support": "Enyemaka",
+      "logOut": "Pụọ",
+      "artist": "Onye egwu",
+      "freePlan": "Atụmatụ efu",
+      "expired": "Agwụla",
+      "noPlan": "Enweghị atụmatụ",
+      "expiresInDays": "Ọ ga-agwụ n'ụbọchị {days}"
+    },
+    "banner": {
+      "contractEnded": "Nkwekọrịta gị na Songdis agwụla",
+      "contractEndedOn": "Nkwekọrịta gị na Songdis gwụrụ na {date}",
+      "contractEndedBody": "Egwu gị ka dị na ikpo okwu streaming niile. Kpọtụrụ anyị ka i megharịa nkwekọrịta gị ma nwetaghachi ngwá gị.",
+      "expired": "Ndenye aha gị agwụla",
+      "expiredOn": "Ndenye aha gị gwụrụ na {date}",
+      "expiredBody": "Megharịa ka ị gaa n'ihu na-ekesa egwu, na-ele ọnụ ọgụgụ ma na-eji atụmatụ niile.",
+      "choosePlanTitle": "Họrọ atụmatụ ka ịmalite",
+      "choosePlanBody": "Nkesa, ọnụ ọgụgụ na ngwá onye egwu gị ga-emeghe ozugbo i debanyere aha.",
+      "renewNow": "Megharịa ugbu a",
+      "viewPlans": "Lee atụmatụ",
+      "trialEnds": "{days, plural, =0 {Nnwale efu gị na-agwụ taa} =1 {Nnwale efu gị na-agwụ echi} other {Nnwale efu gị ga-agwụ n'ụbọchị #}}",
+      "trialBody": "Họrọ atụmatụ ka egwu gị nọgide na-adị ndụ, ngwá gị nọgide na-emeghe.",
+      "choosePlan": "Họrọ atụmatụ",
+      "expiresSoon": "{days, plural, =0 {Ndenye aha gị na-agwụ taa} =1 {Ndenye aha gị na-agwụ echi} other {Ndenye aha gị ga-agwụ n'ụbọchị #}}",
+      "expiresSoonOn": "{days, plural, =0 {Ndenye aha gị na-agwụ taa ({date})} =1 {Ndenye aha gị na-agwụ echi ({date})} other {Ndenye aha gị ga-agwụ n'ụbọchị # ({date})}}",
+      "expiresSoonBody": "Megharịa ugbu a ka ihe ọ bụla ghara ịkwụsị egwu na ọnụ ọgụgụ gị.",
+      "renew": "Megharịa"
+    },
+    "profileSetup": {
+      "title": "Mechaa profaịlụ onye egwu gị",
+      "importantBody": "Ozi ole na ole ka dị mkpa tupu akwụọ gị ụgwọ.",
+      "optionalBody": "Ozi ole na ole ga-eme ka profaịlụ gị zuo oke.",
+      "finishNow": "Mechaa ugbu a",
+      "needed": "dị mkpa",
+      "finish": "Mechaa",
+      "moreArtists": "{count, plural, other {na ndị egwu # ọzọ}}",
+      "remindNextWeek": "Chetara m n'izu na-abịa"
+    },
+    "notifications": {
+      "title": "Ọkwa",
+      "marking": "Ọ na-aka akara...",
+      "markAllRead": "Kaa ha niile akara dị ka agụrụ",
+      "empty": "Enweghị ọkwa ọ bụla ugbu a",
+      "loading": "Ọ na-ebu...",
+      "loadMore": "Bulite ndị ọzọ"
+    },
+    "home": {
+      "renewSubscription": "Megharịa ndenye aha gị",
+      "subscribeToUnlock": "Debanye aha ka i meghee ya",
+      "activeReleases": "Egwu dị ndụ",
+      "onAllPlatforms": "N'ikpo okwu niile",
+      "totalEarnings": "Ego niile enwetara",
+      "recentReleases": "Egwu ọhụrụ",
+      "viewAll": "Lee ha niile",
+      "noReleases": "Enweghị egwu ọ bụla ugbu a.",
+      "live": "Dị ndụ",
+      "renewToViewEarnings": "Megharịa ndenye aha gị ka ị hụ ego gị",
+      "subscribeToViewEarnings": "Debanye aha ka ị hụ ego gị",
+      "renewNow": "Megharịa ugbu a",
+      "earnings": "Ego enwetara",
+      "manage": "Jikwaa",
+      "withdraw": "Wepụta ego",
+      "renewToUseAyo": "Megharịa ndenye aha gị ka i jiri Ayo AI",
+      "subscribeToUseAyo": "Debanye aha ka i jiri Ayo AI",
+      "ayoSubtitle": "Jụọ Ayo ihe ọ bụla · Bekee, Pidgin, Igbo, Hausa na Yoruba",
+      "openFullChat": "Mepee mkparịta ụka zuru ezu",
+      "prompts": {
+        "streams": "Kedu ka streams m si aga?",
+        "nextRelease": "Hazie egwu m ọzọ",
+        "bio": "Dee bio m"
+      },
+      "askAyo": "Jụọ Ayo ihe ọ bụla...",
+      "features": "Atụmatụ",
+      "featureCards": {
+        "royalty": {
+          "title": "Akụkọ royalty",
+          "text": "Nweta royalty gị niile site n'ihe karịrị otu 50 na-anakọta ego"
+        },
+        "links": {
+          "title": "Njikọ egwu",
+          "text": "Kesaa egwu gị ebe niile site na njikọ pre-save."
+        },
+        "pitch": {
+          "title": "Priority Pitch",
+          "text": "Zipu egwu gị ka ị nweta mgbasa ozi ka ukwuu na playlist ndị editọ."
+        },
+        "ayo": {
+          "title": "Ayo AI",
+          "text": "Nghọta amamihe sitere n'aka Ayo AI"
+        },
+        "splitr": {
+          "title": "Splitr",
+          "text": "Kee ego egwu gị n'etiti ndị gị na ha rụkọrọ ọrụ na-akpaghị aka"
+        },
+        "amplify": {
+          "title": "Amplify",
+          "text": "Mee ka olu gị ruo ọtụtụ mmadụ n'ụwa niile."
+        }
+      },
+      "showSpotlight": "Gosi ihe ngosi {number} n'ime {total}",
+      "firstArtist": {
+        "title": "Mepụta profaịlụ onye egwu gị",
+        "text": "Nke a bụ aha egwu gị ga-eji pụta. Hazie ya mbụ.",
+        "cta": "Malite",
+        "planNote": "Ị chọrọ atụmatụ iji wepụta egwu mbụ gị, a ga-arịọ gị ịhọrọ otu mgbe ị na-emepụta profaịlụ."
+      }
+    },
+    "settings": {
+      "tabs": {
+        "pageTitle": "Ntọala",
+        "subtitle": "Jikwaa akaụntụ gị na ihe ị chọrọ",
+        "createProfile": "+ Mepụta profaịlụ ọhụrụ",
+        "general": "Izugbe",
+        "artistProfile": "Profaịlụ onye egwu",
+        "ayo": "Ntọala Ayo AI",
+        "notification": "Ọkwa",
+        "security": "Nchekwa",
+        "subscription": "Ndenye aha",
+        "language": "Asụsụ"
+      },
+      "language": {
+        "title": "Asụsụ",
+        "text": "Họrọ asụsụ maka Songdis. Ọ ga-eso akaụntụ gị na ngwaọrụ ọ bụla.",
+        "note": "Aha egwu, aha ndị egwu na nkọwa egwu na-anọ otu ị si dee ha."
+      }
+    }
   }
 }

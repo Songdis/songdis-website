@@ -212,5 +212,168 @@
       "sending": "E dey send...",
       "resend": "Send code again"
     }
+  },
+  "dashboard": {
+    "shell": {
+      "openMenu": "Open menu",
+      "welcome": "Welcome back, {name}!",
+      "today": "See wetin dey happen today.",
+      "openNotifications": "Open notifications",
+      "closeNotifications": "Close notifications",
+      "uploadNewRelease": "Upload new release",
+      "upload": "Upload"
+    },
+    "sidebar": {
+      "main": "Main",
+      "release": "Release",
+      "aiTools": "AI Tools",
+      "artistTools": "Artist Tools",
+      "settings": "Settings",
+      "roster": "Roster",
+      "dashboard": "Dashboard",
+      "publishing": "Publishing",
+      "earnings": "Your money",
+      "splitr": "Splitr",
+      "analytics": "Analytics",
+      "royaltyReport": "Royalty Report",
+      "yourMusic": "Your Music",
+      "videos": "Videos",
+      "migrations": "Migrations",
+      "ayo": "Ayo",
+      "releaseLinks": "Release Links",
+      "privateLinks": "Private Links",
+      "shoutOut": "Shout Out",
+      "pressKit": "Press Kit",
+      "links": "Links",
+      "playlistPortal": "Playlist Portal",
+      "new": "New",
+      "beta": "Beta",
+      "expand": "Open sidebar",
+      "collapse": "Close sidebar",
+      "support": "Help",
+      "logOut": "Comot",
+      "artist": "Artist",
+      "freePlan": "Free Plan",
+      "expired": "Don expire",
+      "noPlan": "No plan",
+      "expiresInDays": "E go expire in {days}d"
+    },
+    "banner": {
+      "contractEnded": "Your contract with Songdis don end",
+      "contractEndedOn": "Your contract with Songdis end on {date}",
+      "contractEndedBody": "Your music still dey live for all the streaming platforms. Holla us make you renew your contract and get your tools back.",
+      "expired": "Your subscription don expire",
+      "expiredOn": "Your subscription expire on {date}",
+      "expiredBody": "Renew make you fit continue to distribute music, check your analytics and use all the features.",
+      "choosePlanTitle": "Pick plan make you start",
+      "choosePlanBody": "Distribution, analytics and your artist tools go open as you subscribe.",
+      "renewNow": "Renew Now",
+      "viewPlans": "See Plans",
+      "trialEnds": "{days, plural, =0 {Your free trial go end today} =1 {Your free trial go end tomorrow} other {Your free trial go end in # days}}",
+      "trialBody": "Pick plan make your releases dey live and your tools no lock.",
+      "choosePlan": "Pick Plan",
+      "expiresSoon": "{days, plural, =0 {Your subscription go expire today} =1 {Your subscription go expire tomorrow} other {Your subscription go expire in # days}}",
+      "expiresSoonOn": "{days, plural, =0 {Your subscription go expire today ({date})} =1 {Your subscription go expire tomorrow ({date})} other {Your subscription go expire in # days ({date})}}",
+      "expiresSoonBody": "Renew now make nothing stop your releases and analytics.",
+      "renew": "Renew"
+    },
+    "profileSetup": {
+      "title": "Finish your artist profile",
+      "importantBody": "Some details still remain before we fit pay you.",
+      "optionalBody": "Small details go make your profile complete.",
+      "finishNow": "Finish am now",
+      "needed": "you need am",
+      "finish": "Finish",
+      "moreArtists": "{count, plural, one {and # more artist} other {and # more artists}}",
+      "remindNextWeek": "Remind me next week"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "marking": "E dey mark...",
+      "markAllRead": "Mark everything as read",
+      "empty": "No notification yet",
+      "loading": "E dey load...",
+      "loadMore": "Load more"
+    },
+    "home": {
+      "renewSubscription": "Renew your subscription",
+      "subscribeToUnlock": "Subscribe make e open",
+      "activeReleases": "Active Releases",
+      "onAllPlatforms": "For all platforms",
+      "totalEarnings": "All your money",
+      "recentReleases": "New Releases",
+      "viewAll": "See all",
+      "noReleases": "No release yet.",
+      "live": "Live",
+      "renewToViewEarnings": "Renew your subscription make you see your money",
+      "subscribeToViewEarnings": "Subscribe make you see your money",
+      "renewNow": "Renew Now",
+      "earnings": "Your money",
+      "manage": "Manage",
+      "withdraw": "Withdraw",
+      "renewToUseAyo": "Renew your subscription make you use Ayo AI",
+      "subscribeToUseAyo": "Subscribe make you use Ayo AI",
+      "ayoSubtitle": "Ask Ayo anything · English, Pidgin, Igbo, Hausa & Yoruba",
+      "openFullChat": "Open full chat",
+      "prompts": {
+        "streams": "How my streams dey go?",
+        "nextRelease": "Plan my next release",
+        "bio": "Write my bio"
+      },
+      "askAyo": "Ask Ayo anything...",
+      "features": "Features",
+      "featureCards": {
+        "royalty": {
+          "title": "Royalty Report",
+          "text": "Collect all your royalties through 50+ collection societies"
+        },
+        "links": {
+          "title": "Release Links",
+          "text": "Share your music everywhere with pre-save links."
+        },
+        "pitch": {
+          "title": "Priority Pitch",
+          "text": "Submit your releases make you get better promo and editorial playlists."
+        },
+        "ayo": {
+          "title": "Ayo AI",
+          "text": "Sharp insights wey Ayo AI dey give you"
+        },
+        "splitr": {
+          "title": "Splitr",
+          "text": "Share your music money automatically with the people wey work with you"
+        },
+        "amplify": {
+          "title": "Amplify",
+          "text": "Carry your sound reach more people for the whole world."
+        }
+      },
+      "showSpotlight": "Show spotlight {number} of {total}",
+      "firstArtist": {
+        "title": "Create your artist profile",
+        "text": "Na this name your music go carry. Set am up first.",
+        "cta": "Start",
+        "planNote": "You need plan to drop your first release, and we go ask you to pick one when you create profile."
+      }
+    },
+    "settings": {
+      "tabs": {
+        "pageTitle": "Settings",
+        "subtitle": "Manage your account and how you like am",
+        "createProfile": "+ Create New Profile",
+        "general": "General",
+        "artistProfile": "Artist Profile",
+        "ayo": "Ayo AI Settings",
+        "notification": "Notification",
+        "security": "Security",
+        "subscription": "Subscription",
+        "language": "Language"
+      },
+      "language": {
+        "title": "Language",
+        "text": "Pick the language wey you want for Songdis. E go follow your account for every device.",
+        "note": "Song titles, artist names and release details go remain exactly as you type dem."
+      }
+    }
   }
 }

@@ -212,5 +212,168 @@
       "sending": "Ana aikawa…",
       "resend": "Sake aika lamba"
     }
+  },
+  "dashboard": {
+    "shell": {
+      "openMenu": "Buɗe menu",
+      "welcome": "Barka da dawowa, {name}!",
+      "today": "Ga abin da ke faruwa yau.",
+      "openNotifications": "Buɗe sanarwa",
+      "closeNotifications": "Rufe sanarwa",
+      "uploadNewRelease": "Ɗora sabuwar waƙa",
+      "upload": "Ɗora"
+    },
+    "sidebar": {
+      "main": "Babba",
+      "release": "Waƙoƙi",
+      "aiTools": "Kayan AI",
+      "artistTools": "Kayan mawaƙi",
+      "settings": "Saituna",
+      "roster": "Mawaƙa",
+      "dashboard": "Dashboard",
+      "publishing": "Publishing",
+      "earnings": "Kuɗin shiga",
+      "splitr": "Splitr",
+      "analytics": "Ƙididdiga",
+      "royaltyReport": "Rahoton royalty",
+      "yourMusic": "Waƙoƙinka",
+      "videos": "Bidiyo",
+      "migrations": "Ƙaura",
+      "ayo": "Ayo",
+      "releaseLinks": "Hanyoyin waƙa",
+      "privateLinks": "Hanyoyin sirri",
+      "shoutOut": "Shout Out",
+      "pressKit": "Press Kit",
+      "links": "Hanyoyi",
+      "playlistPortal": "Playlist Portal",
+      "new": "Sabo",
+      "beta": "Beta",
+      "expand": "Faɗaɗa gefe",
+      "collapse": "Rage gefe",
+      "support": "Taimako",
+      "logOut": "Fita",
+      "artist": "Mawaƙi",
+      "freePlan": "Tsarin kyauta",
+      "expired": "Ya ƙare",
+      "noPlan": "Babu tsari",
+      "expiresInDays": "Zai ƙare cikin kwana {days}"
+    },
+    "banner": {
+      "contractEnded": "Kwangilarka da Songdis ta ƙare",
+      "contractEndedOn": "Kwangilarka da Songdis ta ƙare a {date}",
+      "contractEndedBody": "Waƙoƙinka suna nan a kan dandalin sauraro. Tuntuɓe mu don sabunta kwangilarka kuma ka dawo da kayan aikinka.",
+      "expired": "Biyan kuɗinka ya ƙare",
+      "expiredOn": "Biyan kuɗinka ya ƙare a {date}",
+      "expiredBody": "Sabunta don ci gaba da rarraba waƙa, duba ƙididdiga, da amfani da duk fasaloli.",
+      "choosePlanTitle": "Zaɓi tsari don farawa",
+      "choosePlanBody": "Rarraba waƙa, ƙididdiga, da kayan mawaƙinka za su buɗe da zarar ka biya.",
+      "renewNow": "Sabunta yanzu",
+      "viewPlans": "Duba tsare-tsare",
+      "trialEnds": "{days, plural, =0 {Gwajin kyautarka zai ƙare yau} =1 {Gwajin kyautarka zai ƙare gobe} other {Gwajin kyautarka zai ƙare cikin kwana #}}",
+      "trialBody": "Zaɓi tsari don waƙoƙinka su ci gaba da kasancewa a kan iska kuma kayan aikinka su kasance a buɗe.",
+      "choosePlan": "Zaɓi tsari",
+      "expiresSoon": "{days, plural, =0 {Biyan kuɗinka zai ƙare yau} =1 {Biyan kuɗinka zai ƙare gobe} other {Biyan kuɗinka zai ƙare cikin kwana #}}",
+      "expiresSoonOn": "{days, plural, =0 {Biyan kuɗinka zai ƙare yau ({date})} =1 {Biyan kuɗinka zai ƙare gobe ({date})} other {Biyan kuɗinka zai ƙare cikin kwana # ({date})}}",
+      "expiresSoonBody": "Sabunta yanzu don kada wani abu ya katse waƙoƙinka da ƙididdigarka.",
+      "renew": "Sabunta"
+    },
+    "profileSetup": {
+      "title": "Kammala bayanan mawaƙinka",
+      "importantBody": "Akwai wasu bayanai da ake buƙata kafin biyan kuɗi.",
+      "optionalBody": "Wasu ƙananan bayanai za su cika bayananka.",
+      "finishNow": "Kammala yanzu",
+      "needed": "ana buƙata",
+      "finish": "Kammala",
+      "moreArtists": "{count, plural, one {da ƙarin mawaƙi #} other {da ƙarin mawaƙa #}}",
+      "remindNextWeek": "Tunatar da ni mako mai zuwa"
+    },
+    "notifications": {
+      "title": "Sanarwa",
+      "marking": "Ana yiwa alama...",
+      "markAllRead": "Yiwa duka alamar an karanta",
+      "empty": "Babu sanarwa tukuna",
+      "loading": "Ana lodawa...",
+      "loadMore": "Ƙara lodawa"
+    },
+    "home": {
+      "renewSubscription": "Sabunta biyan kuɗinka",
+      "subscribeToUnlock": "Biya don buɗewa",
+      "activeReleases": "Waƙoƙi masu aiki",
+      "onAllPlatforms": "A kan duk dandali",
+      "totalEarnings": "Jimillar kuɗin shiga",
+      "recentReleases": "Sababbin waƙoƙi",
+      "viewAll": "Duba duka",
+      "noReleases": "Babu waƙa tukuna.",
+      "live": "A kan iska",
+      "renewToViewEarnings": "Sabunta biyan kuɗinka don ganin kuɗin shigarka",
+      "subscribeToViewEarnings": "Biya don ganin kuɗin shigarka",
+      "renewNow": "Sabunta yanzu",
+      "earnings": "Kuɗin shiga",
+      "manage": "Sarrafa",
+      "withdraw": "Cire kuɗi",
+      "renewToUseAyo": "Sabunta biyan kuɗinka don amfani da Ayo AI",
+      "subscribeToUseAyo": "Biya don amfani da Ayo AI",
+      "ayoSubtitle": "Tambayi Ayo komai · Turanci, Pidgin, Igbo, Hausa da Yoruba",
+      "openFullChat": "Buɗe cikakkiyar hira",
+      "prompts": {
+        "streams": "Yaya sauraron waƙoƙina ke tafiya?",
+        "nextRelease": "Tsara waƙata ta gaba",
+        "bio": "Rubuta tarihina"
+      },
+      "askAyo": "Tambayi Ayo komai...",
+      "features": "Fasaloli",
+      "featureCards": {
+        "royalty": {
+          "title": "Rahoton royalty",
+          "text": "Ƙara royalty ɗinka ta hanyar ƙungiyoyin tattara kuɗi sama da 50"
+        },
+        "links": {
+          "title": "Hanyoyin waƙa",
+          "text": "Raba waƙarka ko'ina tare da hanyoyin pre-save."
+        },
+        "pitch": {
+          "title": "Priority Pitch",
+          "text": "Aika waƙoƙinka don samun ƙarin tallatawa da playlist na editoci."
+        },
+        "ayo": {
+          "title": "Ayo AI",
+          "text": "Fahimta mai wayo daga Ayo AI"
+        },
+        "splitr": {
+          "title": "Splitr",
+          "text": "Raba kuɗin waƙarka tsakanin abokan aiki kai tsaye"
+        },
+        "amplify": {
+          "title": "Amplify",
+          "text": "Kai sautinka ga ƙarin masu sauraro a duniya."
+        }
+      },
+      "showSpotlight": "Nuna haske {number} cikin {total}",
+      "firstArtist": {
+        "title": "Ƙirƙiri bayanan mawaƙinka",
+        "text": "Wannan shi ne sunan da waƙarka za ta fito da shi. Saita shi da farko.",
+        "cta": "Fara",
+        "planNote": "Kana buƙatar tsari don fitar da waƙarka ta farko, kuma za a tambaye ka ka zaɓi ɗaya lokacin ƙirƙirar bayanai."
+      }
+    },
+    "settings": {
+      "tabs": {
+        "pageTitle": "Saituna",
+        "subtitle": "Sarrafa asusunka da abubuwan da kake so",
+        "createProfile": "+ Ƙirƙiri sabon bayani",
+        "general": "Gabaɗaya",
+        "artistProfile": "Bayanan mawaƙi",
+        "ayo": "Saitunan Ayo AI",
+        "notification": "Sanarwa",
+        "security": "Tsaro",
+        "subscription": "Biyan kuɗi",
+        "language": "Harshe"
+      },
+      "language": {
+        "title": "Harshe",
+        "text": "Zaɓi harshen Songdis. Zai bi asusunka a kowace na'ura.",
+        "note": "Sunayen waƙoƙi, sunayen mawaƙa da bayanan waƙa suna kasancewa yadda ka rubuta su."
+      }
+    }
   }
 }

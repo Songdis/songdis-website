@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useFormatter, useTranslations } from "next-intl";
 
 interface SubscriptionBannerProps {
   isLocked: boolean;
@@ -12,14 +13,6 @@ interface SubscriptionBannerProps {
   isContract?: boolean;
 }
 
-function formatDate(value: string | null): string {
-  if (!value) return "";
-  return new Date(value).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
-}
 
 export default function SubscriptionBanner({
   isLocked,
@@ -30,6 +23,10 @@ export default function SubscriptionBanner({
   daysUntilExpiry,
   isContract = false,
 }: SubscriptionBannerProps) {
+  const t = useTranslations("dashboard.banner");
+  const format = useFormatter();
+  const formatDate = (value: string | null) =>
+    value ? format.dateTime(new Date(value), { month: "short", day: "numeric", year: "numeric" }) : "";
   if (isContract) {
     if (!isLocked) {
       return null;
@@ -44,12 +41,10 @@ export default function SubscriptionBanner({
           </div>
           <div className="min-w-0">
             <p className="font-body text-white text-sm font-medium">
-              Your contract with Songdis has ended
-              {formatDate(endDate) ? ` on ${formatDate(endDate)}` : ""}
+              {formatDate(endDate) ? t("contractEndedOn", { date: formatDate(endDate) }) : t("contractEnded")}
             </p>
             <p className="font-body text-white/50 text-xs mt-0.5">
-              Your music stays live on the streaming platforms. Get in touch to
-              renew your contract and restore your tools.
+              {t("contractEndedBody")}
             </p>
           </div>
         </div>
@@ -68,15 +63,13 @@ export default function SubscriptionBanner({
         icon={<WarningIcon />}
         title={
           lapsed
-            ? `Your subscription has expired${dateStr ? ` on ${dateStr}` : ""}`
-            : "Choose a plan to get started"
+            ? dateStr ? t("expiredOn", { date: dateStr }) : t("expired")
+            : t("choosePlanTitle")
         }
         body={
-          lapsed
-            ? "Renew to continue distributing music, viewing analytics, and using all features."
-            : "Distribution, analytics, and your artist tools unlock as soon as you subscribe."
+          lapsed ? t("expiredBody") : t("choosePlanBody")
         }
-        cta={lapsed ? "Renew Now" : "View Plans"}
+        cta={lapsed ? t("renewNow") : t("viewPlans")}
         ctaStyle="solid"
       />
     );
@@ -87,9 +80,9 @@ export default function SubscriptionBanner({
       <Banner
         tone="warning"
         icon={<ClockIcon />}
-        title={`Your free trial ends ${relativeDays(daysUntilExpiry)}`}
-        body="Pick a plan to keep your releases live and your tools unlocked."
-        cta="Choose Plan"
+        title={t("trialEnds", { days: daysUntilExpiry })}
+        body={t("trialBody")}
+        cta={t("choosePlan")}
         ctaStyle="outline"
       />
     );
@@ -102,9 +95,9 @@ export default function SubscriptionBanner({
       <Banner
         tone="warning"
         icon={<ClockIcon />}
-        title={`Your subscription expires ${relativeDays(daysUntilExpiry)}${dateStr ? ` (${dateStr})` : ""}`}
-        body="Renew now to avoid disruption to your releases and analytics."
-        cta="Renew"
+        title={dateStr ? t("expiresSoonOn", { days: daysUntilExpiry, date: dateStr }) : t("expiresSoon", { days: daysUntilExpiry })}
+        body={t("expiresSoonBody")}
+        cta={t("renew")}
         ctaStyle="outline"
       />
     );
@@ -113,11 +106,6 @@ export default function SubscriptionBanner({
   return null;
 }
 
-function relativeDays(days: number): string {
-  if (days <= 0) return "today";
-  if (days === 1) return "tomorrow";
-  return `in ${days} days`;
-}
 
 function Banner({
   tone,

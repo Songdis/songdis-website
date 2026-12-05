@@ -212,5 +212,168 @@
       "sending": "Inatuma…",
       "resend": "Tuma msimbo tena"
     }
+  },
+  "dashboard": {
+    "shell": {
+      "openMenu": "Fungua menyu",
+      "welcome": "Karibu tena, {name}!",
+      "today": "Haya ndiyo yanayoendelea leo.",
+      "openNotifications": "Fungua arifa",
+      "closeNotifications": "Funga arifa",
+      "uploadNewRelease": "Pakia toleo jipya",
+      "upload": "Pakia"
+    },
+    "sidebar": {
+      "main": "Kuu",
+      "release": "Matoleo",
+      "aiTools": "Zana za AI",
+      "artistTools": "Zana za msanii",
+      "settings": "Mipangilio",
+      "roster": "Wasanii",
+      "dashboard": "Dashibodi",
+      "publishing": "Uchapishaji",
+      "earnings": "Mapato",
+      "splitr": "Splitr",
+      "analytics": "Takwimu",
+      "royaltyReport": "Ripoti ya mrabaha",
+      "yourMusic": "Muziki wako",
+      "videos": "Video",
+      "migrations": "Uhamisho",
+      "ayo": "Ayo",
+      "releaseLinks": "Viungo vya toleo",
+      "privateLinks": "Viungo binafsi",
+      "shoutOut": "Shout Out",
+      "pressKit": "Kifurushi cha habari",
+      "links": "Viungo",
+      "playlistPortal": "Lango la orodha za nyimbo",
+      "new": "Mpya",
+      "beta": "Beta",
+      "expand": "Panua upau wa pembeni",
+      "collapse": "Kunja upau wa pembeni",
+      "support": "Msaada",
+      "logOut": "Toka",
+      "artist": "Msanii",
+      "freePlan": "Mpango wa bure",
+      "expired": "Umeisha",
+      "noPlan": "Hakuna mpango",
+      "expiresInDays": "Unaisha baada ya siku {days}"
+    },
+    "banner": {
+      "contractEnded": "Mkataba wako na Songdis umeisha",
+      "contractEndedOn": "Mkataba wako na Songdis uliisha tarehe {date}",
+      "contractEndedBody": "Muziki wako unabaki hewani kwenye majukwaa ya kusikiliza. Wasiliana nasi ili kufanya upya mkataba na kurejesha zana zako.",
+      "expired": "Usajili wako umeisha",
+      "expiredOn": "Usajili wako uliisha tarehe {date}",
+      "expiredBody": "Fanya upya ili uendelee kusambaza muziki, kuona takwimu na kutumia vipengele vyote.",
+      "choosePlanTitle": "Chagua mpango ili uanze",
+      "choosePlanBody": "Usambazaji, takwimu na zana zako za msanii hufunguka mara tu unapojisajili.",
+      "renewNow": "Fanya upya sasa",
+      "viewPlans": "Tazama mipango",
+      "trialEnds": "{days, plural, =0 {Majaribio yako ya bure yanaisha leo} =1 {Majaribio yako ya bure yanaisha kesho} other {Majaribio yako ya bure yanaisha baada ya siku #}}",
+      "trialBody": "Chagua mpango ili matoleo yako yabaki hewani na zana zako zibaki wazi.",
+      "choosePlan": "Chagua mpango",
+      "expiresSoon": "{days, plural, =0 {Usajili wako unaisha leo} =1 {Usajili wako unaisha kesho} other {Usajili wako unaisha baada ya siku #}}",
+      "expiresSoonOn": "{days, plural, =0 {Usajili wako unaisha leo ({date})} =1 {Usajili wako unaisha kesho ({date})} other {Usajili wako unaisha baada ya siku # ({date})}}",
+      "expiresSoonBody": "Fanya upya sasa ili matoleo na takwimu zako zisikatizwe.",
+      "renew": "Fanya upya"
+    },
+    "profileSetup": {
+      "title": "Kamilisha wasifu wako wa msanii",
+      "importantBody": "Bado kuna taarifa chache zinazohitajika kabla ya malipo.",
+      "optionalBody": "Taarifa chache zitakamilisha wasifu wako.",
+      "finishNow": "Kamilisha sasa",
+      "needed": "inahitajika",
+      "finish": "Kamilisha",
+      "moreArtists": "{count, plural, one {na msanii # zaidi} other {na wasanii # zaidi}}",
+      "remindNextWeek": "Nikumbushe wiki ijayo"
+    },
+    "notifications": {
+      "title": "Arifa",
+      "marking": "Inaweka alama...",
+      "markAllRead": "Weka zote zimesomwa",
+      "empty": "Hakuna arifa bado",
+      "loading": "Inapakia...",
+      "loadMore": "Pakia zaidi"
+    },
+    "home": {
+      "renewSubscription": "Fanya upya usajili wako",
+      "subscribeToUnlock": "Jisajili ili kufungua",
+      "activeReleases": "Matoleo hai",
+      "onAllPlatforms": "Kwenye majukwaa yote",
+      "totalEarnings": "Jumla ya mapato",
+      "recentReleases": "Matoleo ya karibuni",
+      "viewAll": "Tazama yote",
+      "noReleases": "Hakuna matoleo bado.",
+      "live": "Hewani",
+      "renewToViewEarnings": "Fanya upya usajili ili uone mapato yako",
+      "subscribeToViewEarnings": "Jisajili ili uone mapato yako",
+      "renewNow": "Fanya upya sasa",
+      "earnings": "Mapato",
+      "manage": "Simamia",
+      "withdraw": "Toa pesa",
+      "renewToUseAyo": "Fanya upya usajili ili utumie Ayo AI",
+      "subscribeToUseAyo": "Jisajili ili utumie Ayo AI",
+      "ayoSubtitle": "Muulize Ayo chochote · Kiingereza, Pidgin, Kiigbo, Kihausa na Kiyoruba",
+      "openFullChat": "Fungua mazungumzo kamili",
+      "prompts": {
+        "streams": "Nyimbo zangu zinasikilizwaje?",
+        "nextRelease": "Panga toleo langu lijalo",
+        "bio": "Tengeneza wasifu"
+      },
+      "askAyo": "Muulize Ayo chochote...",
+      "features": "Vipengele",
+      "featureCards": {
+        "royalty": {
+          "title": "Ripoti ya mrabaha",
+          "text": "Ongeza mrabaha wako kupitia zaidi ya vyama 50 vya ukusanyaji"
+        },
+        "links": {
+          "title": "Viungo vya toleo",
+          "text": "Shiriki muziki wako kila mahali kwa viungo vya kuhifadhi mapema."
+        },
+        "pitch": {
+          "title": "Pendekezo la kipaumbele",
+          "text": "Wasilisha matoleo yako upate utangazaji zaidi na orodha za nyimbo za wahariri."
+        },
+        "ayo": {
+          "title": "Ayo AI",
+          "text": "Maarifa mahiri na rahisi kutoka Ayo AI"
+        },
+        "splitr": {
+          "title": "Splitr",
+          "text": "Gawa mapato ya muziki wako kiotomatiki kati ya washirika"
+        },
+        "amplify": {
+          "title": "Amplify",
+          "text": "Peleka sauti yako kwa hadhira kubwa zaidi duniani."
+        }
+      },
+      "showSpotlight": "Onyesha kivutio {number} kati ya {total}",
+      "firstArtist": {
+        "title": "Unda wasifu wako wa msanii",
+        "text": "Hili ndilo jina ambalo muziki wako hutolewa nalo. Liweke kwanza.",
+        "cta": "Anza",
+        "planNote": "Unahitaji mpango ili kutoa wimbo wako wa kwanza, na utaombwa kuchagua mmoja unapounda wasifu."
+      }
+    },
+    "settings": {
+      "tabs": {
+        "pageTitle": "Mipangilio",
+        "subtitle": "Simamia akaunti na mapendeleo yako",
+        "createProfile": "+ Unda wasifu mpya",
+        "general": "Jumla",
+        "artistProfile": "Wasifu wa msanii",
+        "ayo": "Mapendeleo ya Ayo AI",
+        "notification": "Arifa",
+        "security": "Usalama",
+        "subscription": "Usajili",
+        "language": "Lugha"
+      },
+      "language": {
+        "title": "Lugha",
+        "text": "Chagua lugha ya Songdis. Inafuata akaunti yako kwenye kila kifaa.",
+        "note": "Majina ya nyimbo, majina ya wasanii na taarifa za toleo hubaki kama ulivyoziandika."
+      }
+    }
   }
 }

@@ -212,5 +212,168 @@
       "sending": "Envoi…",
       "resend": "Renvoyer le code"
     }
+  },
+  "dashboard": {
+    "shell": {
+      "openMenu": "Ouvrir le menu",
+      "welcome": "Bon retour, {name} !",
+      "today": "Voici ce qui se passe aujourd'hui.",
+      "openNotifications": "Ouvrir les notifications",
+      "closeNotifications": "Fermer les notifications",
+      "uploadNewRelease": "Publier une nouvelle sortie",
+      "upload": "Publier"
+    },
+    "sidebar": {
+      "main": "Principal",
+      "release": "Sorties",
+      "aiTools": "Outils IA",
+      "artistTools": "Outils artiste",
+      "settings": "Paramètres",
+      "roster": "Artistes",
+      "dashboard": "Tableau de bord",
+      "publishing": "Édition",
+      "earnings": "Revenus",
+      "splitr": "Splitr",
+      "analytics": "Statistiques",
+      "royaltyReport": "Rapport de royalties",
+      "yourMusic": "Ta musique",
+      "videos": "Vidéos",
+      "migrations": "Migrations",
+      "ayo": "Ayo",
+      "releaseLinks": "Liens de sortie",
+      "privateLinks": "Liens privés",
+      "shoutOut": "Shout Out",
+      "pressKit": "Dossier de presse",
+      "links": "Liens",
+      "playlistPortal": "Portail playlists",
+      "new": "Nouveau",
+      "beta": "Bêta",
+      "expand": "Déplier la barre latérale",
+      "collapse": "Replier la barre latérale",
+      "support": "Assistance",
+      "logOut": "Se déconnecter",
+      "artist": "Artiste",
+      "freePlan": "Offre gratuite",
+      "expired": "Expiré",
+      "noPlan": "Aucune offre",
+      "expiresInDays": "Expire dans {days} j"
+    },
+    "banner": {
+      "contractEnded": "Ton contrat avec Songdis a pris fin",
+      "contractEndedOn": "Ton contrat avec Songdis a pris fin le {date}",
+      "contractEndedBody": "Ta musique reste en ligne sur les plateformes de streaming. Contacte-nous pour renouveler ton contrat et retrouver tes outils.",
+      "expired": "Ton abonnement a expiré",
+      "expiredOn": "Ton abonnement a expiré le {date}",
+      "expiredBody": "Renouvelle pour continuer à distribuer ta musique, consulter tes statistiques et utiliser toutes les fonctionnalités.",
+      "choosePlanTitle": "Choisis une offre pour commencer",
+      "choosePlanBody": "La distribution, les statistiques et tes outils d'artiste se débloquent dès que tu t'abonnes.",
+      "renewNow": "Renouveler",
+      "viewPlans": "Voir les offres",
+      "trialEnds": "{days, plural, =0 {Ton essai gratuit se termine aujourd’hui} =1 {Ton essai gratuit se termine demain} other {Ton essai gratuit se termine dans # jours}}",
+      "trialBody": "Choisis une offre pour garder tes sorties en ligne et tes outils débloqués.",
+      "choosePlan": "Choisir une offre",
+      "expiresSoon": "{days, plural, =0 {Ton abonnement expire aujourd’hui} =1 {Ton abonnement expire demain} other {Ton abonnement expire dans # jours}}",
+      "expiresSoonOn": "{days, plural, =0 {Ton abonnement expire aujourd’hui ({date})} =1 {Ton abonnement expire demain ({date})} other {Ton abonnement expire dans # jours ({date})}}",
+      "expiresSoonBody": "Renouvelle maintenant pour éviter toute interruption de tes sorties et statistiques.",
+      "renew": "Renouveler"
+    },
+    "profileSetup": {
+      "title": "Termine ton profil d'artiste",
+      "importantBody": "Il manque encore quelques informations avant les paiements.",
+      "optionalBody": "Quelques informations compléteront ton profil.",
+      "finishNow": "Terminer maintenant",
+      "needed": "requis",
+      "finish": "Terminer",
+      "moreArtists": "{count, plural, one {et # autre artiste} other {et # autres artistes}}",
+      "remindNextWeek": "Me le rappeler la semaine prochaine"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "marking": "En cours...",
+      "markAllRead": "Tout marquer comme lu",
+      "empty": "Aucune notification pour l'instant",
+      "loading": "Chargement...",
+      "loadMore": "Voir plus"
+    },
+    "home": {
+      "renewSubscription": "Renouvelle ton abonnement",
+      "subscribeToUnlock": "Abonne-toi pour débloquer",
+      "activeReleases": "Sorties actives",
+      "onAllPlatforms": "Sur toutes les plateformes",
+      "totalEarnings": "Revenus totaux",
+      "recentReleases": "Sorties récentes",
+      "viewAll": "Tout voir",
+      "noReleases": "Aucune sortie pour l'instant.",
+      "live": "En ligne",
+      "renewToViewEarnings": "Renouvelle ton abonnement pour voir tes revenus",
+      "subscribeToViewEarnings": "Abonne-toi pour voir tes revenus",
+      "renewNow": "Renouveler",
+      "earnings": "Revenus",
+      "manage": "Gérer",
+      "withdraw": "Retirer",
+      "renewToUseAyo": "Renouvelle ton abonnement pour utiliser Ayo AI",
+      "subscribeToUseAyo": "Abonne-toi pour utiliser Ayo AI",
+      "ayoSubtitle": "Demande ce que tu veux à Ayo · anglais, pidgin, igbo, haoussa et yoruba",
+      "openFullChat": "Ouvrir le chat complet",
+      "prompts": {
+        "streams": "Comment vont mes streams ?",
+        "nextRelease": "Planifie ma prochaine sortie",
+        "bio": "Rédiger ma bio"
+      },
+      "askAyo": "Demande ce que tu veux à Ayo...",
+      "features": "Fonctionnalités",
+      "featureCards": {
+        "royalty": {
+          "title": "Rapport de royalties",
+          "text": "Maximise tes royalties grâce à plus de 50 sociétés de gestion collective"
+        },
+        "links": {
+          "title": "Liens de sortie",
+          "text": "Partage ta musique partout avec des liens de pré-sauvegarde."
+        },
+        "pitch": {
+          "title": "Pitch prioritaire",
+          "text": "Soumets tes sorties pour accéder à une promotion renforcée et aux playlists éditoriales."
+        },
+        "ayo": {
+          "title": "Ayo AI",
+          "text": "Des analyses intelligentes et fluides grâce à Ayo AI"
+        },
+        "splitr": {
+          "title": "Splitr",
+          "text": "Partage automatiquement les revenus de ta musique entre collaborateurs"
+        },
+        "amplify": {
+          "title": "Amplify",
+          "text": "Fais découvrir ton son à un public plus large dans le monde entier."
+        }
+      },
+      "showSpotlight": "Afficher la mise en avant {number} sur {total}",
+      "firstArtist": {
+        "title": "Crée ton profil d'artiste",
+        "text": "C'est le nom sous lequel ta musique sort. Commence par là.",
+        "cta": "Commencer",
+        "planNote": "Une offre est nécessaire pour publier ta première sortie ; on te demandera d'en choisir une en créant ton profil."
+      }
+    },
+    "settings": {
+      "tabs": {
+        "pageTitle": "Paramètres",
+        "subtitle": "Gère ton compte et tes préférences",
+        "createProfile": "+ Créer un profil",
+        "general": "Général",
+        "artistProfile": "Profil d'artiste",
+        "ayo": "Préférences Ayo AI",
+        "notification": "Notifications",
+        "security": "Sécurité",
+        "subscription": "Abonnement",
+        "language": "Langue"
+      },
+      "language": {
+        "title": "Langue",
+        "text": "Choisis la langue de Songdis. Elle suit ton compte sur tous tes appareils.",
+        "note": "Les titres, noms d'artistes et détails de sortie restent toujours tels que tu les as saisis."
+      }
+    }
   }
 }

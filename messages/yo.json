@@ -212,5 +212,168 @@
       "sending": "A ń fi ránṣẹ́…",
       "resend": "Tún kóòdù fi ránṣẹ́"
     }
+  },
+  "dashboard": {
+    "shell": {
+      "openMenu": "Ṣí àkójọ",
+      "welcome": "Ẹ kú àbọ̀, {name}!",
+      "today": "Ohun tó ń ṣẹlẹ̀ lónìí nìyí.",
+      "openNotifications": "Ṣí ìfitónilétí",
+      "closeNotifications": "Pa ìfitónilétí dé",
+      "uploadNewRelease": "Gbé orin tuntun sókè",
+      "upload": "Gbé sókè"
+    },
+    "sidebar": {
+      "main": "Àkọ́kọ́",
+      "release": "Àwọn orin",
+      "aiTools": "Irinṣẹ́ AI",
+      "artistTools": "Irinṣẹ́ olórin",
+      "settings": "Ètò",
+      "roster": "Àwọn olórin",
+      "dashboard": "Dashboard",
+      "publishing": "Publishing",
+      "earnings": "Owó tó wọlé",
+      "splitr": "Splitr",
+      "analytics": "Ìṣirò",
+      "royaltyReport": "Ìròyìn royalty",
+      "yourMusic": "Orin rẹ",
+      "videos": "Fídíò",
+      "migrations": "Ìṣípò",
+      "ayo": "Ayo",
+      "releaseLinks": "Ìjápọ̀ orin",
+      "privateLinks": "Ìjápọ̀ àdáni",
+      "shoutOut": "Shout Out",
+      "pressKit": "Press Kit",
+      "links": "Ìjápọ̀",
+      "playlistPortal": "Playlist Portal",
+      "new": "Tuntun",
+      "beta": "Beta",
+      "expand": "Fẹ ẹ̀gbẹ́ ojú-ìwé",
+      "collapse": "Ká ẹ̀gbẹ́ ojú-ìwé",
+      "support": "Ìrànlọ́wọ́",
+      "logOut": "Jáde",
+      "artist": "Olórin",
+      "freePlan": "Ètò ọ̀fẹ́",
+      "expired": "Ti parí",
+      "noPlan": "Kò sí ètò",
+      "expiresInDays": "Yóò parí ní ọjọ́ {days}"
+    },
+    "banner": {
+      "contractEnded": "Àdéhùn rẹ pẹ̀lú Songdis ti parí",
+      "contractEndedOn": "Àdéhùn rẹ pẹ̀lú Songdis parí ní {date}",
+      "contractEndedBody": "Orin rẹ ṣì wà lórí àwọn pèpéle ìgbọ́rin. Kàn sí wa láti tún àdéhùn rẹ ṣe kí o sì rí irinṣẹ́ rẹ padà.",
+      "expired": "Ìforúkọsílẹ̀ rẹ ti parí",
+      "expiredOn": "Ìforúkọsílẹ̀ rẹ parí ní {date}",
+      "expiredBody": "Tún un ṣe láti máa pín orin, wo ìṣirò, kí o sì lo gbogbo ẹ̀yà.",
+      "choosePlanTitle": "Yan ètò kan láti bẹ̀rẹ̀",
+      "choosePlanBody": "Pínpín orin, ìṣirò àti irinṣẹ́ olórin rẹ yóò ṣí ní kété tí o bá forúkọsílẹ̀.",
+      "renewNow": "Tún un ṣe báyìí",
+      "viewPlans": "Wo àwọn ètò",
+      "trialEnds": "{days, plural, =0 {Ìdánwò ọ̀fẹ́ rẹ parí lónìí} =1 {Ìdánwò ọ̀fẹ́ rẹ parí lọ́la} other {Ìdánwò ọ̀fẹ́ rẹ yóò parí ní ọjọ́ #}}",
+      "trialBody": "Yan ètò kan kí àwọn orin rẹ lè wà lórí afẹ́fẹ́, kí irinṣẹ́ rẹ sì wà ní ṣíṣí.",
+      "choosePlan": "Yan ètò",
+      "expiresSoon": "{days, plural, =0 {Ìforúkọsílẹ̀ rẹ parí lónìí} =1 {Ìforúkọsílẹ̀ rẹ parí lọ́la} other {Ìforúkọsílẹ̀ rẹ yóò parí ní ọjọ́ #}}",
+      "expiresSoonOn": "{days, plural, =0 {Ìforúkọsílẹ̀ rẹ parí lónìí ({date})} =1 {Ìforúkọsílẹ̀ rẹ parí lọ́la ({date})} other {Ìforúkọsílẹ̀ rẹ yóò parí ní ọjọ́ # ({date})}}",
+      "expiresSoonBody": "Tún un ṣe báyìí kí nǹkan má bàa dá àwọn orin àti ìṣirò rẹ dúró.",
+      "renew": "Tún un ṣe"
+    },
+    "profileSetup": {
+      "title": "Parí profaili olórin rẹ",
+      "importantBody": "Àwọn àlàyé díẹ̀ ṣì kù kí a tó lè sanwó fún ọ.",
+      "optionalBody": "Àlàyé díẹ̀ yóò mú profaili rẹ pé.",
+      "finishNow": "Parí i báyìí",
+      "needed": "ó pọn dandan",
+      "finish": "Parí",
+      "moreArtists": "{count, plural, other {àti olórin # mìíràn}}",
+      "remindNextWeek": "Rán mi létí lọ́sẹ̀ tó ń bọ̀"
+    },
+    "notifications": {
+      "title": "Ìfitónilétí",
+      "marking": "Ó ń sàmì...",
+      "markAllRead": "Sàmì sí gbogbo rẹ̀ pé a ti kà á",
+      "empty": "Kò sí ìfitónilétí kankan síbẹ̀",
+      "loading": "Ó ń gbé e wá...",
+      "loadMore": "Gbé díẹ̀ sí i wá"
+    },
+    "home": {
+      "renewSubscription": "Tún ìforúkọsílẹ̀ rẹ ṣe",
+      "subscribeToUnlock": "Forúkọsílẹ̀ láti ṣí i",
+      "activeReleases": "Orin tó wà lórí afẹ́fẹ́",
+      "onAllPlatforms": "Lórí gbogbo pèpéle",
+      "totalEarnings": "Àpapọ̀ owó tó wọlé",
+      "recentReleases": "Àwọn orin àìpẹ́",
+      "viewAll": "Wo gbogbo rẹ̀",
+      "noReleases": "Kò sí orin kankan síbẹ̀.",
+      "live": "Wà lórí afẹ́fẹ́",
+      "renewToViewEarnings": "Tún ìforúkọsílẹ̀ rẹ ṣe láti rí owó tó wọlé",
+      "subscribeToViewEarnings": "Forúkọsílẹ̀ láti rí owó tó wọlé",
+      "renewNow": "Tún un ṣe báyìí",
+      "earnings": "Owó tó wọlé",
+      "manage": "Ṣàkóso",
+      "withdraw": "Gbà owó",
+      "renewToUseAyo": "Tún ìforúkọsílẹ̀ rẹ ṣe láti lo Ayo AI",
+      "subscribeToUseAyo": "Forúkọsílẹ̀ láti lo Ayo AI",
+      "ayoSubtitle": "Béèrè ohunkóhun lọ́wọ́ Ayo · Gẹ̀ẹ́sì, Pidgin, Igbo, Hausa àti Yorùbá",
+      "openFullChat": "Ṣí ìjíròrò kíkún",
+      "prompts": {
+        "streams": "Báwo ni àwọn stream mi ṣe ń lọ?",
+        "nextRelease": "Ṣètò orin mi tó kàn",
+        "bio": "Kọ bio mi"
+      },
+      "askAyo": "Béèrè ohunkóhun lọ́wọ́ Ayo...",
+      "features": "Àwọn ẹ̀yà",
+      "featureCards": {
+        "royalty": {
+          "title": "Ìròyìn royalty",
+          "text": "Gba gbogbo royalty rẹ nípasẹ̀ àwọn àjọ ìkówójọ tó lé ní 50"
+        },
+        "links": {
+          "title": "Ìjápọ̀ orin",
+          "text": "Pín orin rẹ níbi gbogbo pẹ̀lú ìjápọ̀ pre-save."
+        },
+        "pitch": {
+          "title": "Priority Pitch",
+          "text": "Fi àwọn orin rẹ ránṣẹ́ láti rí ìpolówó tó pọ̀ sí i àti àwọn playlist olóòtú."
+        },
+        "ayo": {
+          "title": "Ayo AI",
+          "text": "Òye tó jáfáfá láti ọwọ́ Ayo AI"
+        },
+        "splitr": {
+          "title": "Splitr",
+          "text": "Pín owó orin rẹ láàrin àwọn alábàáṣiṣẹ́pọ̀ láìfọwọ́yí"
+        },
+        "amplify": {
+          "title": "Amplify",
+          "text": "Mú ohùn rẹ dé ọ̀dọ̀ èrò púpọ̀ sí i kárí ayé."
+        }
+      },
+      "showSpotlight": "Fi àfihàn {number} nínú {total} hàn",
+      "firstArtist": {
+        "title": "Ṣẹ̀dá profaili olórin rẹ",
+        "text": "Orúkọ yìí ni orin rẹ yóò máa jáde pẹ̀lú. Ṣètò rẹ̀ lákọ̀ọ́kọ́.",
+        "cta": "Bẹ̀rẹ̀",
+        "planNote": "O nílò ètò kan láti gbé orin àkọ́kọ́ rẹ jáde, a ó sì ní kí o yan ọ̀kan nígbà tí o bá ń ṣẹ̀dá profaili."
+      }
+    },
+    "settings": {
+      "tabs": {
+        "pageTitle": "Ètò",
+        "subtitle": "Ṣàkóso àkáǹtì rẹ àti ohun tí o fẹ́",
+        "createProfile": "+ Ṣẹ̀dá profaili tuntun",
+        "general": "Gbogbogbò",
+        "artistProfile": "Profaili olórin",
+        "ayo": "Ètò Ayo AI",
+        "notification": "Ìfitónilétí",
+        "security": "Ààbò",
+        "subscription": "Ìforúkọsílẹ̀",
+        "language": "Èdè"
+      },
+      "language": {
+        "title": "Èdè",
+        "text": "Yan èdè fún Songdis. Yóò tẹ̀lé àkáǹtì rẹ lórí gbogbo ẹ̀rọ.",
+        "note": "Orúkọ orin, orúkọ olórin àti àlàyé orin máa ń wà bí o ṣe tẹ̀ wọ́n gẹ́lẹ́."
+      }
+    }
   }
 }

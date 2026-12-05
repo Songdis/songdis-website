@@ -212,5 +212,168 @@
       "sending": "Enviando…",
       "resend": "Reenviar código"
     }
+  },
+  "dashboard": {
+    "shell": {
+      "openMenu": "Abrir menu",
+      "welcome": "Bem-vindo de volta, {name}!",
+      "today": "Veja o que está acontecendo hoje.",
+      "openNotifications": "Abrir notificações",
+      "closeNotifications": "Fechar notificações",
+      "uploadNewRelease": "Enviar novo lançamento",
+      "upload": "Enviar"
+    },
+    "sidebar": {
+      "main": "Principal",
+      "release": "Lançamentos",
+      "aiTools": "Ferramentas de IA",
+      "artistTools": "Ferramentas do artista",
+      "settings": "Configurações",
+      "roster": "Artistas",
+      "dashboard": "Painel",
+      "publishing": "Publishing",
+      "earnings": "Ganhos",
+      "splitr": "Splitr",
+      "analytics": "Estatísticas",
+      "royaltyReport": "Relatório de royalties",
+      "yourMusic": "Sua música",
+      "videos": "Vídeos",
+      "migrations": "Migrações",
+      "ayo": "Ayo",
+      "releaseLinks": "Links de lançamento",
+      "privateLinks": "Links privados",
+      "shoutOut": "Shout Out",
+      "pressKit": "Press kit",
+      "links": "Links",
+      "playlistPortal": "Portal de playlists",
+      "new": "Novo",
+      "beta": "Beta",
+      "expand": "Expandir barra lateral",
+      "collapse": "Recolher barra lateral",
+      "support": "Suporte",
+      "logOut": "Sair",
+      "artist": "Artista",
+      "freePlan": "Plano grátis",
+      "expired": "Expirado",
+      "noPlan": "Sem plano",
+      "expiresInDays": "Expira em {days} d"
+    },
+    "banner": {
+      "contractEnded": "Seu contrato com a Songdis terminou",
+      "contractEndedOn": "Seu contrato com a Songdis terminou em {date}",
+      "contractEndedBody": "Sua música continua no ar nas plataformas de streaming. Fale com a gente para renovar seu contrato e recuperar suas ferramentas.",
+      "expired": "Sua assinatura expirou",
+      "expiredOn": "Sua assinatura expirou em {date}",
+      "expiredBody": "Renove para continuar distribuindo música, vendo estatísticas e usando todos os recursos.",
+      "choosePlanTitle": "Escolha um plano para começar",
+      "choosePlanBody": "Distribuição, estatísticas e suas ferramentas de artista são liberadas assim que você assina.",
+      "renewNow": "Renovar agora",
+      "viewPlans": "Ver planos",
+      "trialEnds": "{days, plural, =0 {Seu teste grátis termina hoje} =1 {Seu teste grátis termina amanhã} other {Seu teste grátis termina em # dias}}",
+      "trialBody": "Escolha um plano para manter seus lançamentos no ar e suas ferramentas liberadas.",
+      "choosePlan": "Escolher plano",
+      "expiresSoon": "{days, plural, =0 {Sua assinatura expira hoje} =1 {Sua assinatura expira amanhã} other {Sua assinatura expira em # dias}}",
+      "expiresSoonOn": "{days, plural, =0 {Sua assinatura expira hoje ({date})} =1 {Sua assinatura expira amanhã ({date})} other {Sua assinatura expira em # dias ({date})}}",
+      "expiresSoonBody": "Renove agora para evitar interrupções nos seus lançamentos e estatísticas.",
+      "renew": "Renovar"
+    },
+    "profileSetup": {
+      "title": "Complete seu perfil de artista",
+      "importantBody": "Ainda faltam alguns dados antes dos pagamentos.",
+      "optionalBody": "Alguns dados vão deixar seu perfil completo.",
+      "finishNow": "Completar agora",
+      "needed": "obrigatório",
+      "finish": "Completar",
+      "moreArtists": "{count, plural, one {e mais # artista} other {e mais # artistas}}",
+      "remindNextWeek": "Lembrar na próxima semana"
+    },
+    "notifications": {
+      "title": "Notificações",
+      "marking": "Marcando...",
+      "markAllRead": "Marcar tudo como lido",
+      "empty": "Nenhuma notificação ainda",
+      "loading": "Carregando...",
+      "loadMore": "Carregar mais"
+    },
+    "home": {
+      "renewSubscription": "Renove sua assinatura",
+      "subscribeToUnlock": "Assine para liberar",
+      "activeReleases": "Lançamentos ativos",
+      "onAllPlatforms": "Em todas as plataformas",
+      "totalEarnings": "Ganhos totais",
+      "recentReleases": "Lançamentos recentes",
+      "viewAll": "Ver tudo",
+      "noReleases": "Nenhum lançamento ainda.",
+      "live": "No ar",
+      "renewToViewEarnings": "Renove sua assinatura para ver seus ganhos",
+      "subscribeToViewEarnings": "Assine para ver seus ganhos",
+      "renewNow": "Renovar agora",
+      "earnings": "Ganhos",
+      "manage": "Gerenciar",
+      "withdraw": "Sacar",
+      "renewToUseAyo": "Renove sua assinatura para usar o Ayo AI",
+      "subscribeToUseAyo": "Assine para usar o Ayo AI",
+      "ayoSubtitle": "Pergunte qualquer coisa ao Ayo · inglês, pidgin, igbo, hauçá e iorubá",
+      "openFullChat": "Abrir chat completo",
+      "prompts": {
+        "streams": "Como estão meus streams?",
+        "nextRelease": "Planeje meu próximo lançamento",
+        "bio": "Gerar biografia"
+      },
+      "askAyo": "Pergunte qualquer coisa ao Ayo...",
+      "features": "Recursos",
+      "featureCards": {
+        "royalty": {
+          "title": "Relatório de royalties",
+          "text": "Maximize seus royalties com acesso a mais de 50 sociedades de gestão coletiva"
+        },
+        "links": {
+          "title": "Links de lançamento",
+          "text": "Compartilhe sua música em todo lugar com links de pré-save."
+        },
+        "pitch": {
+          "title": "Pitch prioritário",
+          "text": "Envie seus lançamentos para ter mais divulgação e acesso a playlists editoriais."
+        },
+        "ayo": {
+          "title": "Ayo AI",
+          "text": "Insights inteligentes e práticos com o Ayo AI"
+        },
+        "splitr": {
+          "title": "Splitr",
+          "text": "Divida automaticamente a receita da sua música entre os colaboradores"
+        },
+        "amplify": {
+          "title": "Amplify",
+          "text": "Leve seu som a um público maior no mundo todo."
+        }
+      },
+      "showSpotlight": "Mostrar destaque {number} de {total}",
+      "firstArtist": {
+        "title": "Crie seu perfil de artista",
+        "text": "É o nome com que sua música é lançada. Configure isso primeiro.",
+        "cta": "Começar",
+        "planNote": "É preciso um plano para lançar sua primeira música; vamos pedir que você escolha um ao criar o perfil."
+      }
+    },
+    "settings": {
+      "tabs": {
+        "pageTitle": "Configurações",
+        "subtitle": "Gerencie sua conta e preferências",
+        "createProfile": "+ Criar novo perfil",
+        "general": "Geral",
+        "artistProfile": "Perfil de artista",
+        "ayo": "Preferências do Ayo AI",
+        "notification": "Notificações",
+        "security": "Segurança",
+        "subscription": "Assinatura",
+        "language": "Idioma"
+      },
+      "language": {
+        "title": "Idioma",
+        "text": "Escolha o idioma da Songdis. Ele acompanha sua conta em todos os dispositivos.",
+        "note": "Títulos, nomes de artistas e dados de lançamento ficam sempre exatamente como você digitou."
+      }
+    }
   }
 }

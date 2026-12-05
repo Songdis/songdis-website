@@ -47,6 +47,7 @@ export interface AuthUser {
    * in account_type.
    */
   partner_id?: number | null;
+  locale?: string | null;
 }
 
 export interface AuthSuccessResponse {
@@ -202,6 +203,14 @@ export async function setInvitedPassword(payload: {
       password_confirmation: payload.confirmPassword,
     }),
   });
+}
+
+export async function saveUserLocale(locale: string) {
+  return request<{ success: boolean; locale: string }>(
+    "/user/locale",
+    { method: "PUT", body: JSON.stringify({ locale }) },
+    true
+  );
 }
 
 export async function getUser() {

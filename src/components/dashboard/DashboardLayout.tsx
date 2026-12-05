@@ -1,7 +1,11 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
+import { isLocale } from "@/i18n/config";
+import { saveUserLocale } from "@/lib/api/auth";
+import { saveLocaleCookie } from "@/lib/locale";
 import Sidebar from "@/components/dashboard/Sidebar";
 import UploadModal from "@/components/dashboard/upload/UploadModal";
 import NotificationPanel from "@/components/dashboard/notifications/NotificationPanel";
@@ -68,7 +72,20 @@ export default function DashboardLayout({ children, customCta, showWelcome = fal
   } = useBilling(0);
   const pathname = usePathname();
   const router = useRouter();
+  const t = useTranslations("dashboard.shell");
+  const locale = useLocale();
+  const localeSynced = useRef(false);
 
+  useEffect(() => {
+    if (!user?.id || localeSynced.current) return;
+    localeSynced.current = true;
+    if (isLocale(user.locale) && user.locale !== locale) {
+      saveLocaleCookie(user.locale);
+      router.refresh();
+    } else if (!user.locale && locale !== "en") {
+      void saveUserLocale(locale);
+    }
+  }, [user?.id, user?.locale, locale, router]);
 
   const isRouteBlocked = isLocked && !ALLOWED_ROUTES_WHEN_EXPIRED.some((r) => pathname === r || pathname.startsWith(r + "/"));
 
@@ -152,7 +169,7 @@ export default function DashboardLayout({ children, customCta, showWelcome = fal
             <button
               onClick={() => setSidebarOpen(true)}
               className="lg:hidden text-white/60 hover:text-white transition-colors shrink-0 focus-visible:outline-none"
-              aria-label="Open menu"
+              aria-label={t("openMenu")}
             >
               <HamburgerIcon />
             </button>
@@ -160,10 +177,10 @@ export default function DashboardLayout({ children, customCta, showWelcome = fal
             {showWelcome ? (
               <div className="min-w-0">
                 <h1 className="font-heading text-white uppercase text-lg sm:text-2xl lg:text-3xl tracking-wide truncate">
-                  Welcome Back, {firstName || "..."}!
+                  {t("welcome", { name: firstName || "..." })}
                 </h1>
                 <p className="font-body text-white/50 text-xs sm:text-sm mt-0.5 hidden sm:block">
-                  Here&apos;s what&apos;s happening today.
+                  {t("today")}
                 </p>
               </div>
             ) : pageTitle ? (
@@ -192,7 +209,7 @@ export default function DashboardLayout({ children, customCta, showWelcome = fal
               data-notification-toggle
               onClick={() => setNotifOpen((open) => !open)}
               aria-expanded={notifOpen}
-              aria-label={notifOpen ? "Close notifications" : "Open notifications"}
+              aria-label={notifOpen ? t("closeNotifications") : t("openNotifications")}
               className="relative text-white/60 hover:text-white transition-colors focus-visible:outline-none"
             >
               <BellIcon />
@@ -220,8 +237,8 @@ export default function DashboardLayout({ children, customCta, showWelcome = fal
                 ].join(" ")}
               >
                 {!customCta && <span className="text-sm leading-none">+</span>}
-                <span className="hidden sm:inline">{customCta ? customCta.label : "Upload New Release"}</span>
-                <span className="sm:hidden">{customCta ? customCta.label.replace("+ ", "").split(" ").slice(0, 2).join(" ") : "Upload"}</span>
+                <span className="hidden sm:inline">{customCta ? customCta.label : t("uploadNewRelease")}</span>
+                <span className="sm:hidden">{customCta ? customCta.label.replace("+ ", "").split(" ").slice(0, 2).join(" ") : t("upload")}</span>
                 {/* The reason travels with the button, so it is not conveyed by
                     the dimmed styling alone. */}
                 {ctaDisabled && customCta?.disabledReason && (

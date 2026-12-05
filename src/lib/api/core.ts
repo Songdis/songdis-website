@@ -52,6 +52,11 @@ export async function request<T>(
     ...(options.headers as Record<string, string> | undefined),
   };
 
+  if (typeof document !== "undefined" && !headers["Accept-Language"]) {
+    const lang = document.cookie.match(/(?:^|; )SONGDIS_LOCALE=([^;]*)/)?.[1];
+    if (lang) headers["Accept-Language"] = lang;
+  }
+
   if (requiresAuth) {
     const token = getToken();
     if (token) headers["Authorization"] = `Bearer ${token}`;

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { request } from "@/lib/api/core";
 
 interface Item {
@@ -45,6 +46,7 @@ export default function ProfileSetupNotice() {
     };
   }, []);
 
+  const t = useTranslations("dashboard.profileSetup");
   const hasImportant = artists.some((a) => a.important.length > 0);
   if (artists.length === 0 || (snoozed && !hasImportant)) return null;
 
@@ -54,16 +56,16 @@ export default function ProfileSetupNotice() {
     <div className="rounded-2xl border border-[#C30100]/30 bg-[#180F0F] p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="font-heading text-white uppercase text-sm tracking-wide">Finish your artist profile</p>
+          <p className="font-heading text-white uppercase text-sm tracking-wide">{t("title")}</p>
           <p className="font-body text-white/50 text-xs mt-1">
-            {hasImportant ? "A couple of details are still needed before payouts." : "A few details will make your profile complete."}
+            {hasImportant ? t("importantBody") : t("optionalBody")}
           </p>
         </div>
         <Link
           href={`/dashboard/settings?tab=artist-profile&finish=${(artists.find((a) => a.important.length > 0) ?? artists[0]).id}`}
           className="font-heading text-white uppercase text-[10px] tracking-widest rounded-full border border-[#C30100] bg-[#C30100]/10 hover:bg-[#C30100] px-4 py-2.5 transition-all min-h-[40px] flex items-center"
         >
-          Finish now
+          {t("finishNow")}
         </Link>
       </div>
 
@@ -78,16 +80,16 @@ export default function ProfileSetupNotice() {
               <span>
                 {": "}
                 {[
-                  ...a.important.map((i) => `${i.label} (${i.why ?? "needed"})`),
+                  ...a.important.map((i) => `${i.label} (${i.why ?? t("needed")})`),
                   ...a.optional.map((i) => i.label.toLowerCase()),
                 ].join(", ")}
               </span>
-              <span className="text-[#C30100]">Finish →</span>
+              <span className="text-[#C30100]">{t("finish")} →</span>
             </Link>
           </li>
         ))}
         {artists.length > shown.length && (
-          <li className="font-body text-xs text-white/40">and {artists.length - shown.length} more artists</li>
+          <li className="font-body text-xs text-white/40">{t("moreArtists", { count: artists.length - shown.length })}</li>
         )}
       </ul>
 
@@ -102,7 +104,7 @@ export default function ProfileSetupNotice() {
           }}
           className="mt-3 font-body text-[11px] text-white/40 underline underline-offset-4 hover:text-white"
         >
-          Remind me next week
+          {t("remindNextWeek")}
         </button>
       )}
     </div>

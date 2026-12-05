@@ -1,4 +1,6 @@
 "use client";
+import { useTranslations } from "next-intl";
+import LanguageTab from "@/components/dashboard/settings/LanguageTab";
 import { useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { request } from "@/lib/api/core";
@@ -19,7 +21,8 @@ type Tab =
   | "ayo-ai"
   | "notification"
   | "security"
-  | "subscription";
+  | "subscription"
+  | "language";
 
 function Field({
   label,
@@ -841,16 +844,18 @@ function SubscriptionTab() {
 }
 
 const TABS: { id: Tab; label: string }[] = [
-  { id: "general", label: "General" },
-  { id: "artist-profile", label: "Artist Profile" },
-  { id: "ayo-ai", label: "Ayo AI Preferences" },
-  { id: "notification", label: "Notification" },
-  { id: "security", label: "Security" },
-  { id: "subscription", label: "Subscription" },
+  { id: "general", label: "general" },
+  { id: "artist-profile", label: "artistProfile" },
+  { id: "ayo-ai", label: "ayo" },
+  { id: "notification", label: "notification" },
+  { id: "security", label: "security" },
+  { id: "subscription", label: "subscription" },
+  { id: "language", label: "language" },
 ];
 
 function SettingsContent() {
   const searchParams = useSearchParams();
+  const tTabs = useTranslations("dashboard.settings.tabs");
   const router = useRouter();
 
 
@@ -877,11 +882,11 @@ function SettingsContent() {
 
   return (
     <DashboardLayout
-      pageTitle="Settings"
+      pageTitle={tTabs("pageTitle")}
       customCta={
         isArtistProfile
           ? {
-              label: "+ Create New Profile",
+              label: tTabs("createProfile"),
               onClick: () => setShowNewProfileModal(true),
             }
           : undefined
@@ -890,7 +895,7 @@ function SettingsContent() {
       <div className="flex flex-col gap-5">
         <div>
           <p className="font-montserrat text-white/50 text-sm mt-1">
-            Manage your account and preferences
+            {tTabs("subtitle")}
           </p>
         </div>
         <div className="flex gap-1 border border-dashed border-[#C30100]/30 rounded-2xl p-1 overflow-x-auto">
@@ -905,7 +910,7 @@ function SettingsContent() {
                   : "text-white/40 hover:text-white/70",
               ].join(" ")}
             >
-              {tab.label}
+              {tTabs(tab.label)}
             </button>
           ))}
         </div>
@@ -915,6 +920,7 @@ function SettingsContent() {
         {activeTab === "notification" && <NotificationTab />}
         {activeTab === "security" && <SecurityTab />}
         {activeTab === "subscription" && <SubscriptionTab />}
+        {activeTab === "language" && <LanguageTab />}
       </div>
 
       {showNewProfileModal && (

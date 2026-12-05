@@ -3,11 +3,9 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { LOCALES, LOCALE_COOKIE } from "@/i18n/config";
-
-export function saveLocale(code: string) {
-  document.cookie = `${LOCALE_COOKIE}=${code}; path=/; max-age=31536000; samesite=lax`;
-}
+import { LOCALES } from "@/i18n/config";
+import { isAuthenticated, saveUserLocale } from "@/lib/api/auth";
+import { patchCachedUserLocale, saveLocaleCookie } from "@/lib/locale";
 
 export default function LanguageSwitcher({
   align = "end",
@@ -42,7 +40,11 @@ export default function LanguageSwitcher({
   const choose = (code: string) => {
     setOpen(false);
     if (code === locale) return;
-    saveLocale(code);
+    saveLocaleCookie(code);
+    if (isAuthenticated()) {
+      patchCachedUserLocale(code);
+      void saveUserLocale(code);
+    }
     startTransition(() => router.refresh());
   };
 
