@@ -11,6 +11,7 @@ import { useEarningsBalance, useWithdrawalHistory, useWithdrawalConfig } from "@
 import { useSplitEarnings } from "@/lib/hooks/useSplit";
 import { WITHDRAWALS_PAUSED_FALLBACK } from "@/lib/api/earnings";
 import type { PayoutStatus } from "@/lib/api/payout";
+import { useFormatter, useTranslations } from "next-intl";
 
 
 function StatCard({ label, value, icon, highlight, note }: {
@@ -40,6 +41,8 @@ const fmt = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits
 const naira = (n: number) => `₦${n.toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
 
 export default function EarningsPage() {
+  const t = useTranslations("dashboard.earnings");
+  const format = useFormatter();
   const [withdrawOpen, setWithdrawOpen] = useState(false);
   const [withdrawSuccess, setWithdrawSuccess] = useState(false);
 
@@ -59,18 +62,18 @@ export default function EarningsPage() {
    * all, and the fee is an admin setting now.
    */
   const withdrawalInfo = [
-    "Naira (NGN) withdrawals are processed instantly, subject to network conditions",
+    t("info.ngnInstant"),
     withdrawalConfig
-      ? `A ${withdrawalConfig.conversion_fee_percentage.toLocaleString("en-US", { maximumFractionDigits: 4 })}% conversion fee applies to the amount you withdraw`
-      : "A conversion fee applies to the amount you withdraw. It is shown in full before you confirm",
+      ? t("info.conversionFee", { pct: withdrawalConfig.conversion_fee_percentage.toLocaleString("en-US", { maximumFractionDigits: 4 }) })
+      : t("info.conversionFeeUnknown"),
     withdrawalConfig
-      ? `NGN withdrawals include a ${naira(withdrawalConfig.transfer_fee.total)} bank transfer processing fee (${naira(withdrawalConfig.transfer_fee.base)} + ${withdrawalConfig.transfer_fee.vat_percent}% VAT)`
-      : "NGN withdrawals include a bank transfer processing fee, shown in full before you confirm",
+      ? t("info.transferFee", { total: naira(withdrawalConfig.transfer_fee.total), base: naira(withdrawalConfig.transfer_fee.base), vat: withdrawalConfig.transfer_fee.vat_percent })
+      : t("info.transferFeeUnknown"),
     withdrawalConfig
-      ? `Minimum withdrawal amount: ${fmt(withdrawalConfig.min_withdrawal_usd)} USD`
-      : "The minimum withdrawal amount is shown before you confirm",
-    "The exchange rate is locked for 10 minutes once you preview a withdrawal",
-    "OTP verification required for security",
+      ? t("info.minimum", { amount: fmt(withdrawalConfig.min_withdrawal_usd) })
+      : t("info.minimumUnknown"),
+    t("info.rateLock"),
+    t("info.otp"),
   ];
 
 
@@ -80,6 +83,8 @@ export default function EarningsPage() {
 
   const pauseMessage =
     pausedMidFlow ?? withdrawalsPausedMessage ?? WITHDRAWALS_PAUSED_FALLBACK;
+
+  const pauseText = pauseMessage === WITHDRAWALS_PAUSED_FALLBACK ? t("paused.fallback") : pauseMessage;
 
   const handlePaused = (message: string) => {
     setPausedMidFlow(message);
@@ -93,16 +98,16 @@ export default function EarningsPage() {
     if (!payoutStatus || payoutStatus.account) return undefined;
 
     if (payoutStatus.pending_review) {
-      return "Your payout account is being reviewed. We will email you as soon as it is approved.";
+      return t("block.pendingReview");
     }
 
     if (!payoutStatus.provider_ready && !payoutStatus.identity_verified) {
-      return "Identity checks are unavailable right now. Please try again shortly.";
+      return t("block.unavailable");
     }
 
     return payoutStatus.identity_verified
-      ? "Add the payout account your royalties go to, under Payout Account below."
-      : "Verify your identity under Payout Account below, then add the account your royalties go to.";
+      ? t("block.addAccount")
+      : t("block.verify");
   })();
 
   const withdrawBlocked = withdrawalsPaused || payoutBlockReason !== undefined;
@@ -112,13 +117,13 @@ export default function EarningsPage() {
 
   return (
     <DashboardLayout
-      pageTitle="Earnings"
+      pageTitle={t("pageTitle")}
       customCta={{
-        label: "Withdraw Funds",
+        label: t("withdrawFunds"),
         onClick: () => { if (!withdrawBlocked) setWithdrawOpen(true); },
         disabled: withdrawBlocked,
         disabledReason: withdrawalsPaused
-          ? `Withdrawals are paused. ${pauseMessage}`
+          ? t("paused.prefixed", { message: pauseText })
           : payoutBlockReason,
       }}
     >
@@ -132,14 +137,13 @@ export default function EarningsPage() {
               </span>
               <div className="min-w-0">
                 <p className="font-heading text-white uppercase text-xs sm:text-sm tracking-wide mb-1.5">
-                  Withdrawals are paused
+                  {t("paused.title")}
                 </p>
                 <p className="font-body text-white/75 text-xs sm:text-sm leading-relaxed">
-                  {pauseMessage}
+                  {pauseText}
                 </p>
                 <p className="font-body text-white/40 text-[11px] sm:text-xs leading-relaxed mt-2">
-                  Your balance and transaction history are unchanged. Withdrawing switches
-                  back on by itself as soon as the pause is lifted.
+                  {t("paused.unchanged")}
                 </p>
               </div>
             </div>
@@ -153,7 +157,7 @@ export default function EarningsPage() {
               </span>
               <div className="min-w-0">
                 <p className="font-heading text-white uppercase text-xs sm:text-sm tracking-wide mb-1.5">
-                  Before you can withdraw
+                  {t("beforeWithdraw")}
                 </p>
                 <p className="font-body text-white/75 text-xs sm:text-sm leading-relaxed">
                   {payoutBlockReason}
@@ -165,9 +169,9 @@ export default function EarningsPage() {
 
         {/* Stat cards */}
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
-           <StatCard label="Available Balance"  value={balanceLoading ? "..." : fmt(availableBalance)}  icon="/images/balance.svg"  highlight />
-           <StatCard label="Total Earnings"  value={balanceLoading ? "..." : fmt(totalEarnings)}  icon="/images/releases.svg" />
-          <StatCard label="From Splits"    value={balanceLoading ? "..." : fmt(fromSplits)}    icon="/images/splits.svg" />
+           <StatCard label={t("stats.available")}  value={balanceLoading ? "..." : fmt(availableBalance)}  icon="/images/balance.svg"  highlight />
+           <StatCard label={t("stats.total")}  value={balanceLoading ? "..." : fmt(totalEarnings)}  icon="/images/releases.svg" />
+          <StatCard label={t("stats.fromSplits")}    value={balanceLoading ? "..." : fmt(fromSplits)}    icon="/images/splits.svg" />
           {/* Owed from outside SongDis. Not in the available balance until it is paid in. */}
           {outstanding.map((item) => (
             <StatCard
@@ -175,7 +179,7 @@ export default function EarningsPage() {
               label={item.label}
               value={fmt(item.amount_usd)}
               icon="/images/balance.svg"
-              note={item.description ?? "Outstanding. Not yet available to withdraw."}
+              note={item.description ?? t("stats.outstandingNote")}
             />
           ))}
         </div>
@@ -191,30 +195,32 @@ export default function EarningsPage() {
             <div className="w-9 h-9 rounded-full bg-yellow-500/20 flex items-center justify-center shrink-0">
               <Image src="/images/ayo.svg" alt="Ayo" width={20} height={20} unoptimized />
             </div>
-            <span className="font-heading text-white text-sm uppercase tracking-wide">Ayo AI · Earnings Insight</span>
+            <span className="font-heading text-white text-sm uppercase tracking-wide">{t("ayo.title")}</span>
           </div>
           <p className="font-body text-white/60 text-sm leading-relaxed mb-4">
             {balanceLoading
-              ? "Loading your earnings data..."
+              ? t("ayo.loading")
               : totalEarnings > 0
-                ? `You've earned a total of ${fmt(totalEarnings)} from your releases${fromSplits > 0 ? `, plus ${fmt(fromSplits)} from splits` : ""}. Your available balance is ${fmt(availableBalance)}. ${
+                ? `${fromSplits > 0
+                    ? t("ayo.summarySplits", { total: fmt(totalEarnings), splits: fmt(fromSplits), available: fmt(availableBalance) })
+                    : t("ayo.summary", { total: fmt(totalEarnings), available: fmt(availableBalance) })} ${
                     availableBalance > 0
                       ? withdrawalsPaused
-                        ? "It is safe where it is while withdrawals are paused."
-                        : "You can withdraw anytime from the Wallet."
-                      : "Keep releasing music to grow it."
+                        ? t("ayo.safePaused")
+                        : t("ayo.canWithdraw")
+                      : t("ayo.keepReleasing")
                   }`
-              : "Start releasing music to see your earnings grow. Every stream counts towards your balance."
+              : t("ayo.empty")
             }
           </p>
           <Link href="/dashboard/ayo" className="font-body text-white text-xs bg-[#C30100]/20 border border-[#C30100]/40 hover:bg-[#C30100]/40 rounded-full px-4 py-2 transition-colors inline-block">
-            Chat with Ayo
+            {t("ayo.chat")}
           </Link>
         </div>
 
         {/* Withdrawal Information */}
         <div className="rounded-2xl border border-dashed border-[#C30100]/30 bg-[#180F0F] p-5">
-          <p className="font-body text-white/70 text-xs font-semibold mb-3">Withdrawal Information:</p>
+          <p className="font-body text-white/70 text-xs font-semibold mb-3">{t("infoTitle")}</p>
           <ul className="space-y-2">
             {withdrawalInfo.map((item, i) => (
               <li key={i} className="flex items-start gap-2 font-body text-white/50 text-xs">
@@ -228,50 +234,50 @@ export default function EarningsPage() {
         <div className="rounded-2xl border border-dashed border-[#C30100]/30 bg-[#180F0F] p-5">
           <div className="flex flex-wrap items-center justify-between mb-1 gap-2">
             <div className="flex items-center gap-2">
-              <p className="font-body text-white text-sm font-medium">Split Earnings</p>
+              <p className="font-body text-white text-sm font-medium">{t("splits.title")}</p>
               <span className="font-body text-[10px] text-green-400 bg-green-400/10 border border-green-400/20 rounded-full px-2 py-0.5">
-                {splitsLoading ? "..." : `${splitEarningsData.length} Active`}
+                {splitsLoading ? "..." : t("splits.active", { count: splitEarningsData.length })}
               </span>
             </div>
             <div className="flex items-center gap-3">
               <p className="font-body text-white/50 text-xs">
-                Your Earnings: <span className="text-[#C30100] font-semibold">
+                {t("splits.yourEarnings")} <span className="text-[#C30100] font-semibold">
                   ${splitEarningsData.reduce((sum, e) => sum + ((e.your_earnings as number) ?? 0), 0).toLocaleString("en-US", { minimumFractionDigits: 2 })}
                 </span>
               </p>
             </div>
           </div>
           <p className="font-body text-white/40 text-xs mb-5">
-            Revenue shared with collaborators across your catalog. Your portion is paid directly to your wallet.
+            {t("splits.text")}
           </p>
 
           {splitsLoading ? (
-            <p className="font-body text-white/30 text-sm text-center py-6">Loading split earnings...</p>
+            <p className="font-body text-white/30 text-sm text-center py-6">{t("splits.loading")}</p>
           ) : splitEarningsData.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-8 gap-2">
               <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-white/20">
                 <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
               </svg>
-              <p className="font-body text-white/30 text-sm">No split earnings yet.</p>
-              <p className="font-body text-white/20 text-xs">Create a split agreement in the Splitr page to start sharing royalties.</p>
+              <p className="font-body text-white/30 text-sm">{t("splits.empty")}</p>
+              <p className="font-body text-white/20 text-xs">{t("splits.emptyHint")}</p>
             </div>
           ) : (
             splitEarningsData.map((earning, i) => {
               const yourEarnings = (earning.your_earnings as number) ?? 0;
               const yourPct = (earning.your_percentage as number) ?? 0;
-              const splitName = (earning.split_name as string) ?? `Split #${earning.split_id}`;
+              const splitName = (earning.split_name as string) ?? t("splits.fallbackName", { id: String(earning.split_id) });
               return (
                 <div key={earning.split_id ?? i} className="rounded-xl bg-[#0E0808] border border-white/[0.06] p-4 mb-3 last:mb-0">
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="font-body text-white text-sm font-medium">{splitName}</p>
-                      <p className="font-body text-white/40 text-xs mt-0.5">Your share: {yourPct}%</p>
+                      <p className="font-body text-white/40 text-xs mt-0.5">{t("splits.yourShare", { pct: yourPct })}</p>
                     </div>
                     <div className="text-right">
                       <p className="font-heading text-[#C30100] text-sm font-bold">
                         ${yourEarnings.toLocaleString("en-US", { minimumFractionDigits: 2 })}
                       </p>
-                      <p className="font-body text-white/40 text-xs">Your {yourPct}%</p>
+                      <p className="font-body text-white/40 text-xs">{t("splits.yourPct", { pct: yourPct })}</p>
                     </div>
                   </div>
                 </div>
@@ -282,15 +288,15 @@ export default function EarningsPage() {
 
         <div className="rounded-2xl border border-white/[0.06] bg-[#180F0F] p-5">
           <div className="flex items-center justify-between mb-4">
-            <p className="font-body text-white text-sm font-medium">Transaction History</p>
+            <p className="font-body text-white text-sm font-medium">{t("tx.title")}</p>
             {txTotalPages > 1 && (
-              <p className="font-body text-white/40 text-xs">Page {txPage} of {txTotalPages}</p>
+              <p className="font-body text-white/40 text-xs">{t("tx.page", { page: txPage, total: txTotalPages })}</p>
             )}
           </div>
           {historyLoading ? (
-            <p className="font-body text-white/30 text-sm text-center py-6">Loading transactions...</p>
+            <p className="font-body text-white/30 text-sm text-center py-6">{t("tx.loading")}</p>
           ) : history.length === 0 ? (
-            <p className="font-body text-white/30 text-sm text-center py-6">No transactions yet.</p>
+            <p className="font-body text-white/30 text-sm text-center py-6">{t("tx.empty")}</p>
           ) : (
             <>
               <div className="flex flex-col">
@@ -300,13 +306,13 @@ export default function EarningsPage() {
                       i < history.length - 1 ? "border-b border-white/[0.05]" : ""].join(" ")}>
                     <div>
                       <p className="font-body text-white text-sm">
-                        Withdrawal in {tx.target_currency}
+                        {t("tx.withdrawalIn", { currency: String(tx.target_currency) })}
                       </p>
                       <p className="font-body text-white/40 text-xs mt-0.5">
-                        {new Date(tx.created_at as string).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}
+                        {format.dateTime(new Date(tx.created_at as string), { day: "2-digit", month: "short", year: "numeric" })}
                         {" · "}
                         <span className={statusStyle(tx.status as string).cls}>
-                          {statusStyle(tx.status as string).label}
+                          {(() => { const s = statusStyle(tx.status as string); return s.key ? t(`tx.status.${s.key}`) : s.label; })()}
                         </span>
                       </p>
                     </div>
@@ -323,7 +329,7 @@ export default function EarningsPage() {
                     disabled={txPage === 1}
                     className="font-body text-white/50 text-xs border border-white/10 hover:border-white/25 rounded-full px-4 py-1.5 transition-colors disabled:opacity-30"
                   >
-                    Previous
+                    {t("tx.previous")}
                   </button>
                   <span className="font-body text-white/30 text-xs">{txPage} / {txTotalPages}</span>
                   <button
@@ -331,7 +337,7 @@ export default function EarningsPage() {
                     disabled={txPage === txTotalPages}
                     className="font-body text-white/50 text-xs border border-white/10 hover:border-white/25 rounded-full px-4 py-1.5 transition-colors disabled:opacity-30"
                   >
-                    Next
+                    {t("tx.next")}
                   </button>
                 </div>
               )}
@@ -366,15 +372,15 @@ export default function EarningsPage() {
                 </svg>
               </div>
             </div>
-            <h2 className="font-body text-white text-xl font-bold mb-3">Withdrawal Initiated!</h2>
+            <h2 className="font-body text-white text-xl font-bold mb-3">{t("success.title")}</h2>
             <p className="font-body text-white/60 text-sm leading-relaxed mb-6">
-              Your withdrawal is being processed. Funds will be credited to your bank account within 1-3 business days.
+              {t("success.text")}
             </p>
             <button
               onClick={() => setWithdrawSuccess(false)}
               className="w-full font-heading text-white uppercase text-xs tracking-widest rounded-full border border-[#C30100] bg-[#C30100]/10 hover:bg-[#C30100] py-3.5 transition-all"
             >
-              Done
+              {t("success.done")}
             </button>
           </div>
         </div>
@@ -397,20 +403,22 @@ function ChevronRightIcon() {
   return <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="9 18 15 12 9 6"/></svg>;
 }
 /** Colour and wording for a withdrawal's status: paid is green, failed or reversed red, in progress yellow. */
-function statusStyle(status: string): { cls: string; label: string } {
-  switch (status) {
+function statusStyle(status: string): { cls: string; key?: string; label?: string } {
+  switch (status || "pending") {
     case "successful":
     case "completed":
-      return { cls: "text-green-400", label: "Successful" };
+      return { cls: "text-green-400", key: "successful" };
     case "failed":
-      return { cls: "text-red-400", label: "Failed" };
+      return { cls: "text-red-400", key: "failed" };
     case "reversed":
-      return { cls: "text-red-400", label: "Reversed" };
+      return { cls: "text-red-400", key: "reversed" };
     case "conversion_pending":
-      return { cls: "text-yellow-400", label: "Converting" };
+      return { cls: "text-yellow-400", key: "converting" };
     case "processing":
-      return { cls: "text-yellow-400", label: "Processing" };
+      return { cls: "text-yellow-400", key: "processing" };
+    case "pending":
+      return { cls: "text-yellow-400", key: "pending" };
     default:
-      return { cls: "text-yellow-400", label: status ? status.charAt(0).toUpperCase() + status.slice(1).replace(/_/g, " ") : "Pending" };
+      return { cls: "text-yellow-400", label: status.charAt(0).toUpperCase() + status.slice(1).replace(/_/g, " ") };
   }
 }

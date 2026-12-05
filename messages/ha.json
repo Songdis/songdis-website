@@ -1075,6 +1075,311 @@
         "albumEp": "Album / EP",
         "startNew": "Fara sabuwar lodawa"
       }
+    },
+    "earnings": {
+      "pageTitle": "Kuɗin Shiga",
+      "withdrawFunds": "Cire Kuɗi",
+      "info": {
+        "ngnInstant": "Ana sarrafa cire kuɗi da Naira (NGN) nan take, gwargwadon yanayin hanyar sadarwa",
+        "conversionFee": "Ana cajin kuɗin canji na {pct}% akan adadin da ka cire",
+        "conversionFeeUnknown": "Ana cajin kuɗin canji akan adadin da ka cire. Ana nuna shi gaba ɗaya kafin ka tabbatar",
+        "transferFee": "Cire kuɗi na NGN ya ƙunshi kuɗin canja wurin banki na {total} ({base} + {vat}% VAT)",
+        "transferFeeUnknown": "Cire kuɗi na NGN ya ƙunshi kuɗin canja wurin banki, wanda ake nunawa gaba ɗaya kafin ka tabbatar",
+        "minimum": "Mafi ƙarancin adadin cirewa: {amount} USD",
+        "minimumUnknown": "Ana nuna mafi ƙarancin adadin cirewa kafin ka tabbatar",
+        "rateLock": "Ana kulle farashin canji na mintuna 10 da zarar ka duba samfotin cirewa",
+        "otp": "Ana buƙatar tabbatarwa ta OTP don tsaro"
+      },
+      "block": {
+        "pendingReview": "Ana duba asusun biyan kuɗinka. Za mu aiko maka imel da zarar an amince.",
+        "unavailable": "Binciken shaidar mutum ba ya samuwa yanzu. Don Allah sake gwadawa nan ba da jimawa ba.",
+        "addAccount": "Ƙara asusun da royalty ɗinka ke zuwa, a ƙarƙashin Asusun Biyan Kuɗi da ke ƙasa.",
+        "verify": "Tabbatar da shaidarka a ƙarƙashin Asusun Biyan Kuɗi da ke ƙasa, sannan ka ƙara asusun da royalty ɗinka ke zuwa."
+      },
+      "paused": {
+        "title": "An dakatar da cire kuɗi",
+        "prefixed": "An dakatar da cire kuɗi. {message}",
+        "fallback": "An dakatar da cire kuɗi na ɗan lokaci. Ma'aunin kuɗinka yana cikin aminci kuma babu abin da ya ɓace.",
+        "unchanged": "Ma'aunin kuɗinka da tarihin hada-hadarka ba su canza ba. Cire kuɗi zai dawo da kansa da zarar an ɗage dakatarwar."
+      },
+      "beforeWithdraw": "Kafin ka iya cire kuɗi",
+      "stats": {
+        "available": "Kuɗin da Ake Iya Cirewa",
+        "total": "Jimillar Kuɗin Shiga",
+        "fromSplits": "Daga Rarrabawa",
+        "outstandingNote": "Ana bin bashi. Ba a iya cirewa ba tukuna."
+      },
+      "ayo": {
+        "title": "Ayo AI · Fahimtar Kuɗin Shiga",
+        "loading": "Ana loda bayanan kuɗin shigarka...",
+        "summary": "Ka samu jimillar {total} daga fitarwarka. Kuɗin da kake iya cirewa {available} ne.",
+        "summarySplits": "Ka samu jimillar {total} daga fitarwarka, da ƙarin {splits} daga rarrabawa. Kuɗin da kake iya cirewa {available} ne.",
+        "safePaused": "Yana nan lafiya a inda yake yayin da aka dakatar da cire kuɗi.",
+        "canWithdraw": "Za ka iya cirewa a kowane lokaci daga Walat.",
+        "keepReleasing": "Ci gaba da fitar da waƙoƙi don ya ƙaru.",
+        "empty": "Fara fitar da waƙoƙi don ganin kuɗin shigarka na ƙaruwa. Kowane saurare yana ƙidaya a ma'aunin kuɗinka.",
+        "chat": "Yi hira da Ayo"
+      },
+      "infoTitle": "Bayanin Cire Kuɗi:",
+      "splits": {
+        "title": "Kuɗin Rarrabawa",
+        "active": "{count} Masu Aiki",
+        "yourEarnings": "Kuɗinka:",
+        "text": "Kuɗin shiga da aka raba da abokan aiki a duk waƙoƙinka. Ana biyan rabonka kai tsaye zuwa walat ɗinka.",
+        "loading": "Ana loda kuɗin rarrabawa...",
+        "empty": "Babu kuɗin rarrabawa tukuna.",
+        "emptyHint": "Ƙirƙiri yarjejeniyar rarrabawa a shafin Splitr don fara raba royalty.",
+        "fallbackName": "Rarrabawa #{id}",
+        "yourShare": "Rabonka: {pct}%",
+        "yourPct": "{pct}% naka"
+      },
+      "tx": {
+        "title": "Tarihin Hada-hada",
+        "page": "Shafi {page} cikin {total}",
+        "loading": "Ana loda hada-hada...",
+        "empty": "Babu hada-hada tukuna.",
+        "withdrawalIn": "Cire kuɗi da {currency}",
+        "previous": "Na baya",
+        "next": "Na gaba",
+        "status": {
+          "successful": "Ya yi nasara",
+          "failed": "Ya gaza",
+          "reversed": "An mayar",
+          "converting": "Ana canzawa",
+          "processing": "Ana aiki",
+          "pending": "Yana jira"
+        }
+      },
+      "success": {
+        "title": "An fara cire kuɗi!",
+        "text": "Ana sarrafa cire kuɗinka. Kuɗin zai shiga asusun bankinka cikin kwanakin aiki 1-3.",
+        "done": "An gama"
+      },
+      "withdraw": {
+        "available": "Akwai: <b>{amount}</b>",
+        "nothingSent": "Ba a aika komai da ka shigar ba kuma babu kuɗin da ya motsa.",
+        "close": "Rufe",
+        "addAccountFirst": "Fara ƙara asusun biyan kuɗinka",
+        "verifyFirst": "Fara tabbatar da shaidarka",
+        "pendingReview": "Ƙungiyarmu tana duba asusunka. Za mu aiko maka imel da zarar an amince.",
+        "addAccountText": "Ƙara asusun bankin da kake son a biya ka, a shafin Kuɗin Shiga.",
+        "verifyText": "Don tsaronka, ana biyan royalty ne kawai zuwa asusun da aka tabbatar. Yana ɗaukar kusan mintuna biyu, a shafin Kuɗin Shiga.",
+        "takeMeThere": "Kai ni can",
+        "amountUsd": "Adadi (USD)",
+        "enterAmount": "Shigar da adadi",
+        "targetCurrency": "Kuɗin da ake so",
+        "paidInto": "Za a biya zuwa",
+        "changeHint": "Canza wannan a shafin Kuɗin Shiga, a ƙarƙashin Asusun Biyan Kuɗi.",
+        "accountNumber": "Lambar Asusu",
+        "accountNumberPlaceholder": "Lambar asusu mai lambobi 10",
+        "verifyingAccount": "Ana tabbatar da asusu...",
+        "loadingPreview": "Ana loda samfoti...",
+        "preview": "Duba Samfotin Cirewa",
+        "minimum": "Mafi ƙarancin adadin cirewa {amount} USD ne",
+        "rows": {
+          "amount": "Adadi",
+          "conversionFee": "Kuɗin canji ({pct}%)",
+          "exchangeRate": "Farashin canji",
+          "convertedAmount": "Adadin bayan canji",
+          "transferFee": "Kuɗin canja wuri",
+          "vat": "VAT akan kuɗin canja wuri ({rate}%)",
+          "transferFeeTotal": "Jimillar kuɗin canja wuri"
+        },
+        "youReceive": "Abin da Za Ka Karɓa",
+        "quoteExpired": "Wannan farashi ya ƙare. Sake duba samfoti don kulle farashin yanzu.",
+        "rateLocked": "An kulle farashi na {time}",
+        "cancel": "Soke",
+        "sendingOtp": "Ana aika OTP...",
+        "continue": "Ci gaba",
+        "otpText": "An aika kalmar sirri ta lokaci ɗaya zuwa imel/wayar da ka yi rajista da ita. Shigar da ita a ƙasa don kammala cire kuɗinka.",
+        "otpCode": "Lambar OTP",
+        "otpPlaceholder": "Shigar da OTP mai lambobi 6",
+        "back": "Baya",
+        "processing": "Ana aiki...",
+        "confirm": "Tabbatar da Cirewa"
+      },
+      "bank": {
+        "label": "Banki",
+        "loading": "Ana loda bankuna...",
+        "search": "Nemi bankinka",
+        "noMatch": "Babu banki da ya dace da “{query}”."
+      },
+      "payout": {
+        "title": "Asusun Biyan Kuɗi",
+        "subtitle": "Inda ake aika royalty ɗinka",
+        "identityVerified": "An tabbatar da shaida",
+        "verifyTitle": "Tabbatar da shaidarka",
+        "verifySubtitle": "Katin shaida na gwamnati, don mu tabbatar royalty ɗinka na zuwa gare ka.",
+        "changeTitle": "Canza asusun biyan kuɗi",
+        "addTitle": "Ƙara asusun biyan kuɗi",
+        "changeSubtitle": "Za mu sake duba katin shaidarka da hoton selfie, sannan mu aiko lamba ta imel don tabbatar da canjin.",
+        "addSubtitle": "Inda ake aika royalty ɗinka.",
+        "codeTitle": "Shigar da lambarka",
+        "codeSubtitle": "Mun aika lamba mai lambobi 6 zuwa {to}. Royalty ɗinka za su ci gaba da zuwa asusunka na yanzu har sai ka shigar da ita.",
+        "bank": "Banki",
+        "cancel": "Soke",
+        "checking": "Ana dubawa...",
+        "idle": {
+          "enforced": "Tabbatar da shaidarka don cire royalty ɗinka. Yana ɗaukar kusan mintuna biyu kuma sau ɗaya kawai za ka yi.",
+          "notEnforced": "Tabbatar da shaidarka yanzu ka ƙara asusun da kake son a biya ka. Yana ɗaukar kusan mintuna biyu, kuma nan ba da jimawa ba zai zama dole don cire kuɗi.",
+          "verifyToWithdraw": "Tabbatar don cire kuɗi",
+          "verifyMe": "Tabbatar da shaidata",
+          "businessReview": "Wannan asusun kasuwanci ne, don haka ƙungiyarmu tana tabbatar da cewa yana da alaƙa da kai kafin biyanka na farko. Yawanci yana ɗaukar ranar aiki ɗaya.",
+          "addText": "Ƙara asusun bankin da kake son a biya royalty ɗinka. Dole ya kasance da sunanka — wanda ke kan katin shaidar da ka tabbatar.",
+          "changeAccount": "Canza asusu"
+        },
+        "errors": {
+          "tooLarge": "Hoton ya yi girma da yawa. Don Allah yi amfani da wanda bai kai 8MB ba.",
+          "unreadableTryAnother": "Ba a iya karanta wannan fayil ba. Don Allah gwada wani hoto.",
+          "unreadable": "Ba a iya karanta wannan fayil ba."
+        },
+        "verify": {
+          "text": "Loda hoton katin shaidarka na gwamnati mai kyau — takardar NIN, lasisin tuƙi, fasfo ko katin zaɓe.",
+          "privacy": "Muna karanta sunanka daga ciki don tabbatar da cewa asusun bankin naka ne. Ba ma adana hoton.",
+          "selected": "An zaɓi kati — danna don zaɓar wani",
+          "choose": "Zaɓi hoton katin shaidarka",
+          "submit": "Tabbatar"
+        },
+        "account": {
+          "changeNotice": "Saboda wannan yana canza inda kuɗinka ke zuwa, muna buƙatar tabbatar da cewa kai ne da gaske: sake loda katin shaidarka ka ɗauki selfie.",
+          "number": "Lambar asusu",
+          "type": "Nau'in asusu",
+          "personal": "Na kaina — da sunana",
+          "business": "Asusun kasuwanci ko na label",
+          "businessHint": "Ƙungiyarmu tana duba asusun label kafin biyanka na farko, tun da sunan ba zai dace da katin shaidarka ba.",
+          "idSelected": "An zaɓi kati ✓",
+          "uploadIdAgain": "Sake loda katin shaidarka",
+          "selfieTaken": "An ɗauki selfie ✓",
+          "takeSelfie": "Ɗauki selfie",
+          "add": "Ƙara asusu"
+        },
+        "otp": {
+          "movingTo": "Ana komawa zuwa",
+          "aria": "Lambar tabbatarwa mai lambobi 6",
+          "cancel": "Soke canjin",
+          "confirming": "Ana tabbatarwa...",
+          "confirm": "Tabbatar da canji"
+        }
+      },
+      "cosign": {
+        "title": "Co-sign",
+        "subtitle": "Kuɗin da masoya suka aiko ta press kit ɗinka, a naira",
+        "ready": "A shirye don cirewa",
+        "noAccount": "Fara ƙara asusun bankinka a ƙarƙashin Asusun Biyan Kuɗi.",
+        "onItsWayNotice": "{amount} yana kan hanyar zuwa bankinka.",
+        "count": "{count, plural, other {co-sign #}}",
+        "paidOut": "An biya {amount}",
+        "withdraw": "Cire",
+        "afterFee": "(bayan kuɗin {fee})",
+        "status": {
+          "sending": "Ana aikawa zuwa bankinka",
+          "onItsWay": "Yana kan hanyar zuwa bankinka",
+          "paid": "An biya",
+          "failed": "Ya gaza. Kuɗin ya dawo cikin ma’aunin kuɗinka"
+        }
+      },
+      "cosignSheet": {
+        "enterAmount": "Shigar da adadi.",
+        "tooMuch": "Wannan ya fi kuɗin da kake iya cirewa na {amount}.",
+        "tooLittle": "Mafi ƙarancin cirewa {amount} ne.",
+        "title": "Cire kuɗin co-sign",
+        "subtitle": "Ana aika shi zuwa asusun bankinka nan take. Yawanci yana isa cikin mintuna kaɗan.",
+        "failed": "Cire kuɗinka bai yi nasara ba",
+        "sending": "Ana aikawa…",
+        "withdraw": "Cire",
+        "noAccount": "Ba ka da asusun banki da aka tabbatar tukuna, kuma biyan co-sign yana shiga asusun ɗaya da royalty ɗinka. <link>Ƙara ɗaya a ƙarƙashin Asusun Biyan Kuɗi</link> a wannan shafi da farko.",
+        "amount": "Adadi",
+        "amountAria": "Adadin biyan kuɗi a naira",
+        "all": "Duka",
+        "available": "Akwai {amount}.",
+        "transferFee": "Kuɗin canja wuri",
+        "youReceive": "Abin da za ka karɓa",
+        "paidInto": "Za a biya zuwa",
+        "changeAccount": "Canza wannan asusu",
+        "leavesNotice": "Adadin yana barin ma'aunin co-sign ɗinka nan take. Idan banki ya ƙi shi, kuɗin zai dawo cikin ma'aunin kuɗinka."
+      }
+    },
+    "royalties": {
+      "pageTitle": "Rahoton Royalty",
+      "exportData": "Fitar da Bayanai",
+      "view": "Duba",
+      "pagination": "{from}–{to} cikin {total}",
+      "stats": {
+        "totalEarnings": "Jimillar Kuɗin Shiga",
+        "totalStreams": "Jimillar Saurare",
+        "uniqueReleases": "Fitarwa",
+        "territories": "Yankuna",
+        "vsLastPeriod": "idan aka kwatanta da lokacin baya",
+        "avgPerRelease": "Matsakaici/fitarwa",
+        "platforms": "Dandamali"
+      },
+      "sections": {
+        "overview": "Taƙaitawa",
+        "allPlatforms": "Duk Dandamali",
+        "topReleases": "Manyan Fitarwa",
+        "byTerritory": "Ta Yanki",
+        "socialVsStreaming": "Kafofin Sada Zumunta da Sauraro",
+        "monthly": "Wata-wata"
+      },
+      "platform": {
+        "title": "Kuɗin Shiga ta Dandamali",
+        "subtitle": "Rarraban Kuɗin Shiga",
+        "empty": "Babu bayanan kuɗin shiga na dandamali tukuna."
+      },
+      "streamsCount": "{count, plural, other {saurare {formatted}}}",
+      "streamsWord": "saurare",
+      "territoriesWord": "yankuna",
+      "top": {
+        "title": "Fitarwa Mafi Samun Kuɗi",
+        "subtitle": "Waƙoƙin da suka fi kawo kuɗi",
+        "badge": "Mai da Hankali ga Kuɗi",
+        "empty": "Babu fitarwa da ta samu kuɗi tukuna."
+      },
+      "territory": {
+        "title": "Kuɗin Shiga ta Yanki",
+        "subtitle": "Ƙasashe da yankunan da suka fi kawo kuɗi",
+        "badge": "Mai da Hankali ga Riba",
+        "empty": "Babu bayanan yanki tukuna."
+      },
+      "social": {
+        "title": "Kafofin Sada Zumunta da Sauraro",
+        "subtitle": "Kuɗin shiga ta nau'in dandamali",
+        "socialMedia": "Kafofin Sada Zumunta",
+        "streaming": "Sauraro",
+        "social": "Sada zumunta",
+        "earnings": "Kuɗin shiga: {value}",
+        "uses": "Amfani: {value}",
+        "streams": "Saurare: {value}",
+        "empty": "Babu bayanan kafofin sada zumunta da sauraro tukuna."
+      },
+      "monthly": {
+        "title": "Wata-wata",
+        "subtitle": "Kuɗin shiga da saurare kowane wata",
+        "empty": "Babu bayanan wata-wata tukuna",
+        "emptyHint": "Bayanai suna bayyana bayan rarrabawa ta fara aiki"
+      },
+      "cols": {
+        "earnings": "Kuɗin shiga",
+        "streams": "Saurare",
+        "territories": "Yankuna",
+        "month": "Wata",
+        "avgRate": "Matsakaicin Farashi",
+        "metric": "Ma'auni",
+        "value": "Ƙima",
+        "platform": "Dandamali",
+        "earningsUsd": "Kuɗin shiga (USD)",
+        "rank": "Matsayi",
+        "title": "Take",
+        "artist": "Mawaƙi",
+        "country": "Ƙasa"
+      },
+      "export": {
+        "text": "Sauke cikakken rahoton royalty ɗinka.",
+        "csv": "Sauke a matsayin CSV",
+        "csvHint": "Tsarin spreadsheet",
+        "pdf": "Sauke a matsayin PDF",
+        "pdfHint": "Rahoto a shirye don bugawa"
+      }
     }
   }
 }

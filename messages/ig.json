@@ -1075,6 +1075,311 @@
         "albumEp": "Album / EP",
         "startNew": "Malite mbugo ọhụrụ"
       }
+    },
+    "earnings": {
+      "pageTitle": "Ego Nnata",
+      "withdrawFunds": "Wepụ Ego",
+      "info": {
+        "ngnInstant": "A na-ahazi mwepụ ego Naira (NGN) ozugbo, dabere n'ọnọdụ netwọk",
+        "conversionFee": "A na-ana ụgwọ ntụgharị nke {pct}% n'ego ị wepụrụ",
+        "conversionFeeUnknown": "A na-ana ụgwọ ntụgharị n'ego ị wepụrụ. A ga-egosi ya zuru ezu tupu ị kwado",
+        "transferFee": "Mwepụ NGN gụnyere ụgwọ nnyefe ụlọ akụ nke {total} ({base} + {vat}% VAT)",
+        "transferFeeUnknown": "Mwepụ NGN gụnyere ụgwọ nnyefe ụlọ akụ, a ga-egosi ya zuru ezu tupu ị kwado",
+        "minimum": "Ego kacha nta ị nwere ike iwepụ: {amount} USD",
+        "minimumUnknown": "A ga-egosi ego kacha nta tupu ị kwado",
+        "rateLock": "Ọnụego mgbanwe na-akpọchi maka nkeji 10 mgbe ị lelechara mwepụ",
+        "otp": "Achọrọ nkwado OTP maka nchekwa"
+      },
+      "block": {
+        "pendingReview": "A na-enyocha akaụntụ ịkwụ ụgwọ gị. Anyị ga-ezitere gị email ozugbo akwadoro ya.",
+        "unavailable": "Nyocha njirimara anaghị arụ ọrụ ugbu a. Biko nwaa ọzọ n'oge na-adịghị anya.",
+        "addAccount": "Tinye akaụntụ royalty gị na-aga, n'okpuru Akaụntụ Ịkwụ Ụgwọ dị n'okpuru.",
+        "verify": "Kwado njirimara gị n'okpuru Akaụntụ Ịkwụ Ụgwọ dị n'okpuru, wee tinye akaụntụ royalty gị na-aga."
+      },
+      "paused": {
+        "title": "Akwụsịrị mwepụ ego nwa oge",
+        "prefixed": "Akwụsịrị mwepụ ego nwa oge. {message}",
+        "fallback": "Akwụsịrị mwepụ ego maka obere oge. Ego gị dị nchekwa, ọ dịghị ihe furu efu.",
+        "unchanged": "Ego gị na akụkọ azụmahịa gị agbanweghị. Mwepụ ego ga-alọghachi n'onwe ya ozugbo nkwụsịtụ ahụ kwụsịrị."
+      },
+      "beforeWithdraw": "Tupu ị nwee ike iwepụ ego",
+      "stats": {
+        "available": "Ego Dịnụ",
+        "total": "Ego Nnata Niile",
+        "fromSplits": "Site na Nkesa",
+        "outstandingNote": "Ọ ka na-abịa. Ị nweghị ike iwepụ ya ugbu a."
+      },
+      "ayo": {
+        "title": "Ayo AI · Nghọta Ego Nnata",
+        "loading": "Ọ na-ebuga data ego gị...",
+        "summary": "Ị nwetala ngụkọta {total} site na mwepụta gị. Ego dịnụ gị bụ {available}.",
+        "summarySplits": "Ị nwetala ngụkọta {total} site na mwepụta gị, gbakwunyere {splits} site na nkesa. Ego dịnụ gị bụ {available}.",
+        "safePaused": "Ọ dị nchekwa ebe ọ nọ mgbe akwụsịrị mwepụ ego.",
+        "canWithdraw": "Ị nwere ike iwepụ ya mgbe ọ bụla site na Obere Akpa.",
+        "keepReleasing": "Gaa n'ihu na-ewepụta egwu ka ọ too.",
+        "empty": "Malite iwepụta egwu ka ị hụ ego gị ka ọ na-eto. Ige ntị ọ bụla na-agụ n'ego gị.",
+        "chat": "Kparịta ụka na Ayo"
+      },
+      "infoTitle": "Ozi Gbasara Mwepụ Ego:",
+      "splits": {
+        "title": "Ego Nkesa",
+        "active": "{count} Na-arụ ọrụ",
+        "yourEarnings": "Ego Gị:",
+        "text": "Ego e kesara gị na ndị gị na ha rụkọrọ ọrụ n'egwu gị niile. A na-akwụ òkè gị ozugbo n'obere akpa gị.",
+        "loading": "Ọ na-ebuga ego nkesa...",
+        "empty": "Enweghị ego nkesa ka ugbu a.",
+        "emptyHint": "Mepụta nkwekọrịta nkesa na ibe Splitr iji malite ikesa royalty.",
+        "fallbackName": "Nkesa #{id}",
+        "yourShare": "Òkè gị: {pct}%",
+        "yourPct": "{pct}% gị"
+      },
+      "tx": {
+        "title": "Akụkọ Azụmahịa",
+        "page": "Ibe {page} n'ime {total}",
+        "loading": "Ọ na-ebuga azụmahịa...",
+        "empty": "Enweghị azụmahịa ka ugbu a.",
+        "withdrawalIn": "Mwepụ ego na {currency}",
+        "previous": "Azụ",
+        "next": "Ọzọ",
+        "status": {
+          "successful": "Ọ gara nke ọma",
+          "failed": "Ọ dara",
+          "reversed": "Alaghachiri ya",
+          "converting": "A na-atụgharị ya",
+          "processing": "A na-ahazi ya",
+          "pending": "Ọ na-eche"
+        }
+      },
+      "success": {
+        "title": "Amalitela mwepụ ego!",
+        "text": "A na-ahazi mwepụ ego gị. Ego ahụ ga-abanye n'akaụntụ ụlọ akụ gị n'ime ụbọchị ọrụ 1-3.",
+        "done": "Emechaala"
+      },
+      "withdraw": {
+        "available": "Dịnụ: <b>{amount}</b>",
+        "nothingSent": "E zigaghị ihe ọ bụla i tinyere, ego ọ bụla agaghịkwa.",
+        "close": "Mechie",
+        "addAccountFirst": "Buru ụzọ tinye akaụntụ ịkwụ ụgwọ gị",
+        "verifyFirst": "Buru ụzọ kwado njirimara gị",
+        "pendingReview": "Ndị otu anyị na-enyocha akaụntụ gị. Anyị ga-ezitere gị email ozugbo akwadoro ya.",
+        "addAccountText": "Tinye akaụntụ ụlọ akụ ịchọrọ ka a kwụọ gị ụgwọ, na ibe Ego Nnata.",
+        "verifyText": "Maka nchekwa gị, a na-akwụ royalty naanị n'akaụntụ akwadoro. Ọ na-ewe ihe dịka nkeji abụọ, na ibe Ego Nnata.",
+        "takeMeThere": "Kpọga m ebe ahụ",
+        "amountUsd": "Ego (USD)",
+        "enterAmount": "Tinye ego",
+        "targetCurrency": "Ego ịchọrọ",
+        "paidInto": "A ga-akwụ ya na",
+        "changeHint": "Gbanwee nke a na ibe Ego Nnata, n'okpuru Akaụntụ Ịkwụ Ụgwọ.",
+        "accountNumber": "Nọmba Akaụntụ",
+        "accountNumberPlaceholder": "Nọmba akaụntụ nwere ọnụọgụ 10",
+        "verifyingAccount": "Ọ na-enyocha akaụntụ...",
+        "loadingPreview": "Ọ na-ebuga nlele...",
+        "preview": "Lelee Mwepụ Ego",
+        "minimum": "Ego kacha nta ị nwere ike iwepụ bụ {amount} USD",
+        "rows": {
+          "amount": "Ego",
+          "conversionFee": "Ụgwọ ntụgharị ({pct}%)",
+          "exchangeRate": "Ọnụego mgbanwe",
+          "convertedAmount": "Ego atụgharịrị",
+          "transferFee": "Ụgwọ nnyefe",
+          "vat": "VAT n'ụgwọ nnyefe ({rate}%)",
+          "transferFeeTotal": "Ngụkọta ụgwọ nnyefe"
+        },
+        "youReceive": "Ihe Ị Ga-anata",
+        "quoteExpired": "Ọnụahịa a agafeela. Lelee ọzọ ka ị kpọchie ọnụego dị ugbu a.",
+        "rateLocked": "Ọnụego kpọchiri maka {time}",
+        "cancel": "Kagbuo",
+        "sendingOtp": "Ọ na-eziga OTP...",
+        "continue": "Gaa n'ihu",
+        "otpText": "E zigala paswọọdụ otu ugboro na email/ekwentị i debanyere aha. Tinye ya n'okpuru iji mechaa mwepụ ego gị.",
+        "otpCode": "Koodu OTP",
+        "otpPlaceholder": "Tinye OTP nwere ọnụọgụ 6",
+        "back": "Azụ",
+        "processing": "Ọ na-ahazi...",
+        "confirm": "Kwado Mwepụ Ego"
+      },
+      "bank": {
+        "label": "Ụlọ akụ",
+        "loading": "Ọ na-ebuga ụlọ akụ...",
+        "search": "Chọọ ụlọ akụ gị",
+        "noMatch": "Ọ dịghị ụlọ akụ dabara na “{query}”."
+      },
+      "payout": {
+        "title": "Akaụntụ Ịkwụ Ụgwọ",
+        "subtitle": "Ebe royalty gị na-aga",
+        "identityVerified": "Akwadola njirimara",
+        "verifyTitle": "Kwado njirimara gị",
+        "verifySubtitle": "Akwụkwọ njirimara gọọmentị, ka anyị kwado na royalty gị na-eru gị aka.",
+        "changeTitle": "Gbanwee akaụntụ ịkwụ ụgwọ",
+        "addTitle": "Tinye akaụntụ ịkwụ ụgwọ",
+        "changeSubtitle": "Anyị ga-enyocha akwụkwọ njirimara gị na selfie ọzọ, wee zitere gị koodu na email iji kwado mgbanwe ahụ.",
+        "addSubtitle": "Ebe royalty gị na-aga.",
+        "codeTitle": "Tinye koodu gị",
+        "codeSubtitle": "Anyị zigara koodu nwere ọnụọgụ 6 na {to}. Royalty gị ga-aga n'ihu na-aga n'akaụntụ gị ugbu a ruo mgbe ị tinyere ya.",
+        "bank": "Ụlọ akụ",
+        "cancel": "Kagbuo",
+        "checking": "Ọ na-enyocha...",
+        "idle": {
+          "enforced": "Kwado njirimara gị iji wepụ royalty gị. Ọ na-ewe ihe dịka nkeji abụọ, ọ bụkwa naanị otu ugboro.",
+          "notEnforced": "Kwado njirimara gị ugbu a ma tinye akaụntụ ịchọrọ ka a kwụọ gị ụgwọ. Ọ na-ewe ihe dịka nkeji abụọ, n'oge na-adịghị anya ọ ga-abụ iwu maka mwepụ ego.",
+          "verifyToWithdraw": "Kwado iji wepụ ego",
+          "verifyMe": "Kwado njirimara m",
+          "businessReview": "Nke a bụ akaụntụ azụmahịa, ya mere ndị otu anyị na-akwado na ọ jikọrọ gị tupu ịkwụ ụgwọ mbụ gị. Ọ na-ewekarị otu ụbọchị ọrụ.",
+          "addText": "Tinye akaụntụ ụlọ akụ ịchọrọ ka a kwụnye royalty gị. Ọ ga-abụ n'aha gị — aha dị n'akwụkwọ njirimara i kwadoro.",
+          "changeAccount": "Gbanwee akaụntụ"
+        },
+        "errors": {
+          "tooLarge": "Foto ahụ buru oke ibu. Biko jiri nke na-erughị 8MB.",
+          "unreadableTryAnother": "Anyị enweghị ike ịgụ faịlụ ahụ. Biko nwaa foto ọzọ.",
+          "unreadable": "Anyị enweghị ike ịgụ faịlụ ahụ."
+        },
+        "verify": {
+          "text": "Bugoo foto doro anya nke akwụkwọ njirimara gọọmentị gị — akwụkwọ NIN, akwụkwọ ikike ịnya ụgbọ ala, paspọtụ ma ọ bụ kaadị ntuli aka.",
+          "privacy": "Anyị na-agụ aha gị na ya iji nyochaa na akaụntụ ụlọ akụ ahụ bụ nke gị. Anyị anaghị echekwa foto ahụ.",
+          "selected": "Ahọrọla akwụkwọ — pịa ka ịhọrọ nke ọzọ",
+          "choose": "Họrọ foto akwụkwọ njirimara gị",
+          "submit": "Kwado"
+        },
+        "account": {
+          "changeNotice": "Ebe ọ bụ na nke a na-agbanwe ebe ego gị na-aga, anyị kwesịrị ịkwado na ọ bụ gị n'ezie: bugoo akwụkwọ njirimara gị ọzọ ma see selfie.",
+          "number": "Nọmba akaụntụ",
+          "type": "Ụdị akaụntụ",
+          "personal": "Nke onwe — n'aha m",
+          "business": "Akaụntụ azụmahịa ma ọ bụ label",
+          "businessHint": "Ndị otu anyị na-enyocha akaụntụ label tupu ịkwụ ụgwọ mbụ gị, n'ihi na aha ahụ agaghị adaba n'akwụkwọ njirimara gị.",
+          "idSelected": "Ahọrọla akwụkwọ ✓",
+          "uploadIdAgain": "Bugoo akwụkwọ njirimara gị ọzọ",
+          "selfieTaken": "Esela selfie ✓",
+          "takeSelfie": "See selfie",
+          "add": "Tinye akaụntụ"
+        },
+        "otp": {
+          "movingTo": "Ọ na-aga na",
+          "aria": "Koodu nkwado nwere ọnụọgụ 6",
+          "cancel": "Kagbuo mgbanwe",
+          "confirming": "Ọ na-akwado...",
+          "confirm": "Kwado mgbanwe"
+        }
+      },
+      "cosign": {
+        "title": "Co-sign",
+        "subtitle": "Ego ndị fan zitere site na press kit gị, na naira",
+        "ready": "Ọ dị njikere iwepụ",
+        "noAccount": "Buru ụzọ tinye akaụntụ ụlọ akụ gị n'okpuru Akaụntụ Ịkwụ Ụgwọ.",
+        "onItsWayNotice": "{amount} nọ n'ụzọ na-aga ụlọ akụ gị.",
+        "count": "{count, plural, other {co-sign #}}",
+        "paidOut": "Akwụọla {amount}",
+        "withdraw": "Wepụ",
+        "afterFee": "(mgbe ụgwọ {fee} gasịrị)",
+        "status": {
+          "sending": "Ọ na-aga ụlọ akụ gị",
+          "onItsWay": "Ọ nọ n'ụzọ na-aga ụlọ akụ gị",
+          "paid": "Akwụọla",
+          "failed": "Ọ dara. Ego ahụ alọghachila n'ego gị"
+        }
+      },
+      "cosignSheet": {
+        "enterAmount": "Tinye ego.",
+        "tooMuch": "Nke ahụ karịrị ego dịnụ gị nke {amount}.",
+        "tooLittle": "Mwepụ kacha nta bụ {amount}.",
+        "title": "Wepụ ego co-sign",
+        "subtitle": "A ga-eziga ya n'akaụntụ ụlọ akụ gị ozugbo. Ọ na-erukarị n'ime nkeji ole na ole.",
+        "failed": "Mwepụ ego gị agaghị",
+        "sending": "Ọ na-eziga…",
+        "withdraw": "Wepụ",
+        "noAccount": "Ị nweghị akaụntụ ụlọ akụ akwadoro ka ugbu a, ịkwụ ụgwọ co-sign na-abanye n'otu akaụntụ ahụ dịka royalty gị. <link>Tinye otu n'okpuru Akaụntụ Ịkwụ Ụgwọ</link> na ibe a tupu.",
+        "amount": "Ego",
+        "amountAria": "Ego ịkwụ ụgwọ na naira",
+        "all": "Niile",
+        "available": "{amount} dịnụ.",
+        "transferFee": "Ụgwọ nnyefe",
+        "youReceive": "Ihe ị ga-anata",
+        "paidInto": "A ga-akwụ ya na",
+        "changeAccount": "Gbanwee akaụntụ a",
+        "leavesNotice": "Ego ahụ na-apụ n'ego co-sign gị ozugbo. Ọ bụrụ na ụlọ akụ ajụ ya, ego ahụ ga-alọghachi n'ego gị."
+      }
+    },
+    "royalties": {
+      "pageTitle": "Akụkọ Royalty",
+      "exportData": "Bupụ Data",
+      "view": "Nlele",
+      "pagination": "{from}–{to} n'ime {total}",
+      "stats": {
+        "totalEarnings": "Ego Nnata Niile",
+        "totalStreams": "Ige Ntị Niile",
+        "uniqueReleases": "Mwepụta",
+        "territories": "Mpaghara",
+        "vsLastPeriod": "ma e jiri ya tụnyere oge gara aga",
+        "avgPerRelease": "Nkezi/mwepụta",
+        "platforms": "Ikpo okwu"
+      },
+      "sections": {
+        "overview": "Nchịkọta",
+        "allPlatforms": "Ikpo Okwu Niile",
+        "topReleases": "Mwepụta Kacha Elu",
+        "byTerritory": "Site na Mpaghara",
+        "socialVsStreaming": "Mgbasa Ozi na Streaming",
+        "monthly": "Kwa Ọnwa"
+      },
+      "platform": {
+        "title": "Ego Site na Ikpo Okwu",
+        "subtitle": "Otu Ego Si Kesaa",
+        "empty": "Enweghị data ego ikpo okwu ka ugbu a."
+      },
+      "streamsCount": "{count, plural, other {ige ntị {formatted}}}",
+      "streamsWord": "ige ntị",
+      "territoriesWord": "mpaghara",
+      "top": {
+        "title": "Mwepụta Kacha Mee Ego",
+        "subtitle": "Egwu kacha weta ego",
+        "badge": "Ego Ka Anyị Na-ele",
+        "empty": "Enweghị mwepụta mere ego ka ugbu a."
+      },
+      "territory": {
+        "title": "Ego Site na Mpaghara",
+        "subtitle": "Mba na mpaghara kacha weta ego",
+        "badge": "Ego Nnata Ka Anyị Na-ele",
+        "empty": "Enweghị data mpaghara ka ugbu a."
+      },
+      "social": {
+        "title": "Mgbasa Ozi na Streaming",
+        "subtitle": "Ego site n'ụdị ikpo okwu",
+        "socialMedia": "Mgbasa Ozi Ọha",
+        "streaming": "Streaming",
+        "social": "Mgbasa ozi",
+        "earnings": "Ego nnata: {value}",
+        "uses": "Ojiji: {value}",
+        "streams": "Ige ntị: {value}",
+        "empty": "Enweghị data mgbasa ozi na streaming ka ugbu a."
+      },
+      "monthly": {
+        "title": "Kwa Ọnwa",
+        "subtitle": "Ego nnata na ige ntị kwa ọnwa",
+        "empty": "Enweghị data kwa ọnwa ka ugbu a",
+        "emptyHint": "Data ga-apụta mgbe nkesa malitere"
+      },
+      "cols": {
+        "earnings": "Ego nnata",
+        "streams": "Ige ntị",
+        "territories": "Mpaghara",
+        "month": "Ọnwa",
+        "avgRate": "Nkezi Ọnụego",
+        "metric": "Ihe ntụle",
+        "value": "Uru",
+        "platform": "Ikpo okwu",
+        "earningsUsd": "Ego nnata (USD)",
+        "rank": "Ọnọdụ",
+        "title": "Aha",
+        "artist": "Onye ọbụ abụ",
+        "country": "Mba"
+      },
+      "export": {
+        "text": "Budata akụkọ royalty gị zuru ezu.",
+        "csv": "Budata dịka CSV",
+        "csvHint": "Ụdị spreadsheet",
+        "pdf": "Budata dịka PDF",
+        "pdfHint": "Akụkọ dị njikere ibipụta"
+      }
     }
   }
 }

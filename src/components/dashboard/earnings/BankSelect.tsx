@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 
 export interface BankOption {
   code: string;
@@ -13,7 +14,7 @@ export default function BankSelect({
   value,
   onChange,
   isLoading = false,
-  label = "Bank",
+  label,
 }: {
   banks: BankOption[];
   value: string;
@@ -21,6 +22,7 @@ export default function BankSelect({
   isLoading?: boolean;
   label?: string;
 }) {
+  const t = useTranslations("dashboard.earnings.bank");
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [highlighted, setHighlighted] = useState(0);
@@ -96,7 +98,7 @@ export default function BankSelect({
 
   return (
     <div ref={wrapRef} className="relative">
-      <label className="block font-body text-white/40 text-[11px] mb-1.5">{label}</label>
+      <label className="block font-body text-white/40 text-[11px] mb-1.5">{label ?? t("label")}</label>
 
       <input
         ref={inputRef}
@@ -105,7 +107,7 @@ export default function BankSelect({
         aria-controls="bank-options"
         aria-autocomplete="list"
         value={open ? query : selected?.name ?? ""}
-        placeholder={isLoading ? "Loading banks..." : "Search for your bank"}
+        placeholder={isLoading ? t("loading") : t("search")}
         disabled={isLoading}
         onFocus={() => { setOpen(true); setHighlighted(0); }}
         onChange={(e) => { setQuery(e.target.value); setOpen(true); setHighlighted(0); }}
@@ -129,7 +131,7 @@ export default function BankSelect({
         >
           {matches.length === 0 && (
             <li className="px-4 py-3 font-body text-white/35 text-xs">
-              No bank matches “{query}”.
+              {t("noMatch", { query })}
             </li>
           )}
 

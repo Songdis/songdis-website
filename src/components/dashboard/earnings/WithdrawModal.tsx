@@ -3,7 +3,8 @@
 import { useState, useEffect, useRef } from "react";
 import { useWithdrawal, useBanks, useWithdrawalConfig } from "@/lib/hooks/useEarnings";
 import { getPayoutStatus, type PayoutStatus } from "@/lib/api/payout";
-import { getBalance, pauseFromBalance, type BalanceData } from "@/lib/api/earnings";
+import { getBalance, pauseFromBalance, WITHDRAWALS_PAUSED_FALLBACK, type BalanceData } from "@/lib/api/earnings";
+import { useLocale, useTranslations } from "next-intl";
 import BankSelect from "./BankSelect";
 
 type Step = "amount" | "otp" | "done";
@@ -32,6 +33,14 @@ const PAYOUT_CURRENCIES = [
   { code: "CAD", name: "Canadian Dollar", live: false },
 ] as const;
 
+function currencyName(locale: string, code: string, fallback: string): string {
+  try {
+    return new Intl.DisplayNames([locale], { type: "currency", fallback: "none" }).of(code) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 export default function WithdrawModal({
   availableBalance,
   pausedMessage: pausedFromPage = null,
@@ -39,6 +48,8 @@ export default function WithdrawModal({
   onClose,
   onSuccess,
 }: Props) {
+  const t = useTranslations("dashboard.earnings");
+  const locale = useLocale();
   const [step, setStep] = useState<Step>("amount");
   const [amount, setAmount] = useState("");
   const currency = "NGN";
@@ -62,6 +73,7 @@ export default function WithdrawModal({
 
   const [pausedOnOpen, setPausedOnOpen] = useState<string | null>(null);
   const paused = pausedFromServer ?? pausedOnOpen ?? pausedFromPage;
+  const pausedText = paused === WITHDRAWALS_PAUSED_FALLBACK ? t("paused.fallback") : paused;
 
   useEffect(() => {
     let cancelled = false;
@@ -180,10 +192,10 @@ export default function WithdrawModal({
 
         <div className="p-7">
           <h2 className="font-heading text-white uppercase text-xl tracking-wide text-center mb-1">
-            Withdraw Funds
+            {t("withdrawFunds")}
           </h2>
           <p className="font-body text-white/40 text-xs text-center mb-6">
-            Available: <span className="text-white font-semibold">${availableBalance.toLocaleString("en-US", { minimumFractionDigits: 2 })}</span>
+            {t.rich("withdraw.available", { amount: `$${availableBalance.toLocaleString("en-US", { minimumFractionDigits: 2 })}`, b: (c) => <span className="text-white font-semibold">{c}</span> })}
           </p>
 
           {paused && (
@@ -194,14 +206,13 @@ export default function WithdrawModal({
                 </span>
                 <div className="min-w-0">
                   <p className="font-body text-white text-sm font-medium mb-1.5">
-                    Withdrawals are paused
+                    {t("paused.title")}
                   </p>
-                  {/* The server's wording, unchanged. */}
                   <p className="font-body text-white/70 text-xs leading-relaxed">
-                    {paused}
+                    {pausedText}
                   </p>
                   <p className="font-body text-white/40 text-[11px] leading-relaxed mt-2">
-                    Nothing you entered has been sent and no money has moved.
+                    {t("withdraw.nothingSent")}
                   </p>
                 </div>
               </div>
@@ -209,7 +220,7 @@ export default function WithdrawModal({
                 onClick={onClose}
                 className="w-full sm:w-auto mt-4 font-body text-xs text-white border border-white/20 rounded-full px-5 py-2.5 hover:border-white/40 transition-colors min-h-[44px]"
               >
-                Close
+                {t("withdraw.close")}
               </button>
             </div>
           )}
@@ -218,21 +229,21 @@ export default function WithdrawModal({
             <div className="rounded-xl border border-[#C30100]/30 bg-[#C30100]/[0.07] p-5 text-center">
               <p className="font-body text-white text-sm font-medium mb-2">
                 {payout?.identity_verified
-                  ? "Add your payout account first"
-                  : "Verify your identity first"}
+                  ? t("withdraw.addAccountFirst")
+                  : t("withdraw.verifyFirst")}
               </p>
               <p className="font-body text-white/55 text-xs leading-relaxed mb-4">
                 {payout?.pending_review
-                  ? "Your account is being reviewed by our team. We will email you as soon as it is approved."
+                  ? t("withdraw.pendingReview")
                   : payout?.identity_verified
-                    ? "Add the bank account you want to be paid into, on the Earnings page."
-                    : "For your security, royalties are only paid to a verified account. It takes about two minutes, on the Earnings page."}
+                    ? t("withdraw.addAccountText")
+                    : t("withdraw.verifyText")}
               </p>
               <button
                 onClick={onClose}
                 className="font-body text-xs text-white bg-[#C30100] rounded-full px-5 py-2.5 hover:bg-[#a80000] transition-colors min-h-[44px]"
               >
-                Take me there
+                {t("withdraw.takeMeThere")}
               </button>
             </div>
           )}
@@ -241,24 +252,24 @@ export default function WithdrawModal({
             <div className="flex flex-col gap-4">
 
               {/* Amount */}
-              <Field label="Amount (USD)">
+              <Field label={t("withdraw.amountUsd")}>
                 <input
                   type="number"
                   value={amount}
                   onChange={(e) => { setAmount(e.target.value); clearPreview(); }}
-                  placeholder="Enter amount"
+                  placeholder={t("withdraw.enterAmount")}
                   className={inputCls}
                 />
               </Field>
 
-              <Field label="Target Currency">
+              <Field label={t("withdraw.targetCurrency")}>
                 {/* Every currency can be picked (for demos), but payouts still go out in NGN:
                     the request always sends `currency`, never this display choice. */}
                 <div className="relative">
-                  <select value={shownCurrency} onChange={(e) => setShownCurrency(e.target.value)} className={`${inputCls} appearance-none pr-10 cursor-pointer`} aria-label="Target currency">
+                  <select value={shownCurrency} onChange={(e) => setShownCurrency(e.target.value)} className={`${inputCls} appearance-none pr-10 cursor-pointer`} aria-label={t("withdraw.targetCurrency")}>
                     {PAYOUT_CURRENCIES.map((c) => (
                       <option key={c.code} value={c.code} className="bg-[#0E0808]">
-                        {c.name} ({c.code})
+                        {currencyName(locale, c.code, c.name)} ({c.code})
                       </option>
                     ))}
                   </select>
@@ -267,7 +278,7 @@ export default function WithdrawModal({
               </Field>
 
               {savedAccount ? (
-                <Field label="Paid into">
+                <Field label={t("withdraw.paidInto")}>
                   <div className="rounded-xl border border-white/[0.08] bg-[#0E0808] px-4 py-3">
                     <p className="font-body text-white text-sm font-medium">
                       {savedAccount.account_name}
@@ -277,7 +288,7 @@ export default function WithdrawModal({
                     </p>
                   </div>
                   <p className="font-body text-white/30 text-[11px] mt-1.5">
-                    Change this on the Earnings page, under Payout Account.
+                    {t("withdraw.changeHint")}
                   </p>
                 </Field>
               ) : !payoutChecked ? (
@@ -292,15 +303,15 @@ export default function WithdrawModal({
                   />
 
                   {/* Account number */}
-                  <Field label="Account Number">
+                  <Field label={t("withdraw.accountNumber")}>
                     <input
                       type="text"
                       value={accountNumber}
                       onChange={(e) => setAccountNumber(e.target.value.replace(/\D/g, "").slice(0, 10))}
-                      placeholder="10-digit account number"
+                      placeholder={t("withdraw.accountNumberPlaceholder")}
                       className={inputCls}
                     />
-                    {isVerifying && <p className="font-body text-white/30 text-xs mt-1">Verifying account...</p>}
+                    {isVerifying && <p className="font-body text-white/30 text-xs mt-1">{t("withdraw.verifyingAccount")}</p>}
                     {accountName && (
                       <p className="font-body text-green-400 text-xs mt-1">{accountName}</p>
                     )}
@@ -314,12 +325,12 @@ export default function WithdrawModal({
                 disabled={!amountNum || belowMinimum || !destinationReady || isLoadingPreview}
                 className="w-full font-heading text-white uppercase text-xs tracking-widest rounded-full border border-white/20 py-3 hover:border-white/40 transition-colors disabled:opacity-40"
               >
-                {isLoadingPreview ? "Loading preview..." : "Preview Withdrawal"}
+                {isLoadingPreview ? t("withdraw.loadingPreview") : t("withdraw.preview")}
               </button>
 
               {belowMinimum && (
                 <p className="font-body text-[#C30100] text-xs text-center">
-                  Minimum withdrawal amount is ${minimumUsd.toLocaleString("en-US", { minimumFractionDigits: 2 })} USD
+                  {t("withdraw.minimum", { amount: `$${minimumUsd.toLocaleString("en-US", { minimumFractionDigits: 2 })}` })}
                 </p>
               )}
 
@@ -334,17 +345,17 @@ export default function WithdrawModal({
                     const cur = preview.target_currency ?? currency;
 
                     const rows: { label: string; value: string; muted?: boolean }[] = [
-                      { label: "Amount", value: `$${money(preview.amount_usd)}` },
+                      { label: t("withdraw.rows.amount"), value: `$${money(preview.amount_usd)}` },
                       {
-                        label: `Conversion fee (${money(preview.conversion_fee_percentage)}%)`,
+                        label: t("withdraw.rows.conversionFee", { pct: money(preview.conversion_fee_percentage) }),
                         value: `-$${money(preview.conversion_fee_usd)}`,
                       },
                       {
-                        label: "Exchange rate",
+                        label: t("withdraw.rows.exchangeRate"),
                         value: `1 USD = ${money(preview.exchange_rate)} ${cur}`,
                       },
                       {
-                        label: "Converted amount",
+                        label: t("withdraw.rows.convertedAmount"),
                         value: `${money(preview.estimated_amount)} ${cur}`,
                       },
                     ];
@@ -353,22 +364,22 @@ export default function WithdrawModal({
                     if ((preview.transfer_fee_vat ?? 0) > 0) {
                       rows.push(
                         {
-                          label: "Transfer fee",
+                          label: t("withdraw.rows.transferFee"),
                           value: `-${money(preview.transfer_fee_base)} ${cur}`,
                         },
                         {
-                          label: `VAT on transfer fee (${preview.transfer_fee_vat_rate}%)`,
+                          label: t("withdraw.rows.vat", { rate: String(preview.transfer_fee_vat_rate) }),
                           value: `-${money(preview.transfer_fee_vat)} ${cur}`,
                           muted: true,
                         },
                         {
-                          label: "Transfer fee total",
+                          label: t("withdraw.rows.transferFeeTotal"),
                           value: `-${money(preview.transfer_fee_local)} ${cur}`,
                         },
                       );
                     } else {
                       rows.push({
-                        label: "Transfer fee",
+                        label: t("withdraw.rows.transferFee"),
                         value: `-${money(preview.transfer_fee_local)} ${cur}`,
                       });
                     }
@@ -385,7 +396,7 @@ export default function WithdrawModal({
                     ));
                   })()}
                   <div className="border-t border-white/[0.06] pt-2 flex items-center justify-between">
-                    <p className="font-body text-white/70 text-xs font-semibold">You Receive</p>
+                    <p className="font-body text-white/70 text-xs font-semibold">{t("withdraw.youReceive")}</p>
                     <p className="font-heading text-green-400 text-sm font-bold">
                       ₦{typeof preview.estimated_amount_after_transfer_fee === "number"
                         ? preview.estimated_amount_after_transfer_fee.toLocaleString(undefined, { maximumFractionDigits: 2 })
@@ -395,8 +406,8 @@ export default function WithdrawModal({
                   {secondsLeft !== null && (
                     <p className={`font-body text-[11px] text-center pt-1 ${quoteExpired ? "text-[#C30100]" : "text-white/35"}`}>
                       {quoteExpired
-                        ? "This quote has expired. Preview again to lock the current rate."
-                        : `Rate locked for ${Math.floor(secondsLeft / 60)}:${String(secondsLeft % 60).padStart(2, "0")}`}
+                        ? t("withdraw.quoteExpired")
+                        : t("withdraw.rateLocked", { time: `${Math.floor(secondsLeft / 60)}:${String(secondsLeft % 60).padStart(2, "0")}` })}
                     </p>
                   )}
                 </div>
@@ -405,14 +416,14 @@ export default function WithdrawModal({
               {/* Actions */}
               <div className="flex gap-3 mt-2">
                 <button onClick={onClose} className="flex-1 font-heading text-white uppercase text-xs tracking-widest rounded-full border border-white/20 py-3.5 hover:border-white/40 transition-colors">
-                  Cancel
+                  {t("withdraw.cancel")}
                 </button>
                 <button
                   onClick={handleSendOtp}
                   disabled={!preview || quoteExpired || isLoadingOtp || !destinationName}
                   className="flex-1 font-heading text-white uppercase text-xs tracking-widest rounded-full border border-[#C30100] bg-[#C30100]/10 hover:bg-[#C30100] py-3.5 transition-all disabled:opacity-40"
                 >
-                  {isLoadingOtp ? "Sending OTP..." : "Continue"}
+                  {isLoadingOtp ? t("withdraw.sendingOtp") : t("withdraw.continue")}
                 </button>
               </div>
               {otpError && <p className="font-body text-[#C30100] text-xs text-center">{otpError}</p>}
@@ -422,15 +433,15 @@ export default function WithdrawModal({
           {!paused && step === "otp" && (
             <div className="flex flex-col gap-4">
               <p className="font-body text-white/60 text-sm text-center leading-relaxed">
-                A one-time password has been sent to your registered email/phone. Enter it below to complete your withdrawal.
+                {t("withdraw.otpText")}
               </p>
 
-              <Field label="OTP Code">
+              <Field label={t("withdraw.otpCode")}>
                 <input
                   type="text"
                   value={otp}
                   onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
-                  placeholder="Enter 6-digit OTP"
+                  placeholder={t("withdraw.otpPlaceholder")}
                   className={inputCls}
                 />
               </Field>
@@ -439,14 +450,14 @@ export default function WithdrawModal({
 
               <div className="flex gap-3 mt-2">
                 <button onClick={() => setStep("amount")} className="flex-1 font-heading text-white uppercase text-xs tracking-widest rounded-full border border-white/20 py-3.5 hover:border-white/40 transition-colors">
-                  Back
+                  {t("withdraw.back")}
                 </button>
                 <button
                   onClick={handleWithdraw}
                   disabled={otp.length < 6 || isLoadingWithdraw}
                   className="flex-1 font-heading text-white uppercase text-xs tracking-widest rounded-full border border-[#C30100] bg-[#C30100]/10 hover:bg-[#C30100] py-3.5 transition-all disabled:opacity-40"
                 >
-                  {isLoadingWithdraw ? "Processing..." : "Confirm Withdrawal"}
+                  {isLoadingWithdraw ? t("withdraw.processing") : t("withdraw.confirm")}
                 </button>
               </div>
             </div>

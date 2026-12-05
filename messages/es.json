@@ -1075,6 +1075,311 @@
         "albumEp": "Álbum / EP",
         "startNew": "Empezar una nueva subida"
       }
+    },
+    "earnings": {
+      "pageTitle": "Ganancias",
+      "withdrawFunds": "Retirar fondos",
+      "info": {
+        "ngnInstant": "Los retiros en nairas (NGN) se procesan al instante, según el estado de la red",
+        "conversionFee": "Se aplica una comisión de conversión del {pct} % al importe que retiras",
+        "conversionFeeUnknown": "Se aplica una comisión de conversión al importe que retiras. Se muestra completa antes de confirmar",
+        "transferFee": "Los retiros en NGN incluyen una comisión de transferencia bancaria de {total} ({base} + {vat} % de IVA)",
+        "transferFeeUnknown": "Los retiros en NGN incluyen una comisión de transferencia bancaria, que se muestra completa antes de confirmar",
+        "minimum": "Importe mínimo de retiro: {amount} USD",
+        "minimumUnknown": "El importe mínimo de retiro se muestra antes de confirmar",
+        "rateLock": "El tipo de cambio queda fijado 10 minutos después de ver la vista previa de un retiro",
+        "otp": "Se requiere verificación OTP por seguridad"
+      },
+      "block": {
+        "pendingReview": "Estamos revisando tu cuenta de cobro. Te enviaremos un correo en cuanto se apruebe.",
+        "unavailable": "Las verificaciones de identidad no están disponibles ahora mismo. Inténtalo de nuevo en breve.",
+        "addAccount": "Añade la cuenta donde recibirás tus regalías, en Cuenta de cobro más abajo.",
+        "verify": "Verifica tu identidad en Cuenta de cobro más abajo y luego añade la cuenta donde recibirás tus regalías."
+      },
+      "paused": {
+        "title": "Los retiros están en pausa",
+        "prefixed": "Los retiros están en pausa. {message}",
+        "fallback": "Los retiros están en pausa por un rato. Tu saldo está a salvo y no se ha perdido nada.",
+        "unchanged": "Tu saldo y tu historial de transacciones no han cambiado. Los retiros se reactivan solos en cuanto termine la pausa."
+      },
+      "beforeWithdraw": "Antes de poder retirar",
+      "stats": {
+        "available": "Saldo disponible",
+        "total": "Ganancias totales",
+        "fromSplits": "De splits",
+        "outstandingNote": "Pendiente. Aún no disponible para retirar."
+      },
+      "ayo": {
+        "title": "Ayo AI · Análisis de ganancias",
+        "loading": "Cargando tus ganancias...",
+        "summary": "Has ganado un total de {total} con tus lanzamientos. Tu saldo disponible es de {available}.",
+        "summarySplits": "Has ganado un total de {total} con tus lanzamientos, más {splits} de splits. Tu saldo disponible es de {available}.",
+        "safePaused": "Está a salvo mientras los retiros estén en pausa.",
+        "canWithdraw": "Puedes retirarlo cuando quieras desde la Billetera.",
+        "keepReleasing": "Sigue lanzando música para hacerlo crecer.",
+        "empty": "Empieza a lanzar música para ver crecer tus ganancias. Cada reproducción suma a tu saldo.",
+        "chat": "Hablar con Ayo"
+      },
+      "infoTitle": "Información sobre retiros:",
+      "splits": {
+        "title": "Ganancias de splits",
+        "active": "{count} activos",
+        "yourEarnings": "Tus ganancias:",
+        "text": "Ingresos compartidos con colaboradores en todo tu catálogo. Tu parte se paga directamente en tu billetera.",
+        "loading": "Cargando ganancias de splits...",
+        "empty": "Aún no hay ganancias de splits.",
+        "emptyHint": "Crea un acuerdo de reparto en la página Splitr para empezar a compartir regalías.",
+        "fallbackName": "Split n.º {id}",
+        "yourShare": "Tu parte: {pct} %",
+        "yourPct": "Tu {pct} %"
+      },
+      "tx": {
+        "title": "Historial de transacciones",
+        "page": "Página {page} de {total}",
+        "loading": "Cargando transacciones...",
+        "empty": "Aún no hay transacciones.",
+        "withdrawalIn": "Retiro en {currency}",
+        "previous": "Anterior",
+        "next": "Siguiente",
+        "status": {
+          "successful": "Completado",
+          "failed": "Fallido",
+          "reversed": "Revertido",
+          "converting": "Convirtiendo",
+          "processing": "Procesando",
+          "pending": "Pendiente"
+        }
+      },
+      "success": {
+        "title": "¡Retiro iniciado!",
+        "text": "Tu retiro se está procesando. Los fondos llegarán a tu cuenta bancaria en 1 a 3 días hábiles.",
+        "done": "Listo"
+      },
+      "withdraw": {
+        "available": "Disponible: <b>{amount}</b>",
+        "nothingSent": "No se ha enviado nada de lo que introdujiste y no se ha movido dinero.",
+        "close": "Cerrar",
+        "addAccountFirst": "Primero añade tu cuenta de cobro",
+        "verifyFirst": "Primero verifica tu identidad",
+        "pendingReview": "Nuestro equipo está revisando tu cuenta. Te enviaremos un correo en cuanto se apruebe.",
+        "addAccountText": "Añade la cuenta bancaria donde quieres cobrar, en la página Ganancias.",
+        "verifyText": "Por tu seguridad, las regalías solo se pagan a una cuenta verificada. Tarda unos dos minutos, en la página Ganancias.",
+        "takeMeThere": "Llévame allí",
+        "amountUsd": "Importe (USD)",
+        "enterAmount": "Introduce un importe",
+        "targetCurrency": "Moneda de destino",
+        "paidInto": "Se paga en",
+        "changeHint": "Cámbiala en la página Ganancias, en Cuenta de cobro.",
+        "accountNumber": "Número de cuenta",
+        "accountNumberPlaceholder": "Número de cuenta de 10 dígitos",
+        "verifyingAccount": "Verificando cuenta...",
+        "loadingPreview": "Cargando vista previa...",
+        "preview": "Vista previa del retiro",
+        "minimum": "El importe mínimo de retiro es {amount} USD",
+        "rows": {
+          "amount": "Importe",
+          "conversionFee": "Comisión de conversión ({pct} %)",
+          "exchangeRate": "Tipo de cambio",
+          "convertedAmount": "Importe convertido",
+          "transferFee": "Comisión de transferencia",
+          "vat": "IVA sobre la comisión ({rate} %)",
+          "transferFeeTotal": "Total de la comisión de transferencia"
+        },
+        "youReceive": "Recibes",
+        "quoteExpired": "Esta cotización ha caducado. Vuelve a ver la vista previa para fijar el tipo actual.",
+        "rateLocked": "Tipo fijado durante {time}",
+        "cancel": "Cancelar",
+        "sendingOtp": "Enviando OTP...",
+        "continue": "Continuar",
+        "otpText": "Hemos enviado una contraseña de un solo uso a tu correo/teléfono registrado. Introdúcela abajo para completar tu retiro.",
+        "otpCode": "Código OTP",
+        "otpPlaceholder": "Introduce el OTP de 6 dígitos",
+        "back": "Atrás",
+        "processing": "Procesando...",
+        "confirm": "Confirmar retiro"
+      },
+      "bank": {
+        "label": "Banco",
+        "loading": "Cargando bancos...",
+        "search": "Busca tu banco",
+        "noMatch": "Ningún banco coincide con «{query}»."
+      },
+      "payout": {
+        "title": "Cuenta de cobro",
+        "subtitle": "Donde se envían tus regalías",
+        "identityVerified": "Identidad verificada",
+        "verifyTitle": "Verifica tu identidad",
+        "verifySubtitle": "Un documento oficial, para confirmar que tus regalías te llegan a ti.",
+        "changeTitle": "Cambiar cuenta de cobro",
+        "addTitle": "Añadir cuenta de cobro",
+        "changeSubtitle": "Volvemos a comprobar tu documento y un selfie, y te enviamos un código por correo para confirmar el cambio.",
+        "addSubtitle": "Donde se envían tus regalías.",
+        "codeTitle": "Introduce tu código",
+        "codeSubtitle": "Enviamos un código de 6 dígitos a {to}. Tus regalías siguen yendo a tu cuenta actual hasta que lo introduzcas.",
+        "bank": "Banco",
+        "cancel": "Cancelar",
+        "checking": "Comprobando...",
+        "idle": {
+          "enforced": "Verifica tu identidad para retirar tus regalías. Tarda unos dos minutos y solo se hace una vez.",
+          "notEnforced": "Verifica tu identidad ahora y añade la cuenta donde quieres cobrar. Tarda unos dos minutos y pronto será obligatorio para retirar.",
+          "verifyToWithdraw": "Verificar para retirar",
+          "verifyMe": "Verificar mi identidad",
+          "businessReview": "Es una cuenta de empresa, así que nuestro equipo está confirmando que está vinculada a ti antes de tu primer pago. Suele tardar un día hábil.",
+          "addText": "Añade la cuenta bancaria donde quieres recibir tus regalías. Debe estar a tu nombre, el que figura en el documento verificado.",
+          "changeAccount": "Cambiar cuenta"
+        },
+        "errors": {
+          "tooLarge": "Esa imagen es demasiado grande. Usa una de menos de 8 MB.",
+          "unreadableTryAnother": "No se pudo leer ese archivo. Prueba con otra imagen.",
+          "unreadable": "No se pudo leer ese archivo."
+        },
+        "verify": {
+          "text": "Sube una foto nítida de tu documento oficial: comprobante NIN, licencia de conducir, pasaporte o credencial de elector.",
+          "privacy": "Leemos tu nombre en él para comprobar que la cuenta bancaria es tuya. No guardamos la imagen.",
+          "selected": "Documento seleccionado — toca para elegir otro",
+          "choose": "Elige la foto de tu documento",
+          "submit": "Verificar"
+        },
+        "account": {
+          "changeNotice": "Como esto cambia a dónde va tu dinero, necesitamos comprobar que eres tú: vuelve a subir tu documento y hazte un selfie.",
+          "number": "Número de cuenta",
+          "type": "Tipo de cuenta",
+          "personal": "Personal — a mi nombre",
+          "business": "Cuenta de empresa o sello",
+          "businessHint": "Nuestro equipo revisa las cuentas de sello antes de tu primer pago, porque el nombre no coincidirá con tu documento.",
+          "idSelected": "Documento seleccionado ✓",
+          "uploadIdAgain": "Vuelve a subir tu documento",
+          "selfieTaken": "Selfie hecho ✓",
+          "takeSelfie": "Hazte un selfie",
+          "add": "Añadir cuenta"
+        },
+        "otp": {
+          "movingTo": "Cambiando a",
+          "aria": "Código de confirmación de 6 dígitos",
+          "cancel": "Cancelar cambio",
+          "confirming": "Confirmando...",
+          "confirm": "Confirmar cambio"
+        }
+      },
+      "cosign": {
+        "title": "Co-sign",
+        "subtitle": "Dinero que tus fans enviaron a través de tu press kit, en nairas",
+        "ready": "Listo para retirar",
+        "noAccount": "Primero añade tu cuenta bancaria en Cuenta de cobro.",
+        "onItsWayNotice": "{amount} va camino de tu banco.",
+        "count": "{count, plural, one {# co-sign} other {# co-signs}}",
+        "paidOut": "{amount} pagados",
+        "withdraw": "Retirar",
+        "afterFee": "(tras {fee} de comisión)",
+        "status": {
+          "sending": "Enviando a tu banco",
+          "onItsWay": "Camino de tu banco",
+          "paid": "Pagado",
+          "failed": "Fallido. El dinero ha vuelto a tu saldo"
+        }
+      },
+      "cosignSheet": {
+        "enterAmount": "Introduce un importe.",
+        "tooMuch": "Es más que tu saldo disponible de {amount}.",
+        "tooLittle": "El retiro mínimo es de {amount}.",
+        "title": "Retirar dinero de co-sign",
+        "subtitle": "Se envía a tu cuenta bancaria al instante. Suele llegar en minutos.",
+        "failed": "Tu retiro no se completó",
+        "sending": "Enviando…",
+        "withdraw": "Retirar",
+        "noAccount": "Aún no tienes una cuenta bancaria verificada, y un pago de co-sign llega a la misma cuenta que tus regalías. <link>Añade una en Cuenta de cobro</link> en esta página primero.",
+        "amount": "Importe",
+        "amountAria": "Importe del pago en nairas",
+        "all": "Todo",
+        "available": "{amount} disponibles.",
+        "transferFee": "Comisión de transferencia",
+        "youReceive": "Recibes",
+        "paidInto": "Se paga en",
+        "changeAccount": "Cambiar esta cuenta",
+        "leavesNotice": "El importe sale de tu saldo de co-sign al instante. Si el banco lo rechaza, el dinero vuelve a tu saldo."
+      }
+    },
+    "royalties": {
+      "pageTitle": "Informe de regalías",
+      "exportData": "Exportar datos",
+      "view": "Vista",
+      "pagination": "{from}–{to} de {total}",
+      "stats": {
+        "totalEarnings": "Ganancias totales",
+        "totalStreams": "Reproducciones totales",
+        "uniqueReleases": "Lanzamientos únicos",
+        "territories": "Territorios",
+        "vsLastPeriod": "vs periodo anterior",
+        "avgPerRelease": "Media/lanzamiento",
+        "platforms": "Plataformas"
+      },
+      "sections": {
+        "overview": "Resumen",
+        "allPlatforms": "Todas las plataformas",
+        "topReleases": "Mejores lanzamientos",
+        "byTerritory": "Por territorio",
+        "socialVsStreaming": "Redes sociales vs streaming",
+        "monthly": "Desglose mensual"
+      },
+      "platform": {
+        "title": "Ingresos por plataforma",
+        "subtitle": "Distribución de ganancias",
+        "empty": "Aún no hay ingresos por plataforma."
+      },
+      "streamsCount": "{count, plural, one {{formatted} reproducción} other {{formatted} reproducciones}}",
+      "streamsWord": "reproducciones",
+      "territoriesWord": "territorios",
+      "top": {
+        "title": "Lanzamientos más rentables",
+        "subtitle": "Las canciones que más ingresos generan",
+        "badge": "Enfoque en ingresos",
+        "empty": "Aún no hay lanzamientos con ganancias."
+      },
+      "territory": {
+        "title": "Ingresos por territorio",
+        "subtitle": "Países y regiones que más generan",
+        "badge": "Enfoque en ganancias",
+        "empty": "Aún no hay datos por territorio."
+      },
+      "social": {
+        "title": "Redes sociales vs streaming",
+        "subtitle": "Ingresos por tipo de plataforma",
+        "socialMedia": "Redes sociales",
+        "streaming": "Streaming",
+        "social": "Redes sociales",
+        "earnings": "Ganancias: {value}",
+        "uses": "Usos: {value}",
+        "streams": "Reproducciones: {value}",
+        "empty": "Aún no hay datos de redes sociales vs streaming."
+      },
+      "monthly": {
+        "title": "Desglose mensual",
+        "subtitle": "Ganancias y reproducciones por mes",
+        "empty": "Aún no hay datos mensuales",
+        "emptyHint": "Los datos aparecen cuando la distribución está activa"
+      },
+      "cols": {
+        "earnings": "Ganancias",
+        "streams": "Reproducciones",
+        "territories": "Territorios",
+        "month": "Mes",
+        "avgRate": "Tarifa media",
+        "metric": "Métrica",
+        "value": "Valor",
+        "platform": "Plataforma",
+        "earningsUsd": "Ganancias (USD)",
+        "rank": "Puesto",
+        "title": "Título",
+        "artist": "Artista",
+        "country": "País"
+      },
+      "export": {
+        "text": "Descarga tu informe de regalías completo.",
+        "csv": "Descargar en CSV",
+        "csvHint": "Formato de hoja de cálculo",
+        "pdf": "Descargar en PDF",
+        "pdfHint": "Informe listo para imprimir"
+      }
     }
   }
 }

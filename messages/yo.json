@@ -1075,6 +1075,311 @@
         "albumEp": "Album / EP",
         "startNew": "Bẹ̀rẹ̀ ìgbéjáde tuntun"
       }
+    },
+    "earnings": {
+      "pageTitle": "Owó-wíwọlé",
+      "withdrawFunds": "Gba Owó Jáde",
+      "info": {
+        "ngnInstant": "Gbígba owó jáde ní Naira (NGN) ń ṣẹlẹ̀ lẹ́sẹ̀kẹsẹ̀, gẹ́gẹ́ bí ipò nẹ́tíwọ́ọ̀kì ṣe rí",
+        "conversionFee": "Owó ìpààrọ̀ {pct}% wà lórí iye tí o bá gbà jáde",
+        "conversionFeeUnknown": "Owó ìpààrọ̀ wà lórí iye tí o bá gbà jáde. A ó fi hàn ní kíkún kí o tó jẹ́rìí",
+        "transferFee": "Gbígba NGN jáde ní owó ìfiránṣẹ́ báǹkì {total} ({base} + {vat}% VAT)",
+        "transferFeeUnknown": "Gbígba NGN jáde ní owó ìfiránṣẹ́ báǹkì, tí a ó fi hàn ní kíkún kí o tó jẹ́rìí",
+        "minimum": "Iye tó kéré jù tí o lè gbà jáde: {amount} USD",
+        "minimumUnknown": "A ó fi iye tó kéré jù hàn kí o tó jẹ́rìí",
+        "rateLock": "Iye ìpààrọ̀ máa wà títì fún ìṣẹ́jú 10 lẹ́yìn tí o bá wo àyẹ̀wò gbígba owó jáde",
+        "otp": "A nílò ìjẹ́rìí OTP fún ààbò"
+      },
+      "block": {
+        "pendingReview": "A ń yẹ àkáǹtì ìsanwó rẹ wò. A ó fi ímeèlì ránṣẹ́ sí ọ ní kété tí a bá fọwọ́sí i.",
+        "unavailable": "Àyẹ̀wò ìdánimọ̀ kò ṣiṣẹ́ báyìí. Jọ̀wọ́ gbìyànjú lẹ́yìn díẹ̀.",
+        "addAccount": "Fi àkáǹtì tí owó royalty rẹ ń lọ kún un, ní Àkáǹtì Ìsanwó nísàlẹ̀.",
+        "verify": "Jẹ́rìí ìdánimọ̀ rẹ ní Àkáǹtì Ìsanwó nísàlẹ̀, lẹ́yìn náà fi àkáǹtì tí owó royalty rẹ ń lọ kún un."
+      },
+      "paused": {
+        "title": "A ti dá gbígba owó jáde dúró",
+        "prefixed": "A ti dá gbígba owó jáde dúró. {message}",
+        "fallback": "A ti dá gbígba owó jáde dúró fún ìgbà díẹ̀. Owó rẹ wà ní ààbò, kò sì sí ohun tó sọnù.",
+        "unchanged": "Owó rẹ àti ìtàn ìdúnàádúrà rẹ kò yí padà. Gbígba owó jáde yóò padà fúnra rẹ̀ ní kété tí ìdádúró bá kúrò."
+      },
+      "beforeWithdraw": "Kí o tó lè gba owó jáde",
+      "stats": {
+        "available": "Owó Tí Ó Wà",
+        "total": "Gbogbo Owó-wíwọlé",
+        "fromSplits": "Láti Ìpín",
+        "outstandingNote": "Ó ṣì ń bọ̀. Kò tíì ṣeé gbà jáde."
+      },
+      "ayo": {
+        "title": "Ayo AI · Òye Owó-wíwọlé",
+        "loading": "Ó ń gbé àkọsílẹ̀ owó rẹ wá...",
+        "summary": "O ti jèrè {total} lápapọ̀ láti inú àwọn ìtújáde rẹ. Owó tí ó wà fún ọ jẹ́ {available}.",
+        "summarySplits": "O ti jèrè {total} lápapọ̀ láti inú àwọn ìtújáde rẹ, pẹ̀lú {splits} láti ìpín. Owó tí ó wà fún ọ jẹ́ {available}.",
+        "safePaused": "Ó wà ní ààbò níbi tí ó wà nígbà tí a dá gbígba owó jáde dúró.",
+        "canWithdraw": "O lè gbà á jáde nígbàkigbà láti inú Àpò-owó.",
+        "keepReleasing": "Máa tú orin jáde kí ó lè pọ̀ sí i.",
+        "empty": "Bẹ̀rẹ̀ sí í tú orin jáde kí o rí owó rẹ tí ń pọ̀ sí i. Gbogbo ìgbọ́ ló ń kà sí owó rẹ.",
+        "chat": "Bá Ayo sọ̀rọ̀"
+      },
+      "infoTitle": "Àlàyé Nípa Gbígba Owó Jáde:",
+      "splits": {
+        "title": "Owó Ìpín",
+        "active": "{count} Ń Ṣiṣẹ́",
+        "yourEarnings": "Owó Rẹ:",
+        "text": "Owó tí o pín pẹ̀lú àwọn alábàáṣiṣẹ́pọ̀ rẹ jákèjádò àwọn orin rẹ. Ìpín tìrẹ ń lọ tààrà sí àpò-owó rẹ.",
+        "loading": "Ó ń gbé owó ìpín wá...",
+        "empty": "Kò sí owó ìpín síbẹ̀.",
+        "emptyHint": "Ṣẹ̀dá àdéhùn ìpín ní ojú-ìwé Splitr láti bẹ̀rẹ̀ sí í pín royalty.",
+        "fallbackName": "Ìpín #{id}",
+        "yourShare": "Ìpín rẹ: {pct}%",
+        "yourPct": "{pct}% tìrẹ"
+      },
+      "tx": {
+        "title": "Ìtàn Ìdúnàádúrà",
+        "page": "Ojú-ìwé {page} nínú {total}",
+        "loading": "Ó ń gbé ìdúnàádúrà wá...",
+        "empty": "Kò sí ìdúnàádúrà síbẹ̀.",
+        "withdrawalIn": "Gbígba owó jáde ní {currency}",
+        "previous": "Ẹ̀yìn",
+        "next": "Èyí tó kàn",
+        "status": {
+          "successful": "Ó yọrí",
+          "failed": "Kò yọrí",
+          "reversed": "Ó padà",
+          "converting": "Ó ń pààrọ̀",
+          "processing": "Ó ń ṣiṣẹ́",
+          "pending": "Ó ń dúró"
+        }
+      },
+      "success": {
+        "title": "A ti bẹ̀rẹ̀ gbígba owó jáde!",
+        "text": "A ń ṣiṣẹ́ lórí gbígba owó jáde rẹ. Owó náà yóò wọ àkáǹtì báǹkì rẹ láàrín ọjọ́ iṣẹ́ 1-3.",
+        "done": "Ó parí"
+      },
+      "withdraw": {
+        "available": "Ó wà: <b>{amount}</b>",
+        "nothingSent": "A kò fi ohunkóhun tí o kọ ránṣẹ́, kò sì sí owó tó gbéra.",
+        "close": "Pa á dé",
+        "addAccountFirst": "Kọ́kọ́ fi àkáǹtì ìsanwó rẹ kún un",
+        "verifyFirst": "Kọ́kọ́ jẹ́rìí ìdánimọ̀ rẹ",
+        "pendingReview": "Ẹgbẹ́ wa ń yẹ àkáǹtì rẹ wò. A ó fi ímeèlì ránṣẹ́ sí ọ ní kété tí a bá fọwọ́sí i.",
+        "addAccountText": "Fi àkáǹtì báǹkì tí o fẹ́ kí a sanwó sí kún un, ní ojú-ìwé Owó-wíwọlé.",
+        "verifyText": "Fún ààbò rẹ, àkáǹtì tí a ti jẹ́rìí nìkan ni a ń san royalty sí. Ó gba nǹkan bí ìṣẹ́jú méjì, ní ojú-ìwé Owó-wíwọlé.",
+        "takeMeThere": "Mú mi lọ síbẹ̀",
+        "amountUsd": "Iye (USD)",
+        "enterAmount": "Tẹ iye",
+        "targetCurrency": "Owó tí o fẹ́",
+        "paidInto": "Yóò wọ",
+        "changeHint": "Yí èyí padà ní ojú-ìwé Owó-wíwọlé, ní Àkáǹtì Ìsanwó.",
+        "accountNumber": "Nọ́ńbà Àkáǹtì",
+        "accountNumberPlaceholder": "Nọ́ńbà àkáǹtì oní-díjíìtì 10",
+        "verifyingAccount": "Ó ń ṣàyẹ̀wò àkáǹtì...",
+        "loadingPreview": "Ó ń gbé àyẹ̀wò wá...",
+        "preview": "Wo Àyẹ̀wò Gbígba Owó Jáde",
+        "minimum": "Iye tó kéré jù tí o lè gbà jáde jẹ́ {amount} USD",
+        "rows": {
+          "amount": "Iye",
+          "conversionFee": "Owó ìpààrọ̀ ({pct}%)",
+          "exchangeRate": "Iye ìpààrọ̀",
+          "convertedAmount": "Iye lẹ́yìn ìpààrọ̀",
+          "transferFee": "Owó ìfiránṣẹ́",
+          "vat": "VAT lórí owó ìfiránṣẹ́ ({rate}%)",
+          "transferFeeTotal": "Àpapọ̀ owó ìfiránṣẹ́"
+        },
+        "youReceive": "Ohun Tí O Máa Gbà",
+        "quoteExpired": "Iye yìí ti kọjá àkókò. Wo àyẹ̀wò lẹ́ẹ̀kan sí i láti ti iye lọ́wọ́lọ́wọ́.",
+        "rateLocked": "Iye wà títì fún {time}",
+        "cancel": "Fagilé",
+        "sendingOtp": "Ó ń fi OTP ránṣẹ́...",
+        "continue": "Tẹ̀síwájú",
+        "otpText": "A ti fi ọ̀rọ̀-aṣínà ẹ̀ẹ̀kan ránṣẹ́ sí ímeèlì/fóònù tí o forúkọ sílẹ̀. Tẹ̀ ẹ́ nísàlẹ̀ láti parí gbígba owó jáde.",
+        "otpCode": "Kóòdù OTP",
+        "otpPlaceholder": "Tẹ OTP oní-díjíìtì 6",
+        "back": "Padà",
+        "processing": "Ó ń ṣiṣẹ́...",
+        "confirm": "Jẹ́rìí Gbígba Owó Jáde"
+      },
+      "bank": {
+        "label": "Báǹkì",
+        "loading": "Ó ń gbé àwọn báǹkì wá...",
+        "search": "Wá báǹkì rẹ",
+        "noMatch": "Kò sí báǹkì tó bá “{query}” mu."
+      },
+      "payout": {
+        "title": "Àkáǹtì Ìsanwó",
+        "subtitle": "Ibi tí owó royalty rẹ ń lọ",
+        "identityVerified": "A ti jẹ́rìí ìdánimọ̀",
+        "verifyTitle": "Jẹ́rìí ìdánimọ̀ rẹ",
+        "verifySubtitle": "Káàdì ìdánimọ̀ ìjọba, kí a lè mọ̀ dájú pé ìwọ ni owó royalty rẹ ń dé.",
+        "changeTitle": "Yí àkáǹtì ìsanwó padà",
+        "addTitle": "Fi àkáǹtì ìsanwó kún un",
+        "changeSubtitle": "A ó tún yẹ káàdì ìdánimọ̀ àti selfie rẹ wò, lẹ́yìn náà a ó fi kóòdù ránṣẹ́ sí ímeèlì rẹ láti jẹ́rìí ìyípadà náà.",
+        "addSubtitle": "Ibi tí owó royalty rẹ ń lọ.",
+        "codeTitle": "Tẹ kóòdù rẹ",
+        "codeSubtitle": "A ti fi kóòdù oní-díjíìtì 6 ránṣẹ́ sí {to}. Owó royalty rẹ yóò máa lọ sí àkáǹtì rẹ lọ́wọ́lọ́wọ́ títí o fi tẹ̀ ẹ́.",
+        "bank": "Báǹkì",
+        "cancel": "Fagilé",
+        "checking": "Ó ń ṣàyẹ̀wò...",
+        "idle": {
+          "enforced": "Jẹ́rìí ìdánimọ̀ rẹ láti gba owó royalty rẹ jáde. Ó gba nǹkan bí ìṣẹ́jú méjì, ẹ̀ẹ̀kan ṣoṣo sì ni.",
+          "notEnforced": "Jẹ́rìí ìdánimọ̀ rẹ báyìí kí o sì fi àkáǹtì tí o fẹ́ kí a sanwó sí kún un. Ó gba nǹkan bí ìṣẹ́jú méjì, yóò sì di dandan fún gbígba owó jáde láìpẹ́.",
+          "verifyToWithdraw": "Jẹ́rìí láti gba owó jáde",
+          "verifyMe": "Jẹ́rìí ìdánimọ̀ mi",
+          "businessReview": "Àkáǹtì iṣẹ́ ni èyí, nítorí náà ẹgbẹ́ wa ń jẹ́rìí pé ó so mọ́ ọ kí ìsanwó àkọ́kọ́ tó wáyé. Ó sábà máa ń gba ọjọ́ iṣẹ́ kan.",
+          "addText": "Fi àkáǹtì báǹkì tí o fẹ́ kí owó royalty rẹ wọ̀ kún un. Ó gbọ́dọ̀ wà ní orúkọ rẹ — èyí tó wà lórí káàdì ìdánimọ̀ tí o jẹ́rìí.",
+          "changeAccount": "Yí àkáǹtì padà"
+        },
+        "errors": {
+          "tooLarge": "Àwòrán yẹn ti tóbi jù. Jọ̀wọ́ lo èyí tí kò tó 8MB.",
+          "unreadableTryAnother": "A kò lè ka fáìlì yẹn. Jọ̀wọ́ gbìyànjú àwòrán mìíràn.",
+          "unreadable": "A kò lè ka fáìlì yẹn."
+        },
+        "verify": {
+          "text": "Gbé àwòrán káàdì ìdánimọ̀ ìjọba rẹ tó mọ́ kedere sókè — ìwé NIN, ìwé-àṣẹ awakọ̀, pásípọ̀ọ̀tì tàbí káàdì ìdìbò.",
+          "privacy": "A ń ka orúkọ rẹ láti inú rẹ̀ láti mọ̀ pé àkáǹtì báǹkì náà jẹ́ tìrẹ. A kì í tọ́jú àwòrán náà.",
+          "selected": "A ti yan káàdì — tẹ̀ láti yan òmíràn",
+          "choose": "Yan àwòrán káàdì ìdánimọ̀ rẹ",
+          "submit": "Jẹ́rìí"
+        },
+        "account": {
+          "changeNotice": "Nítorí pé èyí yí ibi tí owó rẹ ń lọ padà, a nílò láti mọ̀ dájú pé ìwọ ni: tún gbé káàdì ìdánimọ̀ rẹ sókè kí o sì ya selfie.",
+          "number": "Nọ́ńbà àkáǹtì",
+          "type": "Irú àkáǹtì",
+          "personal": "Ti ara ẹni — ní orúkọ mi",
+          "business": "Àkáǹtì iṣẹ́ tàbí label",
+          "businessHint": "Ẹgbẹ́ wa ń yẹ àkáǹtì label wò kí ìsanwó àkọ́kọ́ tó wáyé, nítorí orúkọ náà kò ní bá káàdì ìdánimọ̀ rẹ mu.",
+          "idSelected": "A ti yan káàdì ✓",
+          "uploadIdAgain": "Tún gbé káàdì ìdánimọ̀ rẹ sókè",
+          "selfieTaken": "A ti ya selfie ✓",
+          "takeSelfie": "Ya selfie",
+          "add": "Fi àkáǹtì kún un"
+        },
+        "otp": {
+          "movingTo": "Ó ń lọ sí",
+          "aria": "Kóòdù ìjẹ́rìí oní-díjíìtì 6",
+          "cancel": "Fagilé ìyípadà",
+          "confirming": "Ó ń jẹ́rìí...",
+          "confirm": "Jẹ́rìí ìyípadà"
+        }
+      },
+      "cosign": {
+        "title": "Co-sign",
+        "subtitle": "Owó tí àwọn olólùfẹ́ fi ránṣẹ́ nípasẹ̀ press kit rẹ, ní naira",
+        "ready": "Ó ṣetán láti gbà jáde",
+        "noAccount": "Kọ́kọ́ fi àkáǹtì báǹkì rẹ kún un ní Àkáǹtì Ìsanwó.",
+        "onItsWayNotice": "{amount} ń lọ sí báǹkì rẹ.",
+        "count": "{count, plural, other {co-sign #}}",
+        "paidOut": "A ti san {amount}",
+        "withdraw": "Gbà jáde",
+        "afterFee": "(lẹ́yìn owó {fee})",
+        "status": {
+          "sending": "Ó ń lọ sí báǹkì rẹ",
+          "onItsWay": "Ó wà lójú ọ̀nà sí báǹkì rẹ",
+          "paid": "A ti san án",
+          "failed": "Kò yọrí. Owó náà ti padà sí àpò rẹ"
+        }
+      },
+      "cosignSheet": {
+        "enterAmount": "Tẹ iye.",
+        "tooMuch": "Ìyẹn ju owó tí ó wà fún ọ lọ, {amount}.",
+        "tooLittle": "Iye tó kéré jù tí o lè gbà jáde jẹ́ {amount}.",
+        "title": "Gba owó co-sign jáde",
+        "subtitle": "Yóò lọ sí àkáǹtì báǹkì rẹ lẹ́sẹ̀kẹsẹ̀. Ó sábà máa ń dé láàrín ìṣẹ́jú díẹ̀.",
+        "failed": "Gbígba owó jáde rẹ kò yọrí",
+        "sending": "Ó ń fi ránṣẹ́…",
+        "withdraw": "Gbà jáde",
+        "noAccount": "O kò tíì ní àkáǹtì báǹkì tí a ti jẹ́rìí, ìsanwó co-sign sì ń wọ àkáǹtì kan náà pẹ̀lú owó royalty rẹ. <link>Fi ọ̀kan kún un ní Àkáǹtì Ìsanwó</link> lórí ojú-ìwé yìí ná.",
+        "amount": "Iye",
+        "amountAria": "Iye ìsanwó ní naira",
+        "all": "Gbogbo",
+        "available": "{amount} ló wà.",
+        "transferFee": "Owó ìfiránṣẹ́",
+        "youReceive": "Ohun tí o máa gbà",
+        "paidInto": "Yóò wọ",
+        "changeAccount": "Yí àkáǹtì yìí padà",
+        "leavesNotice": "Iye náà yóò kúrò nínú owó co-sign rẹ lẹ́sẹ̀kẹsẹ̀. Tí báǹkì bá kọ̀ ọ́, owó náà yóò padà sí àpò rẹ."
+      }
+    },
+    "royalties": {
+      "pageTitle": "Ìròyìn Royalty",
+      "exportData": "Gbé Dátà Jáde",
+      "view": "Wíwò",
+      "pagination": "{from}–{to} nínú {total}",
+      "stats": {
+        "totalEarnings": "Gbogbo Owó-wíwọlé",
+        "totalStreams": "Gbogbo Ìgbọ́",
+        "uniqueReleases": "Àwọn Ìtújáde",
+        "territories": "Àwọn Àgbègbè",
+        "vsLastPeriod": "ní ìfiwéra pẹ̀lú àkókò tó kọjá",
+        "avgPerRelease": "Àròpín/ìtújáde",
+        "platforms": "Àwọn Pèpéle"
+      },
+      "sections": {
+        "overview": "Àkópọ̀",
+        "allPlatforms": "Gbogbo Pèpéle",
+        "topReleases": "Ìtújáde Tó Ga Jù",
+        "byTerritory": "Ní Àgbègbè",
+        "socialVsStreaming": "Àwùjọ àti Ìgbọ́rin",
+        "monthly": "Oṣù sí Oṣù"
+      },
+      "platform": {
+        "title": "Owó Nípasẹ̀ Pèpéle",
+        "subtitle": "Bí Owó Ṣe Pín",
+        "empty": "Kò sí dátà owó pèpéle síbẹ̀."
+      },
+      "streamsCount": "{count, plural, other {ìgbọ́ {formatted}}}",
+      "streamsWord": "ìgbọ́",
+      "territoriesWord": "àgbègbè",
+      "top": {
+        "title": "Ìtújáde Tó Mówó Wọlé Jù",
+        "subtitle": "Àwọn orin tó mú owó wọlé jù",
+        "badge": "Owó La Ń Wò",
+        "empty": "Kò sí ìtújáde tó mówó wọlé síbẹ̀."
+      },
+      "territory": {
+        "title": "Owó Nípasẹ̀ Àgbègbè",
+        "subtitle": "Àwọn orílẹ̀-èdè àti agbègbè tó mówó wọlé jù",
+        "badge": "Owó-wíwọlé La Ń Wò",
+        "empty": "Kò sí dátà àgbègbè síbẹ̀."
+      },
+      "social": {
+        "title": "Àwùjọ àti Ìgbọ́rin",
+        "subtitle": "Owó nípasẹ̀ irú pèpéle",
+        "socialMedia": "Ìkànnì Àwùjọ",
+        "streaming": "Ìgbọ́rin",
+        "social": "Àwùjọ",
+        "earnings": "Owó-wíwọlé: {value}",
+        "uses": "Ìlò: {value}",
+        "streams": "Ìgbọ́: {value}",
+        "empty": "Kò sí dátà àwùjọ àti ìgbọ́rin síbẹ̀."
+      },
+      "monthly": {
+        "title": "Oṣù sí Oṣù",
+        "subtitle": "Owó-wíwọlé àti ìgbọ́ ní oṣù kọ̀ọ̀kan",
+        "empty": "Kò sí dátà oṣooṣù síbẹ̀",
+        "emptyHint": "Dátà yóò hàn lẹ́yìn tí ìpínkiri bá bẹ̀rẹ̀"
+      },
+      "cols": {
+        "earnings": "Owó-wíwọlé",
+        "streams": "Ìgbọ́",
+        "territories": "Àgbègbè",
+        "month": "Oṣù",
+        "avgRate": "Iye Àròpín",
+        "metric": "Ìwọ̀n",
+        "value": "Iye",
+        "platform": "Pèpéle",
+        "earningsUsd": "Owó-wíwọlé (USD)",
+        "rank": "Ipò",
+        "title": "Àkọlé",
+        "artist": "Olórin",
+        "country": "Orílẹ̀-èdè"
+      },
+      "export": {
+        "text": "Gba ìròyìn royalty rẹ ní kíkún sílẹ̀.",
+        "csv": "Gbà á sílẹ̀ bí CSV",
+        "csvHint": "Ọ̀nà spreadsheet",
+        "pdf": "Gbà á sílẹ̀ bí PDF",
+        "pdfHint": "Ìròyìn tó ṣetán fún títẹ̀"
+      }
     }
   }
 }

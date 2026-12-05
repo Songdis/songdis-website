@@ -1075,6 +1075,311 @@
         "albumEp": "Album / EP",
         "startNew": "Start new upload"
       }
+    },
+    "earnings": {
+      "pageTitle": "Earnings",
+      "withdrawFunds": "Comot Money",
+      "info": {
+        "ngnInstant": "Naira (NGN) withdrawal dey go sharp sharp, depending on network",
+        "conversionFee": "{pct}% conversion fee go comot from the amount wey you withdraw",
+        "conversionFeeUnknown": "Conversion fee go comot from the amount wey you withdraw. You go see am full before you confirm",
+        "transferFee": "NGN withdrawal get {total} bank transfer fee ({base} + {vat}% VAT)",
+        "transferFeeUnknown": "NGN withdrawal get bank transfer fee, you go see am full before you confirm",
+        "minimum": "The smallest amount wey you fit withdraw: {amount} USD",
+        "minimumUnknown": "You go see the smallest amount wey you fit withdraw before you confirm",
+        "rateLock": "Exchange rate go lock for 10 minutes once you preview withdrawal",
+        "otp": "You need OTP to confirm, for security"
+      },
+      "block": {
+        "pendingReview": "We dey check your payout account. We go email you as e approve.",
+        "unavailable": "Identity check no dey work now. Abeg try again small time.",
+        "addAccount": "Add the account wey your royalties go enter, for Payout Account below.",
+        "verify": "Verify yourself for Payout Account below, then add the account wey your royalties go enter."
+      },
+      "paused": {
+        "title": "Withdrawal don pause",
+        "prefixed": "Withdrawal don pause. {message}",
+        "fallback": "Withdrawal don pause for small time. Your balance dey safe and nothing loss.",
+        "unchanged": "Your balance and transaction history no change. Withdrawal go come back by itself once the pause comot."
+      },
+      "beforeWithdraw": "Before you fit withdraw",
+      "stats": {
+        "available": "Money Wey You Fit Comot",
+        "total": "All Your Earnings",
+        "fromSplits": "From Splits",
+        "outstandingNote": "E never land. You no fit withdraw am yet."
+      },
+      "ayo": {
+        "title": "Ayo AI · Earnings Gist",
+        "loading": "E dey load your earnings...",
+        "summary": "You don make total of {total} from your releases. The money wey you fit comot na {available}.",
+        "summarySplits": "You don make total of {total} from your releases, plus {splits} from splits. The money wey you fit comot na {available}.",
+        "safePaused": "E dey safe for where e dey while withdrawal pause.",
+        "canWithdraw": "You fit withdraw anytime from the Wallet.",
+        "keepReleasing": "Dey drop music make e grow.",
+        "empty": "Start to drop music make you see your earnings grow. Every stream dey count for your balance.",
+        "chat": "Yarn with Ayo"
+      },
+      "infoTitle": "Wetin you need know about withdrawal:",
+      "splits": {
+        "title": "Split Earnings",
+        "active": "{count} Active",
+        "yourEarnings": "Your Earnings:",
+        "text": "Money wey you share with the people wey you work with for your songs. Your own part go straight enter your wallet.",
+        "loading": "E dey load split earnings...",
+        "empty": "No split earnings yet.",
+        "emptyHint": "Create split agreement for Splitr page make you start to share royalties.",
+        "fallbackName": "Split #{id}",
+        "yourShare": "Your share: {pct}%",
+        "yourPct": "Your {pct}%"
+      },
+      "tx": {
+        "title": "Transaction History",
+        "page": "Page {page} of {total}",
+        "loading": "E dey load transactions...",
+        "empty": "No transaction yet.",
+        "withdrawalIn": "Withdrawal for {currency}",
+        "previous": "Back",
+        "next": "Next",
+        "status": {
+          "successful": "E don land",
+          "failed": "E no work",
+          "reversed": "Dem return am",
+          "converting": "E dey convert",
+          "processing": "E dey process",
+          "pending": "E dey wait"
+        }
+      },
+      "success": {
+        "title": "Withdrawal don start!",
+        "text": "We dey process your withdrawal. The money go enter your bank account between 1-3 working days.",
+        "done": "Done"
+      },
+      "withdraw": {
+        "available": "Wetin dey: <b>{amount}</b>",
+        "nothingSent": "Nothing wey you type don go and no money move.",
+        "close": "Close",
+        "addAccountFirst": "Add your payout account first",
+        "verifyFirst": "Verify yourself first",
+        "pendingReview": "Our team dey check your account. We go email you as e approve.",
+        "addAccountText": "Add the bank account wey you wan make dem pay you, for Earnings page.",
+        "verifyText": "For your safety, we dey pay royalties only to account wey don verify. E dey take like two minutes, for Earnings page.",
+        "takeMeThere": "Carry me go there",
+        "amountUsd": "Amount (USD)",
+        "enterAmount": "Put amount",
+        "targetCurrency": "Currency wey you want",
+        "paidInto": "E go enter",
+        "changeHint": "Change am for Earnings page, under Payout Account.",
+        "accountNumber": "Account Number",
+        "accountNumberPlaceholder": "10-digit account number",
+        "verifyingAccount": "E dey check account...",
+        "loadingPreview": "E dey load preview...",
+        "preview": "Preview Withdrawal",
+        "minimum": "The smallest amount wey you fit withdraw na {amount} USD",
+        "rows": {
+          "amount": "Amount",
+          "conversionFee": "Conversion fee ({pct}%)",
+          "exchangeRate": "Exchange rate",
+          "convertedAmount": "Amount after convert",
+          "transferFee": "Transfer fee",
+          "vat": "VAT for transfer fee ({rate}%)",
+          "transferFeeTotal": "Total transfer fee"
+        },
+        "youReceive": "Wetin you go collect",
+        "quoteExpired": "This price don expire. Preview again make you lock the current rate.",
+        "rateLocked": "Rate don lock for {time}",
+        "cancel": "Cancel",
+        "sendingOtp": "E dey send OTP...",
+        "continue": "Continue",
+        "otpText": "We don send one-time password to the email/phone wey you register. Put am below make your withdrawal complete.",
+        "otpCode": "OTP Code",
+        "otpPlaceholder": "Put the 6-digit OTP",
+        "back": "Back",
+        "processing": "E dey process...",
+        "confirm": "Confirm Withdrawal"
+      },
+      "bank": {
+        "label": "Bank",
+        "loading": "E dey load banks...",
+        "search": "Find your bank",
+        "noMatch": "No bank match “{query}”."
+      },
+      "payout": {
+        "title": "Payout Account",
+        "subtitle": "Where your royalties dey go",
+        "identityVerified": "Identity don verify",
+        "verifyTitle": "Verify yourself",
+        "verifySubtitle": "Government ID, make we confirm say na you your royalties dey reach.",
+        "changeTitle": "Change payout account",
+        "addTitle": "Add payout account",
+        "changeSubtitle": "We go check your ID and selfie again, then email you code to confirm the change.",
+        "addSubtitle": "Where your royalties dey go.",
+        "codeTitle": "Put your code",
+        "codeSubtitle": "We don email 6-digit code to {to}. Your royalties go still dey enter your current account until you put am.",
+        "bank": "Bank",
+        "cancel": "Cancel",
+        "checking": "E dey check...",
+        "idle": {
+          "enforced": "Verify yourself make you fit withdraw your royalties. E dey take like two minutes and na once you go do am.",
+          "notEnforced": "Verify yourself now and add the account wey you wan make dem pay you. E dey take like two minutes, and soon e go dey compulsory for withdrawal.",
+          "verifyToWithdraw": "Verify to withdraw",
+          "verifyMe": "Verify me",
+          "businessReview": "This one na business account, so our team dey confirm say e connect to you before your first payout. E dey usually take one working day.",
+          "addText": "Add the bank account wey you wan make your royalties enter. E must dey your own name — the one wey dey the ID wey you verify.",
+          "changeAccount": "Change account"
+        },
+        "errors": {
+          "tooLarge": "That picture too big. Abeg use one wey no pass 8MB.",
+          "unreadableTryAnother": "We no fit read that file. Abeg try another picture.",
+          "unreadable": "We no fit read that file."
+        },
+        "verify": {
+          "text": "Upload clear photo of your government ID — NIN slip, driver's licence, passport or voter's card.",
+          "privacy": "We go read your name from am to check say the bank account na your own. We no dey keep the picture.",
+          "selected": "ID don select — tap to pick another one",
+          "choose": "Pick your ID photo",
+          "submit": "Verify"
+        },
+        "account": {
+          "changeNotice": "Because this one go change where your money dey go, we need check say na really you: upload your ID again and snap selfie.",
+          "number": "Account number",
+          "type": "Account type",
+          "personal": "Personal — for my own name",
+          "business": "Business or label account",
+          "businessHint": "Our team go check label account before your first payout, because the name no go match your ID.",
+          "idSelected": "ID don select ✓",
+          "uploadIdAgain": "Upload your ID again",
+          "selfieTaken": "Selfie don snap ✓",
+          "takeSelfie": "Snap selfie",
+          "add": "Add account"
+        },
+        "otp": {
+          "movingTo": "E dey move go",
+          "aria": "6-digit confirmation code",
+          "cancel": "Cancel the change",
+          "confirming": "E dey confirm...",
+          "confirm": "Confirm change"
+        }
+      },
+      "cosign": {
+        "title": "Co-sign",
+        "subtitle": "Money wey fans send through your press kit, for naira",
+        "ready": "Ready to withdraw",
+        "noAccount": "Add your bank account for Payout Account first.",
+        "onItsWayNotice": "{amount} dey road to your bank.",
+        "count": "{count, plural, one {# co-sign} other {# co-signs}}",
+        "paidOut": "{amount} don pay out",
+        "withdraw": "Withdraw",
+        "afterFee": "(after {fee} fee)",
+        "status": {
+          "sending": "E dey go your bank",
+          "onItsWay": "E dey road to your bank",
+          "paid": "E don land",
+          "failed": "E no work. The money don return to your balance"
+        }
+      },
+      "cosignSheet": {
+        "enterAmount": "Put amount.",
+        "tooMuch": "E pass the money wey you get, {amount}.",
+        "tooLittle": "The smallest withdrawal na {amount}.",
+        "title": "Withdraw co-sign money",
+        "subtitle": "E go enter your bank account sharp sharp. E dey usually land within minutes.",
+        "failed": "Your withdrawal no go through",
+        "sending": "E dey send…",
+        "withdraw": "Withdraw",
+        "noAccount": "You never get bank account wey don verify, and co-sign payout dey enter the same account as your royalties. <link>Add one for Payout Account</link> for this page first.",
+        "amount": "Amount",
+        "amountAria": "Payout amount for naira",
+        "all": "All",
+        "available": "{amount} dey.",
+        "transferFee": "Transfer fee",
+        "youReceive": "Wetin you go collect",
+        "paidInto": "E go enter",
+        "changeAccount": "Change this account",
+        "leavesNotice": "The amount go comot from your co-sign balance sharp sharp. If the bank reject am, the money go return to your balance."
+      }
+    },
+    "royalties": {
+      "pageTitle": "Royalty Report",
+      "exportData": "Export Data",
+      "view": "View",
+      "pagination": "{from}–{to} of {total}",
+      "stats": {
+        "totalEarnings": "All Earnings",
+        "totalStreams": "All Streams",
+        "uniqueReleases": "Releases",
+        "territories": "Territories",
+        "vsLastPeriod": "compare to last time",
+        "avgPerRelease": "Average/release",
+        "platforms": "Platforms"
+      },
+      "sections": {
+        "overview": "Overview",
+        "allPlatforms": "All Platforms",
+        "topReleases": "Top Releases",
+        "byTerritory": "By Territory",
+        "socialVsStreaming": "Social vs Streaming",
+        "monthly": "Month by Month"
+      },
+      "platform": {
+        "title": "Money by Platform",
+        "subtitle": "How the money share",
+        "empty": "No platform money data yet."
+      },
+      "streamsCount": "{count, plural, one {{formatted} stream} other {{formatted} streams}}",
+      "streamsWord": "streams",
+      "territoriesWord": "territories",
+      "top": {
+        "title": "Releases Wey Make Pass",
+        "subtitle": "Songs wey bring the most money",
+        "badge": "Na Money We Dey Look",
+        "empty": "No release don make money yet."
+      },
+      "territory": {
+        "title": "Money by Territory",
+        "subtitle": "Countries and regions wey bring the most money",
+        "badge": "Na Earnings We Dey Look",
+        "empty": "No territory data yet."
+      },
+      "social": {
+        "title": "Social vs Streaming",
+        "subtitle": "Money by platform type",
+        "socialMedia": "Social Media",
+        "streaming": "Streaming",
+        "social": "Social",
+        "earnings": "Earnings: {value}",
+        "uses": "Uses: {value}",
+        "streams": "Streams: {value}",
+        "empty": "No social vs streaming data yet."
+      },
+      "monthly": {
+        "title": "Month by Month",
+        "subtitle": "Earnings and streams every month",
+        "empty": "No monthly data yet",
+        "emptyHint": "Data go show after distribution don go live"
+      },
+      "cols": {
+        "earnings": "Earnings",
+        "streams": "Streams",
+        "territories": "Territories",
+        "month": "Month",
+        "avgRate": "Average Rate",
+        "metric": "Metric",
+        "value": "Value",
+        "platform": "Platform",
+        "earningsUsd": "Earnings (USD)",
+        "rank": "Position",
+        "title": "Title",
+        "artist": "Artist",
+        "country": "Country"
+      },
+      "export": {
+        "text": "Download your full royalty report.",
+        "csv": "Download as CSV",
+        "csvHint": "Spreadsheet format",
+        "pdf": "Download as PDF",
+        "pdfHint": "Report wey ready to print"
+      }
     }
   }
 }

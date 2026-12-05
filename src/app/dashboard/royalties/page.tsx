@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { useLocale, useTranslations } from "next-intl";
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
 import { useRoyalties } from "@/lib/hooks/useRoyalties";
 import type { RoyaltiesPageData } from "@/lib/hooks/useRoyalties";
@@ -12,23 +13,30 @@ import {
 
 const PAGE_SIZE = 10;
 
-function formatMonth(raw: string): string {
+type T = ReturnType<typeof useTranslations<"dashboard.royalties">>;
+
+function formatMonth(raw: string, locale: string): string {
   const [y, m] = raw.split("-");
   const d = new Date(Number(y), Number(m) - 1);
-  return d.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+  try {
+    return d.toLocaleDateString(locale, { month: "long", year: "numeric" });
+  } catch {
+    return d.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+  }
 }
 
 function Dropdown({ value, options, onChange }: {
-  value: string; options: string[]; onChange: (v: string) => void;
+  value: string; options: { value: string; label: string }[]; onChange: (v: string) => void;
 }) {
   const [open, setOpen] = useState(false);
+  const current = options.find((o) => o.value === value)?.label ?? value;
   return (
     <div className="relative">
       <button
         onClick={() => setOpen(!open)}
         className="flex items-center gap-2 font-body text-white text-sm border border-white/15 bg-[#1A0808] rounded-full px-4 py-2.5 hover:border-white/30 transition-colors min-w-[130px] justify-between"
       >
-        <span className="truncate">{value}</span>
+        <span className="truncate">{current}</span>
         <ChevronIcon />
       </button>
       {open && (
@@ -37,12 +45,12 @@ function Dropdown({ value, options, onChange }: {
           <div className="absolute left-0 top-full mt-2 z-20 bg-[#1A0808] border border-white/[0.08] rounded-2xl overflow-hidden shadow-2xl min-w-[180px] py-1">
             {options.map((opt) => (
               <button
-                key={opt}
-                onClick={() => { onChange(opt); setOpen(false); }}
-                className={["w-full text-left px-5 py-3 font-body text-sm transition-colors hover:bg-white/[0.05]",
-                  opt === value ? "text-white font-medium" : "text-white/70"].join(" ")}
+                key={opt.value}
+                onClick={() => { onChange(opt.value); setOpen(false); }}
+                className={["w-full text-start px-5 py-3 font-body text-sm transition-colors hover:bg-white/[0.05]",
+                  opt.value === value ? "text-white font-medium" : "text-white/70"].join(" ")}
               >
-                {opt}
+                {opt.label}
               </button>
             ))}
           </div>
@@ -97,12 +105,13 @@ function EmptyState({ message = "No data available" }: { message?: string }) {
 function Pagination({ page, total, pageSize, onChange }: {
   page: number; total: number; pageSize: number; onChange: (p: number) => void;
 }) {
+  const t = useTranslations("dashboard.royalties");
   const totalPages = Math.ceil(total / pageSize);
   if (totalPages <= 1) return null;
   return (
     <div className="flex items-center justify-between mt-4 pt-4 border-t border-white/[0.05]">
       <p className="font-body text-white/40 text-xs">
-        {(page - 1) * pageSize + 1}–{Math.min(page * pageSize, total)} of {total}
+        {t("pagination", { from: (page - 1) * pageSize + 1, to: Math.min(page * pageSize, total), total })}
       </p>
       <div className="flex items-center gap-1">
         <button
@@ -164,10 +173,12 @@ function PlatformLogo({ logoUrl, name }: { logoUrl: string; name: string }) {
   );
 }
 
-const SECTIONS = ["Overview", "All Platforms", "Top Releases", "By Territory", "Social vs Streaming", "Monthly Breakdown"] as const;
+const SECTIONS = ["overview", "allPlatforms", "topReleases", "byTerritory", "socialVsStreaming", "monthly"] as const;
 
 export default function RoyaltyReportPage() {
-  const [section, setSection] = useState<string>("Overview");
+  const t = useTranslations("dashboard.royalties");
+  const locale = useLocale();
+  const [section, setSection] = useState<string>("overview");
   const [exportOpen, setExportOpen] = useState(false);
   const [platformPage, setPlatformPage] = useState(1);
 
@@ -215,35 +226,35 @@ export default function RoyaltyReportPage() {
   const hasChartData = combinedChartData.some((d) => d.social > 0 || d.streaming > 0);
 
   return (
-    <DashboardLayout pageTitle="Royalty Report" customCta={{ label: "Export Data", onClick: () => setExportOpen(true) }}>
+    <DashboardLayout pageTitle={t("pageTitle")} customCta={{ label: t("exportData"), onClick: () => setExportOpen(true) }}>
       <div className="flex flex-col gap-5">
 
         {/* Stat cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <StatCard label="Total Earnings"  value={stats.totalEarnings.value}  sub={stats.totalEarnings.sub}  icon={stats.totalEarnings.icon}  change={stats.totalEarnings.change}  highlight />
-          <StatCard label="Total Streams"   value={stats.totalStreams.value}   sub={stats.totalStreams.sub}   icon={stats.totalStreams.icon}   change={stats.totalStreams.change} />
-          <StatCard label="Unique Releases" value={stats.uniqueReleases.value} sub={stats.uniqueReleases.sub} icon={stats.uniqueReleases.icon} change={stats.uniqueReleases.change} />
-          <StatCard label="Territories"     value={stats.territories.value}    sub={stats.territories.sub}    icon={stats.territories.icon}    change={stats.territories.change} />
+          <StatCard label={t("stats.totalEarnings")}  value={stats.totalEarnings.value}  sub={data ? t("stats.vsLastPeriod") : ""}  icon={stats.totalEarnings.icon}  change={stats.totalEarnings.change}  highlight />
+          <StatCard label={t("stats.totalStreams")}   value={stats.totalStreams.value}   sub={data ? t("stats.vsLastPeriod") : ""}   icon={stats.totalStreams.icon}   change={stats.totalStreams.change} />
+          <StatCard label={t("stats.uniqueReleases")} value={stats.uniqueReleases.value} sub={data ? t("stats.avgPerRelease") : ""} icon={stats.uniqueReleases.icon} change={stats.uniqueReleases.change} />
+          <StatCard label={t("stats.territories")}     value={stats.territories.value}    sub={data ? t("stats.platforms") : ""}    icon={stats.territories.icon}    change={stats.territories.change} />
         </div>
 
         {/* Section filter */}
         <div className="flex flex-wrap items-center gap-3">
-          <p className="font-body text-white/40 text-xs uppercase tracking-widest mr-1">View</p>
-          <Dropdown value={section} options={SECTIONS as unknown as string[]} onChange={(v) => { setSection(v); setPlatformPage(1); }} />
+          <p className="font-body text-white/40 text-xs uppercase tracking-widest mr-1">{t("view")}</p>
+          <Dropdown value={section} options={SECTIONS.map((s) => ({ value: s, label: t(`sections.${s}`) }))} onChange={(v) => { setSection(v); setPlatformPage(1); }} />
         </div>
 
-        {(section === "Overview" || section === "All Platforms") && (
+        {(section === "overview" || section === "allPlatforms") && (
         <div className="rounded-2xl border border-dashed border-[#C30100]/30 bg-[#180F0F] p-5">
           <div className="flex items-start justify-between mb-1">
             <div>
-              <p className="font-body text-white text-sm font-medium">Revenue by Platform</p>
-              <p className="font-body text-white/40 text-xs mt-0.5">Earnings Distribution</p>
+              <p className="font-body text-white text-sm font-medium">{t("platform.title")}</p>
+              <p className="font-body text-white/40 text-xs mt-0.5">{t("platform.subtitle")}</p>
             </div>
           </div>
 
           <div className="flex flex-col mt-4">
             {revenueByPlatform.length === 0 ? (
-              <EmptyState message="No platform revenue data yet." />
+              <EmptyState message={t("platform.empty")} />
             ) : (
               <>
                 {paginatedPlatforms.map((p, i) => (
@@ -258,7 +269,7 @@ export default function RoyaltyReportPage() {
                     </div>
                     <div className="text-right">
                       <p className="font-body text-white text-sm font-semibold">${p.earnings.toFixed(2)}</p>
-                      <p className="font-body text-white/40 text-xs">{p.streams.toLocaleString()} streams</p>
+                      <p className="font-body text-white/40 text-xs">{t("streamsCount", { count: p.streams, formatted: p.streams.toLocaleString(locale) })}</p>
                     </div>
                   </div>
                 ))}
@@ -275,30 +286,30 @@ export default function RoyaltyReportPage() {
         )}
 
         {/* Top Earning Releases */}
-        {(section === "Overview" || section === "Top Releases") && (
+        {(section === "overview" || section === "topReleases") && (
         <div className="rounded-2xl border border-dashed border-[#C30100]/30 bg-[#180F0F] p-5">
           <div className="flex items-start justify-between mb-1">
             <div>
-              <p className="font-body text-white text-sm font-medium">Top Earning Releases</p>
-              <p className="font-body text-white/40 text-xs mt-0.5">Highest revenue generating tracks</p>
+              <p className="font-body text-white text-sm font-medium">{t("top.title")}</p>
+              <p className="font-body text-white/40 text-xs mt-0.5">{t("top.subtitle")}</p>
             </div>
             <span className="font-body text-xs rounded-full px-3 py-1"
               style={{ color: "#22c55e", backgroundColor: "rgba(34,197,94,0.12)", border: "1px solid rgba(34,197,94,0.2)" }}>
-              Revenue Focused
+              {t("top.badge")}
             </span>
           </div>
 
           {/* Table header */}
           <div className="hidden sm:grid grid-cols-5 gap-3 mt-5 mb-2 px-1">
             <div className="col-span-2" />
-            <p className="font-body text-white/30 text-xs text-right">Earnings</p>
-            <p className="font-body text-white/30 text-xs text-right">Streams</p>
-            <p className="font-body text-white/30 text-xs text-right">Territories</p>
+            <p className="font-body text-white/30 text-xs text-right">{t("cols.earnings")}</p>
+            <p className="font-body text-white/30 text-xs text-right">{t("cols.streams")}</p>
+            <p className="font-body text-white/30 text-xs text-right">{t("cols.territories")}</p>
           </div>
 
           <div className="flex flex-col">
             {topEarningReleases.length === 0 ? (
-              <EmptyState message="No earning releases yet." />
+              <EmptyState message={t("top.empty")} />
             ) : topEarningReleases.map((release, i) => (
               <div
                 key={release.id}
@@ -338,10 +349,10 @@ export default function RoyaltyReportPage() {
                 <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 pl-8 sm:contents">
                   <p className="font-body text-white/80 text-sm sm:text-right font-medium">{release.earnings}</p>
                   <p className="font-body text-white/60 text-sm sm:text-right">
-                    {release.streams}<span className="sm:hidden text-white/30 text-xs"> streams</span>
+                    {release.streams}<span className="sm:hidden text-white/30 text-xs"> {t("streamsWord")}</span>
                   </p>
                   <p className="font-body text-white/60 text-sm sm:text-right">
-                    {release.territories}<span className="sm:hidden text-white/30 text-xs"> territories</span>
+                    {release.territories}<span className="sm:hidden text-white/30 text-xs"> {t("territoriesWord")}</span>
                   </p>
                 </div>
               </div>
@@ -351,49 +362,49 @@ export default function RoyaltyReportPage() {
         )}
 
         {/* Revenue by Territory */}
-        {(section === "Overview" || section === "By Territory") && (
+        {(section === "overview" || section === "byTerritory") && (
         <div className="rounded-2xl border border-dashed border-[#C30100]/30 bg-[#180F0F] p-5">
           <div className="flex items-start justify-between mb-1">
             <div>
-              <p className="font-body text-white text-sm font-medium">Revenue by Territory</p>
-              <p className="font-body text-white/40 text-xs mt-0.5">Top earning countries and regions</p>
+              <p className="font-body text-white text-sm font-medium">{t("territory.title")}</p>
+              <p className="font-body text-white/40 text-xs mt-0.5">{t("territory.subtitle")}</p>
             </div>
             <span className="font-body text-xs rounded-full px-3 py-1"
               style={{ color: "#22c55e", backgroundColor: "rgba(34,197,94,0.12)", border: "1px solid rgba(34,197,94,0.2)" }}>
-              Earnings Focused
+              {t("territory.badge")}
             </span>
           </div>
 
           {/* Table header */}
           <div className="hidden sm:grid grid-cols-4 gap-4 mt-5 mb-2 px-1">
             <div className="col-span-2" />
-            <p className="font-body text-white/30 text-xs text-right">Earnings</p>
-            <p className="font-body text-white/30 text-xs text-right">Streams</p>
+            <p className="font-body text-white/30 text-xs text-right">{t("cols.earnings")}</p>
+            <p className="font-body text-white/30 text-xs text-right">{t("cols.streams")}</p>
           </div>
 
           <div className="flex flex-col">
             {revenueByTerritory.length === 0 ? (
-              <EmptyState message="No territory data yet." />
-            ) : revenueByTerritory.map((t, i) => (
+              <EmptyState message={t("territory.empty")} />
+            ) : revenueByTerritory.map((terr, i) => (
               <div
-                key={t.id}
+                key={terr.id}
                 className={["flex flex-col sm:grid sm:grid-cols-4 gap-2 sm:gap-4 sm:items-center py-4",
                   i < revenueByTerritory.length - 1 ? "border-b border-white/[0.05]" : ""].join(" ")}
               >
                 <div className="sm:col-span-2 flex items-center gap-3 min-w-0">
                   <div className="w-9 h-9 rounded-full bg-[#C30100]/20 border border-[#C30100]/40 flex items-center justify-center shrink-0">
-                    <span className="font-heading text-[#C30100] text-sm font-bold">{t.rank}</span>
+                    <span className="font-heading text-[#C30100] text-sm font-bold">{terr.rank}</span>
                   </div>
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className="text-base shrink-0">{t.flag}</span>
-                    <p className="font-body text-white text-sm truncate">{t.country}</p>
+                    <span className="text-base shrink-0">{terr.flag}</span>
+                    <p className="font-body text-white text-sm truncate">{terr.country}</p>
                   </div>
                 </div>
                 {/* Same phone treatment as Top Earning Releases: labelled, one line, `contents` at sm+. */}
                 <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 pl-12 sm:contents">
-                  <p className="font-body text-white/80 text-sm sm:text-right font-medium">{t.earnings}</p>
+                  <p className="font-body text-white/80 text-sm sm:text-right font-medium">{terr.earnings}</p>
                   <p className="font-body text-white/60 text-sm sm:text-right">
-                    {t.streams}<span className="sm:hidden text-white/30 text-xs"> streams</span>
+                    {terr.streams}<span className="sm:hidden text-white/30 text-xs"> {t("streamsWord")}</span>
                   </p>
                 </div>
               </div>
@@ -403,23 +414,23 @@ export default function RoyaltyReportPage() {
         )}
 
         {/* Social vs Streaming */}
-        {(section === "Overview" || section === "Social vs Streaming") && (
+        {(section === "overview" || section === "socialVsStreaming") && (
         <div className="rounded-2xl border border-white/[0.06] bg-[#180F0F] p-5">
           <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
             <div>
-              <p className="font-body text-white text-sm font-medium">Social vs Streaming</p>
-              <p className="font-body text-white/40 text-xs mt-0.5">Revenue by platform type</p>
+              <p className="font-body text-white text-sm font-medium">{t("social.title")}</p>
+              <p className="font-body text-white/40 text-xs mt-0.5">{t("social.subtitle")}</p>
             </div>
             <div className="flex flex-wrap gap-6 shrink-0">
               <div>
-                <p className="font-heading text-white text-xs uppercase tracking-widest mb-1">Social Media</p>
-                <p className="font-body text-white/50 text-xs">Earnings: {socialVsStreaming.socialMediaStats.totalEarnings}</p>
-                <p className="font-body text-white/50 text-xs">Uses: {socialVsStreaming.socialMediaStats.uses}</p>
+                <p className="font-heading text-white text-xs uppercase tracking-widest mb-1">{t("social.socialMedia")}</p>
+                <p className="font-body text-white/50 text-xs">{t("social.earnings", { value: String(socialVsStreaming.socialMediaStats.totalEarnings ?? "") })}</p>
+                <p className="font-body text-white/50 text-xs">{t("social.uses", { value: String(socialVsStreaming.socialMediaStats.uses ?? "") })}</p>
               </div>
               <div>
-                <p className="font-heading text-white text-xs uppercase tracking-widest mb-1">Streaming</p>
-                <p className="font-body text-white/50 text-xs">Earnings: {socialVsStreaming.streamingStats.totalEarnings}</p>
-                <p className="font-body text-white/50 text-xs">Streams: {socialVsStreaming.streamingStats.streams}</p>
+                <p className="font-heading text-white text-xs uppercase tracking-widest mb-1">{t("social.streaming")}</p>
+                <p className="font-body text-white/50 text-xs">{t("social.earnings", { value: String(socialVsStreaming.streamingStats.totalEarnings ?? "") })}</p>
+                <p className="font-body text-white/50 text-xs">{t("social.streams", { value: String(socialVsStreaming.streamingStats.streams ?? "") })}</p>
               </div>
             </div>
           </div>
@@ -427,16 +438,16 @@ export default function RoyaltyReportPage() {
           <div className="flex items-center gap-4 mb-4">
             <div className="flex items-center gap-1.5">
               <div className="w-2.5 h-2.5 rounded-full bg-[#C30100]" />
-              <span className="font-body text-white/50 text-xs">Social</span>
+              <span className="font-body text-white/50 text-xs">{t("social.social")}</span>
             </div>
             <div className="flex items-center gap-1.5">
               <div className="w-2.5 h-2.5 rounded-full bg-[#8B6A4B]" />
-              <span className="font-body text-white/50 text-xs">Streaming</span>
+              <span className="font-body text-white/50 text-xs">{t("social.streaming")}</span>
             </div>
           </div>
 
           {!hasChartData ? (
-            <EmptyState message="No social vs streaming data available yet." />
+            <EmptyState message={t("social.empty")} />
           ) : (
             <ResponsiveContainer width="100%" height={280}>
               <BarChart data={combinedChartData} margin={{ top: 5, right: 10, bottom: 40, left: 0 }} barGap={2}>
@@ -450,7 +461,7 @@ export default function RoyaltyReportPage() {
                   contentStyle={{ background: "#1A0808", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, fontSize: 11 }}
                   formatter={(value, name) => {
                     const n = typeof value === "number" ? value : Number(value ?? 0);
-                    return [`$${n.toFixed(2)}`, name === "social" ? "Social" : "Streaming"] as [string, string];
+                    return [`$${n.toFixed(2)}`, name === "social" ? t("social.social") : t("social.streaming")] as [string, string];
                   }}
                 />
                 <Bar dataKey="social"    fill="#C30100" radius={[3, 3, 0, 0]} barSize={16} />
@@ -462,12 +473,12 @@ export default function RoyaltyReportPage() {
         )}
 
         {/* Monthly Breakdown */}
-        {(section === "Overview" || section === "Monthly Breakdown") && (
+        {(section === "overview" || section === "monthly") && (
         <div className="bg-white/[0.03] border border-white/[0.06] rounded-xl p-5 sm:p-6">
           <div className="flex items-center justify-between mb-5">
             <div>
-              <h2 className="font-body text-white text-base font-semibold">Monthly Breakdown</h2>
-              <p className="font-body text-white/40 text-xs mt-1">Earnings and streams per month</p>
+              <h2 className="font-body text-white text-base font-semibold">{t("monthly.title")}</h2>
+              <p className="font-body text-white/40 text-xs mt-1">{t("monthly.subtitle")}</p>
             </div>
           </div>
           {monthlyTrends.length > 0 ? (
@@ -475,18 +486,18 @@ export default function RoyaltyReportPage() {
               <table className="w-full min-w-[500px]">
                 <thead>
                   <tr>
-                    <th className="text-left font-body text-white/30 text-[10px] uppercase tracking-wider font-medium pb-3 pl-1">Month</th>
-                    <th className="text-right font-body text-white/30 text-[10px] uppercase tracking-wider font-medium pb-3">Earnings</th>
-                    <th className="text-right font-body text-white/30 text-[10px] uppercase tracking-wider font-medium pb-3">Streams</th>
-                    <th className="text-right font-body text-white/30 text-[10px] uppercase tracking-wider font-medium pb-3 pr-1">Avg Rate</th>
+                    <th className="text-left font-body text-white/30 text-[10px] uppercase tracking-wider font-medium pb-3 pl-1">{t("cols.month")}</th>
+                    <th className="text-right font-body text-white/30 text-[10px] uppercase tracking-wider font-medium pb-3">{t("cols.earnings")}</th>
+                    <th className="text-right font-body text-white/30 text-[10px] uppercase tracking-wider font-medium pb-3">{t("cols.streams")}</th>
+                    <th className="text-right font-body text-white/30 text-[10px] uppercase tracking-wider font-medium pb-3 pr-1">{t("cols.avgRate")}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {[...monthlyTrends].reverse().map((m, i) => (
                     <tr key={i} className="border-t border-white/[0.04] hover:bg-white/[0.02] transition-colors">
-                      <td className="py-3 font-body text-white/90 text-xs font-medium pl-1">{formatMonth(m.month)}</td>
+                      <td className="py-3 font-body text-white/90 text-xs font-medium pl-1">{formatMonth(m.month, locale)}</td>
                       <td className="py-3 font-body text-[#C30100] text-xs font-semibold text-right">${m.earnings.toFixed(2)}</td>
-                      <td className="py-3 font-body text-white/60 text-xs text-right">{m.streams.toLocaleString()}</td>
+                      <td className="py-3 font-body text-white/60 text-xs text-right">{m.streams.toLocaleString(locale)}</td>
                       <td className="py-3 font-body text-white/60 text-xs text-right pr-1">${m.avgRate.toFixed(6)}</td>
                     </tr>
                   ))}
@@ -495,8 +506,8 @@ export default function RoyaltyReportPage() {
             </div>
           ) : (
             <div className="py-10 text-center">
-              <p className="font-body text-white/30 text-sm">No monthly data yet</p>
-              <p className="font-body text-white/20 text-xs mt-1">Data appears after distribution goes live</p>
+              <p className="font-body text-white/30 text-sm">{t("monthly.empty")}</p>
+              <p className="font-body text-white/20 text-xs mt-1">{t("monthly.emptyHint")}</p>
             </div>
           )}
         </div>
@@ -511,28 +522,28 @@ export default function RoyaltyReportPage() {
   );
 }
 
-function exportCSV(data: RoyaltiesPageData | null) {
+function exportCSV(data: RoyaltiesPageData | null, t: T, locale: string) {
   if (!data) return;
   const rows: string[][] = [];
-  rows.push([`Royalty Report`]);
+  rows.push([t("pageTitle")]);
   rows.push([]);
-  rows.push(["Metric", "Value"]);
-  rows.push(["Total Earnings", data.stats.totalEarnings.value]);
-  rows.push(["Total Streams",  data.stats.totalStreams.value]);
-  rows.push(["Unique Releases",data.stats.uniqueReleases.value]);
-  rows.push(["Territories",    data.stats.territories.value]);
+  rows.push([t("cols.metric"), t("cols.value")]);
+  rows.push([t("stats.totalEarnings"), data.stats.totalEarnings.value]);
+  rows.push([t("stats.totalStreams"),  data.stats.totalStreams.value]);
+  rows.push([t("stats.uniqueReleases"),data.stats.uniqueReleases.value]);
+  rows.push([t("stats.territories"),    data.stats.territories.value]);
   rows.push([]);
-  rows.push(["Platform", "Earnings (USD)", "Streams"]);
+  rows.push([t("cols.platform"), t("cols.earningsUsd"), t("cols.streams")]);
   data.revenueByPlatform.forEach((p) => rows.push([p.name, String(p.earnings), String(p.streams)]));
   rows.push([]);
-  rows.push(["Rank", "Title", "Artist", "Earnings", "Streams", "Territories"]);
+  rows.push([t("cols.rank"), t("cols.title"), t("cols.artist"), t("cols.earnings"), t("cols.streams"), t("cols.territories")]);
   data.topEarningReleases.forEach((r) => rows.push([String(r.rank), r.title, r.artist, r.earnings, r.streams, String(r.territories)]));
   rows.push([]);
-  rows.push(["Rank", "Country", "Earnings", "Streams"]);
-  data.revenueByTerritory.forEach((t) => rows.push([String(t.rank), t.country, t.earnings, t.streams]));
+  rows.push([t("cols.rank"), t("cols.country"), t("cols.earnings"), t("cols.streams")]);
+  data.revenueByTerritory.forEach((x) => rows.push([String(x.rank), x.country, x.earnings, x.streams]));
   rows.push([]);
-  rows.push(["Month", "Earnings", "Streams", "Avg Rate"]);
-  data.monthlyTrends.forEach((m) => rows.push([formatMonth(m.month), `$${m.earnings.toFixed(2)}`, String(m.streams), `$${m.avgRate.toFixed(6)}`]));
+  rows.push([t("cols.month"), t("cols.earnings"), t("cols.streams"), t("cols.avgRate")]);
+  data.monthlyTrends.forEach((m) => rows.push([formatMonth(m.month, locale), `$${m.earnings.toFixed(2)}`, String(m.streams), `$${m.avgRate.toFixed(6)}`]));
   const csv = rows.map((r) => r.map((c) => `"${c}"`).join(",")).join("\n");
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
@@ -543,26 +554,27 @@ function exportCSV(data: RoyaltiesPageData | null) {
   URL.revokeObjectURL(url);
 }
 
-function exportPDF(data: RoyaltiesPageData | null) {
+function exportPDF(data: RoyaltiesPageData | null, t: T, locale: string) {
   if (!data) return;
-  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"/><title>Royalty Report</title>
-  <style>body{font-family:Arial;color:#1a0808;padding:32px;}h1{font-size:22px;}h2{font-size:14px;font-weight:600;margin:24px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;}p{font-size:12px;color:#666;margin:0 0 16px;}table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:24px;}th{text-align:left;padding:6px 10px;background:#f5f5f5;font-weight:600;}td{padding:6px 10px;border-bottom:1px solid #f0f0f0;}.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px;}.sc{background:#fafafa;border:1px solid #eee;border-radius:8px;padding:12px;}.sl{font-size:11px;color:#888;}.sv{font-size:20px;font-weight:700;margin-top:4px;}</style>
-  </head><body><h1>Royalty Report</h1>
+  const dir = locale === "ar" ? "rtl" : "ltr";
+  const html = `<!DOCTYPE html><html lang="${locale}" dir="${dir}"><head><meta charset="utf-8"/><title>${t("pageTitle")}</title>
+  <style>body{font-family:Arial;color:#1a0808;padding:32px;}h1{font-size:22px;}h2{font-size:14px;font-weight:600;margin:24px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;}p{font-size:12px;color:#666;margin:0 0 16px;}table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:24px;}th{text-align:start;padding:6px 10px;background:#f5f5f5;font-weight:600;}td{padding:6px 10px;border-bottom:1px solid #f0f0f0;}.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px;}.sc{background:#fafafa;border:1px solid #eee;border-radius:8px;padding:12px;}.sl{font-size:11px;color:#888;}.sv{font-size:20px;font-weight:700;margin-top:4px;}</style>
+  </head><body><h1>${t("pageTitle")}</h1>
   <div class="sg">
-    <div class="sc"><div class="sl">Total Earnings</div><div class="sv">${data.stats.totalEarnings.value}</div></div>
-    <div class="sc"><div class="sl">Total Streams</div><div class="sv">${data.stats.totalStreams.value}</div></div>
-    <div class="sc"><div class="sl">Unique Releases</div><div class="sv">${data.stats.uniqueReleases.value}</div></div>
-    <div class="sc"><div class="sl">Territories</div><div class="sv">${data.stats.territories.value}</div></div>
+    <div class="sc"><div class="sl">${t("stats.totalEarnings")}</div><div class="sv">${data.stats.totalEarnings.value}</div></div>
+    <div class="sc"><div class="sl">${t("stats.totalStreams")}</div><div class="sv">${data.stats.totalStreams.value}</div></div>
+    <div class="sc"><div class="sl">${t("stats.uniqueReleases")}</div><div class="sv">${data.stats.uniqueReleases.value}</div></div>
+    <div class="sc"><div class="sl">${t("stats.territories")}</div><div class="sv">${data.stats.territories.value}</div></div>
   </div>
-  <h2>Top Earning Releases</h2>
-  <table><thead><tr><th>#</th><th>Title</th><th>Artist</th><th>Earnings</th><th>Streams</th><th>Territories</th></tr></thead>
+  <h2>${t("top.title")}</h2>
+  <table><thead><tr><th>#</th><th>${t("cols.title")}</th><th>${t("cols.artist")}</th><th>${t("cols.earnings")}</th><th>${t("cols.streams")}</th><th>${t("cols.territories")}</th></tr></thead>
   <tbody>${data.topEarningReleases.map((r) => `<tr><td>${r.rank}</td><td>${r.title}</td><td>${r.artist}</td><td>${r.earnings}</td><td>${r.streams}</td><td>${r.territories}</td></tr>`).join("")}</tbody></table>
-  <h2>Revenue by Territory</h2>
-  <table><thead><tr><th>#</th><th>Country</th><th>Earnings</th><th>Streams</th></tr></thead>
-  <tbody>${data.revenueByTerritory.map((t) => `<tr><td>${t.rank}</td><td>${t.country}</td><td>${t.earnings}</td><td>${t.streams}</td></tr>`).join("")}</tbody></table>
-  <h2>Monthly Breakdown</h2>
-  <table><thead><tr><th>Month</th><th>Earnings</th><th>Streams</th><th>Avg Rate</th></tr></thead>
-  <tbody>${data.monthlyTrends.map((m) => `<tr><td>${formatMonth(m.month)}</td><td>$${m.earnings.toFixed(2)}</td><td>${m.streams.toLocaleString()}</td><td>$${m.avgRate.toFixed(6)}</td></tr>`).join("")}</tbody></table>
+  <h2>${t("territory.title")}</h2>
+  <table><thead><tr><th>#</th><th>${t("cols.country")}</th><th>${t("cols.earnings")}</th><th>${t("cols.streams")}</th></tr></thead>
+  <tbody>${data.revenueByTerritory.map((x) => `<tr><td>${x.rank}</td><td>${x.country}</td><td>${x.earnings}</td><td>${x.streams}</td></tr>`).join("")}</tbody></table>
+  <h2>${t("monthly.title")}</h2>
+  <table><thead><tr><th>${t("cols.month")}</th><th>${t("cols.earnings")}</th><th>${t("cols.streams")}</th><th>${t("cols.avgRate")}</th></tr></thead>
+  <tbody>${data.monthlyTrends.map((m) => `<tr><td>${formatMonth(m.month, locale)}</td><td>$${m.earnings.toFixed(2)}</td><td>${m.streams.toLocaleString(locale)}</td><td>$${m.avgRate.toFixed(6)}</td></tr>`).join("")}</tbody></table>
   </body></html>`;
   const win = window.open("", "_blank");
   if (!win) return;
@@ -575,6 +587,8 @@ function exportPDF(data: RoyaltiesPageData | null) {
 function ExportModal({ onClose, data }: {
   onClose: () => void; data: RoyaltiesPageData | null;
 }) {
+  const t = useTranslations("dashboard.royalties");
+  const locale = useLocale();
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
       <div aria-hidden className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
@@ -582,27 +596,27 @@ function ExportModal({ onClose, data }: {
         <button onClick={onClose} className="absolute top-4 right-4 text-white/40 hover:text-white transition-colors">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
-        <h2 className="font-heading text-white uppercase text-lg tracking-wide mb-2">Export Data</h2>
-        <p className="font-body text-white/50 text-sm mb-6">Download your full royalty report.</p>
+        <h2 className="font-heading text-white uppercase text-lg tracking-wide mb-2">{t("exportData")}</h2>
+        <p className="font-body text-white/50 text-sm mb-6">{t("export.text")}</p>
         <div className="flex flex-col gap-3">
-          <button onClick={() => { exportCSV(data); onClose(); }}
+          <button onClick={() => { exportCSV(data, t, locale); onClose(); }}
             className="flex items-center gap-4 rounded-xl border border-white/[0.08] bg-[#0E0808] hover:border-white/20 px-5 py-4 transition-colors">
             <div className="w-10 h-10 rounded-lg bg-green-500/10 border border-green-500/20 flex items-center justify-center shrink-0">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" strokeWidth="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
             </div>
-            <div className="text-left">
-              <p className="font-body text-white text-sm font-medium">Download as CSV</p>
-              <p className="font-body text-white/40 text-xs mt-0.5">Spreadsheet format</p>
+            <div className="text-start">
+              <p className="font-body text-white text-sm font-medium">{t("export.csv")}</p>
+              <p className="font-body text-white/40 text-xs mt-0.5">{t("export.csvHint")}</p>
             </div>
           </button>
-          <button onClick={() => { exportPDF(data); onClose(); }}
+          <button onClick={() => { exportPDF(data, t, locale); onClose(); }}
             className="flex items-center gap-4 rounded-xl border border-white/[0.08] bg-[#0E0808] hover:border-white/20 px-5 py-4 transition-colors">
             <div className="w-10 h-10 rounded-lg bg-[#C30100]/10 border border-[#C30100]/20 flex items-center justify-center shrink-0">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C30100" strokeWidth="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
             </div>
-            <div className="text-left">
-              <p className="font-body text-white text-sm font-medium">Download as PDF</p>
-              <p className="font-body text-white/40 text-xs mt-0.5">Print-ready report</p>
+            <div className="text-start">
+              <p className="font-body text-white text-sm font-medium">{t("export.pdf")}</p>
+              <p className="font-body text-white/40 text-xs mt-0.5">{t("export.pdfHint")}</p>
             </div>
           </button>
         </div>

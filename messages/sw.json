@@ -1075,6 +1075,311 @@
         "albumEp": "Albamu / EP",
         "startNew": "Anza upakiaji mpya"
       }
+    },
+    "earnings": {
+      "pageTitle": "Mapato",
+      "withdrawFunds": "Toa Pesa",
+      "info": {
+        "ngnInstant": "Utoaji wa naira (NGN) hushughulikiwa papo hapo, kulingana na hali ya mtandao",
+        "conversionFee": "Ada ya ubadilishaji ya {pct}% inatozwa kwenye kiasi unachotoa",
+        "conversionFeeUnknown": "Ada ya ubadilishaji inatozwa kwenye kiasi unachotoa. Inaonyeshwa kikamilifu kabla hujathibitisha",
+        "transferFee": "Utoaji wa NGN unajumuisha ada ya uhamisho wa benki ya {total} ({base} + {vat}% VAT)",
+        "transferFeeUnknown": "Utoaji wa NGN unajumuisha ada ya uhamisho wa benki, inayoonyeshwa kikamilifu kabla hujathibitisha",
+        "minimum": "Kiasi cha chini cha kutoa: {amount} USD",
+        "minimumUnknown": "Kiasi cha chini cha kutoa kinaonyeshwa kabla hujathibitisha",
+        "rateLock": "Kiwango cha ubadilishaji hufungwa kwa dakika 10 baada ya kuhakiki utoaji",
+        "otp": "Uthibitishaji wa OTP unahitajika kwa usalama"
+      },
+      "block": {
+        "pendingReview": "Akaunti yako ya malipo inakaguliwa. Tutakutumia barua pepe mara tu itakapoidhinishwa.",
+        "unavailable": "Ukaguzi wa utambulisho haupatikani kwa sasa. Tafadhali jaribu tena baadaye kidogo.",
+        "addAccount": "Ongeza akaunti ambayo mirabaha yako huenda, chini ya Akaunti ya Malipo hapa chini.",
+        "verify": "Thibitisha utambulisho wako chini ya Akaunti ya Malipo hapa chini, kisha ongeza akaunti ambayo mirabaha yako huenda."
+      },
+      "paused": {
+        "title": "Utoaji umesitishwa",
+        "prefixed": "Utoaji umesitishwa. {message}",
+        "fallback": "Utoaji umesitishwa kwa muda mfupi. Salio lako liko salama na hakuna kilichopotea.",
+        "unchanged": "Salio lako na historia ya miamala havijabadilika. Utoaji utarudi wenyewe mara usitishaji utakapoondolewa."
+      },
+      "beforeWithdraw": "Kabla hujaweza kutoa",
+      "stats": {
+        "available": "Salio Linalopatikana",
+        "total": "Jumla ya Mapato",
+        "fromSplits": "Kutoka Mgawanyo",
+        "outstandingNote": "Inadaiwa. Bado haipatikani kutolewa."
+      },
+      "ayo": {
+        "title": "Ayo AI · Uchambuzi wa Mapato",
+        "loading": "Inapakia data ya mapato yako...",
+        "summary": "Umepata jumla ya {total} kutoka kwa matoleo yako. Salio lako linalopatikana ni {available}.",
+        "summarySplits": "Umepata jumla ya {total} kutoka kwa matoleo yako, pamoja na {splits} kutoka mgawanyo. Salio lako linalopatikana ni {available}.",
+        "safePaused": "Liko salama pale lilipo wakati utoaji umesitishwa.",
+        "canWithdraw": "Unaweza kutoa wakati wowote kutoka kwenye Pochi.",
+        "keepReleasing": "Endelea kutoa muziki ili kulikuza.",
+        "empty": "Anza kutoa muziki uone mapato yako yakikua. Kila usikilizaji unahesabiwa kwenye salio lako.",
+        "chat": "Ongea na Ayo"
+      },
+      "infoTitle": "Taarifa za Utoaji:",
+      "splits": {
+        "title": "Mapato ya Mgawanyo",
+        "active": "{count} Hai",
+        "yourEarnings": "Mapato Yako:",
+        "text": "Mapato yanayogawanywa na washirika katika katalogi yako yote. Sehemu yako hulipwa moja kwa moja kwenye pochi yako.",
+        "loading": "Inapakia mapato ya mgawanyo...",
+        "empty": "Bado hakuna mapato ya mgawanyo.",
+        "emptyHint": "Unda makubaliano ya mgawanyo kwenye ukurasa wa Splitr ili kuanza kugawana mirabaha.",
+        "fallbackName": "Mgawanyo #{id}",
+        "yourShare": "Sehemu yako: {pct}%",
+        "yourPct": "{pct}% yako"
+      },
+      "tx": {
+        "title": "Historia ya Miamala",
+        "page": "Ukurasa {page} kati ya {total}",
+        "loading": "Inapakia miamala...",
+        "empty": "Bado hakuna miamala.",
+        "withdrawalIn": "Utoaji kwa {currency}",
+        "previous": "Iliyotangulia",
+        "next": "Inayofuata",
+        "status": {
+          "successful": "Imefanikiwa",
+          "failed": "Imeshindwa",
+          "reversed": "Imerejeshwa",
+          "converting": "Inabadilishwa",
+          "processing": "Inashughulikiwa",
+          "pending": "Inasubiri"
+        }
+      },
+      "success": {
+        "title": "Utoaji Umeanzishwa!",
+        "text": "Utoaji wako unashughulikiwa. Pesa zitaingia kwenye akaunti yako ya benki ndani ya siku 1-3 za kazi.",
+        "done": "Imekamilika"
+      },
+      "withdraw": {
+        "available": "Inapatikana: <b>{amount}</b>",
+        "nothingSent": "Hakuna ulichoingiza kilichotumwa na hakuna pesa iliyohamishwa.",
+        "close": "Funga",
+        "addAccountFirst": "Ongeza akaunti yako ya malipo kwanza",
+        "verifyFirst": "Thibitisha utambulisho wako kwanza",
+        "pendingReview": "Timu yetu inakagua akaunti yako. Tutakutumia barua pepe mara tu itakapoidhinishwa.",
+        "addAccountText": "Ongeza akaunti ya benki unayotaka kulipwa, kwenye ukurasa wa Mapato.",
+        "verifyText": "Kwa usalama wako, mirabaha hulipwa tu kwa akaunti iliyothibitishwa. Inachukua takriban dakika mbili, kwenye ukurasa wa Mapato.",
+        "takeMeThere": "Nipeleke huko",
+        "amountUsd": "Kiasi (USD)",
+        "enterAmount": "Weka kiasi",
+        "targetCurrency": "Sarafu Lengwa",
+        "paidInto": "Inalipwa kwenye",
+        "changeHint": "Badilisha hili kwenye ukurasa wa Mapato, chini ya Akaunti ya Malipo.",
+        "accountNumber": "Namba ya Akaunti",
+        "accountNumberPlaceholder": "Namba ya akaunti yenye tarakimu 10",
+        "verifyingAccount": "Inathibitisha akaunti...",
+        "loadingPreview": "Inapakia muhtasari...",
+        "preview": "Hakiki Utoaji",
+        "minimum": "Kiasi cha chini cha kutoa ni {amount} USD",
+        "rows": {
+          "amount": "Kiasi",
+          "conversionFee": "Ada ya ubadilishaji ({pct}%)",
+          "exchangeRate": "Kiwango cha ubadilishaji",
+          "convertedAmount": "Kiasi kilichobadilishwa",
+          "transferFee": "Ada ya uhamisho",
+          "vat": "VAT kwenye ada ya uhamisho ({rate}%)",
+          "transferFeeTotal": "Jumla ya ada ya uhamisho"
+        },
+        "youReceive": "Utapokea",
+        "quoteExpired": "Bei hii imeisha muda. Hakiki tena ili kufunga kiwango cha sasa.",
+        "rateLocked": "Kiwango kimefungwa kwa {time}",
+        "cancel": "Ghairi",
+        "sendingOtp": "Inatuma OTP...",
+        "continue": "Endelea",
+        "otpText": "Nenosiri la mara moja limetumwa kwa barua pepe/simu uliyosajili. Liweke hapa chini ili kukamilisha utoaji.",
+        "otpCode": "Msimbo wa OTP",
+        "otpPlaceholder": "Weka OTP ya tarakimu 6",
+        "back": "Rudi",
+        "processing": "Inashughulikiwa...",
+        "confirm": "Thibitisha Utoaji"
+      },
+      "bank": {
+        "label": "Benki",
+        "loading": "Inapakia benki...",
+        "search": "Tafuta benki yako",
+        "noMatch": "Hakuna benki inayolingana na “{query}”."
+      },
+      "payout": {
+        "title": "Akaunti ya Malipo",
+        "subtitle": "Mahali mirabaha yako inapotumwa",
+        "identityVerified": "Utambulisho umethibitishwa",
+        "verifyTitle": "Thibitisha utambulisho wako",
+        "verifySubtitle": "Kitambulisho cha serikali, ili tuthibitishe kuwa mirabaha yako inakufikia wewe.",
+        "changeTitle": "Badilisha akaunti ya malipo",
+        "addTitle": "Ongeza akaunti ya malipo",
+        "changeSubtitle": "Tunakagua tena kitambulisho chako na picha ya selfie, kisha tunatuma msimbo kwa barua pepe kuthibitisha mabadiliko.",
+        "addSubtitle": "Mahali mirabaha yako inapotumwa.",
+        "codeTitle": "Weka msimbo wako",
+        "codeSubtitle": "Tumetuma msimbo wa tarakimu 6 kwa {to}. Mirabaha yako itaendelea kwenda kwenye akaunti yako ya sasa hadi utakapoiweka.",
+        "bank": "Benki",
+        "cancel": "Ghairi",
+        "checking": "Inakagua...",
+        "idle": {
+          "enforced": "Thibitisha utambulisho wako ili kutoa mirabaha yako. Inachukua takriban dakika mbili na unafanya mara moja tu.",
+          "notEnforced": "Thibitisha utambulisho wako sasa na uongeze akaunti unayotaka kulipwa. Inachukua takriban dakika mbili, na itahitajika kwa utoaji hivi karibuni.",
+          "verifyToWithdraw": "Thibitisha ili kutoa",
+          "verifyMe": "Thibitisha utambulisho wangu",
+          "businessReview": "Hii ni akaunti ya biashara, kwa hivyo timu yetu inathibitisha kuwa imeunganishwa nawe kabla ya malipo yako ya kwanza. Kwa kawaida huchukua siku moja ya kazi.",
+          "addText": "Ongeza akaunti ya benki unayotaka mirabaha yako ilipwe. Lazima iwe kwa jina lako — lile lililo kwenye kitambulisho ulichothibitisha.",
+          "changeAccount": "Badilisha akaunti"
+        },
+        "errors": {
+          "tooLarge": "Picha hiyo ni kubwa mno. Tafadhali tumia iliyo chini ya 8MB.",
+          "unreadableTryAnother": "Imeshindwa kusoma faili hiyo. Tafadhali jaribu picha nyingine.",
+          "unreadable": "Imeshindwa kusoma faili hiyo."
+        },
+        "verify": {
+          "text": "Pakia picha wazi ya kitambulisho chako cha serikali — risiti ya NIN, leseni ya udereva, pasipoti au kadi ya mpiga kura.",
+          "privacy": "Tunasoma jina lako kutoka humo ili kuthibitisha kuwa akaunti ya benki ni yako. Hatuhifadhi picha.",
+          "selected": "Kitambulisho kimechaguliwa — gusa kuchagua kingine",
+          "choose": "Chagua picha ya kitambulisho chako",
+          "submit": "Thibitisha"
+        },
+        "account": {
+          "changeNotice": "Kwa kuwa hili linabadilisha pesa zako zinapokwenda, tunahitaji kuthibitisha kuwa ni wewe kweli: pakia kitambulisho chako tena na upige selfie.",
+          "number": "Namba ya akaunti",
+          "type": "Aina ya akaunti",
+          "personal": "Binafsi — kwa jina langu",
+          "business": "Akaunti ya biashara au lebo",
+          "businessHint": "Akaunti ya lebo hukaguliwa na timu yetu kabla ya malipo yako ya kwanza, kwa kuwa jina halitalingana na kitambulisho chako.",
+          "idSelected": "Kitambulisho kimechaguliwa ✓",
+          "uploadIdAgain": "Pakia kitambulisho chako tena",
+          "selfieTaken": "Selfie imepigwa ✓",
+          "takeSelfie": "Piga selfie",
+          "add": "Ongeza akaunti"
+        },
+        "otp": {
+          "movingTo": "Kuhamia",
+          "aria": "Msimbo wa uthibitisho wa tarakimu 6",
+          "cancel": "Ghairi mabadiliko",
+          "confirming": "Inathibitisha...",
+          "confirm": "Thibitisha mabadiliko"
+        }
+      },
+      "cosign": {
+        "title": "Co-sign",
+        "subtitle": "Pesa ambazo mashabiki walituma kupitia press kit yako, kwa naira",
+        "ready": "Tayari kutoa",
+        "noAccount": "Ongeza akaunti yako ya benki chini ya Akaunti ya Malipo kwanza.",
+        "onItsWayNotice": "{amount} iko njiani kwenda benki yako.",
+        "count": "{count, plural, one {co-sign #} other {co-sign #}}",
+        "paidOut": "{amount} imelipwa",
+        "withdraw": "Toa",
+        "afterFee": "(baada ya ada ya {fee})",
+        "status": {
+          "sending": "Inatumwa kwa benki yako",
+          "onItsWay": "Iko njiani kwenda benki yako",
+          "paid": "Imelipwa",
+          "failed": "Imeshindwa. Pesa imerudi kwenye salio lako"
+        }
+      },
+      "cosignSheet": {
+        "enterAmount": "Weka kiasi.",
+        "tooMuch": "Hiyo ni zaidi ya salio lako linalopatikana la {amount}.",
+        "tooLittle": "Kiasi cha chini cha kutoa ni {amount}.",
+        "title": "Toa pesa za co-sign",
+        "subtitle": "Inatumwa kwenye akaunti yako ya benki mara moja. Kwa kawaida hufika ndani ya dakika chache.",
+        "failed": "Utoaji wako haukufanikiwa",
+        "sending": "Inatuma…",
+        "withdraw": "Toa",
+        "noAccount": "Bado huna akaunti ya benki iliyothibitishwa, na malipo ya co-sign huingia kwenye akaunti ile ile ya mirabaha yako. <link>Ongeza moja chini ya Akaunti ya Malipo</link> kwenye ukurasa huu kwanza.",
+        "amount": "Kiasi",
+        "amountAria": "Kiasi cha malipo kwa naira",
+        "all": "Zote",
+        "available": "{amount} inapatikana.",
+        "transferFee": "Ada ya uhamisho",
+        "youReceive": "Utapokea",
+        "paidInto": "Inalipwa kwenye",
+        "changeAccount": "Badilisha akaunti hii",
+        "leavesNotice": "Kiasi kinatoka kwenye salio lako la co-sign mara moja. Benki ikikataa, pesa hurudi kwenye salio lako."
+      }
+    },
+    "royalties": {
+      "pageTitle": "Ripoti ya Mirabaha",
+      "exportData": "Hamisha Data",
+      "view": "Mwonekano",
+      "pagination": "{from}–{to} kati ya {total}",
+      "stats": {
+        "totalEarnings": "Jumla ya Mapato",
+        "totalStreams": "Jumla ya Usikilizaji",
+        "uniqueReleases": "Matoleo",
+        "territories": "Maeneo",
+        "vsLastPeriod": "ikilinganishwa na kipindi kilichopita",
+        "avgPerRelease": "Wastani/toleo",
+        "platforms": "Majukwaa"
+      },
+      "sections": {
+        "overview": "Muhtasari",
+        "allPlatforms": "Majukwaa Yote",
+        "topReleases": "Matoleo Bora",
+        "byTerritory": "Kwa Eneo",
+        "socialVsStreaming": "Mitandao ya Kijamii dhidi ya Utiririshaji",
+        "monthly": "Uchanganuzi wa Kila Mwezi"
+      },
+      "platform": {
+        "title": "Mapato kwa Jukwaa",
+        "subtitle": "Mgawanyo wa Mapato",
+        "empty": "Bado hakuna data ya mapato ya majukwaa."
+      },
+      "streamsCount": "{count, plural, one {usikilizaji {formatted}} other {usikilizaji {formatted}}}",
+      "streamsWord": "usikilizaji",
+      "territoriesWord": "maeneo",
+      "top": {
+        "title": "Matoleo Yenye Mapato Zaidi",
+        "subtitle": "Nyimbo zinazoingiza mapato zaidi",
+        "badge": "Kulingana na Mapato",
+        "empty": "Bado hakuna matoleo yenye mapato."
+      },
+      "territory": {
+        "title": "Mapato kwa Eneo",
+        "subtitle": "Nchi na maeneo yenye mapato zaidi",
+        "badge": "Kulingana na Mapato",
+        "empty": "Bado hakuna data ya maeneo."
+      },
+      "social": {
+        "title": "Mitandao ya Kijamii dhidi ya Utiririshaji",
+        "subtitle": "Mapato kwa aina ya jukwaa",
+        "socialMedia": "Mitandao ya Kijamii",
+        "streaming": "Utiririshaji",
+        "social": "Kijamii",
+        "earnings": "Mapato: {value}",
+        "uses": "Matumizi: {value}",
+        "streams": "Usikilizaji: {value}",
+        "empty": "Bado hakuna data ya mitandao ya kijamii dhidi ya utiririshaji."
+      },
+      "monthly": {
+        "title": "Uchanganuzi wa Kila Mwezi",
+        "subtitle": "Mapato na usikilizaji kwa mwezi",
+        "empty": "Bado hakuna data ya kila mwezi",
+        "emptyHint": "Data huonekana baada ya usambazaji kuanza"
+      },
+      "cols": {
+        "earnings": "Mapato",
+        "streams": "Usikilizaji",
+        "territories": "Maeneo",
+        "month": "Mwezi",
+        "avgRate": "Kiwango cha Wastani",
+        "metric": "Kipimo",
+        "value": "Thamani",
+        "platform": "Jukwaa",
+        "earningsUsd": "Mapato (USD)",
+        "rank": "Nafasi",
+        "title": "Jina",
+        "artist": "Msanii",
+        "country": "Nchi"
+      },
+      "export": {
+        "text": "Pakua ripoti yako kamili ya mirabaha.",
+        "csv": "Pakua kama CSV",
+        "csvHint": "Muundo wa lahajedwali",
+        "pdf": "Pakua kama PDF",
+        "pdfHint": "Ripoti iliyo tayari kuchapishwa"
+      }
     }
   }
 }

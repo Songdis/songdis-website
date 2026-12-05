@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Loader2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { formatNaira, parseNairaToKobo } from "@/lib/api/co-sign";
 import type { PayoutAccount } from "@/lib/api/payout";
@@ -38,6 +39,7 @@ export function CoSignPayoutSheet({
   feeKobo = 0,
   minKobo = 0,
 }: Props) {
+  const t = useTranslations("dashboard.earnings.cosignSheet");
   const [amountText, setAmountText] = useState(() =>
     formatNaira(availableKobo, { withSymbol: false })
   );
@@ -47,11 +49,11 @@ export function CoSignPayoutSheet({
 
   const problem =
     amountKobo === null || amountKobo <= 0
-      ? "Enter an amount."
+      ? t("enterAmount")
       : amountKobo > availableKobo
-        ? `That is more than your available balance of ${formatNaira(availableKobo)}.`
+        ? t("tooMuch", { amount: formatNaira(availableKobo) })
         : amountKobo < minKobo
-          ? `The smallest withdrawal is ${formatNaira(minKobo)}.`
+          ? t("tooLittle", { amount: formatNaira(minKobo) })
           : null;
 
   const netKobo = amountKobo !== null ? Math.max(0, amountKobo - feeKobo) : 0;
@@ -67,13 +69,13 @@ export function CoSignPayoutSheet({
     <Sheet
       open
       onClose={onClose}
-      title="Withdraw co-sign money"
-      subtitle="Sent to your bank account straight away. It usually arrives within minutes."
+      title={t("title")}
+      subtitle={t("subtitle")}
       footer={
         <div className="flex flex-col gap-3">
           {failure && (
             <FailureNotice
-              title="Your withdrawal did not go through"
+              title={t("failed")}
               error={failure.error}
               errors={failure.errors}
             />
@@ -86,10 +88,10 @@ export function CoSignPayoutSheet({
             {busy ? (
               <span className="inline-flex items-center gap-2">
                 <Loader2 size={13} className="animate-spin" aria-hidden />
-                Sending…
+                {t("sending")}
               </span>
             ) : (
-              "Withdraw"
+              t("withdraw")
             )}
           </PrimaryButton>
         </div>
@@ -97,16 +99,17 @@ export function CoSignPayoutSheet({
     >
       {!destination ? (
         <Notice tone="warning">
-          You have no verified bank account yet, and a co-sign payout lands in the same
-          account as your royalties.{" "}
-          <a
-            href="#payout-account"
-            className="underline underline-offset-2"
-            style={{ color: ACCENT_TEXT }}
-          >
-            Add one under Payout Account
-          </a>{" "}
-          on this page first.
+          {t.rich("noAccount", {
+            link: (c) => (
+              <a
+                href="#payout-account"
+                className="underline underline-offset-2"
+                style={{ color: ACCENT_TEXT }}
+              >
+                {c}
+              </a>
+            ),
+          })}
         </Notice>
       ) : (
         <>
@@ -115,7 +118,7 @@ export function CoSignPayoutSheet({
               htmlFor="cosign-payout-amount"
               className="font-body text-[10px] uppercase tracking-[0.12em] text-white/40"
             >
-              Amount
+              {t("amount")}
             </label>
             <div
               className={[
@@ -136,7 +139,7 @@ export function CoSignPayoutSheet({
                   setAmountText(e.target.value);
                   setTouched(true);
                 }}
-                aria-label="Payout amount in naira"
+                aria-label={t("amountAria")}
                 aria-invalid={touched && problem ? true : undefined}
                 className="w-full bg-transparent py-2.5 font-heading text-white text-xl outline-none placeholder:text-white/25"
                 placeholder="0"
@@ -149,7 +152,7 @@ export function CoSignPayoutSheet({
                 }}
                 className="shrink-0 font-body text-[11px] px-2 py-1 rounded-full border border-white/12 text-white/60 hover:text-white hover:border-white/30 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#E5342F]"
               >
-                All
+                {t("all")}
               </button>
             </div>
             {touched && problem ? (
@@ -158,7 +161,7 @@ export function CoSignPayoutSheet({
               </p>
             ) : (
               <p className="font-body text-[11px] text-white/30">
-                {formatNaira(availableKobo)} available.
+                {t("available", { amount: formatNaira(availableKobo) })}
               </p>
             )}
           </div>
@@ -166,11 +169,11 @@ export function CoSignPayoutSheet({
           {feeKobo > 0 && (
             <dl className="rounded-xl border border-white/[0.07] p-3.5 font-body text-[13px]">
               <div className="flex justify-between text-white/55">
-                <dt>Transfer fee</dt>
+                <dt>{t("transferFee")}</dt>
                 <dd className="tabular-nums">−{formatNaira(feeKobo)}</dd>
               </div>
               <div className="mt-1.5 flex justify-between text-white">
-                <dt className="font-semibold">You receive</dt>
+                <dt className="font-semibold">{t("youReceive")}</dt>
                 <dd className="font-heading tabular-nums">{formatNaira(netKobo)}</dd>
               </div>
             </dl>
@@ -178,7 +181,7 @@ export function CoSignPayoutSheet({
 
           <div className="rounded-xl border border-white/[0.07] p-3.5">
             <p className="font-body text-[10px] uppercase tracking-[0.12em] text-white/40 mb-1.5">
-              Paid into
+              {t("paidInto")}
             </p>
             <p className="font-body text-white text-sm">
               {destination.account_name}
@@ -193,13 +196,12 @@ export function CoSignPayoutSheet({
               className="font-body text-[11px] underline underline-offset-2 mt-2 inline-block"
               style={{ color: ACCENT_TEXT }}
             >
-              Change this account
+              {t("changeAccount")}
             </a>
           </div>
 
           <Notice>
-            The amount leaves your co-sign balance straight away. If the bank ever turns it
-            down, the money comes back to your balance.
+            {t("leavesNotice")}
           </Notice>
         </>
       )}

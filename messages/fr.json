@@ -1075,6 +1075,311 @@
         "albumEp": "Album / EP",
         "startNew": "Commencer un nouvel upload"
       }
+    },
+    "earnings": {
+      "pageTitle": "Revenus",
+      "withdrawFunds": "Retirer des fonds",
+      "info": {
+        "ngnInstant": "Les retraits en naira (NGN) sont traités instantanément, selon l’état du réseau",
+        "conversionFee": "Des frais de conversion de {pct} % s’appliquent au montant retiré",
+        "conversionFeeUnknown": "Des frais de conversion s’appliquent au montant retiré. Ils sont affichés en totalité avant votre confirmation",
+        "transferFee": "Les retraits en NGN incluent des frais de virement bancaire de {total} ({base} + {vat} % de TVA)",
+        "transferFeeUnknown": "Les retraits en NGN incluent des frais de virement bancaire, affichés en totalité avant votre confirmation",
+        "minimum": "Montant minimum de retrait : {amount} USD",
+        "minimumUnknown": "Le montant minimum de retrait est affiché avant votre confirmation",
+        "rateLock": "Le taux de change est bloqué pendant 10 minutes après l’aperçu d’un retrait",
+        "otp": "Vérification par code OTP requise pour votre sécurité"
+      },
+      "block": {
+        "pendingReview": "Votre compte de versement est en cours de vérification. Nous vous enverrons un e-mail dès qu’il sera approuvé.",
+        "unavailable": "Les vérifications d’identité sont indisponibles pour le moment. Réessayez dans un instant.",
+        "addAccount": "Ajoutez le compte qui recevra vos royalties, dans Compte de versement ci-dessous.",
+        "verify": "Vérifiez votre identité dans Compte de versement ci-dessous, puis ajoutez le compte qui recevra vos royalties."
+      },
+      "paused": {
+        "title": "Les retraits sont suspendus",
+        "prefixed": "Les retraits sont suspendus. {message}",
+        "fallback": "Les retraits sont suspendus pour un court moment. Votre solde est en sécurité et rien n’a été perdu.",
+        "unchanged": "Votre solde et votre historique de transactions n’ont pas changé. Les retraits se réactivent d’eux-mêmes dès la fin de la suspension."
+      },
+      "beforeWithdraw": "Avant de pouvoir retirer",
+      "stats": {
+        "available": "Solde disponible",
+        "total": "Revenus totaux",
+        "fromSplits": "Issus des splits",
+        "outstandingNote": "En attente. Pas encore disponible au retrait."
+      },
+      "ayo": {
+        "title": "Ayo AI · Analyse des revenus",
+        "loading": "Chargement de vos revenus...",
+        "summary": "Vous avez gagné au total {total} grâce à vos sorties. Votre solde disponible est de {available}.",
+        "summarySplits": "Vous avez gagné au total {total} grâce à vos sorties, plus {splits} grâce aux splits. Votre solde disponible est de {available}.",
+        "safePaused": "Il reste en sécurité pendant la suspension des retraits.",
+        "canWithdraw": "Vous pouvez le retirer à tout moment depuis le Portefeuille.",
+        "keepReleasing": "Continuez à sortir de la musique pour le faire grandir.",
+        "empty": "Commencez à sortir de la musique pour voir vos revenus grandir. Chaque écoute compte pour votre solde.",
+        "chat": "Discuter avec Ayo"
+      },
+      "infoTitle": "Informations sur les retraits :",
+      "splits": {
+        "title": "Revenus des splits",
+        "active": "{count} actif(s)",
+        "yourEarnings": "Vos revenus :",
+        "text": "Revenus partagés avec vos collaborateurs sur tout votre catalogue. Votre part est versée directement dans votre portefeuille.",
+        "loading": "Chargement des revenus des splits...",
+        "empty": "Aucun revenu de split pour l’instant.",
+        "emptyHint": "Créez un accord de partage sur la page Splitr pour commencer à partager les royalties.",
+        "fallbackName": "Split n° {id}",
+        "yourShare": "Votre part : {pct} %",
+        "yourPct": "Vos {pct} %"
+      },
+      "tx": {
+        "title": "Historique des transactions",
+        "page": "Page {page} sur {total}",
+        "loading": "Chargement des transactions...",
+        "empty": "Aucune transaction pour l’instant.",
+        "withdrawalIn": "Retrait en {currency}",
+        "previous": "Précédent",
+        "next": "Suivant",
+        "status": {
+          "successful": "Réussi",
+          "failed": "Échoué",
+          "reversed": "Annulé",
+          "converting": "Conversion",
+          "processing": "En cours",
+          "pending": "En attente"
+        }
+      },
+      "success": {
+        "title": "Retrait lancé !",
+        "text": "Votre retrait est en cours de traitement. Les fonds seront crédités sur votre compte bancaire sous 1 à 3 jours ouvrés.",
+        "done": "Terminé"
+      },
+      "withdraw": {
+        "available": "Disponible : <b>{amount}</b>",
+        "nothingSent": "Rien de ce que vous avez saisi n’a été envoyé et aucun argent n’a bougé.",
+        "close": "Fermer",
+        "addAccountFirst": "Ajoutez d’abord votre compte de versement",
+        "verifyFirst": "Vérifiez d’abord votre identité",
+        "pendingReview": "Votre compte est en cours de vérification par notre équipe. Nous vous enverrons un e-mail dès qu’il sera approuvé.",
+        "addAccountText": "Ajoutez le compte bancaire sur lequel vous souhaitez être payé, sur la page Revenus.",
+        "verifyText": "Pour votre sécurité, les royalties ne sont versées que sur un compte vérifié. Cela prend environ deux minutes, sur la page Revenus.",
+        "takeMeThere": "J’y vais",
+        "amountUsd": "Montant (USD)",
+        "enterAmount": "Saisissez un montant",
+        "targetCurrency": "Devise de destination",
+        "paidInto": "Versé sur",
+        "changeHint": "Modifiez-le sur la page Revenus, dans Compte de versement.",
+        "accountNumber": "Numéro de compte",
+        "accountNumberPlaceholder": "Numéro de compte à 10 chiffres",
+        "verifyingAccount": "Vérification du compte...",
+        "loadingPreview": "Chargement de l’aperçu...",
+        "preview": "Aperçu du retrait",
+        "minimum": "Le montant minimum de retrait est de {amount} USD",
+        "rows": {
+          "amount": "Montant",
+          "conversionFee": "Frais de conversion ({pct} %)",
+          "exchangeRate": "Taux de change",
+          "convertedAmount": "Montant converti",
+          "transferFee": "Frais de virement",
+          "vat": "TVA sur les frais de virement ({rate} %)",
+          "transferFeeTotal": "Total des frais de virement"
+        },
+        "youReceive": "Vous recevez",
+        "quoteExpired": "Ce devis a expiré. Relancez l’aperçu pour bloquer le taux actuel.",
+        "rateLocked": "Taux bloqué pendant {time}",
+        "cancel": "Annuler",
+        "sendingOtp": "Envoi du code...",
+        "continue": "Continuer",
+        "otpText": "Un code à usage unique a été envoyé à votre e-mail/téléphone enregistré. Saisissez-le ci-dessous pour finaliser votre retrait.",
+        "otpCode": "Code OTP",
+        "otpPlaceholder": "Saisissez le code à 6 chiffres",
+        "back": "Retour",
+        "processing": "Traitement...",
+        "confirm": "Confirmer le retrait"
+      },
+      "bank": {
+        "label": "Banque",
+        "loading": "Chargement des banques...",
+        "search": "Recherchez votre banque",
+        "noMatch": "Aucune banque ne correspond à « {query} »."
+      },
+      "payout": {
+        "title": "Compte de versement",
+        "subtitle": "Là où vos royalties sont envoyées",
+        "identityVerified": "Identité vérifiée",
+        "verifyTitle": "Vérifiez votre identité",
+        "verifySubtitle": "Une pièce d’identité officielle, pour confirmer que vos royalties vous reviennent bien.",
+        "changeTitle": "Changer de compte de versement",
+        "addTitle": "Ajouter un compte de versement",
+        "changeSubtitle": "Nous vérifions à nouveau votre pièce d’identité et un selfie, puis envoyons un code par e-mail pour confirmer le changement.",
+        "addSubtitle": "Là où vos royalties sont envoyées.",
+        "codeTitle": "Saisissez votre code",
+        "codeSubtitle": "Nous avons envoyé un code à 6 chiffres à {to}. Vos royalties continuent d’aller sur votre compte actuel jusqu’à ce que vous le saisissiez.",
+        "bank": "Banque",
+        "cancel": "Annuler",
+        "checking": "Vérification...",
+        "idle": {
+          "enforced": "Vérifiez votre identité pour retirer vos royalties. Cela prend environ deux minutes et ne se fait qu’une fois.",
+          "notEnforced": "Vérifiez votre identité dès maintenant et ajoutez le compte sur lequel vous souhaitez être payé. Cela prend environ deux minutes et sera bientôt obligatoire pour les retraits.",
+          "verifyToWithdraw": "Vérifier pour retirer",
+          "verifyMe": "Vérifier mon identité",
+          "businessReview": "Il s’agit d’un compte professionnel : notre équipe vérifie qu’il vous est bien lié avant votre premier versement. Cela prend généralement un jour ouvré.",
+          "addText": "Ajoutez le compte bancaire sur lequel vous souhaitez recevoir vos royalties. Il doit être à votre nom — celui de la pièce d’identité vérifiée.",
+          "changeAccount": "Changer de compte"
+        },
+        "errors": {
+          "tooLarge": "Cette image est trop lourde. Utilisez-en une de moins de 8 Mo.",
+          "unreadableTryAnother": "Impossible de lire ce fichier. Essayez une autre image.",
+          "unreadable": "Impossible de lire ce fichier."
+        },
+        "verify": {
+          "text": "Importez une photo nette de votre pièce d’identité officielle — attestation NIN, permis de conduire, passeport ou carte d’électeur.",
+          "privacy": "Nous y lisons votre nom pour vérifier que le compte bancaire vous appartient. Nous ne conservons pas l’image.",
+          "selected": "Pièce sélectionnée — touchez pour en choisir une autre",
+          "choose": "Choisir la photo de votre pièce d’identité",
+          "submit": "Vérifier"
+        },
+        "account": {
+          "changeNotice": "Comme cela change la destination de votre argent, nous devons vérifier que c’est bien vous : importez à nouveau votre pièce d’identité et prenez un selfie.",
+          "number": "Numéro de compte",
+          "type": "Type de compte",
+          "personal": "Personnel — à mon nom",
+          "business": "Compte professionnel ou de label",
+          "businessHint": "Un compte de label est vérifié par notre équipe avant votre premier versement, car le nom ne correspondra pas à votre pièce d’identité.",
+          "idSelected": "Pièce sélectionnée ✓",
+          "uploadIdAgain": "Importer à nouveau votre pièce d’identité",
+          "selfieTaken": "Selfie pris ✓",
+          "takeSelfie": "Prendre un selfie",
+          "add": "Ajouter le compte"
+        },
+        "otp": {
+          "movingTo": "Nouveau compte",
+          "aria": "Code de confirmation à 6 chiffres",
+          "cancel": "Annuler le changement",
+          "confirming": "Confirmation...",
+          "confirm": "Confirmer le changement"
+        }
+      },
+      "cosign": {
+        "title": "Co-sign",
+        "subtitle": "L’argent envoyé par vos fans via votre press kit, en naira",
+        "ready": "Prêt à retirer",
+        "noAccount": "Ajoutez d’abord votre compte bancaire dans Compte de versement.",
+        "onItsWayNotice": "{amount} est en route vers votre banque.",
+        "count": "{count, plural, one {# co-sign} other {# co-signs}}",
+        "paidOut": "{amount} versés",
+        "withdraw": "Retirer",
+        "afterFee": "(après {fee} de frais)",
+        "status": {
+          "sending": "Envoi vers votre banque",
+          "onItsWay": "En route vers votre banque",
+          "paid": "Payé",
+          "failed": "Échec. L’argent est revenu sur votre solde"
+        }
+      },
+      "cosignSheet": {
+        "enterAmount": "Saisissez un montant.",
+        "tooMuch": "C’est plus que votre solde disponible de {amount}.",
+        "tooLittle": "Le retrait minimum est de {amount}.",
+        "title": "Retirer l’argent des co-signs",
+        "subtitle": "Envoyé immédiatement sur votre compte bancaire. Il arrive généralement en quelques minutes.",
+        "failed": "Votre retrait n’a pas abouti",
+        "sending": "Envoi…",
+        "withdraw": "Retirer",
+        "noAccount": "Vous n’avez pas encore de compte bancaire vérifié, et un versement co-sign arrive sur le même compte que vos royalties. <link>Ajoutez-en un dans Compte de versement</link> sur cette page d’abord.",
+        "amount": "Montant",
+        "amountAria": "Montant du versement en naira",
+        "all": "Tout",
+        "available": "{amount} disponibles.",
+        "transferFee": "Frais de virement",
+        "youReceive": "Vous recevez",
+        "paidInto": "Versé sur",
+        "changeAccount": "Changer ce compte",
+        "leavesNotice": "Le montant quitte immédiatement votre solde co-sign. Si la banque le refuse, l’argent revient sur votre solde."
+      }
+    },
+    "royalties": {
+      "pageTitle": "Rapport de royalties",
+      "exportData": "Exporter les données",
+      "view": "Vue",
+      "pagination": "{from}–{to} sur {total}",
+      "stats": {
+        "totalEarnings": "Revenus totaux",
+        "totalStreams": "Écoutes totales",
+        "uniqueReleases": "Sorties uniques",
+        "territories": "Territoires",
+        "vsLastPeriod": "vs période précédente",
+        "avgPerRelease": "Moy./sortie",
+        "platforms": "Plateformes"
+      },
+      "sections": {
+        "overview": "Vue d’ensemble",
+        "allPlatforms": "Toutes les plateformes",
+        "topReleases": "Meilleures sorties",
+        "byTerritory": "Par territoire",
+        "socialVsStreaming": "Réseaux sociaux vs streaming",
+        "monthly": "Détail mensuel"
+      },
+      "platform": {
+        "title": "Revenus par plateforme",
+        "subtitle": "Répartition des revenus",
+        "empty": "Pas encore de revenus par plateforme."
+      },
+      "streamsCount": "{count, plural, one {{formatted} écoute} other {{formatted} écoutes}}",
+      "streamsWord": "écoutes",
+      "territoriesWord": "territoires",
+      "top": {
+        "title": "Sorties les plus rentables",
+        "subtitle": "Les titres qui rapportent le plus",
+        "badge": "Axé revenus",
+        "empty": "Aucune sortie rentable pour l’instant."
+      },
+      "territory": {
+        "title": "Revenus par territoire",
+        "subtitle": "Pays et régions qui rapportent le plus",
+        "badge": "Axé gains",
+        "empty": "Pas encore de données par territoire."
+      },
+      "social": {
+        "title": "Réseaux sociaux vs streaming",
+        "subtitle": "Revenus par type de plateforme",
+        "socialMedia": "Réseaux sociaux",
+        "streaming": "Streaming",
+        "social": "Réseaux sociaux",
+        "earnings": "Revenus : {value}",
+        "uses": "Utilisations : {value}",
+        "streams": "Écoutes : {value}",
+        "empty": "Pas encore de données réseaux sociaux vs streaming."
+      },
+      "monthly": {
+        "title": "Détail mensuel",
+        "subtitle": "Revenus et écoutes par mois",
+        "empty": "Pas encore de données mensuelles",
+        "emptyHint": "Les données apparaissent une fois la distribution en ligne"
+      },
+      "cols": {
+        "earnings": "Revenus",
+        "streams": "Écoutes",
+        "territories": "Territoires",
+        "month": "Mois",
+        "avgRate": "Taux moyen",
+        "metric": "Indicateur",
+        "value": "Valeur",
+        "platform": "Plateforme",
+        "earningsUsd": "Revenus (USD)",
+        "rank": "Rang",
+        "title": "Titre",
+        "artist": "Artiste",
+        "country": "Pays"
+      },
+      "export": {
+        "text": "Téléchargez votre rapport de royalties complet.",
+        "csv": "Télécharger en CSV",
+        "csvHint": "Format tableur",
+        "pdf": "Télécharger en PDF",
+        "pdfHint": "Rapport prêt à imprimer"
+      }
     }
   }
 }

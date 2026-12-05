@@ -1075,6 +1075,311 @@
         "albumEp": "Álbum / EP",
         "startNew": "Começar um novo envio"
       }
+    },
+    "earnings": {
+      "pageTitle": "Ganhos",
+      "withdrawFunds": "Sacar fundos",
+      "info": {
+        "ngnInstant": "Saques em naira (NGN) são processados na hora, conforme as condições da rede",
+        "conversionFee": "Uma taxa de conversão de {pct}% é aplicada ao valor sacado",
+        "conversionFeeUnknown": "Uma taxa de conversão é aplicada ao valor sacado. Ela aparece por completo antes de você confirmar",
+        "transferFee": "Saques em NGN incluem uma taxa de transferência bancária de {total} ({base} + {vat}% de IVA)",
+        "transferFeeUnknown": "Saques em NGN incluem uma taxa de transferência bancária, mostrada por completo antes de você confirmar",
+        "minimum": "Valor mínimo de saque: {amount} USD",
+        "minimumUnknown": "O valor mínimo de saque aparece antes de você confirmar",
+        "rateLock": "A taxa de câmbio fica travada por 10 minutos depois que você vê a prévia de um saque",
+        "otp": "Verificação por OTP exigida por segurança"
+      },
+      "block": {
+        "pendingReview": "Sua conta de recebimento está em análise. Enviaremos um e-mail assim que for aprovada.",
+        "unavailable": "As verificações de identidade estão indisponíveis agora. Tente novamente em instantes.",
+        "addAccount": "Adicione a conta que recebe seus royalties, em Conta de recebimento abaixo.",
+        "verify": "Verifique sua identidade em Conta de recebimento abaixo e depois adicione a conta que recebe seus royalties."
+      },
+      "paused": {
+        "title": "Os saques estão pausados",
+        "prefixed": "Os saques estão pausados. {message}",
+        "fallback": "Os saques estão pausados por um curto período. Seu saldo está seguro e nada foi perdido.",
+        "unchanged": "Seu saldo e seu histórico de transações não mudaram. Os saques voltam sozinhos assim que a pausa terminar."
+      },
+      "beforeWithdraw": "Antes de sacar",
+      "stats": {
+        "available": "Saldo disponível",
+        "total": "Ganhos totais",
+        "fromSplits": "De splits",
+        "outstandingNote": "Pendente. Ainda não disponível para saque."
+      },
+      "ayo": {
+        "title": "Ayo AI · Análise de ganhos",
+        "loading": "Carregando seus ganhos...",
+        "summary": "Você ganhou um total de {total} com seus lançamentos. Seu saldo disponível é {available}.",
+        "summarySplits": "Você ganhou um total de {total} com seus lançamentos, mais {splits} de splits. Seu saldo disponível é {available}.",
+        "safePaused": "Ele fica seguro enquanto os saques estão pausados.",
+        "canWithdraw": "Você pode sacar quando quiser pela Carteira.",
+        "keepReleasing": "Continue lançando música para fazê-lo crescer.",
+        "empty": "Comece a lançar música para ver seus ganhos crescerem. Cada stream conta para o seu saldo.",
+        "chat": "Conversar com Ayo"
+      },
+      "infoTitle": "Informações sobre saques:",
+      "splits": {
+        "title": "Ganhos de splits",
+        "active": "{count} ativos",
+        "yourEarnings": "Seus ganhos:",
+        "text": "Receita dividida com colaboradores em todo o seu catálogo. Sua parte é paga direto na sua carteira.",
+        "loading": "Carregando ganhos de splits...",
+        "empty": "Ainda não há ganhos de splits.",
+        "emptyHint": "Crie um acordo de divisão na página Splitr para começar a dividir royalties.",
+        "fallbackName": "Split nº {id}",
+        "yourShare": "Sua parte: {pct}%",
+        "yourPct": "Seus {pct}%"
+      },
+      "tx": {
+        "title": "Histórico de transações",
+        "page": "Página {page} de {total}",
+        "loading": "Carregando transações...",
+        "empty": "Ainda não há transações.",
+        "withdrawalIn": "Saque em {currency}",
+        "previous": "Anterior",
+        "next": "Próxima",
+        "status": {
+          "successful": "Concluído",
+          "failed": "Falhou",
+          "reversed": "Estornado",
+          "converting": "Convertendo",
+          "processing": "Processando",
+          "pending": "Pendente"
+        }
+      },
+      "success": {
+        "title": "Saque iniciado!",
+        "text": "Seu saque está sendo processado. O valor cairá na sua conta bancária em 1 a 3 dias úteis.",
+        "done": "Pronto"
+      },
+      "withdraw": {
+        "available": "Disponível: <b>{amount}</b>",
+        "nothingSent": "Nada do que você digitou foi enviado e nenhum dinheiro foi movimentado.",
+        "close": "Fechar",
+        "addAccountFirst": "Adicione sua conta de recebimento primeiro",
+        "verifyFirst": "Verifique sua identidade primeiro",
+        "pendingReview": "Nossa equipe está analisando sua conta. Enviaremos um e-mail assim que for aprovada.",
+        "addAccountText": "Adicione a conta bancária onde quer receber, na página Ganhos.",
+        "verifyText": "Por segurança, os royalties só são pagos a uma conta verificada. Leva cerca de dois minutos, na página Ganhos.",
+        "takeMeThere": "Ir para lá",
+        "amountUsd": "Valor (USD)",
+        "enterAmount": "Digite o valor",
+        "targetCurrency": "Moeda de destino",
+        "paidInto": "Pago em",
+        "changeHint": "Altere isso na página Ganhos, em Conta de recebimento.",
+        "accountNumber": "Número da conta",
+        "accountNumberPlaceholder": "Número da conta com 10 dígitos",
+        "verifyingAccount": "Verificando conta...",
+        "loadingPreview": "Carregando prévia...",
+        "preview": "Ver prévia do saque",
+        "minimum": "O valor mínimo de saque é {amount} USD",
+        "rows": {
+          "amount": "Valor",
+          "conversionFee": "Taxa de conversão ({pct}%)",
+          "exchangeRate": "Taxa de câmbio",
+          "convertedAmount": "Valor convertido",
+          "transferFee": "Taxa de transferência",
+          "vat": "IVA sobre a taxa ({rate}%)",
+          "transferFeeTotal": "Total da taxa de transferência"
+        },
+        "youReceive": "Você recebe",
+        "quoteExpired": "Esta cotação expirou. Veja a prévia de novo para travar a taxa atual.",
+        "rateLocked": "Taxa travada por {time}",
+        "cancel": "Cancelar",
+        "sendingOtp": "Enviando OTP...",
+        "continue": "Continuar",
+        "otpText": "Enviamos uma senha de uso único para o seu e-mail/telefone cadastrado. Digite-a abaixo para concluir o saque.",
+        "otpCode": "Código OTP",
+        "otpPlaceholder": "Digite o OTP de 6 dígitos",
+        "back": "Voltar",
+        "processing": "Processando...",
+        "confirm": "Confirmar saque"
+      },
+      "bank": {
+        "label": "Banco",
+        "loading": "Carregando bancos...",
+        "search": "Procure seu banco",
+        "noMatch": "Nenhum banco corresponde a “{query}”."
+      },
+      "payout": {
+        "title": "Conta de recebimento",
+        "subtitle": "Para onde seus royalties são enviados",
+        "identityVerified": "Identidade verificada",
+        "verifyTitle": "Verifique sua identidade",
+        "verifySubtitle": "Um documento oficial, para confirmarmos que seus royalties vão para você.",
+        "changeTitle": "Trocar conta de recebimento",
+        "addTitle": "Adicionar conta de recebimento",
+        "changeSubtitle": "Conferimos seu documento e uma selfie de novo e enviamos um código por e-mail para confirmar a troca.",
+        "addSubtitle": "Para onde seus royalties são enviados.",
+        "codeTitle": "Digite seu código",
+        "codeSubtitle": "Enviamos um código de 6 dígitos para {to}. Seus royalties continuam indo para a conta atual até você digitá-lo.",
+        "bank": "Banco",
+        "cancel": "Cancelar",
+        "checking": "Verificando...",
+        "idle": {
+          "enforced": "Verifique sua identidade para sacar seus royalties. Leva cerca de dois minutos e você só faz uma vez.",
+          "notEnforced": "Verifique sua identidade agora e adicione a conta onde quer receber. Leva cerca de dois minutos e em breve será obrigatório para saques.",
+          "verifyToWithdraw": "Verificar para sacar",
+          "verifyMe": "Verificar minha identidade",
+          "businessReview": "Esta é uma conta empresarial, então nossa equipe está confirmando que ela está ligada a você antes do primeiro pagamento. Costuma levar um dia útil.",
+          "addText": "Adicione a conta bancária onde quer receber seus royalties. Ela precisa estar no seu nome — o mesmo do documento verificado.",
+          "changeAccount": "Trocar conta"
+        },
+        "errors": {
+          "tooLarge": "Essa imagem é grande demais. Use uma com menos de 8 MB.",
+          "unreadableTryAnother": "Não foi possível ler esse arquivo. Tente outra imagem.",
+          "unreadable": "Não foi possível ler esse arquivo."
+        },
+        "verify": {
+          "text": "Envie uma foto nítida do seu documento oficial — comprovante NIN, carteira de motorista, passaporte ou título de eleitor.",
+          "privacy": "Lemos seu nome nele para confirmar que a conta bancária é sua. Não guardamos a imagem.",
+          "selected": "Documento selecionado — toque para escolher outro",
+          "choose": "Escolher a foto do documento",
+          "submit": "Verificar"
+        },
+        "account": {
+          "changeNotice": "Como isso muda para onde vai o seu dinheiro, precisamos confirmar que é você: envie seu documento de novo e tire uma selfie.",
+          "number": "Número da conta",
+          "type": "Tipo de conta",
+          "personal": "Pessoal — no meu nome",
+          "business": "Conta empresarial ou de selo",
+          "businessHint": "Contas de selo são conferidas pela nossa equipe antes do primeiro pagamento, já que o nome não vai bater com o seu documento.",
+          "idSelected": "Documento selecionado ✓",
+          "uploadIdAgain": "Enviar o documento de novo",
+          "selfieTaken": "Selfie tirada ✓",
+          "takeSelfie": "Tirar uma selfie",
+          "add": "Adicionar conta"
+        },
+        "otp": {
+          "movingTo": "Mudando para",
+          "aria": "Código de confirmação de 6 dígitos",
+          "cancel": "Cancelar troca",
+          "confirming": "Confirmando...",
+          "confirm": "Confirmar troca"
+        }
+      },
+      "cosign": {
+        "title": "Co-sign",
+        "subtitle": "Dinheiro que fãs enviaram pelo seu press kit, em naira",
+        "ready": "Pronto para sacar",
+        "noAccount": "Adicione sua conta bancária em Conta de recebimento primeiro.",
+        "onItsWayNotice": "{amount} está a caminho do seu banco.",
+        "count": "{count, plural, one {# co-sign} other {# co-signs}}",
+        "paidOut": "{amount} pagos",
+        "withdraw": "Sacar",
+        "afterFee": "(após taxa de {fee})",
+        "status": {
+          "sending": "Enviando para o seu banco",
+          "onItsWay": "A caminho do seu banco",
+          "paid": "Pago",
+          "failed": "Falhou. O dinheiro voltou para o seu saldo"
+        }
+      },
+      "cosignSheet": {
+        "enterAmount": "Digite um valor.",
+        "tooMuch": "Isso é mais do que o seu saldo disponível de {amount}.",
+        "tooLittle": "O saque mínimo é {amount}.",
+        "title": "Sacar dinheiro de co-sign",
+        "subtitle": "Enviado para sua conta bancária na hora. Costuma chegar em minutos.",
+        "failed": "Seu saque não foi concluído",
+        "sending": "Enviando…",
+        "withdraw": "Sacar",
+        "noAccount": "Você ainda não tem uma conta bancária verificada, e um pagamento de co-sign cai na mesma conta dos seus royalties. <link>Adicione uma em Conta de recebimento</link> nesta página primeiro.",
+        "amount": "Valor",
+        "amountAria": "Valor do pagamento em naira",
+        "all": "Tudo",
+        "available": "{amount} disponíveis.",
+        "transferFee": "Taxa de transferência",
+        "youReceive": "Você recebe",
+        "paidInto": "Pago em",
+        "changeAccount": "Trocar esta conta",
+        "leavesNotice": "O valor sai do seu saldo de co-sign na hora. Se o banco recusar, o dinheiro volta para o seu saldo."
+      }
+    },
+    "royalties": {
+      "pageTitle": "Relatório de royalties",
+      "exportData": "Exportar dados",
+      "view": "Visualizar",
+      "pagination": "{from}–{to} de {total}",
+      "stats": {
+        "totalEarnings": "Ganhos totais",
+        "totalStreams": "Streams totais",
+        "uniqueReleases": "Lançamentos únicos",
+        "territories": "Territórios",
+        "vsLastPeriod": "vs período anterior",
+        "avgPerRelease": "Média/lançamento",
+        "platforms": "Plataformas"
+      },
+      "sections": {
+        "overview": "Visão geral",
+        "allPlatforms": "Todas as plataformas",
+        "topReleases": "Principais lançamentos",
+        "byTerritory": "Por território",
+        "socialVsStreaming": "Redes sociais vs streaming",
+        "monthly": "Detalhamento mensal"
+      },
+      "platform": {
+        "title": "Receita por plataforma",
+        "subtitle": "Distribuição dos ganhos",
+        "empty": "Ainda não há receita por plataforma."
+      },
+      "streamsCount": "{count, plural, one {{formatted} stream} other {{formatted} streams}}",
+      "streamsWord": "streams",
+      "territoriesWord": "territórios",
+      "top": {
+        "title": "Lançamentos que mais renderam",
+        "subtitle": "As faixas que mais geram receita",
+        "badge": "Foco em receita",
+        "empty": "Ainda não há lançamentos com ganhos."
+      },
+      "territory": {
+        "title": "Receita por território",
+        "subtitle": "Países e regiões que mais renderam",
+        "badge": "Foco em ganhos",
+        "empty": "Ainda não há dados por território."
+      },
+      "social": {
+        "title": "Redes sociais vs streaming",
+        "subtitle": "Receita por tipo de plataforma",
+        "socialMedia": "Redes sociais",
+        "streaming": "Streaming",
+        "social": "Redes sociais",
+        "earnings": "Ganhos: {value}",
+        "uses": "Usos: {value}",
+        "streams": "Streams: {value}",
+        "empty": "Ainda não há dados de redes sociais vs streaming."
+      },
+      "monthly": {
+        "title": "Detalhamento mensal",
+        "subtitle": "Ganhos e streams por mês",
+        "empty": "Ainda não há dados mensais",
+        "emptyHint": "Os dados aparecem depois que a distribuição entra no ar"
+      },
+      "cols": {
+        "earnings": "Ganhos",
+        "streams": "Streams",
+        "territories": "Territórios",
+        "month": "Mês",
+        "avgRate": "Taxa média",
+        "metric": "Métrica",
+        "value": "Valor",
+        "platform": "Plataforma",
+        "earningsUsd": "Ganhos (USD)",
+        "rank": "Posição",
+        "title": "Título",
+        "artist": "Artista",
+        "country": "País"
+      },
+      "export": {
+        "text": "Baixe seu relatório de royalties completo.",
+        "csv": "Baixar em CSV",
+        "csvHint": "Formato de planilha",
+        "pdf": "Baixar em PDF",
+        "pdfHint": "Relatório pronto para imprimir"
+      }
     }
   }
 }

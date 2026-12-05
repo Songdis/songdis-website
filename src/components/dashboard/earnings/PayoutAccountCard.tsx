@@ -13,6 +13,7 @@ import {
 import { useBanks } from "@/lib/hooks/useEarnings";
 import { Sheet } from "@/components/ui/Sheet";
 import BankSelect from "./BankSelect";
+import { useTranslations } from "next-intl";
 
 
 function toBase64(file: File): Promise<string> {
@@ -31,6 +32,7 @@ export default function PayoutAccountCard({
 }: {
   onStatusChange?: (status: PayoutStatus) => void;
 } = {}) {
+  const t = useTranslations("dashboard.earnings.payout");
   const [status, setStatus] = useState<PayoutStatus | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -92,16 +94,16 @@ export default function PayoutAccountCard({
       <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
         <div>
           <p className="font-heading text-white uppercase text-sm tracking-wide">
-            Payout Account
+            {t("title")}
           </p>
           <p className="font-body text-white/40 text-xs mt-1">
-            Where your royalties are sent
+            {t("subtitle")}
           </p>
         </div>
 
         {status.identity_verified && (
           <span className="font-body text-[11px] rounded-full px-3 py-1 bg-green-500/15 text-green-400 border border-green-500/25">
-            Identity verified
+            {t("identityVerified")}
           </span>
         )}
       </div>
@@ -111,8 +113,8 @@ export default function PayoutAccountCard({
       <Sheet
         open={mode === "verify"}
         onClose={() => setMode("idle")}
-        title="Verify your identity"
-        subtitle="A government ID, so we can confirm your royalties are going to you."
+        title={t("verifyTitle")}
+        subtitle={t("verifySubtitle")}
       >
         <VerifyIdentityPanel
           onDone={() => { setMode("account"); load(); }}
@@ -123,11 +125,11 @@ export default function PayoutAccountCard({
       <Sheet
         open={mode === "account" && !challenge}
         onClose={() => setMode("idle")}
-        title={status.account ? "Change payout account" : "Add payout account"}
+        title={status.account ? t("changeTitle") : t("addTitle")}
         subtitle={
           status.account
-            ? "We check your ID and selfie again, then email a code to confirm the change."
-            : "Where your royalties are sent."
+            ? t("changeSubtitle")
+            : t("addSubtitle")
         }
       >
         <AccountPanel
@@ -141,10 +143,10 @@ export default function PayoutAccountCard({
       <Sheet
         open={Boolean(challenge)}
         onClose={cancelChange}
-        title="Enter your code"
+        title={t("codeTitle")}
         subtitle={
           challenge
-            ? `We emailed a 6-digit code to ${challenge.sent_to}. Your royalties keep going to your current account until you enter it.`
+            ? t("codeSubtitle", { to: challenge.sent_to })
             : undefined
         }
       >
@@ -169,21 +171,22 @@ function IdleView({
   onVerify: () => void;
   onAccount: () => void;
 }) {
+  const t = useTranslations("dashboard.earnings.payout");
 
   if (!status.identity_verified) {
     return (
       <div>
         <p className="font-body text-white/60 text-sm leading-relaxed mb-4">
           {status.enforced
-            ? "Verify your identity to withdraw your royalties. It takes about two minutes and you only do it once."
-            : "Verify your identity now and add the account you want to be paid into. It takes about two minutes, and will be required for withdrawals soon."}
+            ? t("idle.enforced")
+            : t("idle.notEnforced")}
         </p>
 
         <button
           onClick={onVerify}
           className="font-body text-xs text-white bg-[#C30100] rounded-full px-5 py-2.5 hover:bg-[#a80000] transition-colors min-h-[44px]"
         >
-          {status.enforced ? "Verify to withdraw" : "Verify my identity"}
+          {status.enforced ? t("idle.verifyToWithdraw") : t("idle.verifyMe")}
         </button>
       </div>
     );
@@ -196,8 +199,7 @@ function IdleView({
           {status.pending_review.account_name}
         </p>
         <p className="font-body text-white/55 text-xs leading-relaxed">
-          This is a business account, so our team is confirming it is connected
-          to you before your first payout. This usually takes one working day.
+          {t("idle.businessReview")}
         </p>
       </div>
     );
@@ -207,14 +209,13 @@ function IdleView({
     return (
       <div>
         <p className="font-body text-white/60 text-sm leading-relaxed mb-4">
-          Add the bank account you want your royalties paid into. It has to be
-          in your own name — the one on the ID you verified.
+          {t("idle.addText")}
         </p>
         <button
           onClick={onAccount}
           className="font-body text-xs text-white bg-[#C30100] rounded-full px-5 py-2.5 hover:bg-[#a80000] transition-colors min-h-[44px]"
         >
-          Add payout account
+          {t("addTitle")}
         </button>
       </div>
     );
@@ -227,7 +228,7 @@ function IdleView({
           {status.account.account_name}
         </p>
         <p className="font-mono text-white/50 text-xs mt-1">
-          {status.account.bank_name ?? "Bank"} · {status.account.account_number}
+          {status.account.bank_name ?? t("bank")} · {status.account.account_number}
         </p>
       </div>
 
@@ -235,13 +236,14 @@ function IdleView({
         onClick={onAccount}
         className="font-body text-white/40 text-[11px] hover:text-[#C30100] transition-colors min-h-[40px]"
       >
-        Change account
+        {t("idle.changeAccount")}
       </button>
     </div>
   );
 }
 
 function VerifyIdentityPanel({ onDone, onCancel }: { onDone: () => void; onCancel: () => void }) {
+  const t = useTranslations("dashboard.earnings.payout");
   const [front, setFront] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -251,14 +253,14 @@ function VerifyIdentityPanel({ onDone, onCancel }: { onDone: () => void; onCance
     setError(null);
 
     if (file.size > MAX_UPLOAD_BYTES) {
-      setError("That image is too large. Please use one under 8MB.");
+      setError(t("errors.tooLarge"));
       return;
     }
 
     try {
       setFront(await toBase64(file));
     } catch {
-      setError("Could not read that file. Please try another image.");
+      setError(t("errors.unreadableTryAnother"));
     }
   };
 
@@ -283,12 +285,10 @@ function VerifyIdentityPanel({ onDone, onCancel }: { onDone: () => void; onCance
   return (
     <div>
       <p className="font-body text-white/60 text-sm leading-relaxed mb-1">
-        Upload a clear photo of your government ID — NIN slip, driver&apos;s
-        licence, passport or voter&apos;s card.
+        {t("verify.text")}
       </p>
       <p className="font-body text-white/35 text-xs leading-relaxed mb-4">
-        We read your name from it to check your bank account belongs to you.
-        We do not keep the image.
+        {t("verify.privacy")}
       </p>
 
       <input
@@ -303,7 +303,7 @@ function VerifyIdentityPanel({ onDone, onCancel }: { onDone: () => void; onCance
         onClick={() => fileRef.current?.click()}
         className="w-full border-2 border-dashed border-[#C30100]/40 rounded-xl py-6 mb-3 font-body text-white/50 text-sm hover:border-[#C30100]/70 transition-colors"
       >
-        {front ? "ID selected — tap to choose a different one" : "Choose your ID photo"}
+        {front ? t("verify.selected") : t("verify.choose")}
       </button>
 
       {error && <p className="font-body text-[#ff6b6b] text-xs mb-3">{error}</p>}
@@ -314,14 +314,14 @@ function VerifyIdentityPanel({ onDone, onCancel }: { onDone: () => void; onCance
           disabled={busy}
           className="font-body text-xs text-white border border-white/20 rounded-full px-5 py-2.5 hover:border-white/40 transition-colors min-h-[44px] disabled:opacity-40"
         >
-          Cancel
+          {t("cancel")}
         </button>
         <button
           onClick={submit}
           disabled={!front || busy}
           className="font-body text-xs text-white bg-[#C30100] rounded-full px-5 py-2.5 hover:bg-[#a80000] transition-colors min-h-[44px] disabled:opacity-30"
         >
-          {busy ? "Checking..." : "Verify"}
+          {busy ? t("checking") : t("verify.submit")}
         </button>
       </div>
     </div>
@@ -339,6 +339,7 @@ function AccountPanel({
   onDone: () => void;
   onCancel: () => void;
 }) {
+  const t = useTranslations("dashboard.earnings.payout");
   const [bankCode, setBankCode] = useState("");
   const [accountNumber, setAccountNumber] = useState("");
   const [accountType, setAccountType] = useState<"personal" | "business">("personal");
@@ -355,14 +356,14 @@ function AccountPanel({
     setError(null);
 
     if (file.size > MAX_UPLOAD_BYTES) {
-      setError("That image is too large. Please use one under 8MB.");
+      setError(t("errors.tooLarge"));
       return;
     }
 
     try {
       set(await toBase64(file));
     } catch {
-      setError("Could not read that file.");
+      setError(t("errors.unreadable"));
     }
   };
 
@@ -403,8 +404,7 @@ function AccountPanel({
       {isChange && (
         <div className="rounded-xl border border-amber-500/25 bg-amber-500/[0.07] p-3">
           <p className="font-body text-white/70 text-xs leading-relaxed">
-            Because this changes where your money goes, we need to check it is
-            really you: upload your ID again and take a selfie.
+            {t("account.changeNotice")}
           </p>
         </div>
       )}
@@ -417,7 +417,7 @@ function AccountPanel({
       />
 
       <Field
-        label="Account number"
+        label={t("account.number")}
         value={accountNumber}
         onChange={(v) => setAccountNumber(v.replace(/[^0-9]/g, "").slice(0, 10))}
         placeholder="0123456789"
@@ -426,20 +426,19 @@ function AccountPanel({
 
       <div>
         <label className="block font-body text-white/40 text-[11px] mb-1.5">
-          Account type
+          {t("account.type")}
         </label>
         <select
           value={accountType}
           onChange={(e) => setAccountType(e.target.value as "personal" | "business")}
           className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm outline-none focus:border-[#C30100] transition-colors"
         >
-          <option value="personal">Personal — in my own name</option>
-          <option value="business">Business or label account</option>
+          <option value="personal">{t("account.personal")}</option>
+          <option value="business">{t("account.business")}</option>
         </select>
         {accountType === "business" && (
           <p className="font-body text-white/35 text-[11px] mt-1.5 leading-relaxed">
-            A label account is checked by our team before your first payout,
-            since the name will not match your ID.
+            {t("account.businessHint")}
           </p>
         )}
       </div>
@@ -455,14 +454,14 @@ function AccountPanel({
             onClick={() => docRef.current?.click()}
             className="w-full border border-dashed border-white/20 rounded-xl py-3 font-body text-white/50 text-xs hover:border-white/40 transition-colors min-h-[44px]"
           >
-            {document ? "ID selected ✓" : "Upload your ID again"}
+            {document ? t("account.idSelected") : t("account.uploadIdAgain")}
           </button>
 
           <button
             onClick={() => selfieRef.current?.click()}
             className="w-full border border-dashed border-white/20 rounded-xl py-3 font-body text-white/50 text-xs hover:border-white/40 transition-colors min-h-[44px]"
           >
-            {selfie ? "Selfie taken ✓" : "Take a selfie"}
+            {selfie ? t("account.selfieTaken") : t("account.takeSelfie")}
           </button>
         </>
       )}
@@ -475,14 +474,14 @@ function AccountPanel({
           disabled={busy}
           className="font-body text-xs text-white border border-white/20 rounded-full px-5 py-2.5 hover:border-white/40 transition-colors min-h-[44px] disabled:opacity-40"
         >
-          Cancel
+          {t("cancel")}
         </button>
         <button
           onClick={submit}
           disabled={!ready || busy}
           className="font-body text-xs text-white bg-[#C30100] rounded-full px-5 py-2.5 hover:bg-[#a80000] transition-colors min-h-[44px] disabled:opacity-30"
         >
-          {busy ? "Checking..." : isChange ? "Change account" : "Add account"}
+          {busy ? t("checking") : isChange ? t("idle.changeAccount") : t("account.add")}
         </button>
       </div>
     </div>
@@ -499,6 +498,7 @@ function OtpStep({
   onDone: () => void;
   onCancel: () => void;
 }) {
+  const t = useTranslations("dashboard.earnings.payout");
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -523,7 +523,7 @@ function OtpStep({
     <div className="flex flex-col gap-4">
       <div className="rounded-xl border border-white/[0.08] bg-[#0E0808] px-4 py-3">
         <p className="font-body text-white/35 text-[10px] uppercase tracking-[0.12em]">
-          Moving to
+          {t("otp.movingTo")}
         </p>
         <p className="font-body text-white text-sm font-medium mt-1">
           {challenge.account_preview.account_name}
@@ -540,7 +540,7 @@ function OtpStep({
         inputMode="numeric"
         autoComplete="one-time-code"
         placeholder="000000"
-        aria-label="6-digit confirmation code"
+        aria-label={t("otp.aria")}
         className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-center text-2xl tracking-[0.5em] outline-none focus:border-[#C30100] transition-colors"
       />
 
@@ -554,14 +554,14 @@ function OtpStep({
           disabled={busy}
           className="font-body text-xs text-white border border-white/20 rounded-full px-5 py-2.5 hover:border-white/40 transition-colors min-h-[44px] disabled:opacity-40"
         >
-          Cancel change
+          {t("otp.cancel")}
         </button>
         <button
           onClick={submit}
           disabled={code.length !== 6 || busy}
           className="font-body text-xs text-white bg-[#C30100] rounded-full px-5 py-2.5 hover:bg-[#a80000] transition-colors min-h-[44px] disabled:opacity-30"
         >
-          {busy ? "Confirming..." : "Confirm change"}
+          {busy ? t("otp.confirming") : t("otp.confirm")}
         </button>
       </div>
     </div>

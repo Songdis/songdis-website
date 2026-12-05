@@ -3,26 +3,26 @@
 import { useCallback, useEffect, useState } from "react";
 import { ArrowDownToLine, HeartHandshake } from "lucide-react";
 
+import { useFormatter, useTranslations } from "next-intl";
 import {
-  describePayoutStatus,
   formatNaira,
   getCoSignOverview,
   normaliseCoSignOverview,
   requestCoSignPayout,
   type CoSignArtistMoney,
   type CoSignOverview,
+  type CoSignPayoutStatus,
 } from "@/lib/api/co-sign";
 import type { PayoutAccount } from "@/lib/api/payout";
 import type { CoSignFailure } from "@/lib/hooks/useCoSign";
 import { CoSignPayoutSheet } from "@/components/dashboard/press-kit/CoSignPayoutSheet";
 
-const when = (iso: string | null) => {
-  if (!iso) return "";
-  try {
-    return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
-  } catch {
-    return "";
-  }
+const STATUS_KEY: Record<CoSignPayoutStatus, string> = {
+  requested: "sending",
+  approved: "sending",
+  sent: "onItsWay",
+  settled: "paid",
+  failed: "failed",
 };
 
 /**
@@ -30,6 +30,13 @@ const when = (iso: string | null) => {
  * royalty wallet (it is naira, held per artist) and withdrawn to the same bank account.
  */
 export default function CoSignEarnings({ destination }: { destination: PayoutAccount | null }) {
+  const t = useTranslations("dashboard.earnings.cosign");
+  const format = useFormatter();
+  const when = (iso: string | null) => {
+    if (!iso) return "";
+    const d = new Date(iso);
+    return Number.isNaN(d.getTime()) ? "" : format.dateTime(d, { day: "numeric", month: "short", year: "numeric" });
+  };
   const [data, setData] = useState<CoSignOverview | null>(null);
   const [open, setOpen] = useState<CoSignArtistMoney | null>(null);
   const [busy, setBusy] = useState(false);
@@ -62,7 +69,7 @@ export default function CoSignEarnings({ destination }: { destination: PayoutAcc
   const submit = async (amountKobo: number): Promise<boolean> => {
     if (!open) return false;
     if (!destination) {
-      setFailure({ error: "Add your bank account under Payout Account first.", errors: null, status: 0 });
+      setFailure({ error: t("noAccount"), errors: null, status: 0 });
       return false;
     }
     setBusy(true);
@@ -73,7 +80,7 @@ export default function CoSignEarnings({ destination }: { destination: PayoutAcc
       setFailure({ error: res.error, errors: res.errors ?? null, status: res.status });
       return false;
     }
-    setNotice(`${formatNaira(Math.max(0, amountKobo - data.fee_kobo))} is on its way to your bank.`);
+    setNotice(t("onItsWayNotice", { amount: formatNaira(Math.max(0, amountKobo - data.fee_kobo)) }));
     void load();
     return true;
   };
@@ -86,12 +93,12 @@ export default function CoSignEarnings({ destination }: { destination: PayoutAcc
             <HeartHandshake size={18} className="text-[#ff6b6b]" aria-hidden />
           </div>
           <div>
-            <h2 className="font-heading text-sm uppercase tracking-wide text-white">Co-sign</h2>
-            <p className="font-body text-xs text-white/45">Money fans sent through your press kit, in naira</p>
+            <h2 className="font-heading text-sm uppercase tracking-wide text-white">{t("title")}</h2>
+            <p className="font-body text-xs text-white/45">{t("subtitle")}</p>
           </div>
         </div>
         <div className="text-right">
-          <p className="font-body text-[11px] text-white/45">Ready to withdraw</p>
+          <p className="font-body text-[11px] text-white/45">{t("ready")}</p>
           <p className="font-heading text-xl font-bold tabular-nums text-white">{formatNaira(data.available_kobo)}</p>
         </div>
       </div>
@@ -120,8 +127,8 @@ export default function CoSignEarnings({ destination }: { destination: PayoutAcc
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-body text-sm font-semibold text-white">{a.stage_name}</p>
                   <p className="font-body text-xs text-white/45">
-                    {a.balance.cosign_count.toLocaleString("en-NG")} co-sign{a.balance.cosign_count === 1 ? "" : "s"}
-                    {a.balance.settled_out_kobo > 0 && ` · ${formatNaira(a.balance.settled_out_kobo)} paid out`}
+                    {t("count", { count: a.balance.cosign_count })}
+                    {a.balance.settled_out_kobo > 0 && ` · ${t("paidOut", { amount: formatNaira(a.balance.settled_out_kobo) })}`}
                   </p>
                 </div>
                 <div className="flex shrink-0 flex-col items-end gap-1.5 sm:flex-row sm:items-center sm:gap-3">
@@ -133,7 +140,7 @@ export default function CoSignEarnings({ destination }: { destination: PayoutAcc
                     className="inline-flex items-center gap-1.5 rounded-full bg-[#C30100] px-3.5 py-1.5 font-body text-xs font-semibold text-white transition hover:bg-[#a50100] disabled:cursor-not-allowed disabled:bg-white/[0.06] disabled:text-white/30"
                   >
                     <ArrowDownToLine size={13} aria-hidden />
-                    Withdraw
+                    {t("withdraw")}
                   </button>
                 </div>
               </div>
@@ -144,10 +151,10 @@ export default function CoSignEarnings({ destination }: { destination: PayoutAcc
                     <li key={p.id} className="flex flex-wrap items-baseline justify-between gap-x-3 font-body text-xs">
                       <span className="text-white/70 tabular-nums">
                         {formatNaira(p.net_kobo)}
-                        {p.fee_kobo > 0 && <span className="text-white/35"> (after {formatNaira(p.fee_kobo)} fee)</span>}
+                        {p.fee_kobo > 0 && <span className="text-white/35"> {t("afterFee", { fee: formatNaira(p.fee_kobo) })}</span>}
                       </span>
                       <span className={p.status === "failed" ? "text-[#ff6b6b]" : p.status === "settled" ? "text-emerald-400" : "text-amber-300"}>
-                        {describePayoutStatus(p.status)}
+                        {t(`status.${STATUS_KEY[p.status] ?? "sending"}`)}
                         {when(p.settled_at ?? p.requested_at) && <span className="text-white/35"> · {when(p.settled_at ?? p.requested_at)}</span>}
                       </span>
                       {p.status === "failed" && p.failure_reason && (
