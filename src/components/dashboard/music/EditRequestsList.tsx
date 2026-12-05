@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
+import { useFormatter, useTranslations } from "next-intl";
 import {
   getRevisions,
   withdrawRevision,
@@ -18,36 +19,16 @@ const STATUS_STYLE: Record<RevisionStatus, string> = {
   withdrawn: "text-white/40 bg-white/[0.04] border-white/10",
 };
 
-const STATUS_LABEL: Record<RevisionStatus, string> = {
-  pending: "Awaiting review",
-  approved: "Approved",
-  rejected: "Not approved",
-  withdrawn: "Withdrawn",
-};
-
-const FILTERS: { key: RevisionStatus | "all"; label: string }[] = [
-  { key: "all", label: "All" },
-  { key: "pending", label: "Awaiting review" },
-  { key: "approved", label: "Approved" },
-  { key: "rejected", label: "Not approved" },
-];
-
-function formatDate(value: string | null): string {
-  if (!value) return "";
-  return new Date(value).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
-}
+const FILTERS: (RevisionStatus | "all")[] = ["all", "pending", "approved", "rejected"];
 
 function DiffValue({ value }: { value: unknown }) {
+  const t = useTranslations("dashboard.music.requests");
   if (value === null || value === undefined || value === "") {
-    return <span className="text-white/25">Empty</span>;
+    return <span className="text-white/25">{t("empty")}</span>;
   }
 
   if (typeof value === "boolean") {
-    return <span>{value ? "Yes" : "No"}</span>;
+    return <span>{value ? t("yes") : t("no")}</span>;
   }
 
   if (Array.isArray(value)) {
@@ -55,7 +36,7 @@ function DiffValue({ value }: { value: unknown }) {
     return (
       <span className="break-words">
         {shown}
-        {value.length > 6 && <span className="text-white/40"> +{value.length - 6} more</span>}
+        {value.length > 6 && <span className="text-white/40"> {t("more", { count: value.length - 6 })}</span>}
       </span>
     );
   }
@@ -83,6 +64,10 @@ export default function EditRequestsList({ onChanged, onStats }: EditRequestsLis
   const [withdrawing, setWithdrawing] = useState(false);
 
   const { success, error: toastError } = useToast();
+  const t = useTranslations("dashboard.music.requests");
+  const format = useFormatter();
+  const formatDate = (value: string | null) =>
+    value ? format.dateTime(new Date(value), { month: "short", day: "numeric", year: "numeric" }) : "";
 
   const load = useCallback(async () => {
     const res = await getRevisions();
@@ -116,15 +101,15 @@ export default function EditRequestsList({ onChanged, onStats }: EditRequestsLis
       const res = await withdrawRevision(confirmId);
 
       if (res.error) {
-        toastError("Could not withdraw", res.error);
+        toastError(t("withdrawFailed"), res.error);
       } else {
-        success("Request withdrawn", "You can edit this release again now.");
+        success(t("withdrawn"), t("withdrawnText"));
         setConfirmId(null);
         await load();
         onChanged?.();
       }
     } catch {
-      toastError("Could not withdraw", "Something went wrong.");
+      toastError(t("withdrawFailed"), t("somethingWrong"));
     } finally {
       setWithdrawing(false);
     }
@@ -155,10 +140,7 @@ export default function EditRequestsList({ onChanged, onStats }: EditRequestsLis
             <line x1="12" y1="16" x2="12.01" y2="16" />
           </svg>
           <p className="font-body text-white/70 text-xs leading-relaxed">
-            {pendingCount === 1 ? "One release has" : `${pendingCount} releases have`} changes
-            awaiting review. You can&apos;t send new changes for{" "}
-            {pendingCount === 1 ? "it" : "them"} until we&apos;ve looked — withdraw the request
-            below if you need to change what you asked for.
+            {t("pendingNotice", { count: pendingCount })}
           </p>
         </div>
       )}
@@ -170,13 +152,14 @@ export default function EditRequestsList({ onChanged, onStats }: EditRequestsLis
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search requests..."
+          placeholder={t("search")}
           className="flex-1 min-w-0 bg-transparent font-body text-white text-sm placeholder:text-white/30 outline-none"
         />
       </div>
 
       <div className="flex flex-wrap gap-2">
-        {FILTERS.map((f) => {
+        {FILTERS.map((key) => {
+          const f = { key, label: t(`filters.${key}`) };
           const count = f.key === "all"
             ? revisions.length
             : revisions.filter((r) => r.status === f.key).length;
@@ -201,18 +184,18 @@ export default function EditRequestsList({ onChanged, onStats }: EditRequestsLis
 
       {loading ? (
         <div className="flex items-center justify-center py-16">
-          <p className="font-body text-white/30 text-sm">Loading requests...</p>
+          <p className="font-body text-white/30 text-sm">{t("loading")}</p>
         </div>
       ) : visible.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-16 gap-1">
           <p className="font-body text-white/30 text-sm">
             {revisions.length === 0
-              ? "No edit requests yet."
-              : "Nothing matches that filter."}
+              ? t("none")
+              : t("noMatch")}
           </p>
           {revisions.length === 0 && (
             <p className="font-body text-white/20 text-xs">
-              Changes you send for review will appear here.
+              {t("noneText")}
             </p>
           )}
         </div>
@@ -245,7 +228,7 @@ export default function EditRequestsList({ onChanged, onStats }: EditRequestsLis
                     <div className="flex flex-wrap items-center gap-2 mb-1">
                       {/* The release name, not "Release #1296". */}
                       <p className="font-body text-white text-sm font-medium truncate">
-                        {item.release?.track_title ?? "Release"}
+                        {item.release?.track_title ?? t("release")}
                       </p>
                       <span
                         className={[
@@ -253,17 +236,17 @@ export default function EditRequestsList({ onChanged, onStats }: EditRequestsLis
                           STATUS_STYLE[item.status],
                         ].join(" ")}
                       >
-                        {STATUS_LABEL[item.status]}
+                        {t(`status.${item.status}`)}
                       </span>
                       {item.requires_redelivery && item.status === "pending" && (
                         <span className="font-body text-[10px] rounded-full px-2 py-0.5 border border-white/10 text-white/40 shrink-0">
-                          Needs redelivery
+                          {t("needsRedelivery")}
                         </span>
                       )}
                     </div>
 
                     <p className="font-body text-white/50 text-xs">
-                      {item.change_count} change{item.change_count === 1 ? "" : "s"}
+                      {t("changes", { count: item.change_count })}
                       {item.summary ? ` · ${item.summary}` : ""}
                     </p>
 
@@ -274,15 +257,15 @@ export default function EditRequestsList({ onChanged, onStats }: EditRequestsLis
                     )}
 
                     <p className="font-body text-white/25 text-xs mt-1">
-                      Sent {formatDate(item.created_at)}
-                      {item.reviewed_at ? ` · Reviewed ${formatDate(item.reviewed_at)}` : ""}
+                      {t("sent", { date: formatDate(item.created_at) })}
+                      {item.reviewed_at ? ` · ${t("reviewed", { date: formatDate(item.reviewed_at) })}` : ""}
                     </p>
 
                     {/* The reviewer's reason matters most when the answer is no. */}
                     {item.status === "rejected" && item.admin_notes && (
                       <div className="mt-2 rounded-lg border border-red-400/20 bg-red-400/[0.06] px-3 py-2">
                         <p className="font-body text-red-300/80 text-[11px] font-medium mb-0.5">
-                          Why it wasn&apos;t approved
+                          {t("whyRejected")}
                         </p>
                         <p className="font-body text-white/60 text-xs">{item.admin_notes}</p>
                       </div>
@@ -294,7 +277,7 @@ export default function EditRequestsList({ onChanged, onStats }: EditRequestsLis
                           onClick={() => setExpanded(isOpen ? null : item.id)}
                           className="font-body text-white/50 text-xs hover:text-white transition-colors"
                         >
-                          {isOpen ? "Hide changes" : "See changes"}
+                          {isOpen ? t("hideChanges") : t("seeChanges")}
                         </button>
                       )}
 
@@ -303,7 +286,7 @@ export default function EditRequestsList({ onChanged, onStats }: EditRequestsLis
                           onClick={() => setConfirmId(item.id)}
                           className="font-body text-[#C30100] text-xs hover:text-white transition-colors"
                         >
-                          Withdraw
+                          {t("withdraw")}
                         </button>
                       )}
                     </div>
@@ -338,15 +321,14 @@ export default function EditRequestsList({ onChanged, onStats }: EditRequestsLis
         open={confirmId !== null}
         destructive
         busy={withdrawing}
-        title="Withdraw this request?"
-        confirmLabel="Yes, withdraw"
-        cancelLabel="Keep it"
+        title={t("confirmTitle")}
+        confirmLabel={t("confirmYes")}
+        cancelLabel={t("confirmKeep")}
         onConfirm={handleWithdraw}
         onCancel={() => setConfirmId(null)}
         message={
           <p>
-            The changes won&apos;t be applied, and your release stays exactly as it is.
-            You&apos;ll be able to edit it and send a new request straight away.
+            {t("confirmText")}
           </p>
         }
       />

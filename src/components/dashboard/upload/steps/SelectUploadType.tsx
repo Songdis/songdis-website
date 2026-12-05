@@ -114,33 +114,16 @@ import { useState, useEffect } from "react";
 import type { ReleaseType } from "../UploadModal";
 import { StepHeader } from "../UploadModal";
 import { chat } from "@/lib/api/ayo";
-
-const FALLBACK_TIP = "Release consistently — one single every 4–6 weeks is the sweet spot for building algorithmic momentum right now.";
+import { useLocale, useTranslations } from "next-intl";
+import { replyLanguageHint } from "@/lib/locale";
 
 const TYPES: {
   id: ReleaseType;
-  label: string;
-  description: string;
   icon: React.ReactNode;
 }[] = [
-  {
-    id: "single",
-    label: "Single",
-    description: "1 track. Perfect for momentum between albums or testing new sounds.",
-    icon: <SingleIcon />,
-  },
-  {
-    id: "album",
-    label: "Album/EP",
-    description: "7+ tracks. A full artistic statement for established artists.",
-    icon: <AlbumIcon />,
-  },
-  {
-    id: "mixtape",
-    label: "Mixtape",
-    description: "Free-form collection. Great for building buzz and loyalty.",
-    icon: <MixtapeIcon />,
-  },
+  { id: "single", icon: <SingleIcon /> },
+  { id: "album", icon: <AlbumIcon /> },
+  { id: "mixtape", icon: <MixtapeIcon /> },
 ];
 
 interface Props {
@@ -152,13 +135,15 @@ interface Props {
 export default function SelectUploadType({ selected, onSelect, onContinue }: Props) {
   const [ayoTip, setAyoTip] = useState<string>("");
   const [ayoLoading, setAyoLoading] = useState(true);
+  const t = useTranslations("dashboard.upload.selectType");
+  const locale = useLocale();
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
       try {
         const res = await chat([
-          { role: "user", content: "Based on my profile, release history, and streaming data, what upload type (Single, Album/EP, or Mixtape) do you recommend for me right now and why? Keep your response to 2-3 sentences max. Be specific to my situation." },
+          { role: "user", content: "Based on my profile, release history, and streaming data, what upload type (Single, Album/EP, or Mixtape) do you recommend for me right now and why? Keep your response to 2-3 sentences max. Be specific to my situation." + replyLanguageHint(locale) },
         ]);
         if (!cancelled && res.data?.reply) {
           setAyoTip(res.data.reply);
@@ -170,23 +155,23 @@ export default function SelectUploadType({ selected, onSelect, onContinue }: Pro
       }
     })();
     return () => { cancelled = true; };
-  }, []);
+  }, [locale]);
 
   return (
     <div className="p-4 sm:p-8">
       <StepHeader
-        title="Select Upload Type"
-        subtitle="What kind of release are you creating?"
+        title={t("title")}
+        subtitle={t("subtitle")}
       />
 
       {/* Stack one per row on mobile/tablet, three across from sm up */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6">
-        {TYPES.map((t) => {
-          const isSelected = selected === t.id;
+        {TYPES.map((type) => {
+          const isSelected = selected === type.id;
           return (
             <button
-              key={t.id}
-              onClick={() => onSelect(t.id)}
+              key={type.id}
+              onClick={() => onSelect(type.id)}
               className={[
                 "flex sm:flex-col items-center sm:text-center text-left gap-4 sm:gap-0 p-4 sm:p-6 rounded-xl border transition-all duration-200 focus-visible:outline-none",
                 isSelected
@@ -198,11 +183,11 @@ export default function SelectUploadType({ selected, onSelect, onContinue }: Pro
                 "w-14 h-14 rounded-full flex items-center justify-center shrink-0 sm:mb-4 transition-colors",
                 isSelected ? "bg-[#C30100]/30 text-[#C30100]" : "bg-white/10 text-white/40",
               ].join(" ")}>
-                {t.icon}
+                {type.icon}
               </div>
               <div className="min-w-0">
-                <p className="font-body text-white text-sm font-medium mb-1 sm:mb-2">{t.label}</p>
-                <p className="font-body text-white/40 text-xs leading-relaxed">{t.description}</p>
+                <p className="font-body text-white text-sm font-medium mb-1 sm:mb-2">{t(`types.${type.id}.label`)}</p>
+                <p className="font-body text-white/40 text-xs leading-relaxed">{t(`types.${type.id}.description`)}</p>
               </div>
             </button>
           );
@@ -211,7 +196,7 @@ export default function SelectUploadType({ selected, onSelect, onContinue }: Pro
 
       {/* Supported formats */}
       <p className="font-body text-white/30 text-xs text-center mb-6">
-        Supported: MP3, WAV, FLAC, M4A, OGG &nbsp;·&nbsp; Max 250MB
+        {t("supported")}
       </p>
 
       {/* Ayo tip */}
@@ -220,7 +205,7 @@ export default function SelectUploadType({ selected, onSelect, onContinue }: Pro
           <img src="/images/ayo.svg" alt="" className="w-full h-full object-contain" />
         </div>
         <div className="min-w-0">
-          <p className="font-body text-[#C30100] text-xs font-semibold mb-0.5">Ayo AI · Recommendation</p>
+          <p className="font-body text-[#C30100] text-xs font-semibold mb-0.5">{t("ayoTitle")}</p>
           {ayoLoading ? (
             <div className="space-y-1.5">
               <div className="h-2.5 bg-white/10 rounded-full w-full animate-pulse" />
@@ -228,7 +213,7 @@ export default function SelectUploadType({ selected, onSelect, onContinue }: Pro
             </div>
           ) : (
             <p className="font-body text-white/60 text-xs leading-relaxed">
-              {ayoTip || FALLBACK_TIP}
+              {ayoTip || t("fallbackTip")}
             </p>
           )}
         </div>
@@ -240,7 +225,7 @@ export default function SelectUploadType({ selected, onSelect, onContinue }: Pro
         disabled={!selected}
         className="w-full font-heading text-white uppercase text-xs tracking-widest rounded-full border border-[#C30100] py-4 hover:bg-[#C30100] transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed"
       >
-        Continue
+        {t("continue")}
       </button>
     </div>
   );

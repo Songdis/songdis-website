@@ -1,20 +1,21 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useFormatter, useTranslations } from "next-intl";
 
 import { getLinkLive } from "@/lib/api/privateLinks";
 import type { LinkListens, LinkLive, LinkVisibility, PrivateLink } from "@/lib/api/privateLinks";
 
-/** "2 hours ago" / "3 days ago", or an empty string when we have nothing to show. */
-function timeAgo(iso: string | null): string {
-  if (!iso) return "";
-  const diff = (Date.now() - new Date(iso).getTime()) / 1000;
-  if (!Number.isFinite(diff) || diff < 0) return "";
-  if (diff < 60) return "just now";
-  if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
-  if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
-  if (diff < 604800) return `${Math.floor(diff / 86400)}d ago`;
-  return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+function useTimeAgo() {
+  const format = useFormatter();
+  return (iso: string | null): string => {
+    if (!iso) return "";
+    const date = new Date(iso);
+    const diff = (Date.now() - date.getTime()) / 1000;
+    if (!Number.isFinite(diff) || diff < 0) return "";
+    if (diff < 604800) return format.relativeTime(date);
+    return format.dateTime(date, { month: "short", day: "numeric" });
+  };
 }
 
 /**
@@ -40,6 +41,7 @@ function timeAgo(iso: string | null): string {
  * worse than none: the artist learns to distrust it.
  */
 function LiveNow({ live }: { live?: LinkLive }) {
+  const t = useTranslations("dashboard.music.privateLink");
   if (!live || live.count === 0) return null;
 
   const countries = Array.from(
@@ -55,13 +57,11 @@ function LiveNow({ live }: { live?: LinkLive }) {
       </span>
       <div className="min-w-0">
         <p className="font-body text-emerald-200 text-[11px] font-medium">
-          {live.count === 1
-            ? "Someone is listening right now"
-            : `${live.count} people are listening right now`}
+          {t("liveNow", { count: live.count })}
           {countries.length > 0 ? ` - ${countries.join(", ")}` : ""}
         </p>
         <p className="font-body text-emerald-200/50 text-[10px] mt-0.5">
-          Updates on its own while they play.
+          {t("liveUpdates")}
         </p>
       </div>
     </div>
@@ -69,6 +69,8 @@ function LiveNow({ live }: { live?: LinkLive }) {
 }
 
 function ListenSummary({ listens }: { listens?: LinkListens }) {
+  const t = useTranslations("dashboard.music.privateLink");
+  const timeAgo = useTimeAgo();
   if (!listens || listens.total === 0) return null;
 
   const { total, people, countries, last_at } = listens;
@@ -78,11 +80,11 @@ function ListenSummary({ listens }: { listens?: LinkListens }) {
     <div className="rounded-lg border border-[#C30100]/20 bg-[#C30100]/[0.06] px-3 py-2.5 flex flex-col gap-1">
       <p className="font-body text-white text-[11px]">
         <span className="font-medium">
-          {total} {total === 1 ? "listen" : "listens"}
+          {t("listens", { count: total })}
         </span>
         <span className="text-white/45">
           {" · "}
-          {people} {people === 1 ? "person" : "people"}
+          {t("people", { count: people })}
           {countries.length > 0 ? ` · ${countries.slice(0, 4).join(", ")}` : ""}
           {countries.length > 4 ? ` +${countries.length - 4}` : ""}
           {when ? ` · ${when}` : ""}
@@ -90,7 +92,7 @@ function ListenSummary({ listens }: { listens?: LinkListens }) {
       </p>
       {/* The distinction that matters, said once rather than inferred from two numbers. */}
       <p className="font-body text-white/30 text-[10px]">
-        Someone played at least 30 seconds — not just opened the page.
+        {t("listenDefinition")}
       </p>
     </div>
   );
@@ -119,6 +121,7 @@ export default function PrivateLinkPanel({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const t = useTranslations("dashboard.music.privateLink");
 
   /*
    * Poll the live listener count.
@@ -169,13 +172,13 @@ export default function PrivateLinkPanel({
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      setError("Could not copy. Select the link and copy it by hand.");
+      setError(t("copyFailed"));
     }
   };
 
   const create = async () => {
     if (visibility === "private" && passcode.trim().length < 4) {
-      setError("Choose a passcode of at least 4 characters, or make the link public.");
+      setError(t("passcodeTooShort"));
       return;
     }
 
@@ -201,10 +204,9 @@ export default function PrivateLinkPanel({
     return (
       <div className="rounded-xl border border-white/[0.06] bg-[#0E0808] p-4 flex flex-col gap-3">
         <div>
-          <p className="font-heading text-white uppercase text-xs tracking-wide">Private listening link</p>
+          <p className="font-heading text-white uppercase text-xs tracking-wide">{t("title")}</p>
           <p className="font-body text-white/40 text-[11px] mt-1 leading-relaxed">
-            A page where someone can hear this release before it is out — for a playlist
-            editor, a blog or your manager. No downloads, and you can delete it at any time.
+            {t("intro")}
           </p>
         </div>
 
@@ -219,10 +221,10 @@ export default function PrivateLinkPanel({
               ].join(" ")}
             >
               <span className="font-body text-white text-xs block">
-                {v === "public" ? "Anyone with the link" : "Passcode"}
+                {v === "public" ? t("public") : t("passcode")}
               </span>
               <span className="font-body text-white/35 text-[10px] block mt-0.5">
-                {v === "public" ? "Opens straight away" : "They must type a code"}
+                {v === "public" ? t("publicHint") : t("passcodeHint")}
               </span>
             </button>
           ))}
@@ -233,7 +235,7 @@ export default function PrivateLinkPanel({
             type="text"
             value={passcode}
             onChange={(e) => { setPasscode(e.target.value); setError(null); }}
-            placeholder="Passcode you will give them"
+            placeholder={t("passcodePlaceholder")}
             className="w-full bg-[#180F0F] border border-white/10 rounded-lg px-3 py-2.5 font-body text-white text-xs placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors"
           />
         )}
@@ -242,7 +244,7 @@ export default function PrivateLinkPanel({
           type="text"
           value={label}
           onChange={(e) => setLabel(e.target.value)}
-          placeholder="What is it for? e.g. Spotify editorial (optional)"
+          placeholder={t("labelPlaceholder")}
           className="w-full bg-[#180F0F] border border-white/10 rounded-lg px-3 py-2.5 font-body text-white text-xs placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors"
         />
 
@@ -253,7 +255,7 @@ export default function PrivateLinkPanel({
           disabled={busy}
           className="w-full min-h-[44px] font-heading text-white uppercase text-[11px] tracking-widest rounded-full border border-[#C30100] bg-[#C30100]/10 hover:bg-[#C30100] disabled:opacity-40 py-2.5 transition-colors"
         >
-          {busy ? "Creating…" : "Create link"}
+          {busy ? t("creating") : t("create")}
         </button>
       </div>
     );
@@ -264,9 +266,9 @@ export default function PrivateLinkPanel({
   return (
     <div className="rounded-xl border border-white/[0.06] bg-[#0E0808] p-4 flex flex-col gap-3">
       <div className="flex items-center justify-between gap-2">
-        <p className="font-heading text-white uppercase text-xs tracking-wide">Private listening link</p>
+        <p className="font-heading text-white uppercase text-xs tracking-wide">{t("title")}</p>
         <span className="font-body text-[10px] rounded-full px-2 py-0.5 bg-white/10 text-white/50">
-          {link.has_passcode ? "Passcode" : "Anyone with the link"}
+          {link.has_passcode ? t("passcode") : t("public")}
         </span>
       </div>
 
@@ -281,12 +283,12 @@ export default function PrivateLinkPanel({
           onClick={() => copy(link.url)}
           className="shrink-0 font-heading text-white uppercase text-[10px] tracking-widest rounded-lg border border-[#C30100] bg-[#C30100]/10 hover:bg-[#C30100] px-3 py-2.5 transition-colors"
         >
-          {copied ? "Copied" : "Copy"}
+          {copied ? t("copied") : t("copy")}
         </button>
       </div>
 
       <p className="font-body text-white/35 text-[11px]">
-        {link.view_count} {link.view_count === 1 ? "open" : "opens"}
+        {t("opens", { count: link.view_count })}
         {link.label ? ` · ${link.label}` : ""}
       </p>
 
@@ -296,8 +298,7 @@ export default function PrivateLinkPanel({
       {/* No delete here on purpose: a link may already be with a playlist editor, and it
           must not stop working from this screen. Support can take one down. */}
       <p className="font-body text-white/25 text-[10px] leading-relaxed">
-        This link stays live so anyone you have sent it to keeps access. Contact support if it
-        needs taking down.
+        {t("staysLive")}
       </p>
 
       {error && <p className="font-body text-[#C30100] text-[11px]">{error}</p>}
@@ -309,7 +310,7 @@ export default function PrivateLinkPanel({
           rel="noopener noreferrer"
           className="font-body text-white/50 hover:text-white text-[11px] underline underline-offset-2"
         >
-          Open it
+          {t("open")}
         </a>
 
         <span className="text-white/15">·</span>
@@ -327,12 +328,12 @@ export default function PrivateLinkPanel({
             disabled={busy}
             className="font-body text-white/50 hover:text-white text-[11px] underline underline-offset-2 disabled:opacity-40"
           >
-            Remove passcode
+            {t("removePasscode")}
           </button>
         ) : (
           <button
             onClick={async () => {
-              const code = window.prompt("Passcode for this link (at least 4 characters)");
+              const code = window.prompt(t("passcodePrompt"));
               if (!code || code.trim().length < 4) return;
               setBusy(true);
               const res = await onUpdate(link.id, { visibility: "private", passcode: code.trim() });
@@ -342,7 +343,7 @@ export default function PrivateLinkPanel({
             disabled={busy}
             className="font-body text-white/50 hover:text-white text-[11px] underline underline-offset-2 disabled:opacity-40"
           >
-            Add a passcode
+            {t("addPasscode")}
           </button>
         )}
 

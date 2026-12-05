@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import { useTranslations } from "next-intl";
 import { usePrivateLinks } from "@/lib/hooks/usePrivateLinks";
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
 import ReleaseCard, { DraftCard } from "@/components/dashboard/music/ReleaseCard";
@@ -116,35 +117,37 @@ export default function YourMusicPage() {
   }, [releases, search, filterType, filterSort, filterStatus]);
 
   const closeModal = () => setModal(null);
+  const t = useTranslations("dashboard.music");
+  const tTabs: Record<Tab, string> = { releases: t("tabs.releases"), draft: t("tabs.draft"), "edit-history": t("tabs.editHistory") };
 
 
   return (
-    <DashboardLayout pageTitle="Your Music">
+    <DashboardLayout pageTitle={t("pageTitle")}>
       <div className="flex flex-col gap-5">
 
         {/* Stats row */}
         {tab === "edit-history" ? (
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <StatCard label="Total Requests" value={revisionStats.total}    icon={<MusicNoteIcon />} highlight />
-            <StatCard label="Awaiting review" value={revisionStats.pending} icon={<PendingIcon />} />
-            <StatCard label="Approved"       value={revisionStats.approved} icon={<CheckCircleIcon />} />
+            <StatCard label={t("stats.totalRequests")} value={revisionStats.total}    icon={<MusicNoteIcon />} highlight />
+            <StatCard label={t("stats.awaitingReview")} value={revisionStats.pending} icon={<PendingIcon />} />
+            <StatCard label={t("stats.approved")}value={revisionStats.approved} icon={<CheckCircleIcon />} />
           </div>
         ) : (
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <StatCard label="Total Releases" value={releasesLoading ? 0 : stats.totalReleases} icon={<MusicNoteIcon />} highlight />
-            <StatCard label="Live"           value={releasesLoading ? 0 : stats.live}           icon={<LiveIcon />} />
-            <StatCard label="Singles"        value={releasesLoading ? 0 : stats.singles}        icon={<TrackIcon />} />
-            <StatCard label="Albums / EPs"   value={releasesLoading ? 0 : stats.albumsEps}      icon={<CheckCircleIcon />} />
+            <StatCard label={t("stats.totalReleases")} value={releasesLoading ? 0 : stats.totalReleases} icon={<MusicNoteIcon />} highlight />
+            <StatCard label={t("status.live")}value={releasesLoading ? 0 : stats.live}           icon={<LiveIcon />} />
+            <StatCard label={t("stats.singles")}value={releasesLoading ? 0 : stats.singles}        icon={<TrackIcon />} />
+            <StatCard label={t("stats.albumsEps")}value={releasesLoading ? 0 : stats.albumsEps}      icon={<CheckCircleIcon />} />
           </div>
         )}
 
         {/* Tab nav */}
         <div className="flex items-center gap-4 sm:gap-6 border-b border-white/[0.06] overflow-x-auto">
-          {(["releases", "draft", "edit-history"] as Tab[]).map((t) => (
-            <button key={t} onClick={() => setTab(t)}
+          {(["releases", "draft", "edit-history"] as Tab[]).map((k) => (
+            <button key={k} onClick={() => setTab(k)}
               className={["font-heading uppercase text-sm tracking-wide pb-3 border-b-2 transition-all whitespace-nowrap",
-                tab === t ? "text-white border-white" : "text-white/40 border-transparent hover:text-white/70"].join(" ")}>
-              {t === "edit-history" ? "Edit History" : t.charAt(0).toUpperCase() + t.slice(1)}
+                tab === k ? "text-white border-white" : "text-white/40 border-transparent hover:text-white/70"].join(" ")}>
+              {tTabs[k]}
             </button>
           ))}
         </div>
@@ -155,31 +158,31 @@ export default function YourMusicPage() {
             <div className="flex flex-wrap items-center gap-2 sm:gap-3 rounded-xl border border-dashed border-[#C30100]/30 bg-[#0E0808] px-3 sm:px-4 py-3">
               <SearchIcon />
               <input value={search} onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search releases, tracks or artists..."
+                placeholder={t("searchReleases")}
                 className="flex-1 bg-transparent font-body text-white text-sm placeholder:text-white/30 outline-none min-w-[120px]" />
               <FilterDropdown value={filterType} onChange={setFilterType}
-                options={[{ label: "All Types", value: "all" }, { label: "Singles", value: "single" }, { label: "Album / EPs", value: "album_ep" }]} />
+                options={[{ label: t("filters.allTypes"), value: "all" }, { label: t("stats.singles"), value: "single" }, { label: t("filters.albumEps"), value: "album_ep" }]} />
               <FilterDropdown value={filterSort} onChange={setFilterSort}
-                options={[{ label: "Latest First", value: "latest" }, { label: "Oldest First", value: "oldest" }]} />
+                options={[{ label: t("filters.latest"), value: "latest" }, { label: t("filters.oldest"), value: "oldest" }]} />
               <FilterDropdown value={filterStatus} onChange={setFilterStatus}
                 options={[
-                  { label: "All Status", value: "all" },
-                  { label: "Live", value: "live" },
-                  { label: "Pending", value: "pending" },
-                  { label: "Delivered", value: "delivered" },
-                  { label: "Distributed", value: "distributed" },
-                  { label: "Need Documentation", value: "need_documentation" },
-                  { label: "Rejected", value: "rejected" },
-                  { label: "Takedown", value: "takedown" },
+                  { label: t("filters.allStatus"), value: "all" },
+                  { label: t("status.live"), value: "live" },
+                  { label: t("status.pending"), value: "pending" },
+                  { label: t("status.delivered"), value: "delivered" },
+                  { label: t("status.distributed"), value: "distributed" },
+                  { label: t("status.needDocumentation"), value: "need_documentation" },
+                  { label: t("status.rejected"), value: "rejected" },
+                  { label: t("status.takedown"), value: "takedown" },
                 ]} />
             </div>
             {releasesLoading ? (
               <div className="flex items-center justify-center py-16">
-                <p className="font-body text-white/30 text-sm">Loading releases...</p>
+                <p className="font-body text-white/30 text-sm">{t("loadingReleases")}</p>
               </div>
             ) : filteredReleases.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-16">
-                <p className="font-body text-white/30 text-sm">No releases found.</p>
+                <p className="font-body text-white/30 text-sm">{t("noReleases")}</p>
               </div>
             ) : (
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -203,18 +206,18 @@ export default function YourMusicPage() {
           <>
             <div className="flex flex-wrap items-center gap-2 sm:gap-3 rounded-xl border border-dashed border-[#C30100]/30 bg-[#0E0808] px-3 sm:px-4 py-3">
               <SearchIcon />
-              <input placeholder="Search drafts..." className="flex-1 bg-transparent font-body text-white text-sm placeholder:text-white/30 outline-none" />
+              <input placeholder={t("searchDrafts")} className="flex-1 bg-transparent font-body text-white text-sm placeholder:text-white/30 outline-none" />
               <FilterDropdown value="latest" onChange={() => {}}
-                options={[{ label: "Latest First", value: "latest" }, { label: "Oldest First", value: "oldest" }]} />
+                options={[{ label: t("filters.latest"), value: "latest" }, { label: t("filters.oldest"), value: "oldest" }]} />
             </div>
 
             {draftsLoading ? (
               <div className="flex items-center justify-center py-16">
-                <p className="font-body text-white/30 text-sm">Loading drafts...</p>
+                <p className="font-body text-white/30 text-sm">{t("loadingDrafts")}</p>
               </div>
             ) : drafts.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-16">
-                <p className="font-body text-white/30 text-sm">No drafts yet.</p>
+                <p className="font-body text-white/30 text-sm">{t("noDrafts")}</p>
               </div>
             ) : (
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -231,7 +234,7 @@ export default function YourMusicPage() {
                         id: String(raw.draft_id ?? draft.id),
                         title: (raw.release_title as string)
                           ?? (draft.form_data?.releaseTitle as string)
-                          ?? "Untitled Draft",
+                          ?? t("untitledDraft"),
                         artist: (raw.primary_artist as string)
                           ?? (draft.form_data?.primaryArtist as string)
                           ?? "",
@@ -254,7 +257,7 @@ export default function YourMusicPage() {
                           id: Number(raw.draft_id ?? draft.id),
                           title: (raw.release_title as string)
                             ?? (draft.form_data?.releaseTitle as string)
-                            ?? "this draft",
+                            ?? t("thisDraft"),
                         });
                       }}
                     />
@@ -302,10 +305,10 @@ export default function YourMusicPage() {
           isLoading={takedownLoading} />
       )}
       {modal?.type === "edit-success" && (
-        <SuccessModal isOpen onClose={closeModal} title="Request Submitted!" description="Your edit request has been successfully submitted" ctaLabel="Done" onCta={closeModal} />
+        <SuccessModal isOpen onClose={closeModal} title={t("editSubmitted.title")} description={t("editSubmitted.text")} ctaLabel={t("done")} onCta={closeModal} />
       )}
       {modal?.type === "takedown-success" && (
-        <SuccessModal isOpen onClose={closeModal} title="Takedown Request Submitted!" description="Your takedown request has been submitted and will be reviewed shortly." ctaLabel="Done" onCta={() => { closeModal(); refreshReleases(); }} />
+        <SuccessModal isOpen onClose={closeModal} title={t("takedownSubmitted.title")} description={t("takedownSubmitted.text")} ctaLabel={t("done")} onCta={() => { closeModal(); refreshReleases(); }} />
       )}
 
       {draftToDelete && (
@@ -318,12 +321,11 @@ export default function YourMusicPage() {
 
           <div className="relative z-10 w-full max-w-[420px] rounded-2xl bg-[#1A0808] border border-white/[0.07] p-6">
             <p className="font-heading text-white uppercase text-sm tracking-wide mb-2">
-              Delete this draft?
+              {t("deleteDraft.title")}
             </p>
 
             <p className="font-body text-white/50 text-xs leading-relaxed mb-4">
-              <span className="text-white/80">{draftToDelete.title}</span> and
-              everything entered so far will be removed. This cannot be undone.
+              {t.rich("deleteDraft.text", { title: draftToDelete.title, b: (c) => <span className="text-white/80">{c}</span> })}
             </p>
 
             {draftDeleteError && (
@@ -336,7 +338,7 @@ export default function YourMusicPage() {
                 disabled={deletingDraft}
                 className="flex-1 font-body text-white text-xs border border-white/20 rounded-full py-2.5 hover:border-white/40 transition-colors min-h-[44px] disabled:opacity-40"
               >
-                Keep it
+                {t("deleteDraft.keep")}
               </button>
               <button
                 onClick={async () => {
@@ -354,7 +356,7 @@ export default function YourMusicPage() {
                 disabled={deletingDraft}
                 className="flex-1 font-body text-white text-xs bg-[#C30100] rounded-full py-2.5 hover:bg-[#a80000] transition-colors min-h-[44px] disabled:opacity-40"
               >
-                {deletingDraft ? "Deleting..." : "Delete draft"}
+                {deletingDraft ? t("deleteDraft.deleting") : t("deleteDraft.confirm")}
               </button>
             </div>
           </div>

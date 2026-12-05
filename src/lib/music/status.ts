@@ -53,3 +53,24 @@ export function statusConfigFor(raw?: string | null) {
     }
   );
 }
+
+const STATUS_MESSAGE_KEYS: Record<ReleaseStatus, string> = {
+  live: "live",
+  pending: "pending",
+  delivered: "delivered",
+  distributed: "distributed",
+  need_documentation: "needDocumentation",
+  draft: "draft",
+  takedown: "takedown",
+  rejected: "rejected",
+  under_review: "underReview",
+  approved: "approved",
+};
+
+export function statusMessageKey(raw?: string | null): string | null {
+  return STATUS_MESSAGE_KEYS[normaliseStatus(raw) as ReleaseStatus] ?? null;
+}
+
+export function releaseTypeKey(type?: string | null): "single" | "albumEp" {
+  return (type ?? "").toLowerCase().includes("single") ? "single" : "albumEp";
+}

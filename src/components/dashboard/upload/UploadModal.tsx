@@ -1,5 +1,7 @@
 "use client";
 
+import { useFormatter, useTranslations } from "next-intl";
+
 import { useState, useCallback, useEffect, useMemo, useRef } from "react";
 import { useToast as useStepToast, Toaster as StepToaster } from "@/components/dashboard/press-kit/primitives";
 import SelectUploadType from "./steps/SelectUploadType";
@@ -282,6 +284,7 @@ export default function UploadModal({
   onRevisionSubmitted,
 }: UploadModalProps) {
   const [state, setState] = useState<UploadState>(INITIAL_STATE);
+  const tr = useTranslations("dashboard.upload.modal");
   const [quickDropOpen, setQuickDropOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isLoadingDraft, setIsLoadingDraft] = useState(false);
@@ -314,22 +317,8 @@ export default function UploadModal({
 
   /** Say what is missing, naming the fields rather than counting them. */
   const announceMissing = useCallback((errors: StepFieldErrors) => {
-    const LABELS: Record<string, string> = {
-      releaseTitle: "release title",
-      artwork: "artwork",
-      audio: "audio file",
-      genre: "genre",
-      subGenre: "sub-genre",
-      explicit: "explicit content",
-      // Worded as the form words them, so the toast points at a field they can see rather
-      // than at an internal name.
-      writers: "songwriter's full name",
-      producers: "production credit",
-      performers: "performer credit",
-      tracks: "track details",
-    };
-
-    const missing = Object.keys(errors).map((key) => LABELS[key] ?? key);
+    const known = ["releaseTitle", "artwork", "audio", "genre", "subGenre", "explicit", "writers", "producers", "performers", "tracks"];
+    const missing = Object.keys(errors).map((key) => (known.includes(key) ? tr(`missingLabels.${key}`) : key));
 
     if (missing.length === 0) return;
 
@@ -337,8 +326,8 @@ export default function UploadModal({
     const text = errors.tracks
       ? String(errors.tracks)
       : missing.length === 1
-        ? `Add the ${missing[0]} before continuing`
-        : `Still needed: ${missing.join(", ")}`;
+        ? tr("addBeforeContinuing", { field: missing[0] })
+        : tr("stillNeeded", { fields: missing.join(", ") });
 
     showStepToast(text, "bad");
 
@@ -393,7 +382,7 @@ export default function UploadModal({
       if (cancelled) return;
 
       if (res.error || !res.data) {
-        toastError("Could not open this release", res.error ?? "Release not found");
+        toastError(tr("openFailed"), res.error ?? tr("releaseNotFound"));
         setIsLoadingDraft(false);
         return;
       }
@@ -513,7 +502,7 @@ export default function UploadModal({
       try {
         const res = await getDraft(draftToLoad);
         if (res.error || !res.data) {
-          toastError("Could not load draft", res.error ?? "Draft not found");
+          toastError(tr("draftLoadFailed"), res.error ?? tr("draftNotFound"));
           setIsLoadingDraft(false);
           return;
         }
@@ -623,7 +612,7 @@ export default function UploadModal({
           originalReleaseDate: (fd.originalReleaseDate as string) ?? "",
         });
       } catch {
-        toastError("Could not load draft", "Something went wrong");
+        toastError(tr("draftLoadFailed"), tr("somethingWrong"));
       } finally {
         setIsLoadingDraft(false);
       }
@@ -705,8 +694,8 @@ export default function UploadModal({
 
   const handleStep1Continue = useCallback(() => {
     const errors: StepFieldErrors = {};
-    if (!state.releaseTitle.trim()) errors.releaseTitle = "Release title is required";
-    if (!state.artworkUrl) errors.artwork = "Artwork must be uploaded before continuing";
+    if (!state.releaseTitle.trim()) errors.releaseTitle = tr("errors.releaseTitle");
+    if (!state.artworkUrl) errors.artwork = tr("errors.artwork");
     if (Object.keys(errors).length > 0) { setFieldErrors(errors); announceMissing(errors); return; }
     setFieldErrors({});
     if (state.releaseType === "single") {
@@ -738,29 +727,29 @@ export default function UploadModal({
 
     if (isMultiTrack) {
       if (state.tracks.length < 2) {
-        errors.tracks = "Album/EP or Mixtape must have at least 2 tracks. Add more tracks before continuing.";
+        errors.tracks = tr("errors.minTracks");
       } else {
         const incompleteTracks: { index: number; missing: string[] }[] = [];
         state.tracks.forEach((track, i) => {
           const missing: string[] = [];
-          if (!track.trackTitle?.trim()) missing.push("Title");
-          if (!track.genre) missing.push("Genre");
-          if (!track.subGenre) missing.push("Sub-genre");
-          if (!track.explicitContent) missing.push("Explicit content");
+          if (!track.trackTitle?.trim()) missing.push(tr("trackFields.title"));
+          if (!track.genre) missing.push(tr("trackFields.genre"));
+          if (!track.subGenre) missing.push(tr("trackFields.subGenre"));
+          if (!track.explicitContent) missing.push(tr("trackFields.explicit"));
           if (missing.length > 0) incompleteTracks.push({ index: i + 1, missing });
         });
         if (incompleteTracks.length > 0) {
-          const details = incompleteTracks.map((t) => `Track ${t.index}: ${t.missing.join(", ")}`).join(" · ");
-          errors.tracks = `Missing required info on tracks — ${details}. Click edit on each track to fill in.`;
+          const details = incompleteTracks.map((t) => tr("trackMissing", { n: t.index, fields: t.missing.join(", ") })).join(" · ");
+          errors.tracks = tr("errors.tracksIncomplete", { details });
         }
       }
     } else {
-      if (!state.audioUrl) errors.audio = "Audio must be uploaded before continuing";
-      if (!state.genre) errors.genre = "Genre is required";
-      if (!state.subGenre) errors.subGenre = "Sub-genre is required";
-      if (!state.explicitContent) errors.explicit = "Explicit content is required";
-      if (state.contributors.writers.length === 0 || state.contributors.writers.every((w) => !w.name.trim())) errors.writers = "At least one writer is required";
-      if (state.contributors.performers.length === 0 || state.contributors.performers.every((p) => !p.name.trim())) errors.performers = "At least one performer is required";
+      if (!state.audioUrl) errors.audio = tr("errors.audio");
+      if (!state.genre) errors.genre = tr("errors.genre");
+      if (!state.subGenre) errors.subGenre = tr("errors.subGenre");
+      if (!state.explicitContent) errors.explicit = tr("errors.explicit");
+      if (state.contributors.writers.length === 0 || state.contributors.writers.every((w) => !w.name.trim())) errors.writers = tr("errors.writers");
+      if (state.contributors.performers.length === 0 || state.contributors.performers.every((p) => !p.name.trim())) errors.performers = tr("errors.performers");
     }
 
     if (Object.keys(errors).length > 0) { setFieldErrors(errors); announceMissing(errors); return; }
@@ -827,22 +816,8 @@ export default function UploadModal({
     if (!original) return [];
 
     const proposed = proposedFromState();
-    const labels: Record<string, string> = {
-      release_title: "Release title", release_version: "Release version",
-      primary_artist: "Primary artist", label: "Label",
-      metadata_language: "Metadata language", primary_genre: "Genre",
-      secondary_genre: "Sub-genre", recorded_year: "Recorded year",
-      c_line: "C-line", p_line: "P-line", release_date: "Release date",
-      pre_order_date: "Pre-order date", explicit_content: "Explicit content",
-      cover_art_ai_use: "Cover art AI use", stereo_ai_use: "Stereo AI use", track_title: "Track title",
-      mix_version: "Mix version", lyrics: "Lyrics", platforms: "Platforms",
-      territory_rights: "Territory rights", additional_artists: "Additional artists",
-      is_previously_released: "Previously released",
-      original_release_date: "Original release date",
-      album_art_key: "Artwork", s3_key: "Audio file",
-      social_media_timestamp: "Social clip start", composer: "Composer",
-      contributors: "Contributors",
-    };
+    const fieldKeys = ["release_title", "release_version", "primary_artist", "label", "metadata_language", "primary_genre", "secondary_genre", "recorded_year", "c_line", "p_line", "release_date", "pre_order_date", "explicit_content", "cover_art_ai_use", "stereo_ai_use", "track_title", "mix_version", "lyrics", "platforms", "territory_rights", "additional_artists", "is_previously_released", "original_release_date", "album_art_key", "s3_key", "social_media_timestamp", "composer", "contributors"];
+    const labels: Record<string, string> = Object.fromEntries(fieldKeys.map((k) => [k, tr(`fields.${k}`)]));
 
     const asArray = (v: unknown): unknown[] | null => {
       if (Array.isArray(v)) return v;
@@ -904,7 +879,7 @@ export default function UploadModal({
         const before = originalTracks.find((o) => String(o.id) === t.id);
         if (!before) return { id: t.id, title: t.trackTitle, kind: "added" as const };
         if ((before.s3_key ?? "") !== t.audioKey) {
-          return { id: t.id, title: t.trackTitle || before.track_title || "Untitled", kind: "audio" as const };
+          return { id: t.id, title: t.trackTitle || before.track_title || tr("untitled"), kind: "audio" as const };
         }
         return null;
       })
@@ -917,7 +892,7 @@ export default function UploadModal({
         .map((t, i) => ({
           n: i + 1,
           title: t.trackTitle,
-          missing: !t.audioKey && !t.audioUrl ? "audio" : !t.trackTitle.trim() ? "a title" : null,
+          missing: !t.audioKey && !t.audioUrl ? tr("missingAudio") : !t.trackTitle.trim() ? tr("missingTitle") : null,
         }))
         .filter((t) => t.missing !== null),
     [state.tracks]
@@ -927,7 +902,7 @@ export default function UploadModal({
     if (!editReleaseId) return;
 
     setIsSubmitting(true);
-    const t = toastLoading("Sending your changes...");
+    const t = toastLoading(tr("sendingChanges"));
 
     try {
       const { submitRevision } = await import("@/lib/api/editRequests");
@@ -939,17 +914,17 @@ export default function UploadModal({
       dismiss(t);
 
       if (res.error) {
-        toastError("Could not send your changes", res.error);
+        toastError(tr("sendFailed"), res.error);
         return;
       }
 
-      success("Changes sent for review", "We'll email you once they've been looked at.");
+      success(tr("changesSent"), tr("changesSentText"));
       setReviewOpen(false);
       onRevisionSubmitted?.();
       onClose();
     } catch {
       dismiss(t);
-      toastError("Something went wrong", "Please try again.");
+      toastError(tr("somethingWrong"), tr("tryAgain"));
     } finally {
       setIsSubmitting(false);
     }
@@ -959,7 +934,7 @@ export default function UploadModal({
     setIsSubmitting(true);
 
     try {
-      const t = toastLoading("Submitting release...");
+      const t = toastLoading(tr("submittingRelease"));
       const isSingle = state.releaseType === "single";
       const formattedContributors = formatContributorsForBackend(state.contributors);
       // Kept stable across retries of the same release so a timed-out request that
@@ -1042,12 +1017,12 @@ export default function UploadModal({
 
           setSubmitErrors(lines);
           toastError(
-            lines.length === 1 ? "One thing to fix" : `${lines.length} things to fix`,
+            tr("thingsToFix", { count: lines.length }),
             lines[0]?.message ?? res.error
           );
         } else {
           setSubmitErrors([{ field: "", message: res.error, step: null }]);
-          toastError("Submission failed", res.error);
+          toastError(tr("submissionFailed"), res.error);
         }
 
         setIsSubmitting(false);
@@ -1060,9 +1035,8 @@ export default function UploadModal({
 
       if (isDuplicate) {
         toastError(
-          "Already submitted",
-          res.message ??
-            "This release was already submitted in the last 5 minutes. To re-submit a corrected version, please wait 5 minutes and try again."
+          tr("alreadySubmitted"),
+          res.message ?? tr("alreadySubmittedText")
         );
         setIsSubmitting(false);
         return;
@@ -1074,10 +1048,10 @@ export default function UploadModal({
         draftIdRef.current = undefined;
         window.dispatchEvent(new Event(DRAFTS_CHANGED_EVENT));
       }
-      success("Release submitted!", "Your release is now under review.");
+      success(tr("submitted"), tr("submittedText"));
       goTo("submitted");
     } catch {
-      toastError("Something went wrong", "Please try again.");
+      toastError(tr("somethingWrong"), tr("tryAgain"));
     } finally {
       setIsSubmitting(false);
     }
@@ -1085,8 +1059,8 @@ export default function UploadModal({
 
   const handleStep3Submit = useCallback(() => {
     const errors: StepFieldErrors = {};
-    if (!state.releaseDate) errors.releaseDate = "Release date is required";
-    if (state.selectedDSPs.length === 0) errors.platforms = "Select at least one provider";
+    if (!state.releaseDate) errors.releaseDate = tr("errors.releaseDate");
+    if (state.selectedDSPs.length === 0) errors.platforms = tr("errors.platforms");
     if (Object.keys(errors).length > 0) { setFieldErrors(errors); return; }
     setFieldErrors({});
     handleSubmit();
@@ -1165,7 +1139,7 @@ export default function UploadModal({
         window.dispatchEvent(new Event(DRAFTS_CHANGED_EVENT));
         return { id: id ?? draftIdRef.current };
       } catch {
-        return { error: "Something went wrong." };
+        return { error: tr("somethingWrong") };
       }
     });
 
@@ -1179,11 +1153,11 @@ export default function UploadModal({
   }, [persistDraft]);
 
   const handleSaveDraft = useCallback(async () => {
-    const t = toastLoading("Saving draft...");
+    const t = toastLoading(tr("savingDraft"));
     const r = await persistDraft();
     dismiss(t);
-    if (r.error) toastError("Draft not saved", r.error);
-    else success("Draft saved!", "You can continue editing from the Drafts tab.");
+    if (r.error) toastError(tr("draftNotSaved"), r.error);
+    else success(tr("draftSaved"), tr("draftSavedText"));
   }, [persistDraft, toastLoading, dismiss, success, toastError]);
 
   /*
@@ -1238,7 +1212,7 @@ export default function UploadModal({
             <svg className="animate-spin" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C30100" strokeWidth="2">
               <path d="M21 12a9 9 0 11-6.219-8.56"/>
             </svg>
-            <p className="font-body text-white/60 text-sm">Loading draft...</p>
+            <p className="font-body text-white/60 text-sm">{tr("loadingDraft")}</p>
           </div>
         </div>
       </>
@@ -1250,7 +1224,7 @@ export default function UploadModal({
       <div aria-hidden className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm" onClick={handleClose} />
       <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto py-6 px-4">
         <div className="relative w-full max-w-[900px] rounded-2xl bg-[#1A0808] border border-white/[0.07] my-auto" onClick={(e) => e.stopPropagation()}>
-          <button onClick={handleClose} aria-label="Close" className="absolute top-5 right-5 z-10 text-white/40 hover:text-white transition-colors">
+          <button onClick={handleClose} aria-label={tr("close")} className="absolute top-5 right-5 z-10 text-white/40 hover:text-white transition-colors">
             <CloseIcon />
           </button>
           <StepToaster toast={stepToast} />
@@ -1286,8 +1260,8 @@ export default function UploadModal({
             >
               <p className="font-body text-white text-sm font-medium mb-2">
                 {submitErrors.length === 1
-                  ? "One thing needs fixing before this can be submitted"
-                  : `${submitErrors.length} things need fixing before this can be submitted`}
+                  ? tr("fixBeforeSubmitOne")
+                  : tr("fixBeforeSubmit", { count: submitErrors.length })}
               </p>
 
               <ul className="flex flex-col gap-2">
@@ -1297,7 +1271,7 @@ export default function UploadModal({
                     <span className="font-body text-white/70 text-xs leading-relaxed">
                       {problem.message}
                       {problem.step && (
-                        <span className="text-white/35"> — {problem.step}</span>
+                        <span className="text-white/35"> — {tr(`steps.${problem.step === "Release details" ? "details" : problem.step === "Tracks" ? "tracks" : "distribution"}`)}</span>
                       )}
                     </span>
                   </li>
@@ -1305,8 +1279,7 @@ export default function UploadModal({
               </ul>
 
               <p className="font-body text-white/35 text-[11px] mt-3 leading-relaxed">
-                Your uploaded files are still here. Go back to the step named
-                beside each item, correct it, then submit again.
+                {tr("filesStillHere")}
               </p>
             </div>
           )}
@@ -1323,28 +1296,27 @@ export default function UploadModal({
 
           <div className="relative w-full max-w-[560px] max-h-[85vh] overflow-y-auto rounded-2xl border border-white/[0.08] bg-[#1A0808] p-6">
             <h2 className="font-heading text-white uppercase text-lg tracking-wide mb-1">
-              Review your changes
+              {tr("reviewTitle")}
             </h2>
             <p className="font-body text-white/50 text-sm mb-5">
               {pendingChanges.length + trackChanges.length === 0
-                ? "You have not changed anything yet."
-                : `${pendingChanges.length + trackChanges.length} change${pendingChanges.length + trackChanges.length === 1 ? "" : "s"} will be sent for review.`}
+                ? tr("noChanges")
+                : tr("changesWillBeSent", { count: pendingChanges.length + trackChanges.length })}
             </p>
 
             {incompleteTracks.length > 0 && (
               <div className="rounded-xl border border-amber-500/25 bg-amber-500/[0.07] px-4 py-3 mb-4">
                 <p className="font-body text-amber-200 text-xs font-semibold mb-1">
-                  {incompleteTracks.length} track{incompleteTracks.length === 1 ? "" : "s"} still need attention
+                  {tr("tracksNeedAttention", { count: incompleteTracks.length })}
                 </p>
                 <ul className="font-body text-amber-100/70 text-xs space-y-0.5">
                   {incompleteTracks.slice(0, 5).map((t) => (
                     <li key={t.n}>
-                      Track {t.n}
-                      {t.title ? ` — ${t.title}` : ""} is missing {t.missing}
+                      {t.title ? tr("trackMissingNamed", { n: t.n, title: t.title, missing: t.missing ?? "" }) : tr("trackMissingPlain", { n: t.n, missing: t.missing ?? "" })}
                     </li>
                   ))}
                   {incompleteTracks.length > 5 && (
-                    <li>and {incompleteTracks.length - 5} more…</li>
+                    <li>{tr("andMore", { count: incompleteTracks.length - 5 })}</li>
                   )}
                 </ul>
               </div>
@@ -1355,10 +1327,10 @@ export default function UploadModal({
                 {trackChanges.map((t) => (
                   <li key={t.id} className="rounded-xl border border-white/[0.06] bg-[#140C0C] px-4 py-3 min-w-0">
                     <p className="font-body text-white text-xs font-semibold mb-1 break-words">
-                      {t.title || "Untitled track"}
+                      {t.title || tr("untitled")}
                     </p>
                     <p className="font-body text-white/50 text-xs">
-                      {t.kind === "added" ? "New track added" : "Audio replaced with a new file"}
+                      {t.kind === "added" ? tr("trackAdded") : tr("audioReplaced")}
                     </p>
                   </li>
                 ))}
@@ -1371,7 +1343,7 @@ export default function UploadModal({
                   <li key={c.field} className="rounded-xl border border-white/[0.06] bg-[#140C0C] px-4 py-3 min-w-0">
                     <p className="font-body text-white text-xs font-semibold mb-1">{c.label}</p>
                     {c.isFile ? (
-                      <p className="font-body text-white/50 text-xs">Replaced with a new file</p>
+                      <p className="font-body text-white/50 text-xs">{tr("fileReplaced")}</p>
                     ) : (
                       <div className="font-body text-xs leading-relaxed min-w-0 space-y-0.5">
                         <p className="text-white/40 line-through break-words whitespace-pre-wrap">
@@ -1389,19 +1361,19 @@ export default function UploadModal({
             )}
 
             <label className="font-body text-white/70 text-xs block mb-1.5">
-              Why are you making these changes?
+              {tr("whyChanges")}
             </label>
             <textarea
               value={editReason}
               onChange={(e) => setEditReason(e.target.value.slice(0, 1000))}
               rows={3}
-              placeholder="This helps our team review it faster."
+              placeholder={tr("whyChangesPlaceholder")}
               className="w-full bg-[#0E0808] border border-white/10 rounded-xl px-4 py-3 font-body text-white text-sm placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors resize-none"
             />
             <p className="font-body text-white/30 text-xs mt-1 mb-5">
               {editReason.length}/1000
               {!editReason.trim() && (pendingChanges.length + trackChanges.length) > 0 && (
-                <span className="text-white/50"> · Add a short reason to send this for review.</span>
+                <span className="text-white/50"> · {tr("addReason")}</span>
               )}
             </p>
 
@@ -1411,14 +1383,14 @@ export default function UploadModal({
                 disabled={isSubmitting}
                 className="flex-1 font-heading text-white uppercase text-xs tracking-widest rounded-full border border-white/20 py-3.5 hover:border-white/40 transition-colors disabled:opacity-40"
               >
-                Keep editing
+                {tr("keepEditing")}
               </button>
               <button
                 onClick={handleSubmitRevision}
                 disabled={isSubmitting || (pendingChanges.length + trackChanges.length) === 0 || incompleteTracks.length > 0 || !editReason.trim()}
                 className="flex-1 font-heading text-white uppercase text-xs tracking-widest rounded-full border border-[#C30100] bg-[#C30100]/10 hover:bg-[#C30100] py-3.5 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
               >
-                {isSubmitting ? "Sending..." : "Send for review"}
+                {isSubmitting ? tr("sending") : tr("sendForReview")}
               </button>
             </div>
           </div>
@@ -1453,10 +1425,11 @@ export function StepHeader({ title, subtitle }: { title: string; subtitle?: stri
 }
 
 export function StepProgress({ current }: { current: 1 | 2 | 3 }) {
+  const tr = useTranslations("dashboard.upload.modal");
   const steps = [
-    { n: 1, label: "Release details", sub: "Artwork & metadata" },
-    { n: 2, label: "Tracks", sub: "Upload your music" },
-    { n: 3, label: "Distribution", sub: "Timeline, territory & providers" },
+    { n: 1, label: tr("steps.details"), sub: tr("steps.detailsSub") },
+    { n: 2, label: tr("steps.tracks"), sub: tr("steps.tracksSub") },
+    { n: 3, label: tr("steps.distribution"), sub: tr("steps.distributionSub") },
   ];
   return (
     <div className="flex items-center rounded-xl border border-white/[0.08] bg-white/[0.03] p-3 mb-6">
@@ -1481,24 +1454,25 @@ export function StepProgress({ current }: { current: 1 | 2 | 3 }) {
   );
 }
 
-export function StepActions({ onBack, onSaveDraft, onContinue, continueLabel = "Continue", isSubmit = false, isLoading = false }: {
+export function StepActions({ onBack, onSaveDraft, onContinue, continueLabel, isSubmit = false, isLoading = false }: {
   onBack?: () => void; onSaveDraft?: () => void; onContinue: () => void;
   continueLabel?: string; isSubmit?: boolean; isLoading?: boolean;
 }) {
+  const tr = useTranslations("dashboard.upload.modal");
   return (
     <div className="flex flex-col sm:flex-row items-stretch gap-3 pt-6 border-t border-white/[0.06]">
       {onBack && (
-        <button onClick={onBack} className="flex-1 font-heading text-white uppercase text-xs tracking-widest rounded-full border border-white/20 py-3.5 hover:border-white/40 transition-colors min-h-[48px]">Back</button>
+        <button onClick={onBack} className="flex-1 font-heading text-white uppercase text-xs tracking-widest rounded-full border border-white/20 py-3.5 hover:border-white/40 transition-colors min-h-[48px]">{tr("back")}</button>
       )}
       {onSaveDraft && (
         <button onClick={onSaveDraft} className="flex-1 font-heading text-white uppercase text-xs tracking-widest rounded-full border border-white/20 py-3.5 hover:border-white/40 transition-colors flex items-center justify-center gap-2 min-h-[48px]">
-          <SaveIcon /> Save Draft
+          <SaveIcon /> {tr("saveDraft")}
         </button>
       )}
       <button onClick={onContinue} disabled={isLoading}
         className={["flex-1 font-heading text-white uppercase text-xs tracking-widest rounded-full py-3.5 transition-all min-h-[48px]",
           isSubmit ? "bg-[#C30100] hover:bg-red-700 border border-[#C30100]" : "border border-[#C30100] bg-transparent hover:bg-[#C30100]"].join(" ")}>
-        {isLoading ? "..." : continueLabel}
+        {isLoading ? "..." : continueLabel ?? tr("continue")}
       </button>
     </div>
   );
@@ -1517,25 +1491,20 @@ interface DraftChoice {
   updatedAt: string;
 }
 
-function draftAge(iso: string): string {
-  const t = new Date(iso).getTime();
-  if (!Number.isFinite(t)) return "";
-  const mins = Math.round((Date.now() - t) / 60000);
-  if (mins < 1) return "just now";
-  if (mins < 60) return `${mins} min ago`;
-  const hours = Math.round(mins / 60);
-  if (hours < 24) return `${hours}h ago`;
-  const days = Math.round(hours / 24);
-  return days === 1 ? "yesterday" : `${days} days ago`;
-}
 
 /** Shown when a new upload starts and there are saved drafts: carry on with one, or start fresh. */
 function DraftPicker({ drafts, onPick, onStartNew }: { drafts: DraftChoice[]; onPick: (id: number) => void; onStartNew: () => void }) {
+  const tr = useTranslations("dashboard.upload.modal");
+  const format = useFormatter();
+  const draftAge = (iso: string) => {
+    const d = new Date(iso);
+    return Number.isFinite(d.getTime()) ? format.relativeTime(d) : "";
+  };
   return (
     <div className="p-5 sm:p-8">
-      <p className="font-heading text-white uppercase text-lg tracking-wide pr-8">Continue where you left off?</p>
+      <p className="font-heading text-white uppercase text-lg tracking-wide pr-8">{tr("draftPickerTitle")}</p>
       <p className="font-body text-white/45 text-sm mt-1">
-        You have {drafts.length === 1 ? "an unfinished upload" : `${drafts.length} unfinished uploads`}. Pick one to carry on, or start a new upload.
+        {tr("draftPickerText", { count: drafts.length })}
       </p>
 
       <ul className="mt-6 flex flex-col gap-2 max-h-[50vh] overflow-y-auto pr-1">
@@ -1555,10 +1524,10 @@ function DraftPicker({ drafts, onPick, onStartNew }: { drafts: DraftChoice[]; on
               <div className="min-w-0 flex-1">
                 <p className="truncate font-body text-sm font-semibold text-white">{d.title}</p>
                 <p className="truncate font-body text-xs text-white/45">
-                  {[d.type === "Single" ? "Single" : "Album / EP", d.artist !== "Unknown Artist" ? d.artist : "", draftAge(d.updatedAt)].filter(Boolean).join(" · ")}
+                  {[d.type === "Single" ? tr("single") : tr("albumEp"), d.artist !== "Unknown Artist" ? d.artist : "", draftAge(d.updatedAt)].filter(Boolean).join(" · ")}
                 </p>
               </div>
-              <span className="shrink-0 font-heading text-[10px] uppercase tracking-widest text-[#ff6b6b]">Continue</span>
+              <span className="shrink-0 font-heading text-[10px] uppercase tracking-widest text-[#ff6b6b]">{tr("continue")}</span>
             </button>
           </li>
         ))}
@@ -1569,7 +1538,7 @@ function DraftPicker({ drafts, onPick, onStartNew }: { drafts: DraftChoice[]; on
         onClick={onStartNew}
         className="mt-5 w-full min-h-[48px] rounded-full bg-[#C30100] font-heading text-xs uppercase tracking-widest text-white transition-colors hover:bg-[#a80000]"
       >
-        Start a new upload
+        {tr("startNew")}
       </button>
     </div>
   );

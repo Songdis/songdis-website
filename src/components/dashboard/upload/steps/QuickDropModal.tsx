@@ -1,12 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useFormatter, useTranslations } from "next-intl";
 import {
   getQuickDropOptions,
   createQuickDropCheckout,
   applyQuickDropCredit,
   rescheduleQuickDropCredit,
-  formatQuickDropDate,
   type QuickDropOptions,
   type QuickDropCredit,
 } from "@/lib/api/quickDrop";
@@ -42,6 +42,10 @@ export default function QuickDropModal({ onClose, onActivated, saveDraft }: Quic
   const [payFor, setPayFor] = useState<PayRequestInput | null>(null);
 
   const { success, error: toastError, info } = useToast();
+  const t = useTranslations("dashboard.upload.quickDrop");
+  const format = useFormatter();
+  const formatQuickDropDate = (iso: string) =>
+    format.dateTime(new Date(`${iso}T00:00:00`), { weekday: "short", month: "short", day: "numeric" });
 
   const load = useCallback(async () => {
     const res = await getQuickDropOptions();
@@ -51,7 +55,7 @@ export default function QuickDropModal({ onClose, onActivated, saveDraft }: Quic
       // Default to the earliest date they can actually have.
       setDate((prev) => prev || res.data!.min_date);
     } else {
-      setError(res.error ?? "Quick Drop is unavailable right now.");
+      setError(res.error ?? t("unavailable"));
     }
 
     setLoading(false);
@@ -74,7 +78,7 @@ export default function QuickDropModal({ onClose, onActivated, saveDraft }: Quic
         const moved = await rescheduleQuickDropCredit(credit.id, date || options!.min_date);
 
         if (moved.error || !moved.data) {
-          setError(moved.error ?? "Could not move that Quick Drop to a new date.");
+          setError(moved.error ?? t("moveFailed"));
           return;
         }
 
@@ -88,7 +92,7 @@ export default function QuickDropModal({ onClose, onActivated, saveDraft }: Quic
         return;
       }
 
-      success("Quick Drop applied", `Your release is set for ${formatQuickDropDate(target.release_date)}.`);
+      success(t("applied"), t("setFor", { date: formatQuickDropDate(target.release_date) }));
       onActivated(target.release_date);
       onClose();
     } finally {
@@ -99,7 +103,7 @@ export default function QuickDropModal({ onClose, onActivated, saveDraft }: Quic
   /** Ask someone else to pay this Quick Drop. The release is saved first, as for paying. */
   const handlePayForMe = async () => {
     if (!date) {
-      setError("Please select a release date");
+      setError(t("selectDate"));
       return;
     }
     setIsProcessing(true);
@@ -110,7 +114,7 @@ export default function QuickDropModal({ onClose, onActivated, saveDraft }: Quic
         try {
           draftId = await saveDraft();
         } catch {
-          info("Heads up", "We could not save your draft first. The payment will still be kept.");
+          info(t("headsUp"), t("draftSaveFailed"));
         }
       }
       setPayFor({ kind: "quick_drop", release_date: date, draft_id: draftId });
@@ -121,7 +125,7 @@ export default function QuickDropModal({ onClose, onActivated, saveDraft }: Quic
 
   const handlePayment = async () => {
     if (!date) {
-      setError("Please select a release date");
+      setError(t("selectDate"));
       return;
     }
 
@@ -139,14 +143,14 @@ export default function QuickDropModal({ onClose, onActivated, saveDraft }: Quic
         } catch {
           // A failed draft save is not fatal — the credit still lands on the
           // account — but warn, because recovery is smoother with a draft.
-          info("Heads up", "We could not save your draft first. Your payment will still be kept.");
+          info(t("headsUp"), t("draftSaveFailed"));
         }
       }
 
       const res = await createQuickDropCheckout({ release_date: date, draft_id: draftId });
 
       if (res.error || !res.data?.checkout_url) {
-        setError(res.error ?? "Could not start the payment.");
+        setError(res.error ?? t("paymentStartFailed"));
         return;
       }
 
@@ -164,20 +168,20 @@ export default function QuickDropModal({ onClose, onActivated, saveDraft }: Quic
             break;
 
           case "checkout.failed":
-            toastError("Payment failed", "Your payment did not go through. Please try again.");
+            toastError(t("paymentFailed"), t("paymentFailedText"));
             break;
 
           case "checkout.expired":
-            toastError("Session expired", "That checkout expired. Please start again.");
+            toastError(t("sessionExpired"), t("sessionExpiredText"));
             break;
 
           case "checkout.error":
-            toastError("Checkout error", String(event.data?.message ?? "Something went wrong."));
+            toastError(t("checkoutError"), String(event.data?.message ?? t("somethingWrong")));
             break;
         }
       });
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Could not open the payment window.");
+      setError(e instanceof Error ? e.message : t("windowFailed"));
     } finally {
       setIsProcessing(false);
     }
@@ -199,7 +203,7 @@ export default function QuickDropModal({ onClose, onActivated, saveDraft }: Quic
           setAwaitingWebhook(false);
 
           if (!applied.error) {
-            success("Quick Drop activated", `Your release is set for ${formatQuickDropDate(paidDate)}.`);
+            success(t("activated"), t("setFor", { date: formatQuickDropDate(paidDate) }));
             onActivated(paidDate);
             onClose();
             return;
@@ -209,10 +213,7 @@ export default function QuickDropModal({ onClose, onActivated, saveDraft }: Quic
         if (attempts >= 10) {
           setAwaitingWebhook(false);
 
-          info(
-            "Payment received",
-            "We are still confirming it. Your Quick Drop will appear here shortly."
-          );
+          info(t("paymentReceived"), t("stillConfirming"));
           load();
           return;
         }
@@ -222,7 +223,7 @@ export default function QuickDropModal({ onClose, onActivated, saveDraft }: Quic
 
       setTimeout(tick, 2000);
     },
-    [success, info, onActivated, onClose, load]
+    [success, info, onActivated, onClose, load, t, formatQuickDropDate]
   );
 
   const credits = options?.credits ?? [];
@@ -238,8 +239,8 @@ export default function QuickDropModal({ onClose, onActivated, saveDraft }: Quic
         </button>
 
         <div className="text-center mb-6">
-          <h2 className="font-heading text-white uppercase text-xl tracking-wide">Quick Drop</h2>
-          <p className="font-body text-white/50 text-sm mt-1">Fast-track your release</p>
+          <h2 className="font-heading text-white uppercase text-xl tracking-wide">{t("title")}</h2>
+          <p className="font-body text-white/50 text-sm mt-1">{t("subtitle")}</p>
         </div>
 
         {loading ? (
@@ -250,7 +251,7 @@ export default function QuickDropModal({ onClose, onActivated, saveDraft }: Quic
           </div>
         ) : !options?.available ? (
           <p className="font-body text-white/50 text-sm text-center py-10">
-            {error ?? "Quick Drop is unavailable right now. Please try again shortly."}
+            {error ?? t("unavailableRetry")}
           </p>
         ) : (
           <>
@@ -258,32 +259,32 @@ export default function QuickDropModal({ onClose, onActivated, saveDraft }: Quic
             {credits.length > 0 && (
               <div className="border border-[#C30100]/40 bg-[#C30100]/[0.07] rounded-xl p-4 mb-5">
                 <p className="font-body text-white text-sm font-semibold mb-1">
-                  You already have a Quick Drop
+                  {t("haveCredit")}
                 </p>
                 <p className="font-body text-white/50 text-xs mb-3">
                   {credits[0].date_passed
-                    ? `Paid for ${formatQuickDropDate(credits[0].release_date)}, which has passed. Pick a new date below and use it — you will not be charged again.`
-                    : `Paid for ${formatQuickDropDate(credits[0].release_date)}. Apply it to this release at no extra cost.`}
+                    ? t("creditPassed", { date: formatQuickDropDate(credits[0].release_date) })
+                    : t("creditReady", { date: formatQuickDropDate(credits[0].release_date) })}
                 </p>
                 <button
                   onClick={() => applyExistingCredit(credits[0])}
                   disabled={isProcessing}
                   className="w-full font-heading text-white uppercase text-[10px] tracking-widest rounded-full border border-[#C30100] bg-[#C30100]/20 hover:bg-[#C30100] py-3 transition-all disabled:opacity-40 min-h-[44px]"
                 >
-                  {isProcessing ? "Applying..." : "Use It For This Release"}
+                  {isProcessing ? t("applying") : t("useCredit")}
                 </button>
               </div>
             )}
 
             {/* Info box */}
             <div className="border border-dashed border-[#C30100]/30 rounded-xl p-4 sm:p-5 mb-4 sm:mb-5">
-              <p className="font-body text-white text-sm font-semibold mb-2 sm:mb-3">Release sooner</p>
+              <p className="font-body text-white text-sm font-semibold mb-2 sm:mb-3">{t("releaseSooner")}</p>
               <p className="font-body text-white/50 text-xs mb-3 sm:mb-4">
-                Skip the standard waiting period and get your music out faster
+                {t("skipWait")}
               </p>
               {[
-                { label: "Priority Processing", desc: "Your release jumps the queue and gets reviewed first by our distribution team." },
-                { label: "Time-Sensitive Releases", desc: "Ideal for launches tied to events, tours, campaigns, or viral moments that can't wait." },
+                { label: t("priority"), desc: t("priorityText") },
+                { label: t("timeSensitive"), desc: t("timeSensitiveText") },
               ].map((item) => (
                 <div key={item.label} className="flex items-start gap-2 mb-2">
                   <svg className="text-[#C30100] shrink-0 mt-0.5" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -298,7 +299,7 @@ export default function QuickDropModal({ onClose, onActivated, saveDraft }: Quic
 
             <div className="mb-4">
               <label className="font-body text-white/70 text-xs block mb-1.5">
-                Select Quick Drop Release Date
+                {t("selectDateLabel")}
               </label>
               <input
                 type="date"
@@ -309,8 +310,7 @@ export default function QuickDropModal({ onClose, onActivated, saveDraft }: Quic
                 className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm outline-none focus:border-[#C30100] transition-colors [color-scheme:dark]"
               />
               <p className="font-body text-white/30 text-xs mt-1">
-                Any date from {formatQuickDropDate(options.min_date)} to {formatQuickDropDate(options.max_date)}.
-                Later than that and you can set your release date normally, free.
+                {t("dateRange", { from: formatQuickDropDate(options.min_date), to: formatQuickDropDate(options.max_date) })}
               </p>
             </div>
 
@@ -324,21 +324,21 @@ export default function QuickDropModal({ onClose, onActivated, saveDraft }: Quic
                   <path d="M21 12a9 9 0 11-6.219-8.56" />
                 </svg>
                 <p className="font-body text-white text-xs">
-                  Confirming your payment, this usually takes a few seconds.
+                  {t("confirming")}
                 </p>
               </div>
             )}
 
             {/* Fee */}
             <div className="bg-[#0E0808] rounded-xl p-3 sm:p-4 mb-3 sm:mb-4">
-              <p className="font-body text-white/40 text-xs mb-1">Quick Drop Fee</p>
+              <p className="font-body text-white/40 text-xs mb-1">{t("fee")}</p>
               <p className="font-heading text-white text-2xl sm:text-3xl font-bold">
                 {options.amount !== null && options.currency
                   ? formatMoney(options.amount, options.currency)
                   : "—"}
               </p>
               <p className="font-body text-white/30 text-xs mt-1">
-                One-time payment · Card, bank transfer{options.crypto ? ", mobile money or crypto" : " or mobile money"}
+                {options.crypto ? t("methodsCrypto") : t("methods")}
               </p>
             </div>
 
@@ -347,7 +347,7 @@ export default function QuickDropModal({ onClose, onActivated, saveDraft }: Quic
                 onClick={onClose}
                 className="flex-1 font-heading text-white uppercase text-[10px] sm:text-xs tracking-widest rounded-full border border-white/20 py-3 sm:py-4 hover:border-white/40 transition-colors min-h-[44px]"
               >
-                Cancel
+                {t("cancel")}
               </button>
               <button
                 onClick={handlePayment}
@@ -360,10 +360,10 @@ export default function QuickDropModal({ onClose, onActivated, saveDraft }: Quic
                   </svg>
                 )}
                 {isProcessing
-                  ? "Processing..."
+                  ? t("processing")
                   : options.amount !== null && options.currency
-                    ? `Pay ${formatMoney(options.amount, options.currency)}`
-                    : "Pay"}
+                    ? t("payAmount", { amount: formatMoney(options.amount, options.currency) })
+                    : t("pay")}
               </button>
             </div>
             <button
@@ -372,7 +372,7 @@ export default function QuickDropModal({ onClose, onActivated, saveDraft }: Quic
               disabled={!date || isProcessing || awaitingWebhook}
               className="mt-3 w-full font-body text-xs text-white/50 hover:text-white underline underline-offset-2 disabled:opacity-40"
             >
-              Ask someone to pay for this
+              {t("askSomeone")}
             </button>
             {payFor && (
               <PayForMeSheet input={payFor} what="my Quick Drop release on SongDis" onClose={() => setPayFor(null)} />

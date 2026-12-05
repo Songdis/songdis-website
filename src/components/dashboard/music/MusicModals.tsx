@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import type { NormalisedRelease } from "@/lib/hooks/useMusic";
 import { SuccessModal } from "@/components/auth/SuccessModal";
 
@@ -53,13 +54,15 @@ export function TakedownModal({
 }) {
   const [reason, setReason] = useState("");
   const [confirmed, setConfirmed] = useState(false);
+  const t = useTranslations("dashboard.music.takedownModal");
+  const tm = useTranslations("dashboard.music");
 
   return (
     <ModalShell onClose={onClose} maxWidth="max-w-[680px]">
       <div className="p-4 sm:p-7">
         <div className="text-center mb-6">
-          <h2 className="font-heading text-white uppercase text-xl tracking-wide">Request Takedown</h2>
-          <p className="font-body text-white/50 text-sm mt-1">This action will remove your track from all platforms</p>
+          <h2 className="font-heading text-white uppercase text-xl tracking-wide">{t("title")}</h2>
+          <p className="font-body text-white/50 text-sm mt-1">{t("subtitle")}</p>
         </div>
 
         {/* Release row */}
@@ -76,27 +79,27 @@ export function TakedownModal({
         <div className="flex flex-col gap-4">
           {/* Reason */}
           <div>
-            <label className="font-body text-white/70 text-xs block mb-1.5">Reason for takedown</label>
+            <label className="font-body text-white/70 text-xs block mb-1.5">{t("reason")}</label>
             <textarea
               value={reason}
               onChange={(e) => setReason(e.target.value.slice(0, 1000))}
-              placeholder="Please explain why you want to take down this track..."
+              placeholder={t("reasonPlaceholder")}
               rows={4}
               className="w-full bg-[#0E0808] border border-white/10 rounded-xl px-4 py-3 font-body text-white text-sm placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors resize-none"
             />
-            <p className="font-body text-white/30 text-xs mt-1">{reason.length}/1000 Characters</p>
+            <p className="font-body text-white/30 text-xs mt-1">{t("characters", { count: reason.length, max: 1000 })}</p>
           </div>
 
           {/* Warning box */}
           <div className="border border-dashed border-[#C30100]/30 rounded-xl p-4">
-            <p className="font-body text-white/70 text-xs font-semibold mb-2">Important Information:</p>
+            <p className="font-body text-white/70 text-xs font-semibold mb-2">{t("important")}</p>
             <ul className="space-y-1.5">
               {[
-                "This will remove your track from all streaming platforms",
-                "The process may take 24-48 hours to complete",
-                "You'll stop receiving royalties for this track",
-                "This action cannot be undone easily",
-                "You'll be notified once the takedown is complete",
+                t("points.remove"),
+                t("points.time"),
+                t("points.royalties"),
+                t("points.undo"),
+                t("points.notified"),
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2 font-body text-white/40 text-xs">
                   <span className="text-[#C30100] shrink-0 mt-0.5">·</span>
@@ -118,21 +121,21 @@ export function TakedownModal({
               {confirmed && <CheckIcon />}
             </div>
             <p className="font-body text-white/60 text-xs leading-relaxed">
-              I understand that this will remove my track from all platforms and that this action is difficult to reverse. I confirm that I want to proceed with this takedown request.
+              {t("confirm")}
             </p>
           </label>
 
           {/* Actions */}
           <div className="flex flex-col sm:flex-row gap-3 mt-2">
             <button onClick={onClose} className="flex-1 font-heading text-white uppercase text-xs tracking-widest rounded-full border border-white/20 py-3.5 hover:border-white/40 transition-colors">
-              Cancel
+              {tm("cancel")}
             </button>
             <button
               onClick={() => onSubmit(reason)}
               disabled={!reason.trim() || !confirmed || isLoading}
               className="flex-1 font-heading text-white uppercase text-xs tracking-widest rounded-full border border-[#C30100] bg-[#C30100]/10 hover:bg-[#C30100] py-3.5 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
             >
-              {isLoading ? "Submitting..." : "Submit Takedown Request"}
+              {isLoading ? tm("submitting") : t("submit")}
             </button>
           </div>
         </div>

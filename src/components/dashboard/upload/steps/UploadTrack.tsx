@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { useRef, useState, useEffect, useCallback } from "react";
 import type { UploadState, Contributor, AdditionalArtist, StepFieldErrors } from "../UploadModal";
 import { StepHeader, StepProgress, StepActions } from "../UploadModal";
@@ -76,6 +78,7 @@ const AI_USE_LABEL: Record<string, string> = { None: "None", Some: "Partial", Al
 const AI_USE_VALUE: Record<string, string> = { None: "None", Partial: "Some", Full: "All" };
 
 function DashSelect({ value, onChange, options, placeholder }: { value: string; onChange: (v: string) => void; options: string[]; placeholder?: string }) {
+  const t = useTranslations("dashboard.upload.track.options");
   return (
     <div className="relative">
       <select
@@ -84,7 +87,7 @@ function DashSelect({ value, onChange, options, placeholder }: { value: string; 
         className="w-full appearance-none bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm outline-none focus:border-[#C30100] transition-colors pr-8"
       >
         {placeholder && <option value="">{placeholder}</option>}
-        {options.map((o) => <option key={o} value={o}>{o}</option>)}
+        {options.map((o) => <option key={o} value={o}>{o && t.has(o) ? t(o) : o}</option>)}
       </select>
       <svg className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-white/30" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="6 9 12 15 18 9"/></svg>
     </div>
@@ -95,6 +98,7 @@ function SearchableRoleSelect({ value, onChange, options, placeholder }: { value
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
   const ref = useRef<HTMLDivElement>(null);
+  const t = useTranslations("dashboard.upload.track");
 
   useEffect(() => {
     const handler = (e: MouseEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false); };
@@ -121,7 +125,7 @@ function SearchableRoleSelect({ value, onChange, options, placeholder }: { value
               autoFocus
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search..."
+              placeholder={t("search")}
               className="w-full bg-[#0E0808] border border-white/10 rounded px-3 py-1.5 font-body text-white text-xs outline-none"
             />
           </div>
@@ -135,7 +139,7 @@ function SearchableRoleSelect({ value, onChange, options, placeholder }: { value
               {o}
             </button>
           ))}
-          {filtered.length === 0 && <p className="px-4 py-2 font-body text-white/30 text-xs">No matches</p>}
+          {filtered.length === 0 && <p className="px-4 py-2 font-body text-white/30 text-xs">{t("noMatches")}</p>}
         </div>
       )}
     </div>
@@ -151,16 +155,17 @@ function ContributorRow({ contributor, roleOptions, onChange, onRemove, canRemov
   onRemove: () => void;
   canRemove: boolean;
 }) {
+  const t = useTranslations("dashboard.upload.track");
   return (
     <div className="flex flex-col sm:flex-row sm:items-center gap-2">
       <input
         value={contributor.name}
         onChange={(e) => onChange({ name: e.target.value })}
-        placeholder="Name"
+        placeholder={t("name")}
         className="flex-1 min-w-0 bg-[#0E0808] border border-white/10 rounded-lg px-3 py-2.5 font-body text-white text-sm placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors"
       />
       <div className="w-full sm:w-44 shrink-0">
-        <SearchableRoleSelect value={contributor.role} onChange={(v) => onChange({ role: v })} options={roleOptions} placeholder="Select role" />
+        <SearchableRoleSelect value={contributor.role} onChange={(v) => onChange({ role: v })} options={roleOptions} placeholder={t("selectRole")} />
       </div>
       {canRemove && (
         <button type="button" onClick={onRemove} className="text-white/30 hover:text-red-400 transition-colors shrink-0 p-1 self-end sm:self-center">
@@ -180,6 +185,7 @@ function ContributorSection({ label, type, contributors, roleOptions, updateCont
   roleOptions: string[];
   updateContributors: (type: "writers" | "producers" | "performers", list: Contributor[]) => void;
 }) {
+  const t = useTranslations("dashboard.upload.track");
   const add = () => {
     const newC: Contributor = { id: `${type}_${Date.now()}`, name: "", role: "", type: type.slice(0, -1) as Contributor["type"] };
     updateContributors(type, [...contributors, newC]);
@@ -197,11 +203,11 @@ function ContributorSection({ label, type, contributors, roleOptions, updateCont
   return (
     <SectionBox
       label={label}
-      actionLabel="+ Add"
+      actionLabel={t("add")}
       onAction={add}
     >
       {contributors.length === 0 ? (
-        <p className="font-body text-white/30 text-xs">No {label.toLowerCase()} added yet.</p>
+        <p className="font-body text-white/30 text-xs">{t("noneAdded")}</p>
       ) : (
         <div className="flex flex-col gap-2">
           {contributors.map((c, i) => (
@@ -227,6 +233,7 @@ function ArtistNameInput({ profiles, value, onChange }: { profiles: ArtistProfil
   // crashed the whole page.
   const [search, setSearch] = useState(value ?? "");
   const ref = useRef<HTMLDivElement>(null);
+  const t = useTranslations("dashboard.upload.track");
 
   useEffect(() => { setSearch(value ?? ""); }, [value]);
 
@@ -251,7 +258,7 @@ function ArtistNameInput({ profiles, value, onChange }: { profiles: ArtistProfil
         value={search}
         onChange={(e) => { setSearch(e.target.value); onChange(e.target.value); }}
         onFocus={() => setOpen(true)}
-        placeholder="Type or select artist..."
+        placeholder={t("artistSearchPlaceholder")}
         className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-2.5 font-body text-white text-xs placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors"
       />
       {open && filtered.length > 0 && (
@@ -362,10 +369,10 @@ function MiniAudioPlayer({ audioUrl, trackId }: { audioUrl: string; trackId: str
 /* -- Track completeness check ----------------------------------- */
 function getTrackMissingFields(track: UploadState["tracks"][number]): string[] {
   const missing: string[] = [];
-  if (!track.trackTitle?.trim()) missing.push("Title");
-  if (!track.genre) missing.push("Genre");
-  if (!track.subGenre) missing.push("Sub-genre");
-  if (!track.explicitContent) missing.push("Explicit");
+  if (!track.trackTitle?.trim()) missing.push("title");
+  if (!track.genre) missing.push("genre");
+  if (!track.subGenre) missing.push("subGenre");
+  if (!track.explicitContent) missing.push("explicit");
   return missing;
 }
 
@@ -379,7 +386,8 @@ function TrackEntry({ track, index, totalTracks, onEdit, onRemove, onMoveUp, onM
   onMoveUp: () => void;
   onMoveDown: () => void;
 }) {
-  const missingFields = getTrackMissingFields(track);
+  const t = useTranslations("dashboard.upload.track");
+  const missingFields = getTrackMissingFields(track).map((k) => t(`missingFields.${k}`));
   const isComplete = missingFields.length === 0;
 
   return (
@@ -401,11 +409,11 @@ function TrackEntry({ track, index, totalTracks, onEdit, onRemove, onMoveUp, onM
         {/* Track Info */}
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
-            <p className="font-body text-white text-sm truncate">{track.trackTitle || "Untitled Track"}</p>
+            <p className="font-body text-white text-sm truncate">{track.trackTitle || t("untitled")}</p>
             {isComplete ? (
-              <span className="shrink-0 w-2 h-2 rounded-full bg-green-500" title="Complete" />
+              <span className="shrink-0 w-2 h-2 rounded-full bg-green-500" title={t("complete")} />
             ) : (
-              <span className="shrink-0 w-2 h-2 rounded-full bg-[#C30100] animate-pulse" title={`Missing: ${missingFields.join(", ")}`} />
+              <span className="shrink-0 w-2 h-2 rounded-full bg-[#C30100] animate-pulse" title={t("missing", { fields: missingFields.join(", ") })} />
             )}
           </div>
           <div className="flex items-center gap-3 mt-1">
@@ -416,7 +424,7 @@ function TrackEntry({ track, index, totalTracks, onEdit, onRemove, onMoveUp, onM
             )}
             {!isComplete && (
               <button onClick={onEdit} className="font-body text-[#C30100] text-[10px] font-semibold hover:text-red-400 transition-colors">
-                {missingFields.length === 1 ? `Missing: ${missingFields[0]}` : `Missing: ${missingFields.length} fields`} — Click to edit
+                {missingFields.length === 1 ? t("missingOne", { field: missingFields[0] }) : t("missingMany", { count: missingFields.length })}
               </button>
             )}
           </div>
@@ -424,11 +432,11 @@ function TrackEntry({ track, index, totalTracks, onEdit, onRemove, onMoveUp, onM
 
         {/* Actions */}
         <div className="flex items-center gap-1 shrink-0">
-          <button onClick={onEdit} title="Edit track"
+          <button onClick={onEdit} title={t("editTrack")}
             className="p-2 text-white/30 hover:text-[#C30100] transition-colors rounded-lg hover:bg-white/5">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
           </button>
-          <button onClick={onRemove} title="Remove track"
+          <button onClick={onRemove} title={t("removeTrack")}
             className="p-2 text-white/30 hover:text-red-400 transition-colors rounded-lg hover:bg-white/5">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
           </button>
@@ -449,6 +457,7 @@ function TrackEditModal({ track, profiles, onSave, onClose }: {
   onClose: () => void;
 }) {
   const [title, setTitle] = useState(track.trackTitle);
+  const t = useTranslations("dashboard.upload.track");
   const [lyrics, setLyrics] = useState(track.lyrics);
   const [isrc, setIsrc] = useState(track.isrc);
   const [genre, setGenre] = useState(track.genre);
@@ -488,7 +497,7 @@ function TrackEditModal({ track, profiles, onSave, onClose }: {
       <div className="fixed inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
       <div className="relative w-full max-w-2xl rounded-2xl bg-[#1A0808] border border-white/[0.07] my-auto p-4 sm:p-6" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between mb-6">
-          <h3 className="font-heading text-white uppercase text-lg tracking-wide">Edit Track {track.trackTitle ? `"${track.trackTitle}"` : ""}</h3>
+          <h3 className="font-heading text-white uppercase text-lg tracking-wide">{track.trackTitle ? t("editTrackNamed", { title: track.trackTitle }) : t("editTrack")}</h3>
           <button onClick={onClose} className="text-white/40 hover:text-white transition-colors">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
@@ -496,51 +505,51 @@ function TrackEditModal({ track, profiles, onSave, onClose }: {
 
         <div className="flex flex-col gap-5 max-h-[70vh] overflow-y-auto pr-2">
           {/* Track Title */}
-          <Field label="Track Title">
-            <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Enter track title"
+          <Field label={t("trackTitle")}>
+            <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t("trackTitlePlaceholder")}
               className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors" />
           </Field>
 
           {/* Mixed Version */}
-          <Field label="Mixed Version">
-            <input value={mixedVersion} onChange={(e) => setMixedVersion(e.target.value)} placeholder="e.g. radio edit"
+          <Field label={t("mixedVersion")}>
+            <input value={mixedVersion} onChange={(e) => setMixedVersion(e.target.value)} placeholder={t("mixedVersionPlaceholder")}
               className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors" />
           </Field>
 
           {/* Classification */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <Field label="Explicit Content">
+            <Field label={t("explicit")}>
               <DashSelect value={explicit} onChange={setExplicit} options={["Yes", "No", "Clean"]} />
             </Field>
             {/* Per track, not per release: an album can mix covers and originals. */}
-            <Field label="Is this a cover song?">
+            <Field label={t("coverSong")}>
               <DashSelect value={isCoverSong} onChange={setIsCoverSong} options={["", "Yes", "No"]} />
             </Field>
-            <Field label="Stereo AI Use">
+            <Field label={t("stereoAi")}>
               <DashSelect
                 value={stereoAiUse ? AI_USE_LABEL[stereoAiUse] ?? "" : ""}
                 onChange={(v) => setStereoAiUse(AI_USE_VALUE[v] ?? "")}
-                placeholder="Same as release"
+                placeholder={t("sameAsRelease")}
                 options={["None", "Partial", "Full"]}
               />
             </Field>
-            <Field label="Genre">
-              <DashSelect value={genre} onChange={(v) => { setGenre(v); setSubGenre(""); }} placeholder="Select genre" options={GENRE_OPTIONS} />
+            <Field label={t("genre")}>
+              <DashSelect value={genre} onChange={(v) => { setGenre(v); setSubGenre(""); }} placeholder={t("selectGenre")} options={GENRE_OPTIONS} />
             </Field>
-            <Field label="Sub-genre">
-              <DashSelect value={subGenre} onChange={setSubGenre} placeholder={subGenres.length ? "Select sub-genre" : "Select genre first"} options={subGenres} />
+            <Field label={t("subGenre")}>
+              <DashSelect value={subGenre} onChange={setSubGenre} placeholder={subGenres.length ? t("selectSubGenre") : t("selectGenreFirst")} options={subGenres} />
             </Field>
           </div>
 
           {/* ISRC */}
           <Field label="ISRC">
-            <input value={isrc} onChange={(e) => setIsrc(e.target.value)} placeholder="Auto-generated if blank"
+            <input value={isrc} onChange={(e) => setIsrc(e.target.value)} placeholder={t("isrcAuto")}
               className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors" />
           </Field>
 
           {/* Additional Artists */}
           <SectionBox
-            label="Additional Artists"
+            label={t("additionalArtists")}
             actionLabel="+ Add"
             onAction={() => {
               const newArtist: AdditionalArtist = {
@@ -553,7 +562,7 @@ function TrackEditModal({ track, profiles, onSave, onClose }: {
             }}
           >
             {additionalArtists.length === 0 ? (
-              <p className="font-body text-white/30 text-xs">No additional artists added yet.</p>
+              <p className="font-body text-white/30 text-xs">{t("noAdditionalArtists")}</p>
             ) : (
               <div className="flex flex-col gap-2">
                 {additionalArtists.map((artist) => (
@@ -578,9 +587,9 @@ function TrackEditModal({ track, profiles, onSave, onClose }: {
                       }}
                       className="w-full sm:w-36 appearance-none bg-[#0E0808] border border-white/10 rounded-lg px-3 py-2.5 font-body text-white text-xs outline-none focus:border-[#C30100] transition-colors"
                     >
-                      <option value="primary">Primary Artist</option>
-                      <option value="featuring">Featuring</option>
-                      <option value="remixer">Remixer</option>
+                      <option value="primary">{t("roles.primary")}</option>
+                      <option value="featuring">{t("roles.featuring")}</option>
+                      <option value="remixer">{t("roles.remixer")}</option>
                     </select>
                     <button type="button" onClick={() => setAdditionalArtists((prev) => prev.filter((a) => a.id !== artist.id))}
                       className="text-white/30 hover:text-[#C30100] transition-colors self-center shrink-0 p-1">
@@ -593,19 +602,19 @@ function TrackEditModal({ track, profiles, onSave, onClose }: {
           </SectionBox>
 
           {/* Writers */}
-          <ContributorSection label="Writers" type="writers" contributors={contributors.writers} roleOptions={WRITER_ROLES} updateContributors={updateContributors} />
+          <ContributorSection label={t("writers")} type="writers" contributors={contributors.writers} roleOptions={WRITER_ROLES} updateContributors={updateContributors} />
 
           {/* Production */}
-          <ContributorSection label="Production" type="producers" contributors={contributors.producers} roleOptions={PRODUCTION_ROLES} updateContributors={updateContributors} />
+          <ContributorSection label={t("production")} type="producers" contributors={contributors.producers} roleOptions={PRODUCTION_ROLES} updateContributors={updateContributors} />
 
           {/* Performers */}
-          <ContributorSection label="Performers" type="performers" contributors={contributors.performers} roleOptions={PERFORMER_ROLES} updateContributors={updateContributors} />
+          <ContributorSection label={t("performers")} type="performers" contributors={contributors.performers} roleOptions={PERFORMER_ROLES} updateContributors={updateContributors} />
 
           {/* Lyrics */}
-          <SectionBox label="Lyrics" noAction>
+          <SectionBox label={t("lyrics")} noAction>
             <textarea value={lyrics} onChange={(e) => setLyrics(e.target.value)} rows={4}
               className="w-full bg-transparent font-body text-white/50 text-sm outline-none resize-none placeholder:text-white/20"
-              placeholder="Enter lyrics..." />
+              placeholder={t("lyricsPlaceholder")} />
           </SectionBox>
         </div>
 
@@ -654,7 +663,8 @@ export default function UploadTrack({ state, update, updateTrack, removeTrack, r
   const audioInputRef = useRef<HTMLInputElement>(null);
   const isSingle = singleTrackOnly || state.releaseType === "single";
   const isMixtape = state.releaseType === "mixtape";
-  const releaseLabel = isSingle ? "Single" : isMixtape ? "Mixtape" : "Album/EP";
+  const t = useTranslations("dashboard.upload.track");
+  const releaseLabel = isSingle ? t("releaseLabels.single") : isMixtape ? t("releaseLabels.mixtape") : t("releaseLabels.album");
 
   /* -- Local state for single mode audio preview ---------------- */
   const [audioFile, setAudioFile] = useState<File | null>(null);
@@ -824,7 +834,7 @@ export default function UploadTrack({ state, update, updateTrack, removeTrack, r
     const MAX_FILE_SIZE = 500 * 1024 * 1024;
     const oversized = Array.from(files).filter((f) => f.size > MAX_FILE_SIZE);
     if (oversized.length > 0) {
-      alert(`Files too large: ${oversized.map((f) => f.name).join(", ")}. Max size: 500MB`);
+      alert(t("filesTooLarge", { files: oversized.map((f) => f.name).join(", ") }));
       return;
     }
 
@@ -872,7 +882,7 @@ export default function UploadTrack({ state, update, updateTrack, removeTrack, r
         update({ tracks: [...tracksRef.current, newTrack] });
       } catch (err) {
         console.error(`Failed to upload ${file.name}:`, err);
-        alert(`Failed to upload ${file.name}. Please try again.`);
+        alert(t("uploadFailed", { file: file.name }));
       }
     }
 
@@ -908,36 +918,36 @@ export default function UploadTrack({ state, update, updateTrack, removeTrack, r
       {/* Naming the track matters on an album: the request is attached to this one track,
           and the artist needs to see which before they change anything. */}
       <StepHeader
-        title={trackLabel ? `Edit “${trackLabel}”` : "Upload Track"}
+        title={trackLabel ? t("editTrackNamed", { title: trackLabel }) : t("title")}
         subtitle={trackLabel
-          ? "These changes apply to this track only. Artwork, release date and other release details apply to the whole release."
-          : "Upload your audio files and complete all track information"}
+          ? t("editSubtitle")
+          : t("subtitle")}
       />
       <StepProgress current={2} />
 
       <div className="flex flex-col gap-5">
         {/* Info notice */}
         <div className="border border-dashed border-[#C30100]/30 rounded-xl p-4">
-          <p className="font-body text-white/60 text-xs font-semibold mb-2">Track Information:</p>
+          <p className="font-body text-white/60 text-xs font-semibold mb-2">{t("infoTitle")}</p>
           <ul className="space-y-1">
             {(isSingle
               ? trackLabel
                 ? [
-                    `Everything on this step applies to “${trackLabel}” alone`,
-                    "Writers, performers, features and lyrics are per track",
-                    "To change the artwork or release date, use Edit Release Details instead",
+                    t("info.editAlone", { title: trackLabel }),
+                    t("info.perTrack"),
+                    t("info.useReleaseDetails"),
                   ]
                 : [
-                  "Each track requires complete metadata including writers and performers",
-                  "ISRC codes will be auto-generated if not provided",
-                  "Singles can only have one track",
+                  t("info.metadata"),
+                  t("info.isrc"),
+                  t("info.singleOne"),
                 ]
               : [
-                  `Upload multiple audio files for your ${releaseLabel}`,
-                  "Each track requires complete metadata including writers and performers",
-                  "ISRC codes will be auto-generated if not provided",
-                  `Minimum 2 tracks required for ${releaseLabel}`,
-                  "Use the edit button on each track to set individual metadata",
+                  t("info.multiple", { type: releaseLabel }),
+                  t("info.metadata"),
+                  t("info.isrc"),
+                  t("info.minTwo", { type: releaseLabel }),
+                  t("info.editButton"),
                 ]
             ).map((item) => (
               <li key={item} className="flex items-start gap-2 font-body text-white/40 text-xs">
@@ -965,7 +975,7 @@ export default function UploadTrack({ state, update, updateTrack, removeTrack, r
                   <svg className="animate-spin" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C30100" strokeWidth="2">
                     <path d="M21 12a9 9 0 11-6.219-8.56"/>
                   </svg>
-                  <p className="font-body text-white/70 text-sm">Uploading {audioFile?.name}...</p>
+                  <p className="font-body text-white/70 text-sm">{t("uploadingFile", { file: audioFile?.name ?? "" })}</p>
                   {uploadProgress && (
                     <div className="w-48 mt-1">
                       <p className="font-body text-white/50 text-xs text-center mb-1">{uploadProgress.percentage}%</p>
@@ -984,17 +994,17 @@ export default function UploadTrack({ state, update, updateTrack, removeTrack, r
                   {audioFile ? (
                     <>
                       <p className="font-body text-white/50 text-sm">{audioFile.name}</p>
-                      <p className="font-body text-white/25 text-xs">WAV, MP3, FLAC · Max 500MB · 24-bit recommended</p>
+                      <p className="font-body text-white/25 text-xs">{t("formats")}</p>
                     </>
                   ) : (state.audioKey || state.audioUrl) ? (
                     <>
-                      <p className="font-body text-white/70 text-sm">Your audio is already uploaded</p>
-                      <p className="font-body text-white/25 text-xs">Click only if you want to replace it</p>
+                      <p className="font-body text-white/70 text-sm">{t("alreadyUploaded")}</p>
+                      <p className="font-body text-white/25 text-xs">{t("replaceHint")}</p>
                     </>
                   ) : (
                     <>
-                      <p className="font-body text-white/50 text-sm">Drop your audio file or click to browse</p>
-                      <p className="font-body text-white/25 text-xs">WAV, MP3, FLAC · Max 500MB · 24-bit recommended</p>
+                      <p className="font-body text-white/50 text-sm">{t("dropAudio")}</p>
+                      <p className="font-body text-white/25 text-xs">{t("formats")}</p>
                     </>
                   )}
                 </>
@@ -1010,7 +1020,7 @@ export default function UploadTrack({ state, update, updateTrack, removeTrack, r
               <div className="mt-3 rounded-xl border border-white/[0.08] bg-[#140C0C] p-3">
                 <div className="flex items-center justify-between gap-3 mb-2">
                   <p className="font-body text-white/70 text-xs font-medium truncate">
-                    {audioFile ? audioFile.name : state.trackTitle || "Current audio"}
+                    {audioFile ? audioFile.name : state.trackTitle || t("currentAudio")}
                   </p>
                   <button
                     onClick={() => !uploading && audioInputRef.current?.click()}
@@ -1035,7 +1045,7 @@ export default function UploadTrack({ state, update, updateTrack, removeTrack, r
                 <svg className="animate-spin" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C30100" strokeWidth="2">
                   <path d="M21 12a9 9 0 11-6.219-8.56"/>
                 </svg>
-                <p className="font-body text-white/70 text-sm">Uploading {uploadingFileName}...</p>
+                <p className="font-body text-white/70 text-sm">{t("uploadingFile", { file: uploadingFileName ?? "" })}</p>
                 {uploadProgress && (
                   <div className="w-48 mt-1">
                     <p className="font-body text-white/50 text-xs text-center mb-1">{uploadProgress.percentage}%</p>
@@ -1050,14 +1060,14 @@ export default function UploadTrack({ state, update, updateTrack, removeTrack, r
             {/* Track list */}
             <div className="flex flex-col gap-2">
               <div className="flex items-center justify-between">
-                <p className="font-body text-white/70 text-xs font-semibold">Tracks ({state.tracks.length}) · {releaseLabel}</p>
+                <p className="font-body text-white/70 text-xs font-semibold">{t("tracksHeader", { count: state.tracks.length, type: releaseLabel })}</p>
               </div>
 
               {state.tracks.length === 0 && !uploading ? (
                 <div className="border border-dashed border-white/10 rounded-xl py-8 flex flex-col items-center gap-3">
                   <AudioIcon />
-                  <p className="font-body text-white/40 text-sm">No tracks added yet</p>
-                  <p className="font-body text-white/25 text-xs">Click the button below to add your first track</p>
+                  <p className="font-body text-white/40 text-sm">{t("noTracks")}</p>
+                  <p className="font-body text-white/25 text-xs">{t("noTracksHint")}</p>
                 </div>
               ) : (
                 state.tracks.map((track, idx) => (
@@ -1080,7 +1090,7 @@ export default function UploadTrack({ state, update, updateTrack, removeTrack, r
                 disabled={uploading}
                 className="w-full flex items-center justify-center gap-2 font-heading text-white/50 uppercase text-xs tracking-widest rounded-full border border-white/10 py-3.5 hover:border-[#C30100] hover:text-[#C30100] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
               >
-                <span className="text-lg leading-none">+</span> Add Track
+                <span className="text-lg leading-none">+</span> {t("addTrack")}
               </button>
             </div>
           </>
@@ -1110,33 +1120,33 @@ export default function UploadTrack({ state, update, updateTrack, removeTrack, r
         {isSingle ? (
           <>
             {/* Single mode: existing track details */}
-            <p className="font-body text-white text-sm font-medium mt-2">Track Details</p>
+            <p className="font-body text-white text-sm font-medium mt-2">{t("trackDetails")}</p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* A single's track title follows its release title (change it on the first
                   step). An album track being edited on its own has a title of its own. */}
               {singleTrackOnly && state.releaseType !== "single" ? (
-                <Field label="Track Title">
+                <Field label={t("trackTitle")}>
                   <input value={state.trackTitle} onChange={(e) => update({ trackTitle: e.target.value })}
                     className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors" />
                 </Field>
               ) : (
-                <Field label="Track Title">
+                <Field label={t("trackTitle")}>
                   <input value={state.trackTitle} readOnly
                     className="w-full bg-[#0E0808]/50 border border-white/5 rounded-lg px-4 py-3 font-body text-white/50 text-sm cursor-not-allowed" />
-                  <p className="font-body text-white/35 text-[11px] mt-1">Same as the release title. Change it on the first step.</p>
+                  <p className="font-body text-white/35 text-[11px] mt-1">{t("sameAsReleaseTitle")}</p>
                 </Field>
               )}
-              <Field label="Mixed Version">
-                <input value={state.mixedVersion} onChange={(e) => update({ mixedVersion: e.target.value })} placeholder="eg radio edit"
+              <Field label={t("mixedVersion")}>
+                <input value={state.mixedVersion} onChange={(e) => update({ mixedVersion: e.target.value })} placeholder={t("mixedVersionPlaceholder")}
                   className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors" />
               </Field>
             </div>
 
             {/* Artist Details */}
             <SectionBox
-              label="Artist Details"
-              actionLabel="+ Add"
+              label={t("artistDetails")}
+              actionLabel={t("add")}
               onAction={() => {
                 const newArtist: AdditionalArtist = {
                   id: `artist_${Date.now()}_${Math.random()}`,
@@ -1179,9 +1189,9 @@ export default function UploadTrack({ state, update, updateTrack, removeTrack, r
                         }}
                         className="w-full sm:w-36 appearance-none bg-[#0E0808] border border-white/10 rounded-lg px-3 py-2.5 font-body text-white text-xs outline-none focus:border-[#C30100] transition-colors"
                       >
-                        <option value="primary">Primary Artist</option>
-                        <option value="featuring">Featuring</option>
-                        <option value="remixer">Remixer</option>
+                        <option value="primary">{t("roles.primary")}</option>
+                        <option value="featuring">{t("roles.featuring")}</option>
+                        <option value="remixer">{t("roles.remixer")}</option>
                       </select>
                       <button type="button" onClick={() => {
                         update({ additionalArtists: state.additionalArtists.filter((a) => a.id !== artist.id) });
@@ -1195,32 +1205,32 @@ export default function UploadTrack({ state, update, updateTrack, removeTrack, r
             </SectionBox>
 
             {/* Classification */}
-            <SectionBox label="Classification" noAction>
+            <SectionBox label={t("classification")} noAction>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
-                <Field label="Explicit Content">
+                <Field label={t("explicit")}>
                   <DashSelect value={state.explicitContent} onChange={(v) => { update({ explicitContent: v }); clearFieldError?.("explicit"); }} options={["Yes", "No", "Clean"]} />
                   {fieldErrors.explicit && <p className="font-body text-[#C30100] text-xs mt-1">{fieldErrors.explicit}</p>}
                 </Field>
                 {/* Singles answer here; album tracks answer in their own editor. */}
-                <Field label="Is this a cover song?">
+                <Field label={t("coverSong")}>
                   <DashSelect value={state.isCoverSong} onChange={(v) => update({ isCoverSong: v })} options={["", "Yes", "No"]} />
                 </Field>
-                <Field label="Genre">
-                  <DashSelect value={state.genre} onChange={(v) => { update({ genre: v, subGenre: "" }); clearFieldError?.("genre"); }} placeholder="Select genre" options={GENRE_OPTIONS} />
+                <Field label={t("genre")}>
+                  <DashSelect value={state.genre} onChange={(v) => { update({ genre: v, subGenre: "" }); clearFieldError?.("genre"); }} placeholder={t("selectGenre")} options={GENRE_OPTIONS} />
                   {fieldErrors.genre && <p className="font-body text-[#C30100] text-xs mt-1">{fieldErrors.genre}</p>}
                 </Field>
-                <Field label="Sub-genre">
-                  <DashSelect value={state.subGenre} onChange={(v) => { update({ subGenre: v }); clearFieldError?.("subGenre"); }} placeholder={subGenres.length ? "Select sub-genre" : "Select genre first"} options={subGenres} />
+                <Field label={t("subGenre")}>
+                  <DashSelect value={state.subGenre} onChange={(v) => { update({ subGenre: v }); clearFieldError?.("subGenre"); }} placeholder={subGenres.length ? t("selectSubGenre") : t("selectGenreFirst")} options={subGenres} />
                   {fieldErrors.subGenre && <p className="font-body text-[#C30100] text-xs mt-1">{fieldErrors.subGenre}</p>}
                 </Field>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <Field label="Recorded Year">
+                <Field label={t("recordedYear")}>
                   <DashSelect value={state.recordedYear} onChange={(v) => update({ recordedYear: v })} options={YEARS} />
                 </Field>
                 {/* Stores need this before a release can go out, so it is asked for here
                     rather than chased later. */}
-                <Field label="Recorded In">
+                <Field label={t("recordedIn")}>
                   <DashSelect
                     value={optionFromCountryCode(state.recordingCountry)}
                     onChange={(v) => update({ recordingCountry: countryCodeFromOption(v) })}
@@ -1228,10 +1238,10 @@ export default function UploadTrack({ state, update, updateTrack, removeTrack, r
                   />
                 </Field>
                 <Field label="ISRC">
-                  <input value={state.isrc} onChange={(e) => update({ isrc: e.target.value })} placeholder="Auto-generated if blank"
+                  <input value={state.isrc} onChange={(e) => update({ isrc: e.target.value })} placeholder={t("isrcAuto")}
                     className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors" />
                 </Field>
-                <Field label="Stereo AI Use">
+                <Field label={t("stereoAi")}>
                   <DashSelect
                     value={AI_USE_LABEL[state.stereoAiUse] ?? "None"}
                     onChange={(v) => update({ stereoAiUse: AI_USE_VALUE[v] ?? "None" })}
@@ -1242,27 +1252,27 @@ export default function UploadTrack({ state, update, updateTrack, removeTrack, r
             </SectionBox>
 
             {/* Writers */}
-            <ContributorSection label="Writers" type="writers" contributors={state.contributors.writers} roleOptions={WRITER_ROLES} updateContributors={updateContributors} />
+            <ContributorSection label={t("writers")} type="writers" contributors={state.contributors.writers} roleOptions={WRITER_ROLES} updateContributors={updateContributors} />
             {fieldErrors.writers && <p className="font-body text-[#C30100] text-xs mt-1">{fieldErrors.writers}</p>}
 
             {/* Production */}
-            <ContributorSection label="Production" type="producers" contributors={state.contributors.producers} roleOptions={PRODUCTION_ROLES} updateContributors={updateContributors} />
+            <ContributorSection label={t("production")} type="producers" contributors={state.contributors.producers} roleOptions={PRODUCTION_ROLES} updateContributors={updateContributors} />
 
             {/* Performers */}
-            <ContributorSection label="Performers" type="performers" contributors={state.contributors.performers} roleOptions={PERFORMER_ROLES} updateContributors={updateContributors} />
+            <ContributorSection label={t("performers")} type="performers" contributors={state.contributors.performers} roleOptions={PERFORMER_ROLES} updateContributors={updateContributors} />
             {fieldErrors.performers && <p className="font-body text-[#C30100] text-xs mt-1">{fieldErrors.performers}</p>}
 
             {/* Lyrics */}
-            <SectionBox label="Lyrics" noAction rightLabel={<DashSelect value="English" onChange={() => {}} options={["English", "Yoruba", "French"]} />}>
+            <SectionBox label={t("lyrics")} noAction rightLabel={<DashSelect value="English" onChange={() => {}} options={["English", "Yoruba", "French"]} />}>
               <textarea value={state.lyrics} onChange={(e) => update({ lyrics: e.target.value })} rows={4}
                 className="w-full bg-transparent font-body text-white/50 text-sm outline-none resize-none placeholder:text-white/20"
-                placeholder="Enter lyrics..." />
+                placeholder={t("lyricsPlaceholder")} />
             </SectionBox>
 
             {/* Audio Preview */}
-            <SectionBox label="Audio Preview" noAction>
+            <SectionBox label={t("audioPreview")} noAction>
               {!audioFile ? (
-                <p className="font-body text-white/30 text-xs">Upload an audio file above to preview it here.</p>
+                <p className="font-body text-white/30 text-xs">{t("audioPreviewHint")}</p>
               ) : (
                 <>
                   <div className="flex items-center gap-3">
@@ -1287,9 +1297,9 @@ export default function UploadTrack({ state, update, updateTrack, removeTrack, r
             </SectionBox>
 
             {/* TikTok Timestamp */}
-            <SectionBox label="TikTok Preview Timestamp (Optional)" noAction>
+            <SectionBox label={t("tiktok")} noAction>
               <p className="font-body text-white/30 text-xs mb-2">
-                Specify the start time for TikTok preview (format: mm:ss) · Use the audio player above to preview and select the best timestamp
+                {t("tiktokHint")}
               </p>
               <input value={tiktokStamp} onChange={(e) => setTiktokStamp(e.target.value)} placeholder="0:00"
                 className="w-24 bg-transparent border-b border-white/20 font-body text-white text-sm outline-none pb-1 placeholder:text-white/25" />
@@ -1298,38 +1308,38 @@ export default function UploadTrack({ state, update, updateTrack, removeTrack, r
         ) : (
           /* Album/EP mode: shared classification (optional, can be overridden per track) */
           <>
-            <SectionBox label="Shared Classification" noAction>
+            <SectionBox label={t("sharedClassification")} noAction>
               <p className="font-body text-white/30 text-xs mb-3">
-                These settings apply as defaults to all tracks in this {releaseLabel}. You can override them per track using the edit button.
+                {t("sharedClassificationHint", { type: releaseLabel })}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
-                <Field label="Explicit Content">
+                <Field label={t("explicit")}>
                   <DashSelect value={state.explicitContent} onChange={(v) => { update({ explicitContent: v }); clearFieldError?.("explicit"); }} options={["Yes", "No", "Clean"]} />
                   {fieldErrors.explicit && <p className="font-body text-[#C30100] text-xs mt-1">{fieldErrors.explicit}</p>}
                 </Field>
-                <Field label="Genre">
-                  <DashSelect value={state.genre} onChange={(v) => { update({ genre: v, subGenre: "" }); clearFieldError?.("genre"); }} placeholder="Select genre" options={GENRE_OPTIONS} />
+                <Field label={t("genre")}>
+                  <DashSelect value={state.genre} onChange={(v) => { update({ genre: v, subGenre: "" }); clearFieldError?.("genre"); }} placeholder={t("selectGenre")} options={GENRE_OPTIONS} />
                   {fieldErrors.genre && <p className="font-body text-[#C30100] text-xs mt-1">{fieldErrors.genre}</p>}
                 </Field>
-                <Field label="Sub-genre">
-                  <DashSelect value={state.subGenre} onChange={(v) => { update({ subGenre: v }); clearFieldError?.("subGenre"); }} placeholder={subGenres.length ? "Select sub-genre" : "Select genre first"} options={subGenres} />
+                <Field label={t("subGenre")}>
+                  <DashSelect value={state.subGenre} onChange={(v) => { update({ subGenre: v }); clearFieldError?.("subGenre"); }} placeholder={subGenres.length ? t("selectSubGenre") : t("selectGenreFirst")} options={subGenres} />
                   {fieldErrors.subGenre && <p className="font-body text-[#C30100] text-xs mt-1">{fieldErrors.subGenre}</p>}
                 </Field>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <Field label="Recorded Year">
+                <Field label={t("recordedYear")}>
                   <DashSelect value={state.recordedYear} onChange={(v) => update({ recordedYear: v })} options={YEARS} />
                 </Field>
                 {/* Stores need this before a release can go out, so it is asked for here
                     rather than chased later. */}
-                <Field label="Recorded In">
+                <Field label={t("recordedIn")}>
                   <DashSelect
                     value={optionFromCountryCode(state.recordingCountry)}
                     onChange={(v) => update({ recordingCountry: countryCodeFromOption(v) })}
                     options={RECORDING_COUNTRY_OPTIONS}
                   />
                 </Field>
-                <Field label="Stereo AI Use">
+                <Field label={t("stereoAi")}>
                   <DashSelect
                     value={AI_USE_LABEL[state.stereoAiUse] ?? "None"}
                     onChange={(v) => update({ stereoAiUse: AI_USE_VALUE[v] ?? "None" })}

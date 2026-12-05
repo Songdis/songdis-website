@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 interface SubmittedProps {
   onClose: () => void;
@@ -8,6 +9,7 @@ interface SubmittedProps {
 }
 
 export default function SubmittedModal({ onClose, onPitchDSPs }: SubmittedProps) {
+  const t = useTranslations("dashboard.upload.submitted");
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
       <div aria-hidden className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
@@ -30,11 +32,11 @@ export default function SubmittedModal({ onClose, onPitchDSPs }: SubmittedProps)
           </div>
         </div>
 
-        <h2 className="font-body text-white text-xl font-bold mb-3">Release Submitted!</h2>
+        <h2 className="font-body text-white text-xl font-bold mb-3">{t("title")}</h2>
         <p className="font-body text-white/60 text-sm mb-3">
-          Your release has been successfully submitted for distribution.
+          {t("text")}
         </p>
-        <p className="font-body text-white/40 text-sm mb-8">Next step — Pitch to DSPs</p>
+        <p className="font-body text-white/40 text-sm mb-8">{t("nextStep")}</p>
 
         {/* Platform cards mock */}
         <div className="relative h-40 mb-6 sm:mb-8 flex items-center justify-center scale-75 sm:scale-100">
@@ -93,17 +95,17 @@ export default function SubmittedModal({ onClose, onPitchDSPs }: SubmittedProps)
         </div>
 
         <p className="font-body text-white/50 text-sm mb-8">
-          Submit your track directly to curators on Apple Music, Spotify, TIDAL and more.
+          {t("pitchText")}
         </p>
 
         <button
           onClick={onPitchDSPs}
           className="w-full font-heading text-white uppercase text-xs tracking-widest rounded-full border border-[#C30100] bg-transparent hover:bg-[#C30100] py-4 transition-all"
         >
-          Submit to DSP Pitching
+          {t("pitchCta")}
         </button>
         <p className="font-body text-white/30 text-xs mt-3">
-          You can always do this later from the pitch portal
+          {t("later")}
         </p>
       </div>
     </div>

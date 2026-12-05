@@ -2,6 +2,7 @@
 
 import { Suspense, useEffect, useState, useCallback, useRef } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { BASE_URL, getToken } from "@/lib/api/core";
 
 type Status = "loading" | "success" | "pending" | "error";
@@ -18,6 +19,7 @@ function QuickDropVerifyContent() {
   const [paymentData, setPaymentData] = useState<Record<string, unknown> | null>(null);
   const retryRef = useRef<NodeJS.Timeout | null>(null);
   const attemptsRef = useRef(0);
+  const t = useTranslations("dashboard.upload.quickDropVerify");
 
   const verifyPayment = useCallback(async (reference: string) => {
     try {
@@ -45,7 +47,7 @@ function QuickDropVerifyContent() {
         retryRef.current = setTimeout(() => verifyPayment(reference), RETRY_DELAY);
       } else {
         setStatus("error");
-        setMessage(json.message || "Payment is still processing. Please check again shortly.");
+        setMessage(json.message || t("stillProcessing"));
       }
     } catch {
       if (attemptsRef.current < MAX_RETRIES) {
@@ -55,22 +57,22 @@ function QuickDropVerifyContent() {
         retryRef.current = setTimeout(() => verifyPayment(reference), RETRY_DELAY);
       } else {
         setStatus("error");
-        setMessage("Failed to verify payment. Please try again.");
+        setMessage(t("verifyFailed"));
       }
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     const ref = searchParams.get("reference") || searchParams.get("ref");
     if (!ref) {
       setStatus("error");
-      setMessage("Payment reference not found.");
+      setMessage(t("noReference"));
       return;
     }
     attemptsRef.current = 0;
     verifyPayment(ref);
     return () => { if (retryRef.current) clearTimeout(retryRef.current); };
-  }, [searchParams, verifyPayment]);
+  }, [searchParams, verifyPayment, t]);
 
   const continueToUpload = () => {
     router.push("/dashboard");
@@ -85,8 +87,8 @@ function QuickDropVerifyContent() {
             <svg className="animate-spin mx-auto mb-6" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#C30100" strokeWidth="2">
               <path d="M21 12a9 9 0 11-6.219-8.56"/>
             </svg>
-            <h2 className="font-heading text-white uppercase text-xl tracking-wide mb-2">Verifying Payment</h2>
-            <p className="font-body text-white/60 text-sm">Please wait while we confirm your Quick Drop payment...</p>
+            <h2 className="font-heading text-white uppercase text-xl tracking-wide mb-2">{t("verifying")}</h2>
+            <p className="font-body text-white/60 text-sm">{t("verifyingText")}</p>
           </>
         )}
 
@@ -96,9 +98,9 @@ function QuickDropVerifyContent() {
             <svg className="animate-spin mx-auto mb-6" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#C30100" strokeWidth="2">
               <path d="M21 12a9 9 0 11-6.219-8.56"/>
             </svg>
-            <h2 className="font-heading text-white uppercase text-xl tracking-wide mb-2">Processing Payment</h2>
-            <p className="font-body text-white/60 text-sm mb-3">Payment detected. Waiting for confirmation...</p>
-            <p className="font-body text-white/30 text-xs">Attempt {attempts} of {MAX_RETRIES}</p>
+            <h2 className="font-heading text-white uppercase text-xl tracking-wide mb-2">{t("processing")}</h2>
+            <p className="font-body text-white/60 text-sm mb-3">{t("processingText")}</p>
+            <p className="font-body text-white/30 text-xs">{t("attempt", { attempt: attempts, max: MAX_RETRIES })}</p>
           </>
         )}
 
@@ -112,14 +114,14 @@ function QuickDropVerifyContent() {
                 <path d="M20 32L28 40L44 24" stroke="#22c55e" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </div>
-            <h2 className="font-heading text-white uppercase text-xl tracking-wide mb-2">Quick Drop Activated!</h2>
-            <p className="font-body text-white/60 text-sm mb-6">Your payment has been confirmed. Continue your upload to complete the release.</p>
+            <h2 className="font-heading text-white uppercase text-xl tracking-wide mb-2">{t("activated")}</h2>
+            <p className="font-body text-white/60 text-sm mb-6">{t("activatedText")}</p>
             <div className="flex flex-col gap-3">
               <button onClick={continueToUpload} className="w-full font-heading text-white uppercase text-xs tracking-widest rounded-full border border-[#C30100] bg-[#C30100]/10 hover:bg-[#C30100] py-4 transition-all">
-                Continue Upload
+                {t("continueUpload")}
               </button>
               <button onClick={() => router.push("/dashboard")} className="w-full font-heading text-white/60 uppercase text-xs tracking-widest rounded-full border border-white/20 py-4 hover:border-white/40 transition-colors">
-                Go to Dashboard
+                {t("goToDashboard")}
               </button>
             </div>
           </>
@@ -132,14 +134,14 @@ function QuickDropVerifyContent() {
               <circle cx="32" cy="32" r="30" stroke="#C30100" strokeWidth="2" opacity="0.5" />
               <path d="M24 24L40 40M40 24L24 40" stroke="#C30100" strokeWidth="2.5" strokeLinecap="round" />
             </svg>
-            <h2 className="font-heading text-white uppercase text-xl tracking-wide mb-2">Verification Failed</h2>
+            <h2 className="font-heading text-white uppercase text-xl tracking-wide mb-2">{t("failed")}</h2>
             <p className="font-body text-white/60 text-sm mb-6">{message}</p>
             <div className="flex flex-col gap-3">
               <button onClick={continueToUpload} className="w-full font-heading text-white uppercase text-xs tracking-widest rounded-full border border-[#C30100] bg-[#C30100]/10 hover:bg-[#C30100] py-4 transition-all">
-                Continue Upload Anyway
+                {t("continueAnyway")}
               </button>
               <button onClick={() => router.push("/dashboard")} className="w-full font-heading text-white/60 uppercase text-xs tracking-widest rounded-full border border-white/20 py-4 hover:border-white/40 transition-colors">
-                Go to Dashboard
+                {t("goToDashboard")}
               </button>
             </div>
           </>

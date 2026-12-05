@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { normaliseStatus, statusConfigFor } from "@/lib/music/status";
+import { useFormatter, useTranslations } from "next-intl";
+import { normaliseStatus, releaseTypeKey, statusConfigFor, statusMessageKey } from "@/lib/music/status";
 import Image from "next/image";
 import { isTakedownEligible, type NormalisedRelease } from "@/lib/hooks/useMusic";
 import { useToast, Toaster } from "@/components/dashboard/press-kit/primitives";
@@ -23,6 +24,8 @@ export default function ReleaseCard({ release, onView, onEdit, onTakedown, priva
   const { toast, show } = useToast();
   const note = rawStatus === "need_documentation" ? release.documentationNote : null;
   const [noteOpen, setNoteOpen] = useState(false);
+  const t = useTranslations("dashboard.music");
+  const statusKey = statusMessageKey(release.status);
 
   return (
     <>
@@ -55,8 +58,8 @@ export default function ReleaseCard({ release, onView, onEdit, onTakedown, priva
           <button
             type="button"
             onClick={(e) => { e.stopPropagation(); setNoteOpen(true); }}
-            title="Message from the Songdis team"
-            aria-label="Read the message from the Songdis team"
+            title={t("card.teamMessage")}
+            aria-label={t("card.readTeamMessage")}
             className="absolute top-2.5 left-2.5 w-8 h-8 rounded-full flex items-center justify-center bg-yellow-400 text-black hover:bg-yellow-300 transition-colors shadow-lg"
           >
             <MessageIcon />
@@ -70,8 +73,8 @@ export default function ReleaseCard({ release, onView, onEdit, onTakedown, priva
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
-            title="Open the private listening link"
-            aria-label="Open the private listening link"
+            title={t("card.openPrivateLink")}
+            aria-label={t("card.openPrivateLink")}
             className="absolute top-2.5 left-2.5 w-8 h-8 rounded-full flex items-center justify-center bg-black/55 text-white/80 hover:text-white hover:bg-[#C30100] transition-colors"
             style={{ backdropFilter: "blur(8px)" }}
           >
@@ -101,7 +104,7 @@ export default function ReleaseCard({ release, onView, onEdit, onTakedown, priva
           {rawStatus === "delivered" && (
             <div className="w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0" />
           )}
-          {status.label}
+          {statusKey ? t(`status.${statusKey}`) : status.label}
         </div>
       </div>
 
@@ -113,11 +116,11 @@ export default function ReleaseCard({ release, onView, onEdit, onTakedown, priva
 
         <div className="flex items-center justify-between">
           <span className="font-body text-[10px] rounded-full px-2 py-0.5" style={{ color: "#C30100", backgroundColor: "rgba(195,1,0,0.15)" }}>
-            {release.type.charAt(0).toUpperCase() + release.type.slice(1)}
+            {t(`types.${releaseTypeKey(release.type)}`)}
           </span>
           <span className="font-body text-white/40 text-[10px] flex items-center gap-1">
             <MusicNoteSmallIcon />
-            {release.trackCount} Track{release.trackCount > 1 ? "s" : ""}
+            {t("card.tracks", { count: release.trackCount })}
           </span>
         </div>
 
@@ -131,15 +134,15 @@ export default function ReleaseCard({ release, onView, onEdit, onTakedown, priva
               onClick={(e) => { e.stopPropagation(); onEdit(release); }}
               className="flex items-center gap-1 font-body text-white/60 text-[10px] hover:text-white border border-white/10 hover:border-white/30 rounded-full px-2 py-1 transition-colors"
             >
-              <EditIcon /> <span className="hidden sm:inline">Edit</span>
+              <EditIcon /> <span className="hidden sm:inline">{t("card.edit")}</span>
             </button>
             <button
               onClick={(e) => {
                 e.stopPropagation();
                 if (takedownEligible) onTakedown(release);
-                else show("Takedown is available 1 year after the release date", "bad");
+                else show(t("card.takedownLocked"), "bad");
               }}
-              title={takedownEligible ? undefined : "Available 1 year after the release date"}
+              title={takedownEligible ? undefined : t("card.takedownLockedShort")}
               aria-disabled={!takedownEligible}
               className={[
                 "flex items-center gap-1 font-body text-[10px] rounded-full px-2 py-1 transition-colors",
@@ -149,7 +152,7 @@ export default function ReleaseCard({ release, onView, onEdit, onTakedown, priva
                 ? { color: "#C30100", backgroundColor: "rgba(195,1,0,0.10)", border: "1px solid rgba(195,1,0,0.25)" }
                 : { color: "rgba(255,255,255,0.35)", border: "1px solid rgba(255,255,255,0.15)" }}
             >
-              <TakedownIcon /> <span className="hidden sm:inline">Takedown</span>
+              <TakedownIcon /> <span className="hidden sm:inline">{t("card.takedown")}</span>
             </button>
           </div>
         </div>
@@ -168,6 +171,8 @@ function NoteDialog({ title, note, onClose, onView }: {
   onClose: () => void;
   onView: () => void;
 }) {
+  const t = useTranslations("dashboard.music");
+  const format = useFormatter();
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
@@ -175,28 +180,28 @@ function NoteDialog({ title, note, onClose, onView }: {
   }, [onClose]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center px-4" role="dialog" aria-modal="true" aria-label="Message from the Songdis team">
+    <div className="fixed inset-0 z-50 flex items-center justify-center px-4" role="dialog" aria-modal="true" aria-label={t("card.teamMessage")}>
       <div aria-hidden className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
       <div className="relative z-10 w-full max-w-md rounded-2xl bg-[#1A0808] border border-yellow-500/30 p-6">
         <div className="flex items-center gap-3 mb-4">
           <div className="w-9 h-9 rounded-full bg-yellow-400 text-black flex items-center justify-center shrink-0"><MessageIcon /></div>
           <div className="min-w-0">
-            <p className="font-body text-yellow-400 text-xs font-semibold uppercase tracking-wider">Action needed</p>
+            <p className="font-body text-yellow-400 text-xs font-semibold uppercase tracking-wider">{t("card.actionNeeded")}</p>
             <p className="font-body text-white/60 text-xs truncate">{title}</p>
           </div>
         </div>
         <p className="font-body text-white/85 text-sm leading-relaxed whitespace-pre-wrap break-words">{note.note}</p>
         {note.at && (
           <p className="font-body text-white/35 text-xs mt-3">
-            From the Songdis team · {new Date(note.at).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}
+            {t("card.fromTeam", { date: format.dateTime(new Date(note.at), { day: "numeric", month: "short", year: "numeric" }) })}
           </p>
         )}
         <div className="flex flex-col sm:flex-row gap-2 mt-5">
           <button onClick={onView} className="flex-1 font-heading text-white uppercase text-[11px] tracking-widest rounded-full bg-[#C30100] py-3 hover:bg-[#a00100] transition-colors">
-            Open release
+            {t("card.openRelease")}
           </button>
           <button onClick={onClose} className="flex-1 font-heading text-white uppercase text-[11px] tracking-widest rounded-full border border-white/20 py-3 hover:border-white/40 transition-colors">
-            Close
+            {t("close")}
           </button>
         </div>
       </div>
@@ -226,6 +231,7 @@ export function DraftCard({
   onContinue: (r: DraftCardRelease) => void;
   onDelete?: () => void;
 }) {
+  const t = useTranslations("dashboard.music");
   return (
     <div className="rounded-xl overflow-hidden bg-[#180F0F] border border-white/[0.06] flex flex-col">
       <div className="relative aspect-square w-full overflow-hidden bg-[#0E0808]">
@@ -246,7 +252,7 @@ export function DraftCard({
           className="absolute top-2.5 right-2.5 font-body text-[10px] rounded-full px-2.5 py-1"
           style={{ color: "#fff", backgroundColor: "rgba(255,255,255,0.15)", backdropFilter: "blur(8px)" }}
         >
-          Draft
+          {t("status.draft")}
         </div>
       </div>
 
@@ -261,10 +267,10 @@ export function DraftCard({
 
         <div className="flex items-center justify-between">
           <span className="font-body text-[10px] rounded-full px-2 py-0.5" style={{ color: "#C30100", backgroundColor: "rgba(195,1,0,0.15)" }}>
-            {release.type.charAt(0).toUpperCase() + release.type.slice(1)}
+            {t(`types.${releaseTypeKey(release.type)}`)}
           </span>
           <span className="font-body text-white/40 text-[10px] flex items-center gap-1">
-            <MusicNoteSmallIcon /> {(release.tracks?.length ?? 1)} Track
+            <MusicNoteSmallIcon /> {t("card.tracks", { count: release.tracks?.length ?? 1 })}
           </span>
         </div>
 
@@ -273,7 +279,7 @@ export function DraftCard({
             onClick={() => onContinue(release)}
             className="flex-1 font-body text-white/60 text-[10px] border border-white/10 hover:border-white/25 rounded-lg py-2 flex items-center justify-center gap-1.5 transition-colors hover:text-white"
           >
-            <EditIcon /> Continue
+            <EditIcon /> {t("card.continue")}
           </button>
           {onDelete && (
             <button

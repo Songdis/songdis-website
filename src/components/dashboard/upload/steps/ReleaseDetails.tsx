@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { useBilling } from "@/lib/hooks/useBilling";
 import Image from "next/image";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import type { UploadState, AdditionalArtist, StepFieldErrors } from "../UploadModal";
 import { StepHeader, StepProgress, StepActions } from "../UploadModal";
 import { getProfile } from "@/lib/api/auth";
@@ -21,6 +22,7 @@ function ArtworkGenerator({
 }: {
   onClose: () => void;
 }) {
+  const t = useTranslations("dashboard.upload.details");
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-4" onClick={onClose}>
       <div
@@ -31,21 +33,21 @@ function ArtworkGenerator({
           <CloseIcon />
         </button>
 
-        <StepHeader title="AI Artwork Generator" subtitle="Create unique album art with Ayo AI" />
+        <StepHeader title={t("aiArtTitle")} subtitle={t("aiArtSubtitle")} />
 
         <div className="flex flex-col items-center justify-center py-12 gap-4">
           <div className="w-16 h-16 rounded-full bg-yellow-500/10 flex items-center justify-center">
             <SparkleIcon />
           </div>
-          <p className="font-heading text-white uppercase text-sm tracking-wide">Coming Back Soon</p>
+          <p className="font-heading text-white uppercase text-sm tracking-wide">{t("comingBack")}</p>
           <p className="font-body text-white/50 text-sm text-center max-w-md">
-            AI-powered artwork generation is on its way back. For now, you can upload your own cover art or choose from templates.
+            {t("comingBackText")}
           </p>
           <button
             onClick={onClose}
             className="mt-2 font-heading text-white uppercase text-xs tracking-widest rounded-full border border-white/20 hover:border-white/40 px-8 py-3 transition-all"
           >
-            Got it
+            {t("gotIt")}
           </button>
         </div>
       </div>
@@ -97,6 +99,7 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
   const { can } = useBilling(0);
   // Growth is identified by playlist_pitching, the same marker the pitch portal uses.
   const canCustomiseRights = can("playlist_pitching");
+  const t = useTranslations("dashboard.upload.details");
   const [artworkGen, setArtworkGen] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const [profiles, setProfiles] = useState<ArtistProfile[]>([]);
@@ -171,8 +174,8 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
   };
 
   const releaseTypeLabel =
-    state.releaseType === "single" ? "Upload Single" :
-    state.releaseType === "album" ? "Upload Album" : "Upload Mixtape";
+    state.releaseType === "single" ? t("uploadSingle") :
+    state.releaseType === "album" ? t("uploadAlbum") : t("uploadMixtape");
 
 
   const readDimensions = (file: File): Promise<{ w: number; h: number } | null> =>
@@ -266,7 +269,7 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
       });
     } catch (err) {
       update({ artwork: null, artworkFile: null });
-      setArtworkError(err instanceof Error ? err.message : "Could not fix this artwork. Please try another image.");
+      setArtworkError(err instanceof Error ? err.message : t("artworkFixFailed"));
     } finally {
       setFixing(false);
       setUploading(false);
@@ -307,7 +310,7 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
     } catch (err) {
       console.error("Artwork upload failed:", err);
       update({ artwork: null, artworkFile: null });
-      setArtworkError(err instanceof Error ? err.message : "Artwork upload failed. Please try again.");
+      setArtworkError(err instanceof Error ? err.message : t("artworkUploadFailed"));
     } finally {
       setUploading(false);
       setUploadProgress(null);
@@ -317,7 +320,7 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
   return (
     <>
       <div className="p-4 sm:p-8 max-h-[90vh] overflow-y-auto">
-        <StepHeader title={releaseTypeLabel} subtitle="Complete all steps to submit your release for distribution" />
+        <StepHeader title={releaseTypeLabel} subtitle={t("subtitle")} />
         <StepProgress current={1} />
 
         <button
@@ -327,20 +330,20 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
           <div className="w-8 h-8 rounded-full bg-yellow-500/20 flex items-center justify-center shrink-0">
             <AyoIcon />
           </div>
-          <span className="font-body text-[#C30100] text-sm">Generate Cover Art with Ayo</span>
+          <span className="font-body text-[#C30100] text-sm">{t("generateArt")}</span>
         </button>
 
         {/* Artwork upload */}
         {state.artwork ? (
           <div className="relative w-40 h-40 mx-auto mb-6 rounded-xl overflow-hidden group cursor-pointer" onClick={() => !uploading && fileRef.current?.click()}>
-            <Image src={state.artwork} alt="Artwork" fill className="object-cover" unoptimized />
+            <Image src={state.artwork} alt={t("artwork")} fill className="object-cover" unoptimized />
             {uploading && (
               <div className="absolute inset-0 bg-black/60 flex flex-col items-center justify-center gap-2">
                 <svg className="animate-spin" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C30100" strokeWidth="2">
                   <path d="M21 12a9 9 0 11-6.219-8.56"/>
                 </svg>
                 {fixing && (!uploadProgress || uploadProgress.percentage >= 100) && (
-                  <p className="font-body text-white text-[11px] text-center px-2 leading-snug">Making it 3000×3000…</p>
+                  <p className="font-body text-white text-[11px] text-center px-2 leading-snug">{t("fixing")}</p>
                 )}
                 {uploadProgress && uploadProgress.percentage < 100 && (
                   <div className="w-24">
@@ -354,7 +357,7 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
             )}
             {!uploading && (
               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                <p className="font-body text-white text-xs">Change</p>
+                <p className="font-body text-white text-xs">{t("change")}</p>
               </div>
             )}
           </div>
@@ -362,8 +365,8 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
           <button onClick={() => fileRef.current?.click()} disabled={uploading}
             className="w-full border-2 border-dashed border-[#C30100]/40 rounded-xl py-10 flex flex-col items-center gap-2 hover:border-[#C30100]/70 transition-colors mb-5">
             <UploadIcon />
-            <p className="font-body text-white/50 text-sm">{uploading ? (fixing ? "Making it 3000×3000…" : "Uploading...") : "Click to upload artwork"}</p>
-            <p className="font-body text-white/25 text-xs">or drag and drop · Any size or shape · We make it 3000×3000 JPG</p>
+            <p className="font-body text-white/50 text-sm">{uploading ? (fixing ? t("fixing") : t("uploading")) : t("clickToUpload")}</p>
+            <p className="font-body text-white/25 text-xs">{t("uploadHint")}</p>
           </button>
         )}
         <input ref={fileRef} type="file" accept=".jpg,.jpeg,.png,.webp,.heic,.heif,.tif,.tiff,image/*" className="hidden" onChange={handleFileChange} />
@@ -371,35 +374,35 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
 
         {artworkError && (
           <div className="mb-5 rounded-xl border border-[#C30100]/30 bg-[#C30100]/[0.07] p-4">
-            <p className="font-body text-white text-sm font-medium mb-1">We couldn&apos;t use this artwork</p>
+            <p className="font-body text-white text-sm font-medium mb-1">{t("artworkRejected")}</p>
             <p className="font-body text-white/55 text-xs leading-relaxed mb-3">{artworkError}</p>
             <button
               onClick={() => { setArtworkError(null); fileRef.current?.click(); }}
               className="font-body text-xs text-white border border-white/20 rounded-full px-4 py-2.5 hover:border-white/40 transition-colors min-h-[40px]"
             >
-              Choose another image
+              {t("chooseAnother")}
             </button>
           </div>
         )}
 
         {/* Form grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5">
-          <Field label="Release Title" hint="Enter your song or project name exactly as you want it shown.">
+          <Field label={t("releaseTitle")} hint={t("releaseTitleHint")}>
             <input value={state.releaseTitle} onChange={(e) => { update({ releaseTitle: e.target.value }); clearFieldError?.("releaseTitle"); }}
-              placeholder="e.g Scatter the place"
+              placeholder={t("releaseTitlePlaceholder")}
               className={`w-full bg-[#0E0808] border rounded-lg px-4 py-3 font-body text-white text-sm placeholder:text-white/25 outline-none transition-colors ${
                 fieldErrors.releaseTitle ? "border-[#C30100]" : "border-white/10 focus:border-[#C30100]"
               }`} />
             {fieldErrors.releaseTitle && <p className="font-body text-[#C30100] text-xs mt-1">{fieldErrors.releaseTitle}</p>}
           </Field>
 
-          <Field label="Release Version (Optional)" hint="Leave empty unless Remix or Deluxe Edition.">
+          <Field label={t("releaseVersion")} hint={t("releaseVersionHint")}>
             <input value={state.releaseVersion} onChange={(e) => update({ releaseVersion: e.target.value })}
-              placeholder="eg deluxe, remix"
+              placeholder={t("releaseVersionPlaceholder")}
               className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors" />
           </Field>
 
-          <Field label="Primary Artist" hint="Select from your artist profiles or add a new one.">
+          <Field label={t("primaryArtist")} hint={t("primaryArtistHint")}>
             <div className="relative">
               <select
                 value={state.primaryArtist}
@@ -407,7 +410,7 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
                 className="w-full appearance-none bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm outline-none focus:border-[#C30100] transition-colors pr-8"
               >
                 {profiles.length === 0 && (
-                  <option value="">No profiles found</option>
+                  <option value="">{t("noProfiles")}</option>
                 )}
                 {profiles.map((p) => (
                   <option key={p.id} value={p.stageName || p.fullName}>
@@ -415,7 +418,7 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
                     {p.fullName && p.stageName ? ` (${p.fullName})` : ""}
                   </option>
                 ))}
-                <option value="__add_new__">+ Add Another Artist</option>
+                <option value="__add_new__">{t("addAnotherArtist")}</option>
               </select>
               <ChevronIcon />
             </div>
@@ -424,7 +427,7 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
           {/* Additional Artists */}
           <div className="sm:col-span-2">
             <div className="flex items-center justify-between mb-2">
-              <label className="font-body text-white/70 text-xs">Additional Artists (Optional)</label>
+              <label className="font-body text-white/70 text-xs">{t("additionalArtists")}</label>
               <button type="button" onClick={() => {
                 const newArtist: AdditionalArtist = {
                   id: `artist_${Date.now()}_${Math.random()}`,
@@ -435,7 +438,7 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
                 update({ additionalArtists: [...state.additionalArtists, newArtist] });
               }} className="font-body text-[#C30100] text-xs hover:text-[#C30100]/80 transition-colors flex items-center gap-1">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                Add Artist
+                {t("addArtist")}
               </button>
             </div>
             {state.additionalArtists.length > 0 && (
@@ -466,9 +469,9 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
                       }}
                       className="w-full sm:w-36 appearance-none bg-[#0E0808] border border-white/10 rounded-lg px-3 py-2.5 font-body text-white text-xs outline-none focus:border-[#C30100] transition-colors"
                     >
-                      <option value="primary">Primary Artist</option>
-                      <option value="featuring">Featuring</option>
-                      <option value="remixer">Remixer</option>
+                      <option value="primary">{t("roles.primary")}</option>
+                      <option value="featuring">{t("roles.featuring")}</option>
+                      <option value="remixer">{t("roles.remixer")}</option>
                     </select>
                     <button type="button" onClick={() => {
                       update({ additionalArtists: state.additionalArtists.filter((a) => a.id !== artist.id) });
@@ -481,12 +484,12 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
             )}
           </div>
 
-          <Field label="Label" hint={canEditLabel ? "Label name that appears on stores. Defaults to SongDis Ltd." : "Defaults to SongDis Ltd (Growth plan required to customize)"}>
+          <Field label={t("label")} hint={canEditLabel ? t("labelHint") : t("labelLockedHint")}>
             <div className="relative">
               <input
                 value={canEditLabel ? state.label : "SongDis Ltd"}
                 onChange={(e) => canEditLabel && update({ label: e.target.value })}
-                placeholder="Your label name for this release"
+                placeholder={t("labelPlaceholder")}
                 disabled={!canEditLabel}
                 className={`w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-sm outline-none focus:border-[#C30100] transition-colors ${
                   canEditLabel
@@ -499,29 +502,29 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
                   href="/dashboard/settings?tab=subscription"
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-amber-400 hover:text-amber-300 hover:underline whitespace-nowrap"
                 >
-                  Upgrade to Growth
+                  {t("upgradeGrowth")}
                 </Link>
               )}
             </div>
           </Field>
 
-          <Field label="Meta data language" hint="What language is your song title written in?">
+          <Field label={t("metaLanguage")} hint={t("metaLanguageHint")}>
             <DashSelect value={state.metaLanguage} onChange={(v) => update({ metaLanguage: v })}
-              options={["English", "French", "Spanish", "Yoruba", "Igbo", "Hausa"]} />
+              options={["English", "French", "Spanish", "Yoruba", "Igbo", "Hausa"].map((v) => ({ value: v, label: t(`metaLanguages.${v}`) }))} />
           </Field>
 
           <Field
-            label={isEditing ? "UPC Code" : "UPC Code (Optional)"}
+            label={isEditing ? t("upc") : t("upcOptional")}
             hint={isEditing
-              ? "This identifies your release on streaming platforms and cannot be changed."
-              : "Leave empty. We will give you one for free."}
+              ? t("upcLockedHint")
+              : t("upcHint")}
           >
             <input
               value={state.upcCode}
               onChange={(e) => update({ upcCode: e.target.value })}
               readOnly={isEditing}
               disabled={isEditing}
-              placeholder={isEditing ? "Not assigned yet" : "Auto generated if left blank"}
+              placeholder={isEditing ? t("upcNotAssigned") : t("upcAuto")}
               className={[
                 "w-full border rounded-lg px-4 py-3 font-body text-sm outline-none transition-colors",
                 isEditing
@@ -531,38 +534,38 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
             />
           </Field>
 
-          <Field label="C Line (Copyright)" hint="Who owns the song and lyrics?">
+          <Field label={t("cLine")} hint={t("cLineHint")}>
             <DashSelect value={state.cLine} onChange={(v) => update({ cLine: v })} options={RIGHTS_YEARS} />
             {canCustomiseRights && (
               <input
                 value={state.cLineOwner}
                 onChange={(e) => update({ cLineOwner: e.target.value.slice(0, 200) })}
-                placeholder={state.primaryArtist || "Rights owner"}
+                placeholder={state.primaryArtist || t("rightsOwner")}
                 className="w-full mt-2 bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors"
               />
             )}
           </Field>
 
-          <Field label="P Line (Recording)" hint="Who owns the audio recording?">
+          <Field label={t("pLine")} hint={t("pLineHint")}>
             <DashSelect value={state.pLine} onChange={(v) => update({ pLine: v })} options={RIGHTS_YEARS} />
             {canCustomiseRights && (
               <input
                 value={state.pLineOwner}
                 onChange={(e) => update({ pLineOwner: e.target.value.slice(0, 200) })}
-                placeholder={state.primaryArtist || "Rights owner"}
+                placeholder={state.primaryArtist || t("rightsOwner")}
                 className="w-full mt-2 bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors"
               />
             )}
           </Field>
 
-          <Field label="Release Type" hint="1–3 songs = Single. 4–6 = EP. 7+ = Album.">
+          <Field label={t("releaseType")} hint={t("releaseTypeHint")}>
             <input
-              value={state.releaseType === "single" ? "Single" : state.noOfTracks >= 7 ? "Album" : state.noOfTracks >= 4 ? "EP" : "Album/EP"}
+              value={state.releaseType === "single" ? t("typeSingle") : state.noOfTracks >= 7 ? t("typeAlbum") : state.noOfTracks >= 4 ? t("typeEp") : t("typeAlbumEp")}
               disabled
               className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white/50 text-sm outline-none cursor-not-allowed" />
           </Field>
 
-          <Field label="No of Tracks" hint={state.releaseType === "single" ? "Singles can only have 1 track." : "Estimated track count. Actual tracks are determined by files uploaded in the next step."}>
+          <Field label={t("trackCount")} hint={state.releaseType === "single" ? t("trackCountSingleHint") : t("trackCountHint")}>
             <input type="number" min={state.releaseType === "single" ? 1 : 2} max={50} value={state.noOfTracks}
               disabled={state.releaseType === "single"}
               onChange={(e) => update({ noOfTracks: Math.max(state.releaseType === "single" ? 1 : 2, parseInt(e.target.value) || 1) })}
@@ -570,18 +573,18 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
                 state.releaseType === "single" ? "text-white/50 cursor-not-allowed" : ""].join(" ")} />
           </Field>
 
-          <Field label="Explicit Content" hint="Does your song contain strong language or adult content?">
-            <DashSelect value={state.explicitContent} onChange={(v) => update({ explicitContent: v })} options={["Yes", "No", "Clean"]} />
+          <Field label={t("explicit")} hint={t("explicitHint")}>
+            <DashSelect value={state.explicitContent} onChange={(v) => update({ explicitContent: v })} options={["Yes", "No", "Clean"].map((v) => ({ value: v, label: t(`explicitOptions.${v}`) }))} />
           </Field>
 
-          <Field label="Cover Art AI Use" hint="If you used AI to make your cover art, notify it.">
+          <Field label={t("coverAi")} hint={t("coverAiHint")}>
             <DashSelect
               value={state.coverArtAiUse}
               onChange={(v) => update({ coverArtAiUse: v })}
               options={[
-                { value: "None", label: "No AI used" },
-                { value: "Some", label: "Partial AI" },
-                { value: "All",  label: "Fully AI Generated" },
+                { value: "None", label: t("coverAiOptions.None") },
+                { value: "Some", label: t("coverAiOptions.Some") },
+                { value: "All",  label: t("coverAiOptions.All") },
               ]}
             />
           </Field>
@@ -614,6 +617,7 @@ function ArtistNameInput({ profiles, value, onChange }: { profiles: ArtistProfil
   // A resumed draft can carry null here (the API stores "" as null); null.toLowerCase()
   // crashed the whole page.
   const [search, setSearch] = useState(value ?? "");
+  const t = useTranslations("dashboard.upload.details");
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => { setSearch(value ?? ""); }, [value]);
@@ -639,7 +643,7 @@ function ArtistNameInput({ profiles, value, onChange }: { profiles: ArtistProfil
         value={search}
         onChange={(e) => { setSearch(e.target.value); onChange(e.target.value); }}
         onFocus={() => setOpen(true)}
-        placeholder="Type or select artist..."
+        placeholder={t("artistSearchPlaceholder")}
         className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-2.5 font-body text-white text-xs placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors"
       />
       {open && filtered.length > 0 && (

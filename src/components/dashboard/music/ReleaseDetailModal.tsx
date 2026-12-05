@@ -1,6 +1,7 @@
 "use client";
 
-import { normaliseStatus, statusConfigFor } from "@/lib/music/status";
+import { normaliseStatus, statusConfigFor, statusMessageKey } from "@/lib/music/status";
+import { useFormatter, useTranslations } from "next-intl";
 import PrivateLinkPanel from "./PrivateLinkPanel";
 import Link from "next/link";
 import type { LinkVisibility, PrivateLink } from "@/lib/api/privateLinks";
@@ -71,11 +72,12 @@ function TrackRow({
 }) {
   const [playing, setPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
+  const t = useTranslations("dashboard.music.detail");
 
   const credits = [
-    track.producers && `Prod. by ${track.producers}`,
-    track.writers && `Written by ${track.writers}`,
-    track.performers && `Performed by ${track.performers}`,
+    track.producers && t("producedBy", { names: track.producers }),
+    track.writers && t("writtenBy", { names: track.writers }),
+    track.performers && t("performedBy", { names: track.performers }),
   ].filter(Boolean).join(" · ");
 
   const togglePlay = () => {
@@ -124,10 +126,10 @@ function TrackRow({
       {onEdit && (
         <button
           onClick={onEdit}
-          title={`Request an edit to "${track.title}"`}
+          title={t("editTrackTitle", { title: track.title })}
           className="shrink-0 font-heading text-white/70 hover:text-white uppercase text-[10px] tracking-widest rounded-full border border-[#C30100]/40 hover:border-[#C30100] hover:bg-[#C30100]/20 px-3 py-2 transition-colors"
         >
-          Edit
+          {t("edit")}
         </button>
       )}
     </div>
@@ -142,6 +144,8 @@ function ShareLinkSection({ releaseId }: { releaseId: number }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [couldHaveLink, setCouldHaveLink] = useState(false);
+  const t = useTranslations("dashboard.music.detail");
+  const tl = useTranslations("dashboard.music.privateLink");
 
   const load = useCallback(async () => {
     const res = await getReleaseLink(releaseId);
@@ -204,11 +208,11 @@ function ShareLinkSection({ releaseId }: { releaseId: number }) {
 
     return (
       <div className="mb-6">
-        <p className="font-body text-white text-sm font-medium mb-3">Share Link</p>
+        <p className="font-body text-white text-sm font-medium mb-3">{t("shareLink")}</p>
 
         <div className="rounded-xl border border-white/[0.08] bg-[#0E0808] p-4">
           <p className="font-body text-white/40 text-xs mb-3">
-            This release has no share link right now.
+            {t("noShareLink")}
           </p>
 
           {error && (
@@ -220,7 +224,7 @@ function ShareLinkSection({ releaseId }: { releaseId: number }) {
             disabled={busy}
             className="font-body text-xs text-white border border-white/15 rounded-full px-4 py-2 hover:bg-white/[0.06] transition-colors disabled:opacity-40"
           >
-            {busy ? "Creating..." : "Create link"}
+            {busy ? tl("creating") : tl("create")}
           </button>
         </div>
       </div>
@@ -240,7 +244,7 @@ function ShareLinkSection({ releaseId }: { releaseId: number }) {
 
   return (
     <div className="mb-6">
-      <p className="font-body text-white text-sm font-medium mb-3">Share Link</p>
+      <p className="font-body text-white text-sm font-medium mb-3">{t("shareLink")}</p>
 
       <div className="rounded-xl border border-white/[0.08] bg-[#0E0808] p-4">
         <div className="flex items-center gap-2 flex-wrap">
@@ -257,19 +261,17 @@ function ShareLinkSection({ releaseId }: { releaseId: number }) {
             onClick={copy}
             className="font-body text-xs text-white border border-white/15 rounded-full px-3 py-1.5 hover:bg-white/[0.06] transition-colors shrink-0"
           >
-            {copied ? "Copied" : "Copy"}
+            {copied ? tl("copied") : tl("copy")}
           </button>
         </div>
 
         {pending ? (
           <p className="font-body text-white/35 text-xs mt-2.5">
-            Still finding this release on streaming platforms — the link works now,
-            and stores will appear on it shortly.
+            {t("findingPlatforms")}
           </p>
         ) : link.resolved_platforms.length > 0 ? (
           <p className="font-body text-white/35 text-xs mt-2.5">
-            Live on {link.resolved_platforms.length} platform
-            {link.resolved_platforms.length !== 1 ? "s" : ""}
+            {t("liveOnPlatforms", { count: link.resolved_platforms.length })}
           </p>
         ) : null}
 
@@ -280,9 +282,7 @@ function ShareLinkSection({ releaseId }: { releaseId: number }) {
         {confirmingDelete ? (
           <div className="mt-3 pt-3 border-t border-white/[0.06]">
             <p className="font-body text-white/50 text-xs mb-3 leading-relaxed">
-              Delete this link? Anywhere you have already shared it will stop
-              working. You can create a new one afterwards, but it may be a
-              different address.
+              {t("deleteLinkConfirm")}
             </p>
 
             <div className="flex gap-2">
@@ -291,14 +291,14 @@ function ShareLinkSection({ releaseId }: { releaseId: number }) {
                 disabled={busy}
                 className="font-body text-xs text-white border border-white/15 rounded-full px-4 py-2 hover:bg-white/[0.06] transition-colors disabled:opacity-40"
               >
-                Keep it
+                {t("keep")}
               </button>
               <button
                 onClick={remove}
                 disabled={busy}
                 className="font-body text-xs text-white bg-[#C30100] rounded-full px-4 py-2 hover:bg-[#a80000] transition-colors disabled:opacity-40"
               >
-                {busy ? "Deleting..." : "Delete link"}
+                {busy ? t("deleting") : t("deleteLink")}
               </button>
             </div>
           </div>
@@ -307,7 +307,7 @@ function ShareLinkSection({ releaseId }: { releaseId: number }) {
             onClick={() => { setError(null); setConfirmingDelete(true); }}
             className="font-body text-white/30 text-[11px] hover:text-[#C30100] transition-colors mt-3"
           >
-            Delete link
+            {t("deleteLink")}
           </button>
         )}
       </div>
@@ -316,26 +316,26 @@ function ShareLinkSection({ releaseId }: { releaseId: number }) {
 }
 
 /** What Ayo's box says for a release, by status: true statements only, and the question to ask. */
-function ayoPromptFor(status: string, title: string): { line: string; cta: string; question: string } {
-  const t = `"${title}"`;
+function ayoPromptFor(status: string, title: string, t: ReturnType<typeof useTranslations>): { line: string; cta: string; question: string } {
+  const pick = (k: string, cta: string) => ({ line: t(`ayo.${k}.line`, { title }), cta: t(`ayo.${cta}`), question: t(`ayo.${k}.question`, { title }) });
   switch (status) {
     case "need_documentation":
-      return { line: `${t} is waiting on you before it can go out. Ayo can walk you through exactly what's needed.`, cta: "Ask Ayo what to do", question: `What do I need to do to get ${t} out?` };
+      return pick("waiting", "askWhatToDo");
     case "takedown":
-      return { line: `${t} has been taken down. Ayo can tell you why and what your options are.`, cta: "Ask Ayo why", question: `Why was ${t} taken down, and what can I do?` };
+      return pick("takenDown", "askWhy");
     case "rejected":
-      return { line: `${t} wasn't accepted. Ayo can explain the reason and how to fix it.`, cta: "Ask Ayo why", question: `Why was ${t} rejected, and how do I fix it?` };
+      return pick("rejected", "askWhy");
     case "pending":
     case "under_review":
     case "processing":
     case "approved":
-      return { line: `${t} is still on its way. Ayo can tell you where it's at and help you plan the rollout.`, cta: "Ask Ayo", question: `What's happening with ${t}, and how should I plan its release?` };
+      return pick("onTheWay", "ask");
     case "delivered":
     case "distributed":
     case "live":
-      return { line: `Ayo can look at how ${t} is doing and suggest ways to push it further.`, cta: "Ask Ayo", question: `How is ${t} doing, and how can I push it further?` };
+      return pick("live", "ask");
     default:
-      return { line: `Ask Ayo anything about ${t}.`, cta: "Ask Ayo", question: `Tell me about ${t}.` };
+      return pick("other", "ask");
   }
 }
 
@@ -375,6 +375,11 @@ export function ReleaseDetailModal({
   const status = statusConfigFor(release?.status);
   const needsDocs = normaliseStatus(release?.status) === "need_documentation";
   const { toast, show } = useToast();
+  const t = useTranslations("dashboard.music.detail");
+  const tm = useTranslations("dashboard.music");
+  const format = useFormatter();
+  const statusKey = statusMessageKey(release?.status);
+  const typeLabel = release?.type === "single" ? tm("types.single") : tm("types.albumEp");
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center px-4 py-6">
@@ -387,11 +392,11 @@ export function ReleaseDetailModal({
         {isLoading ? (
           <div className="flex flex-col items-center justify-center py-24 gap-3">
             <svg className="animate-spin" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C30100" strokeWidth="2"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg>
-            <p className="font-body text-white/40 text-sm">Loading release...</p>
+            <p className="font-body text-white/40 text-sm">{t("loading")}</p>
           </div>
         ) : error || !release ? (
           <div className="flex flex-col items-center justify-center py-24 gap-3 px-6 text-center">
-            <p className="font-body text-white/50 text-sm">Couldn&apos;t load this release.</p>
+            <p className="font-body text-white/50 text-sm">{t("loadFailed")}</p>
             <p className="font-body text-white/30 text-xs">{error}</p>
           </div>
         ) : (
@@ -400,7 +405,7 @@ export function ReleaseDetailModal({
             <div className="flex gap-5 mb-6">
               <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-xl overflow-hidden shrink-0 bg-[#0E0808]">
                 {release.cover || cover ? (
-                  <Image src={(release.cover || cover) as string} alt={release.title || "Release artwork"} fill className="object-cover" unoptimized />
+                  <Image src={(release.cover || cover) as string} alt={release.title || t("artwork")} fill className="object-cover" unoptimized />
                 ) : (
                   <div className="absolute inset-0 flex items-center justify-center">
                     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.2)" strokeWidth="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
@@ -408,21 +413,21 @@ export function ReleaseDetailModal({
                 )}
               </div>
               <div className="flex flex-col justify-center gap-1.5 min-w-0">
-                <p className="font-body text-white/50 text-xs flex items-center gap-1.5"><SparkleIcon /> Release</p>
+                <p className="font-body text-white/50 text-xs flex items-center gap-1.5"><SparkleIcon /> {t("release")}</p>
                 <h2 className="font-heading text-white uppercase text-lg sm:text-xl tracking-wide truncate">{release.title || fallbackTitle}</h2>
                 <p className="font-body text-white/60 text-sm">{release.artist || fallbackArtist}</p>
                 <div className="flex items-center gap-2 mt-1 flex-wrap">
                   <span className="font-body text-xs rounded-full px-2.5 py-1" style={{ color: "#C30100", backgroundColor: "rgba(195,1,0,0.15)" }}>
-                    {release.type === "single" ? "Single" : "Album/EP"}
+                    {typeLabel}
                   </span>
                   <span className="font-body text-xs rounded-full px-2.5 py-1 flex items-center gap-1.5" style={{ color: status.color, backgroundColor: status.bg }}>
                     {normaliseStatus(release.status) === "live" && <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />}
-                    {status.label}
+                    {statusKey ? tm(`status.${statusKey}`) : status.label}
                   </span>
                 </div>
                 <div className="flex items-center gap-4 mt-1 font-body text-white/40 text-xs flex-wrap">
                   {release.releaseDate && <span className="flex items-center gap-1"><CalendarIcon /> {release.releaseDate}</span>}
-                  <span className="flex items-center gap-1"><MusicIcon /> {release.tracks.length} Track{release.tracks.length !== 1 ? "s" : ""}</span>
+                  <span className="flex items-center gap-1"><MusicIcon /> {tm("card.tracks", { count: release.tracks.length })}</span>
                 </div>
                 {release.upc && <p className="font-body text-white/30 text-xs">UPC: {release.upc}</p>}
               </div>
@@ -432,14 +437,14 @@ export function ReleaseDetailModal({
                 that can't go out yet has nothing to share. */}
             {needsDocs && (
               <div className="rounded-xl border border-yellow-500/30 bg-yellow-500/[0.06] p-4 mb-5">
-                <p className="font-body text-yellow-400 text-xs font-semibold uppercase tracking-wider mb-2">Action needed</p>
+                <p className="font-body text-yellow-400 text-xs font-semibold uppercase tracking-wider mb-2">{tm("card.actionNeeded")}</p>
                 <p className="font-body text-white/85 text-sm leading-relaxed whitespace-pre-wrap break-words">
                   {release.documentationNote?.note ||
-                    "This release needs a few changes or documents before it can be distributed. Check your email for the details, or contact support."}
+                    t("needsDocsDefault")}
                 </p>
                 {release.documentationNote?.at && (
                   <p className="font-body text-white/35 text-xs mt-2">
-                    From the Songdis team · {new Date(release.documentationNote.at).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}
+                    {tm("card.fromTeam", { date: format.dateTime(new Date(release.documentationNote.at), { day: "numeric", month: "short", year: "numeric" }) })}
                   </p>
                 )}
                 <div className="flex flex-wrap gap-2 mt-3">
@@ -448,14 +453,14 @@ export function ReleaseDetailModal({
                       onClick={() => onRequestEdit()}
                       className="font-heading text-white uppercase text-[11px] tracking-widest rounded-full bg-[#C30100] px-4 py-2.5 hover:bg-[#a00100] transition-colors"
                     >
-                      Edit release
+                      {t("editRelease")}
                     </button>
                   )}
                   <a
                     href="mailto:support@songdis.com"
                     className="font-heading text-white uppercase text-[11px] tracking-widest rounded-full border border-white/20 px-4 py-2.5 hover:border-white/40 transition-colors"
                   >
-                    Contact support
+                    {t("contactSupport")}
                   </a>
                 </div>
               </div>
@@ -478,14 +483,14 @@ export function ReleaseDetailModal({
 
             {/* Track list */}
             <div className="flex items-center justify-between mb-3">
-              <p className="font-body text-white text-sm font-medium">Track List</p>
+              <p className="font-body text-white text-sm font-medium">{t("trackList")}</p>
               <button className="flex items-center gap-1.5 font-body text-xs border border-[#C30100]/50 text-white rounded-full px-3 py-1.5 hover:bg-[#C30100]/10 transition-colors">
-                <PlayIcon /> Play All
+                <PlayIcon /> {t("playAll")}
               </button>
             </div>
             <div className="flex flex-col gap-2 mb-6">
               {release.tracks.length === 0 ? (
-                <p className="font-body text-white/30 text-sm text-center py-6">No track details available.</p>
+                <p className="font-body text-white/30 text-sm text-center py-6">{t("noTracks")}</p>
               ) : release.tracks.map((track) => (
                 <TrackRow
                   key={track.id}
@@ -503,22 +508,23 @@ export function ReleaseDetailModal({
             </div>
 
             {/* Release information */}
-            <p className="font-body text-white text-sm font-medium mb-3">Release Information</p>
+            <p className="font-body text-white text-sm font-medium mb-3">{t("releaseInfo")}</p>
             <div className="rounded-xl border border-white/[0.08] bg-[#0E0808] divide-y divide-white/[0.05] mb-6">
               {[
-                ["Primary Artist", release.artist],
-                ["Release type", release.type === "single" ? "Single" : "Album/EP"],
-                ["UPC", release.upc],
+                ["primaryArtist", release.artist],
+                ["releaseType", typeLabel],
+                ["upc", release.upc],
                 ...(release.tracks.length === 1
-                  ? [["ISRC", release.tracks[0]?.isrc ?? ""]]
+                  ? [["isrc", release.tracks[0]?.isrc ?? ""]]
                   : []),
-                ["Label", release.label || "Independent"],
-                ["Release date", release.releaseDate],
-                ["Genre", release.genre],
-                ["Language", release.language],
-                ["© / ℗", [release.cLine, release.pLine].filter(Boolean).join(" ")],
-              ].filter(([, v]) => v).map(([label, value]) => {
-                const isIdentifier = label === "UPC" || label === "ISRC";
+                ["label", release.label || t("info.independent")],
+                ["releaseDate", release.releaseDate],
+                ["genre", release.genre],
+                ["language", release.language],
+                ["copyright", [release.cLine, release.pLine].filter(Boolean).join(" ")],
+              ].filter(([, v]) => v).map(([key, value]) => {
+                const isIdentifier = key === "upc" || key === "isrc";
+                const label = t(`info.${key}`);
 
                 return (
                   <div key={label} className="flex items-center justify-between gap-4 px-4 py-2.5">
@@ -539,7 +545,7 @@ export function ReleaseDetailModal({
             {/* Distribution */}
             {release.platforms.length > 0 && (
               <>
-                <p className="font-body text-white text-sm font-medium mb-3">Distribution</p>
+                <p className="font-body text-white text-sm font-medium mb-3">{t("distribution")}</p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
                   {release.platforms.map((p) => <PlatformTile key={p} platformKey={p.toLowerCase()} />)}
                 </div>
@@ -550,7 +556,7 @@ export function ReleaseDetailModal({
                 whatever its status or numbers. It now says only what is true for this release
                 and hands the real question to Ayo, which can see the reasons and the streams. */}
             {(() => {
-              const ayo = ayoPromptFor(normaliseStatus(release.status), release.title || fallbackTitle || "this release");
+              const ayo = ayoPromptFor(normaliseStatus(release.status), release.title || fallbackTitle || t("thisRelease"), t);
               return (
                 <div className="rounded-xl border border-yellow-500/25 bg-yellow-500/[0.04] p-4 mb-6 flex flex-col sm:flex-row sm:items-center gap-3">
                   <div className="flex gap-3 flex-1 min-w-0">
@@ -575,31 +581,31 @@ export function ReleaseDetailModal({
             {/* Actions */}
             <div className="flex flex-col sm:flex-row gap-3">
               <button onClick={onClose} className="flex-1 font-heading text-white uppercase text-xs tracking-widest rounded-full border border-white/20 py-3.5 hover:border-white/40 transition-colors">
-                Cancel
+                {tm("cancel")}
               </button>
               {onRequestTakedown && isTakedownEligible(release.releaseDateIso) && (
                 <button onClick={onRequestTakedown} className="flex-1 font-heading text-white uppercase text-xs tracking-widest rounded-full border border-white/20 py-3.5 hover:border-white/40 transition-colors">
-                  Request Takedown
+                  {t("requestTakedown")}
                 </button>
               )}
               {onRequestTakedown && !isTakedownEligible(release.releaseDateIso) && (
                 <button
-                  onClick={() => show("Takedown is available 1 year after the release date", "bad")}
-                  title="Available 1 year after the release date"
+                  onClick={() => show(tm("card.takedownLocked"), "bad")}
+                  title={tm("card.takedownLockedShort")}
                   className="flex-1 font-heading text-white/35 uppercase text-xs tracking-widest rounded-full border border-white/10 py-3.5 cursor-pointer"
                 >
-                  Request Takedown
+                  {t("requestTakedown")}
                 </button>
               )}
               {onRequestEdit && (
                 <button
                   onClick={() => onRequestEdit()}
                   title={release.tracks.length > 1
-                    ? "Artwork, release date and other details that apply to the whole release"
+                    ? t("editDetailsHint")
                     : undefined}
                   className="flex-1 font-heading text-white uppercase text-xs tracking-widest rounded-full border border-[#C30100] bg-[#C30100]/10 hover:bg-[#C30100] py-3.5 transition-all"
                 >
-                  {release.tracks.length > 1 ? "Edit Release Details" : "Edit Release"}
+                  {release.tracks.length > 1 ? t("editReleaseDetails") : t("editRelease")}
                 </button>
               )}
             </div>

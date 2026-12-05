@@ -1,4 +1,4 @@
-import { LOCALE_COOKIE, isLocale, type Locale } from "@/i18n/config";
+import { DEFAULT_LOCALE, LOCALES, LOCALE_COOKIE, isLocale, type Locale } from "@/i18n/config";
 
 export function cookieLocale(): Locale | null {
   if (typeof document === "undefined") return null;
@@ -18,4 +18,10 @@ export function patchCachedUserLocale(code: string) {
     const user = JSON.parse(raw);
     sessionStorage.setItem("songdis_user", JSON.stringify({ ...user, locale: code }));
   } catch {}
+}
+
+export function replyLanguageHint(locale: string): string {
+  if (locale === DEFAULT_LOCALE) return "";
+  const entry = LOCALES.find((l) => l.code === locale);
+  return entry ? ` Reply in ${entry.english}.` : "";
 }

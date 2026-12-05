@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import type { UploadState, StepFieldErrors } from "../UploadModal";
 import { StepHeader, StepProgress, StepActions } from "../UploadModal";
 // import { useBilling } from "@/lib/hooks/useBilling";
@@ -38,6 +39,8 @@ interface Props {
 
 export default function ReleaseAvailability({ state, update, onBack, onSubmit, onQuickDrop, onSaveDraft, isSubmitting, fieldErrors = {}, clearFieldError, submitLabel }: Props) {
   const [search, setSearch] = useState("");
+  const t = useTranslations("dashboard.upload.availability");
+  const tu = useTranslations("dashboard.upload");
   // const { can } = useBilling();
   // const isBasicPlan = !can("full_distribution");
 
@@ -75,8 +78,8 @@ export default function ReleaseAvailability({ state, update, onBack, onSubmit, o
   return (
     <div className="p-4 sm:p-8 max-h-[90vh] overflow-y-auto">
       <StepHeader
-        title="Release Availability"
-        subtitle="Configure distribution settings, territories, and platforms"
+        title={t("title")}
+        subtitle={t("subtitle")}
       />
       <StepProgress current={3} />
 
@@ -97,7 +100,7 @@ export default function ReleaseAvailability({ state, update, onBack, onSubmit, o
       <div className="flex flex-col gap-5">
         {/* Timeline */}
         <div className="border border-dashed border-[#C30100]/25 rounded-xl p-5">
-          <p className="font-body text-white/70 text-xs font-semibold mb-4">Timeline</p>
+          <p className="font-body text-white/70 text-xs font-semibold mb-4">{t("timeline")}</p>
 
           {/* Previously Released Toggle */}
           <label
@@ -111,34 +114,34 @@ export default function ReleaseAvailability({ state, update, onBack, onSubmit, o
               {state.isPreviouslyReleased && <CheckIcon />}
             </div>
             <div>
-              <p className="font-body text-white text-sm">This content has been previously released</p>
-              <p className="font-body text-white/30 text-xs">Check this if the content was previously available on streaming platforms or physical releases</p>
+              <p className="font-body text-white text-sm">{t("previouslyReleased")}</p>
+              <p className="font-body text-white/30 text-xs">{t("previouslyReleasedHint")}</p>
             </div>
           </label>
 
           {/* Original Release Date (if previously released) */}
           {state.isPreviouslyReleased && (
             <div className="mb-5">
-              <label className="font-body text-white/70 text-xs block mb-1.5">Original Release Date</label>
+              <label className="font-body text-white/70 text-xs block mb-1.5">{t("originalDate")}</label>
               <input
                 type="date"
                 value={state.originalReleaseDate}
                 onChange={(e) => update({ originalReleaseDate: e.target.value })}
                 className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm outline-none focus:border-[#C30100] transition-colors [color-scheme:dark]"
               />
-              <p className="font-body text-white/30 text-[11px] mt-1">When was this content originally released?</p>
+              <p className="font-body text-white/30 text-[11px] mt-1">{t("originalDateHint")}</p>
             </div>
           )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="font-body text-white/70 text-xs">Release Date</label>
+                <label className="font-body text-white/70 text-xs">{t("releaseDate")}</label>
                 <button
                   onClick={onQuickDrop}
                   className="font-heading text-white uppercase text-[10px] tracking-widest bg-[#C30100]/20 hover:bg-[#C30100]/40 border border-[#C30100]/50 rounded-full px-3 py-1 transition-colors whitespace-nowrap"
                 >
-                  Quick Drop
+                  {t("quickDrop")}
                 </button>
               </div>
               <div className="relative">
@@ -154,27 +157,26 @@ export default function ReleaseAvailability({ state, update, onBack, onSubmit, o
               </div>
               {fieldErrors.releaseDate && <p className="font-body text-[#C30100] text-xs mt-1">{fieldErrors.releaseDate}</p>}
               <p className="font-body text-white/30 text-[11px] mt-1">
-                Minimum 7 days from today. Need it faster? Try{" "}
-                <button onClick={onQuickDrop} className="text-[#C30100] hover:underline">Quick Drop</button>
+                {t.rich("minDate", { quick: (c) => <button onClick={onQuickDrop} className="text-[#C30100] hover:underline">{c}</button> })}
               </p>
             </div>
 
             <div>
-              <label className="font-body text-white/70 text-xs block mb-1.5">Pre-Order Date (Optional)</label>
+              <label className="font-body text-white/70 text-xs block mb-1.5">{t("preOrder")}</label>
               <input
                 type="date"
                 value={state.preOrderDate}
                 onChange={(e) => update({ preOrderDate: e.target.value })}
                 className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm outline-none focus:border-[#C30100] transition-colors [color-scheme:dark]"
               />
-              <p className="font-body text-white/30 text-[11px] mt-1">Must be before release date</p>
+              <p className="font-body text-white/30 text-[11px] mt-1">{t("preOrderHint")}</p>
             </div>
           </div>
         </div>
 
         {/* Territory */}
         <div className="border border-dashed border-[#C30100]/25 rounded-xl p-5">
-          <p className="font-body text-white/70 text-xs font-semibold mb-3">Territory Rights</p>
+          <p className="font-body text-white/70 text-xs font-semibold mb-3">{t("territory")}</p>
           <label className="flex items-center gap-3 cursor-pointer">
             <div className={[
               "w-4 h-4 rounded-full border-2 flex items-center justify-center transition-colors",
@@ -185,16 +187,16 @@ export default function ReleaseAvailability({ state, update, onBack, onSubmit, o
               {state.territory === "worldwide" && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
             </div>
             <div>
-              <p className="font-body text-white text-sm">World Wide</p>
-              <p className="font-body text-white/30 text-xs">All territories globally</p>
+              <p className="font-body text-white text-sm">{t("worldwide")}</p>
+              <p className="font-body text-white/30 text-xs">{t("worldwideHint")}</p>
             </div>
           </label>
         </div>
 
         {/* Providers */}
         <div className="border border-dashed border-[#C30100]/25 rounded-xl p-5">
-          <p className="font-body text-white/70 text-xs font-semibold mb-1">Providers</p>
-          <p className="font-body text-white/30 text-xs mb-4">Select distribution service providers (DSPs) where your music will be delivered</p>
+          <p className="font-body text-white/70 text-xs font-semibold mb-1">{t("providers")}</p>
+          <p className="font-body text-white/30 text-xs mb-4">{t("providersHint")}</p>
 
           {/* Search */}
           <div className="flex gap-3 mb-4">
@@ -203,12 +205,12 @@ export default function ReleaseAvailability({ state, update, onBack, onSubmit, o
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Type to search..."
+                placeholder={t("searchPlaceholder")}
                 className="flex-1 bg-transparent font-body text-white text-sm placeholder:text-white/25 outline-none"
               />
             </div>
             <button className="hidden sm:block font-heading text-white uppercase text-[10px] tracking-widest bg-[#C30100]/20 hover:bg-[#C30100]/40 border border-[#C30100]/50 rounded-lg px-4 transition-colors">
-              Search
+              {t("search")}
             </button>
           </div>
 
@@ -226,7 +228,7 @@ export default function ReleaseAvailability({ state, update, onBack, onSubmit, o
                   </div>
                   <div className="min-w-0">
                     <p className="font-body text-white text-xs font-medium truncate">{dsp.label}</p>
-                    <p className="font-body text-white/30 text-[10px] truncate">{dsp.description}</p>
+                    <p className="font-body text-white/30 text-[10px] truncate">{t(`dsps.${dsp.id}`)}</p>
                   </div>
                 </label>
               );
@@ -236,30 +238,30 @@ export default function ReleaseAvailability({ state, update, onBack, onSubmit, o
           {/* Bulk actions */}
           <div className="flex gap-3">
             <button onClick={clearAll} className="flex-1 font-heading text-white uppercase text-xs tracking-widest rounded-full border border-white/15 py-3 hover:border-white/30 transition-colors">
-              Clear All
+              {t("clearAll")}
             </button>
             <button onClick={selectAll} className="flex-1 font-heading text-white uppercase text-xs tracking-widest rounded-full border border-[#C30100] py-3 hover:bg-[#C30100] transition-all">
               {/* "Select All Partners" wraps and breaks the pill on narrow screens. */}
-              <span className="sm:hidden">Select All</span>
-              <span className="hidden sm:inline">Select All Partners</span>
+              <span className="sm:hidden">{t("selectAll")}</span>
+              <span className="hidden sm:inline">{t("selectAllPartners")}</span>
             </button>
           </div>
 
           {fieldErrors.platforms && <p className="font-body text-[#C30100] text-xs mt-2 text-center">{fieldErrors.platforms}</p>}
 
           <p className="font-body text-white/40 text-xs text-center mt-3">
-            {state.selectedDSPs.length} and 200+ DSPs selected · Your music will be delivered to all selected platforms on your release date
+            {t("selectedSummary", { count: state.selectedDSPs.length })}
           </p>
         </div>
 
         {/* Distribution Summary */}
         <div className="border border-white/[0.06] rounded-xl p-4">
-          <p className="font-body text-white text-xs font-semibold mb-3">Distribution Summary</p>
+          <p className="font-body text-white text-xs font-semibold mb-3">{t("summary")}</p>
           {[
-            { label: "Release Type", value: state.releaseType === "single" ? "Single" : "Album/EP" },
-            { label: "Territory Rights", value: "World Wide" },
-            { label: "Release Date", value: state.releaseDate || "Not selected" },
-            { label: "Distribution Partners", value: `${state.selectedDSPs.length > 0 ? "200+" : "0"} DSPs selected` },
+            { label: t("releaseType"), value: state.releaseType === "single" ? tu("types.single") : tu("types.albumEp") },
+            { label: t("territory"), value: t("worldwide") },
+            { label: t("releaseDate"), value: state.releaseDate || t("notSelected") },
+            { label: t("partners"), value: t("dspsSelected", { count: state.selectedDSPs.length > 0 ? "200+" : "0" }) },
           ].map((row) => (
             <div key={row.label} className="flex items-center justify-between py-1.5 border-b border-white/[0.04] last:border-0">
               <span className="font-body text-white/40 text-xs">{row.label}</span>
@@ -274,7 +276,7 @@ export default function ReleaseAvailability({ state, update, onBack, onSubmit, o
           onBack={onBack}
           onSaveDraft={onSaveDraft}
           onContinue={onSubmit}
-          continueLabel={submitLabel ?? "Submit Release"}
+          continueLabel={submitLabel ?? t("submit")}
           isSubmit
           isLoading={isSubmitting}
         />

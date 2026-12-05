@@ -174,6 +174,18 @@ const Navbar: React.FC = () => {
           {/* ── HAMBURGER — visible on mobile AND tablet (below xl) ── */}
           <div className="xl:hidden flex items-center gap-2">
           <LanguageSwitcher />
+          <Link
+            href="/sign-in"
+            className="
+              inline-flex items-center min-h-[40px] px-3 rounded-full border border-white/15
+              font-heading text-[11px] text-white tracking-widest uppercase
+              transition-colors duration-200 hover:border-white/40 active:bg-white/10
+              [touch-action:manipulation] [-webkit-tap-highlight-color:transparent]
+              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C30100]
+            "
+          >
+            {t("logIn")}
+          </Link>
           <button
             aria-label={mobileOpen ? t("closeMenu") : t("openMenu")}
             aria-expanded={mobileOpen}
