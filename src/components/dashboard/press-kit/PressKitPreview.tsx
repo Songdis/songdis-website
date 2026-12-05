@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Eye } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import StudioKit from "@/app/k/[slug]/_components/StudioKit";
 import { onEpk } from "@/lib/epk";
@@ -123,6 +124,7 @@ export function PressKitPreview({
     [kit.draft, published]
   );
 
+  const t = useTranslations("dashboard.pressKit.preview");
   const isPublished = kit.draft.kit.published_at !== null;
 
   return (
@@ -134,11 +136,10 @@ export function PressKitPreview({
           </span>
           <div className="min-w-0">
             <p className="font-heading text-white uppercase text-[12px] tracking-[0.14em]">
-              Preview
+              {t("title")}
             </p>
             <p className="font-body text-white/35 text-[11px]">
-              The real page, at real size. Change any field below and it updates
-              here instantly.
+              {t("body")}
             </p>
           </div>
         </div>
@@ -149,7 +150,7 @@ export function PressKitPreview({
               : "text-white/50 border-white/12"
           }`}
         >
-          {isPublished ? "Live" : "Draft — not public yet"}
+          {isPublished ? t("live") : t("draft")}
         </span>
       </div>
 

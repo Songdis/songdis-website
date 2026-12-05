@@ -15,6 +15,7 @@ import {
   Sparkles,
   Trash2,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import type {
   PressKitEditorState,
   PressKitMediaItem,
@@ -58,7 +59,9 @@ function SectionFrame({
   disableDown?: boolean;
   children: React.ReactNode;
 }) {
+  const t = useTranslations("dashboard.pressKit.es");
   const meta = sectionMeta(sectionKey);
+  const label = t(`sections.${sectionKey}.label`);
 
   return (
     <Panel className={hidden ? "opacity-55" : ""}>
@@ -67,11 +70,11 @@ function SectionFrame({
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <h3 className="font-heading text-white uppercase text-[12px] tracking-[0.14em]">
-                {meta.label}
+                {label}
               </h3>
               {hidden && (
                 <span className="font-body text-[9.5px] uppercase tracking-wider text-white/45 border border-white/10 rounded-full px-2 py-px">
-                  Hidden
+                  {t("hidden")}
                 </span>
               )}
               {!meta.live && (
@@ -79,32 +82,32 @@ function SectionFrame({
                   className="font-body text-[9.5px] uppercase tracking-wider rounded-full px-2 py-px border"
                   style={{ color: "#fab219", borderColor: "#fab21955" }}
                 >
-                  Not live yet
+                  {t("notLive")}
                 </span>
               )}
             </div>
             <p className="font-body text-white/35 text-[11px] mt-1 leading-relaxed">
-              {meta.hint}
+              {t(`sections.${sectionKey}.hint`)}
             </p>
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
             <IconButton
-              label={`Move ${meta.label} up`}
+              label={t("moveUp", { section: label })}
               disabled={disableUp ?? index === 0}
               onClick={() => onMove(sectionKey, -1)}
             >
               <ChevronUp size={15} aria-hidden />
             </IconButton>
             <IconButton
-              label={`Move ${meta.label} down`}
+              label={t("moveDown", { section: label })}
               disabled={disableDown ?? index === total - 1}
               onClick={() => onMove(sectionKey, 1)}
             >
               <ChevronDown size={15} aria-hidden />
             </IconButton>
             <IconButton
-              label={hidden ? `Show ${meta.label}` : `Hide ${meta.label}`}
+              label={hidden ? t("show", { section: label }) : t("hide", { section: label })}
               active={hidden}
               onClick={() => onToggle(sectionKey)}
             >
@@ -121,6 +124,7 @@ function SectionFrame({
 
 
 export function HeroEditor({ kit }: { kit: UsePressKit }) {
+  const t = useTranslations("dashboard.pressKit.es");
   const { draft } = kit;
   const cover = draft.kit.cover_image_url ?? draft.artist.avatar_url;
 
@@ -158,24 +162,24 @@ export function HeroEditor({ kit }: { kit: UsePressKit }) {
               {(open) => (
                 <SecondaryButton onClick={open}>
                   <ImagePlus size={13} aria-hidden />
-                  {cover ? "Change cover photo" : "Add a cover photo"}
+                  {cover ? t("changeCover") : t("addCover")}
                 </SecondaryButton>
               )}
             </FilePicker>
             {draft.kit.cover_image_url && (
               <SecondaryButton danger onClick={kit.removeCover}>
                 <Trash2 size={13} aria-hidden />
-                Remove
+                {t("remove")}
               </SecondaryButton>
             )}
           </div>
 
           {kit.coverFailure && (
             <FailureNotice
-              title="Cover photo could not be replaced"
+              title={t("coverFailed")}
               error={
                 kit.coverFailure.status === 404 || kit.coverFailure.status === 405
-                  ? "Cover photo upload is not available on the server yet. Everything else on this page still saves."
+                  ? t("coverUnavailable")
                   : kit.coverFailure.error
               }
               errors={kit.coverFailure.errors}
@@ -184,27 +188,26 @@ export function HeroEditor({ kit }: { kit: UsePressKit }) {
 
           <div className="flex flex-col gap-2.5 max-w-xl">
             <InlineField
-              label="Eyebrow"
+              label={t("eyebrow")}
               value={draft.kit.eyebrow ?? ""}
               maxLength={120}
-              placeholder="Naija street-hop · Press kit"
-              hint="The small line above your name."
+              placeholder={t("eyebrowPlaceholder")}
+              hint={t("eyebrowHint")}
               onChange={(v) => kit.patchKit({ eyebrow: v.trim() === "" ? null : v })}
             />
 
             <div>
               <p className="font-body text-[10px] uppercase tracking-[0.12em] text-white/40 mb-1">
-                Artist name
+                {t("artistName")}
               </p>
               <p
                 className="text-white text-2xl sm:text-3xl leading-none"
                 style={headlineStyle(draft.kit.headline_font)}
               >
-                {draft.artist.name || "Your artist name"}
+                {draft.artist.name || t("yourArtistName")}
               </p>
               <p className="font-body text-white/35 text-[11px] mt-1.5">
-                Taken from your artist profile. Change it in Settings — your web address
-                will not move.
+                {t("artistNameHint")}
               </p>
             </div>
           </div>
@@ -272,6 +275,7 @@ function SectionBody({
   profileId: number;
   artistName: string;
 }) {
+  const t = useTranslations("dashboard.pressKit.es");
   switch (sectionKey) {
     case "glance":
       return <GlanceBody kit={kit} />;
@@ -290,16 +294,13 @@ function SectionBody({
     case "kit":
       return (
         <Notice>
-          Your full press kit as a PDF, ready to attach to an email. Download it with
-          Download PDF at the top of the editor. Visitors to your page don&apos;t see it.
+          {t("kitNote")}
         </Notice>
       );
     case "join":
       return (
         <Notice>
-          Visitors can leave their email or WhatsApp number to hear from you. Everyone who
-          does lands in your Shout Out fans for this artist, so you can message them about
-          the next release, show or drop. Nothing to set up here.
+          {t("joinNote")}
         </Notice>
       );
     case "cosign":
@@ -316,27 +317,28 @@ function GlanceBody({ kit }: { kit: UsePressKit }) {
   const facts = kit.draft.kit.facts;
   const set = (patch: Partial<typeof facts>) =>
     kit.patchKit({ facts: { ...facts, ...patch } });
+  const t = useTranslations("dashboard.pressKit.es");
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <InlineField
-        label="Genre"
+        label={t("genre")}
         value={facts.genre ?? ""}
-        placeholder="Street-hop · Trap"
+        placeholder={t("genrePlaceholder")}
         onChange={(v) => set({ genre: v.trim() === "" ? null : v })}
       />
       <InlineField
-        label="Based in"
+        label={t("basedIn")}
         value={facts.based_in ?? ""}
-        placeholder="Lagos, Nigeria"
+        placeholder={t("basedInPlaceholder")}
         onChange={(v) => set({ based_in: v.trim() === "" ? null : v })}
       />
       <div className="sm:col-span-2">
         <InlineField
-          label="For fans of"
+          label={t("forFansOf")}
           value={facts.for_fans_of ?? ""}
           placeholder="Zlatan · Seyi Vibez · Shallipopi"
-          hint="Two or three artists a curator will recognise."
+          hint={t("forFansOfHint")}
           onChange={(v) => set({ for_fans_of: v.trim() === "" ? null : v })}
         />
       </div>
@@ -346,15 +348,16 @@ function GlanceBody({ kit }: { kit: UsePressKit }) {
 
 
 function BioBody({ kit }: { kit: UsePressKit }) {
+  const t = useTranslations("dashboard.pressKit.es");
   return (
     <div className="flex flex-col gap-3">
       <InlineArea
-        label="Bio"
+        label={t("bio")}
         value={kit.draft.artist.bio ?? ""}
         minRows={5}
         maxLength={2000}
-        placeholder="Who you are, what you sound like, what you have done. Written so a journalist can paste it straight into a piece."
-        hint="Third person reads better in press than first."
+        placeholder={t("bioPlaceholder")}
+        hint={t("bioHint")}
         onChange={kit.setBio}
       />
       <AyoBio kit={kit} />
@@ -367,6 +370,7 @@ function BioBody({ kit }: { kit: UsePressKit }) {
  * goes into the bio when the artist chooses it, so nothing they wrote is lost by accident.
  */
 function AyoBio({ kit }: { kit: UsePressKit }) {
+  const t = useTranslations("dashboard.pressKit.es");
   const [open, setOpen] = useState(false);
   const [notes, setNotes] = useState("");
   const [busy, setBusy] = useState(false);
@@ -381,7 +385,7 @@ function AyoBio({ kit }: { kit: UsePressKit }) {
     const res = await generateKitBio(id, notes.trim());
     setBusy(false);
     if (res.error || !res.data?.bio) {
-      setError(res.error ?? "Ayo could not write a bio right now.");
+      setError(res.error ?? t("ayoFailed"));
       return;
     }
     setDraft(res.data);
@@ -391,7 +395,7 @@ function AyoBio({ kit }: { kit: UsePressKit }) {
     return (
       <div>
         <SecondaryButton onClick={() => setOpen(true)}>
-          <Sparkles size={13} aria-hidden /> Write it with Ayo
+          <Sparkles size={13} aria-hidden /> {t("writeWithAyo")}
         </SecondaryButton>
       </div>
     );
@@ -402,35 +406,33 @@ function AyoBio({ kit }: { kit: UsePressKit }) {
       {!draft ? (
         <>
           <p className="font-body text-white/60 text-[12.5px] leading-relaxed">
-            Ayo reads your releases, genre, where you&apos;re based, placements and press quotes, and
-            writes a bio for press. Add anything it can&apos;t see, like where you started or what your
-            music is about.
+            {t("ayoIntro")}
           </p>
           <textarea
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             maxLength={1000}
             rows={3}
-            placeholder="Optional: “Started singing in church in Ughelli. My music is about…”"
+            placeholder={t("ayoNotesPlaceholder")}
             className="w-full bg-white/[0.04] border border-white/[0.08] rounded-lg px-3 py-2 font-body text-[13px] text-white placeholder:text-white/25 focus:outline-none focus:border-white/25 resize-y"
           />
           {error && <p className="font-body text-[12px] text-[#FF7A5C]">{error}</p>}
           <div className="flex items-center gap-3">
             <SecondaryButton onClick={() => void write()} disabled={busy}>
               {busy ? <Loader2 size={13} className="animate-spin" aria-hidden /> : <Sparkles size={13} aria-hidden />}
-              {busy ? "Ayo is writing…" : "Write my bio"}
+              {busy ? t("ayoWriting") : t("writeMyBio")}
             </SecondaryButton>
             <button type="button" onClick={() => setOpen(false)} className="font-body text-white/40 text-[12px] hover:text-white">
-              Cancel
+              {t("cancel")}
             </button>
           </div>
         </>
       ) : (
         <>
-          <p className="font-body text-white/45 text-[11px] uppercase tracking-wide">Ayo&apos;s draft</p>
+          <p className="font-body text-white/45 text-[11px] uppercase tracking-wide">{t("ayoDraft")}</p>
           <p className="font-body text-white/85 text-[13.5px] leading-relaxed whitespace-pre-line">{draft.bio}</p>
           <p className="font-body text-white/35 text-[11.5px]">
-            Check every fact before you publish. Ayo only uses what&apos;s on your kit, but you know your story best.
+            {t("ayoCheck")}
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <SecondaryButton
@@ -440,7 +442,7 @@ function AyoBio({ kit }: { kit: UsePressKit }) {
                 setOpen(false);
               }}
             >
-              <Check size={13} aria-hidden /> Use this bio
+              <Check size={13} aria-hidden /> {t("useThisBio")}
             </SecondaryButton>
             {draft.short_bio && (
               <button
@@ -452,11 +454,11 @@ function AyoBio({ kit }: { kit: UsePressKit }) {
                 }}
                 className="font-body text-white/55 text-[12px] underline underline-offset-2 hover:text-white"
               >
-                Use the short one
+                {t("useShort")}
               </button>
             )}
             <button type="button" onClick={() => void write()} disabled={busy} className="font-body text-white/40 text-[12px] hover:text-white">
-              {busy ? "Rewriting…" : "Try again"}
+              {busy ? t("rewriting") : t("tryAgain")}
             </button>
           </div>
         </>
@@ -471,6 +473,7 @@ function ListenBody({ kit }: { kit: UsePressKit }) {
   const releases = kit.draft.releases;
   const added = releases.filter((r) => r.source !== "songdis");
   const [byHand, setByHand] = useState(false);
+  const t = useTranslations("dashboard.pressKit.es");
 
   const submit = async () => {
     if (!url.trim() || kit.releases.adding) return;
@@ -482,8 +485,7 @@ function ListenBody({ kit }: { kit: UsePressKit }) {
     <div className="flex flex-col gap-3">
       {releases.length === 0 ? (
         <Notice>
-          Nothing here yet. Releases you put out through Songdis appear automatically once
-          they are live on the stores — add anything you released elsewhere below.
+          {t("listenEmpty")}
         </Notice>
       ) : (
         <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2.5">
@@ -515,7 +517,7 @@ function ListenBody({ kit }: { kit: UsePressKit }) {
                     type="button"
                     onClick={() => void kit.removeRelease(release.id)}
                     disabled={removing}
-                    aria-label={`Remove ${release.title}`}
+                    aria-label={t("removeItem", { name: release.title })}
                     className="absolute top-1 right-1 w-6 h-6 rounded-full bg-black/70 border border-white/15 flex items-center justify-center text-white/70 opacity-0 group-hover/rel:opacity-100 focus-visible:opacity-100 hover:text-white hover:border-white/30 transition-opacity disabled:cursor-not-allowed"
                   >
                     {removing ? (
@@ -534,7 +536,7 @@ function ListenBody({ kit }: { kit: UsePressKit }) {
                     <p className="font-body text-white/30 text-[10px]">{release.year}</p>
                   )}
                   {release.source !== "songdis" && (
-                    <p className="font-body text-white/25 text-[10px]">· Added</p>
+                    <p className="font-body text-white/25 text-[10px]">· {t("added")}</p>
                   )}
                 </div>
               </div>
@@ -563,7 +565,7 @@ function ListenBody({ kit }: { kit: UsePressKit }) {
                 }
               }}
               disabled={kit.releases.adding}
-              placeholder="Paste a Spotify song or album link"
+              placeholder={t("spotifyPlaceholder")}
               className="w-full bg-white/[0.04] border border-white/[0.08] rounded-lg pl-8 pr-3 py-2 font-body text-[13px] text-white placeholder:text-white/25 focus:outline-none focus:border-white/25 disabled:opacity-50"
             />
           </div>
@@ -574,20 +576,19 @@ function ListenBody({ kit }: { kit: UsePressKit }) {
             ) : (
               <Plus size={13} aria-hidden />
             )}
-            {kit.releases.adding ? "Adding…" : "Add release"}
+            {kit.releases.adding ? t("adding") : t("addRelease")}
           </SecondaryButton>
         </div>
 
         <p className="font-body text-white/30 text-[11px]">
-          For music you released elsewhere. Songdis releases appear on their own once live.
-          {added.length > 0 && ` ${added.length} added so far.`} Saved straight away — no
-          need to press save.{" "}
+          {t("listenHint")}
+          {added.length > 0 && ` ${t("addedSoFar", { count: added.length })}`} {t("savedStraightAway")}{" "}
           <button
             type="button"
             onClick={() => setByHand((v) => !v)}
             className="underline underline-offset-2 text-white/55 hover:text-white transition-colors"
           >
-            {byHand ? "Close" : "Not on Spotify? Add it by hand"}
+            {byHand ? t("close") : t("byHand")}
           </button>
         </p>
 
@@ -598,7 +599,7 @@ function ListenBody({ kit }: { kit: UsePressKit }) {
 
       {kit.releases.failure && (
         <FailureNotice
-          title="That release was not added"
+          title={t("releaseNotAdded")}
           error={kit.releases.failure.error}
           errors={kit.releases.failure.errors}
         />
@@ -612,6 +613,7 @@ function ListenBody({ kit }: { kit: UsePressKit }) {
 function SpotifyImport({ kit }: { kit: UsePressKit }) {
   const [state, setState] = useState<"idle" | "busy" | "done" | "error">("idle");
   const [message, setMessage] = useState<string | null>(null);
+  const t = useTranslations("dashboard.pressKit.es");
   const id = kit.draft.artist.id;
   if (!id) return null;
 
@@ -632,12 +634,12 @@ function SpotifyImport({ kit }: { kit: UsePressKit }) {
     <div className="flex flex-wrap items-center gap-2 pt-1">
       <SecondaryButton onClick={() => void run()} disabled={state === "busy" || kit.isDirty}>
         {state === "busy" ? <Loader2 size={13} className="animate-spin" aria-hidden /> : <Plus size={13} aria-hidden />}
-        {state === "busy" ? "Filling it in…" : "Fill from Spotify"}
+        {state === "busy" ? t("filling") : t("fillFromSpotify")}
       </SecondaryButton>
       <p className="font-body text-white/35 text-[11px]">
         {kit.isDirty
-          ? "Save your changes first, then import."
-          : message ?? "Adds your releases, photo, genre and links. Only fills empty boxes, never replaces what you wrote."}
+          ? t("saveFirst")
+          : message ?? t("fillHint")}
       </p>
     </div>
   );
@@ -653,6 +655,7 @@ function ManualReleaseForm({ kit, onDone }: { kit: UsePressKit; onDone: () => vo
   const preview = useMemo(() => (cover ? URL.createObjectURL(cover) : null), [cover]);
   useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
 
+  const t = useTranslations("dashboard.pressKit.es");
   const ready = title.trim() !== "" && link.trim() !== "" && cover !== null && !kit.releases.adding;
   const input =
     "w-full bg-white/[0.04] border border-white/[0.08] rounded-lg px-3 py-2 font-body text-[13px] text-white placeholder:text-white/25 focus:outline-none focus:border-white/25";
@@ -676,7 +679,7 @@ function ManualReleaseForm({ kit, onDone }: { kit: UsePressKit; onDone: () => vo
           // eslint-disable-next-line @next/next/no-img-element
           <img src={preview} alt="" className="w-full h-full object-cover" />
         ) : (
-          <span className="font-body text-white/40 text-[11px] text-center px-2">Cover art</span>
+          <span className="font-body text-white/40 text-[11px] text-center px-2">{t("coverArt")}</span>
         )}
         <input
           type="file"
@@ -687,12 +690,12 @@ function ManualReleaseForm({ kit, onDone }: { kit: UsePressKit; onDone: () => vo
       </label>
 
       <div className="flex-1 min-w-0 flex flex-col gap-2">
-        <input className={input} placeholder="Title" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={255} />
+        <input className={input} placeholder={t("title")} value={title} onChange={(e) => setTitle(e.target.value)} maxLength={255} />
         <input
           className={input}
           type="url"
           inputMode="url"
-          placeholder="Where to listen (Audiomack, Boomplay, YouTube…)"
+          placeholder={t("whereToListen")}
           value={link}
           onChange={(e) => setLink(e.target.value)}
         />
@@ -702,21 +705,21 @@ function ManualReleaseForm({ kit, onDone }: { kit: UsePressKit; onDone: () => vo
             value={type}
             onChange={(e) => setType(e.target.value as "single" | "album_ep")}
           >
-            <option value="single">Single</option>
-            <option value="album_ep">Album / EP</option>
+            <option value="single">{t("single")}</option>
+            <option value="album_ep">{t("albumEp")}</option>
           </select>
           <input
             className={input + " flex-1"}
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            aria-label="Release date"
+            aria-label={t("releaseDate")}
           />
         </div>
         <div className="flex justify-end">
           <SecondaryButton onClick={() => void submit()} disabled={!ready}>
             {kit.releases.adding ? <Loader2 size={13} className="animate-spin" aria-hidden /> : <Plus size={13} aria-hidden />}
-            {kit.releases.adding ? "Adding…" : "Add to press kit"}
+            {kit.releases.adding ? t("adding") : t("addToKit")}
           </SecondaryButton>
         </div>
       </div>
@@ -728,6 +731,7 @@ function ManualReleaseForm({ kit, onDone }: { kit: UsePressKit; onDone: () => vo
 function PressBody({ kit }: { kit: UsePressKit }) {
   const { quotes, placements } = kit.draft.kit;
   const [placementDraft, setPlacementDraft] = useState("");
+  const t = useTranslations("dashboard.pressKit.es");
 
   const setQuote = (i: number, patch: Partial<PressKitQuote>) => {
     const next = quotes.map((q, idx) => (idx === i ? { ...q, ...patch } : q));
@@ -746,13 +750,12 @@ function PressBody({ kit }: { kit: UsePressKit }) {
       {/* Quotes */}
       <div className="flex flex-col gap-3">
         <p className="font-body text-[10px] uppercase tracking-[0.14em] text-white/40">
-          Quotes
+          {t("quotes")}
         </p>
 
         {quotes.length === 0 && (
           <Notice>
-            No quotes yet. One line from a blog, a radio host or a playlist editor does
-            more than three paragraphs of your own.
+            {t("quotesEmpty")}
           </Notice>
         )}
 
@@ -765,16 +768,16 @@ function PressBody({ kit }: { kit: UsePressKit }) {
               <QuoteIcon size={14} className="text-white/25 mt-1 shrink-0" aria-hidden />
               <div className="flex-1 min-w-0">
                 <InlineArea
-                  label="Quote"
+                  label={t("quote")}
                   minRows={2}
                   maxLength={280}
                   value={quote.quote}
-                  placeholder="One of the sharpest new voices coming out of Lagos right now."
+                  placeholder={t("quotePlaceholder")}
                   onChange={(v) => setQuote(i, { quote: v })}
                 />
               </div>
               <IconButton
-                label="Remove this quote"
+                label={t("removeQuote")}
                 onClick={() =>
                   kit.patchKit({ quotes: quotes.filter((_, idx) => idx !== i) })
                 }
@@ -784,13 +787,13 @@ function PressBody({ kit }: { kit: UsePressKit }) {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:pl-7">
               <InlineField
-                label="Source"
+                label={t("source")}
                 value={quote.source}
-                placeholder="Music Blog"
+                placeholder={t("sourcePlaceholder")}
                 onChange={(v) => setQuote(i, { source: v })}
               />
               <InlineField
-                label="Year"
+                label={t("year")}
                 value={quote.year}
                 maxLength={4}
                 inputMode="text"
@@ -807,14 +810,14 @@ function PressBody({ kit }: { kit: UsePressKit }) {
           }
         >
           <Plus size={13} aria-hidden />
-          Add a quote
+          {t("addQuote")}
         </SecondaryButton>
       </div>
 
       {/* Placements */}
       <div className="flex flex-col gap-3">
         <p className="font-body text-[10px] uppercase tracking-[0.14em] text-white/40">
-          Placements
+          {t("placements")}
         </p>
 
         {placements.length > 0 && (
@@ -829,7 +832,7 @@ function PressBody({ kit }: { kit: UsePressKit }) {
                 </span>
                 <button
                   type="button"
-                  aria-label={`Remove ${placement.label}`}
+                  aria-label={t("removeItem", { name: placement.label })}
                   onClick={() =>
                     kit.patchKit({ placements: placements.filter((_, idx) => idx !== i) })
                   }
@@ -845,7 +848,7 @@ function PressBody({ kit }: { kit: UsePressKit }) {
         <div className="flex items-end gap-2">
           <div className="flex-1 min-w-0">
             <InlineField
-              label="Add a placement"
+              label={t("addPlacement")}
               value={placementDraft}
               placeholder="Spotify · Naija Hits"
               onChange={setPlacementDraft}
@@ -854,7 +857,7 @@ function PressBody({ kit }: { kit: UsePressKit }) {
           <div className="pb-0.5">
             <SecondaryButton onClick={addPlacement} disabled={placementDraft.trim() === ""}>
               <Plus size={13} aria-hidden />
-              Add
+              {t("add")}
             </SecondaryButton>
           </div>
         </div>
@@ -865,13 +868,14 @@ function PressBody({ kit }: { kit: UsePressKit }) {
 
 
 function PhotosBody({ kit }: { kit: UsePressKit }) {
+  const t = useTranslations("dashboard.pressKit.es");
   return (
     <div className="flex flex-col gap-3">
       <MediaGrid
         items={kit.draft.photos}
         removing={kit.media.removing}
         onRemove={(id) => void kit.removeMedia(id)}
-        emptyLabel="No press photos yet."
+        emptyLabel={t("photosEmpty")}
       />
 
       <div className="flex items-center gap-2 flex-wrap">
@@ -886,18 +890,18 @@ function PhotosBody({ kit }: { kit: UsePressKit }) {
               ) : (
                 <ImagePlus size={13} aria-hidden />
               )}
-              {kit.media.uploading ? "Uploading…" : "Add a photo"}
+              {kit.media.uploading ? t("uploading") : t("addPhoto")}
             </SecondaryButton>
           )}
         </FilePicker>
         <span className="font-body text-white/30 text-[11px]">
-          Photos upload straight away — no need to save.
+          {t("photosHint")}
         </span>
       </div>
 
       {kit.media.failure && (
         <FailureNotice
-          title="That photo did not upload"
+          title={t("photoFailed")}
           error={kit.media.failure.error}
           errors={kit.media.failure.errors}
         />
@@ -911,6 +915,7 @@ function SpotlightsBody({ kit }: { kit: UsePressKit }) {
   const [pending, setPending] = useState<File | null>(null);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
+  const t = useTranslations("dashboard.pressKit.es");
 
   const reset = () => {
     setPending(null);
@@ -941,8 +946,7 @@ function SpotlightsBody({ kit }: { kit: UsePressKit }) {
 
       {kit.draft.spotlights.length === 0 && !pending && (
         <Notice>
-          Nothing here yet. A spotlight is a show, a festival slot or a milestone — one
-          image with a line about it.
+          {t("spotlightsEmpty")}
         </Notice>
       )}
 
@@ -950,17 +954,17 @@ function SpotlightsBody({ kit }: { kit: UsePressKit }) {
         <div className="rounded-lg border border-white/[0.08] bg-black/20 p-3 flex flex-col gap-3">
           <p className="font-body text-white/70 text-[12px] truncate">{pending.name}</p>
           <InlineField
-            label="Title"
+            label={t("title")}
             value={title}
             maxLength={120}
-            placeholder="Headline show"
+            placeholder={t("spotlightTitlePlaceholder")}
             onChange={setTitle}
           />
           <InlineArea
-            label="Description"
+            label={t("description")}
             value={description}
             minRows={2}
-            placeholder="The Warehouse, Lagos — Aug 2026."
+            placeholder={t("spotlightDescPlaceholder")}
             onChange={setDescription}
           />
           <div className="flex items-center gap-2">
@@ -973,16 +977,15 @@ function SpotlightsBody({ kit }: { kit: UsePressKit }) {
               ) : (
                 <Plus size={13} aria-hidden />
               )}
-              {kit.media.uploading ? "Uploading…" : "Add spotlight"}
+              {kit.media.uploading ? t("uploading") : t("addSpotlightShort")}
             </SecondaryButton>
             <SecondaryButton onClick={reset} disabled={kit.media.uploading}>
-              Cancel
+              {t("cancel")}
             </SecondaryButton>
           </div>
           {title.trim() === "" && (
             <p className="font-body text-white/35 text-[11px]">
-              A title is what appears under the circle — without one the spotlight reads
-              as a stray photo.
+              {t("spotlightTitleHint")}
             </p>
           )}
         </div>
@@ -991,7 +994,7 @@ function SpotlightsBody({ kit }: { kit: UsePressKit }) {
           {(open) => (
             <SecondaryButton onClick={open} disabled={kit.media.uploading}>
               <Plus size={13} aria-hidden />
-              Add a spotlight
+              {t("addSpotlight")}
             </SecondaryButton>
           )}
         </FilePicker>
@@ -999,7 +1002,7 @@ function SpotlightsBody({ kit }: { kit: UsePressKit }) {
 
       {kit.media.failure && (
         <FailureNotice
-          title="That spotlight did not upload"
+          title={t("spotlightFailed")}
           error={kit.media.failure.error}
           errors={kit.media.failure.errors}
         />
@@ -1017,6 +1020,7 @@ function SpotlightTile({
   removing: boolean;
   onRemove: () => void;
 }) {
+  const t = useTranslations("dashboard.pressKit.es");
   return (
     <div className={`w-20 shrink-0 text-center ${removing ? "opacity-40" : ""}`}>
       <div
@@ -1032,7 +1036,7 @@ function SpotlightTile({
         />
         <button
           type="button"
-          aria-label={`Remove ${item.title ?? "spotlight"}`}
+          aria-label={t("removeItem", { name: item.title ?? t("spotlight") })}
           onClick={onRemove}
           disabled={removing || item.id <= 0}
           className="absolute -top-1 -right-1 w-6 h-6 rounded-full grid place-items-center bg-[#0E0808] border border-white/15 text-white/60 hover:text-white disabled:opacity-30 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#E5342F]"
@@ -1041,7 +1045,7 @@ function SpotlightTile({
         </button>
       </div>
       <p className="font-body text-white/70 text-[11px] mt-1.5 truncate">
-        {item.title ?? "Untitled"}
+        {item.title ?? t("untitled")}
       </p>
     </div>
   );
@@ -1052,11 +1056,12 @@ function ContactBody({ kit }: { kit: UsePressKit }) {
   const contacts = kit.draft.kit.contacts;
   const set = (patch: Partial<typeof contacts>) =>
     kit.patchKit({ contacts: { ...contacts, ...patch } });
+  const t = useTranslations("dashboard.pressKit.es");
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <InlineField
-        label="Bookings"
+        label={t("bookings")}
         type="email"
         inputMode="email"
         value={contacts.bookings ?? ""}
@@ -1064,7 +1069,7 @@ function ContactBody({ kit }: { kit: UsePressKit }) {
         onChange={(v) => set({ bookings: v.trim() === "" ? null : v.trim() })}
       />
       <InlineField
-        label="Management"
+        label={t("management")}
         type="email"
         inputMode="email"
         value={contacts.management ?? ""}
@@ -1073,12 +1078,12 @@ function ContactBody({ kit }: { kit: UsePressKit }) {
       />
       <div className="sm:col-span-2">
         <InlineField
-          label="Press / sync"
+          label={t("pressSync")}
           type="email"
           inputMode="email"
           value={contacts.press ?? ""}
           placeholder="press@yourname.com"
-          hint="Leave any of these blank and the row simply will not appear."
+          hint={t("contactHint")}
           onChange={(v) => set({ press: v.trim() === "" ? null : v.trim() })}
         />
       </div>
@@ -1098,6 +1103,7 @@ function MediaGrid({
   onRemove: (id: number) => void;
   emptyLabel: string;
 }) {
+  const t = useTranslations("dashboard.pressKit.es");
   if (items.length === 0) {
     return <Notice>{emptyLabel}</Notice>;
   }
@@ -1117,7 +1123,7 @@ function MediaGrid({
             <img src={item.url} alt="" className="w-full h-full object-cover" loading="lazy" />
             <button
               type="button"
-              aria-label="Remove this photo"
+              aria-label={t("removePhoto")}
               onClick={() => onRemove(item.id)}
               disabled={busy || item.id <= 0}
               className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full grid place-items-center bg-black/65 backdrop-blur-sm text-white/80 hover:text-white border border-white/15 disabled:opacity-30 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#E5342F]"

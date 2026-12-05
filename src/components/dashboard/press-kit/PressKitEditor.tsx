@@ -15,6 +15,7 @@ import {
   Pencil,
   Users,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { getProfiles, type ProfileSummary } from "@/lib/api/analytics-v2";
 import { publicKitLabel, publicKitUrl } from "@/lib/api/press-kit";
 import { ANALYTICS_V2_ENABLED, useAnalyticsV2Optional } from "@/lib/hooks/useAnalyticsV2";
@@ -35,6 +36,8 @@ import {
 import { ThemeSheet } from "./ThemeSheet";
 import { ACCENT_TEXT, pageTheme } from "./theme";
 
+
+const PROFILES_FAILED = "profiles_failed";
 
 interface EditorScope {
   profiles: ProfileSummary[];
@@ -79,7 +82,7 @@ function useEditorScope(): EditorScope {
         if (res.data.length === 1) setFallbackId(res.data[0].id);
         setError(null);
       } else {
-        setError(res.error ?? "Could not load your artist profiles.");
+        setError(res.error ?? PROFILES_FAILED);
       }
       setLoading(false);
     })();
@@ -114,6 +117,7 @@ function useEditorScope(): EditorScope {
 
 
 export function PressKitEditor() {
+  const t = useTranslations("dashboard.pressKit.editor");
   const scope = useEditorScope();
 
   if (scope.loading && scope.profiles.length === 0) {
@@ -126,7 +130,7 @@ export function PressKitEditor() {
   }
 
   if (scope.error && scope.profiles.length === 0) {
-    return <FailureNotice title="Artist profiles" error={scope.error} errors={null} />;
+    return <FailureNotice title={t("artistProfiles")} error={scope.error === PROFILES_FAILED ? t("profilesFailed") : scope.error} errors={null} />;
   }
 
   if (scope.profiles.length === 0) {
@@ -134,11 +138,10 @@ export function PressKitEditor() {
       <Panel>
         <div className="p-8 text-center">
           <p className="font-body text-white/60 text-sm">
-            No artist profile is linked to this account yet.
+            {t("noProfile")}
           </p>
           <p className="font-body text-white/30 text-xs mt-1.5">
-            A press kit belongs to an artist profile, so one has to exist before there is
-            anything to build.
+            {t("noProfileHint")}
           </p>
         </div>
       </Panel>
@@ -169,6 +172,7 @@ export function PressKitEditor() {
  * visible to the world.
  */
 function ArtistPicker({ scope }: { scope: EditorScope }) {
+  const t = useTranslations("dashboard.pressKit.picker");
   return (
     <Panel>
       <div className="p-5 sm:p-6 flex flex-col gap-4">
@@ -176,13 +180,11 @@ function ArtistPicker({ scope }: { scope: EditorScope }) {
           <Users size={18} className="mt-0.5 shrink-0" style={{ color: ACCENT_TEXT }} aria-hidden />
           <div>
             <h2 className="font-heading text-white uppercase text-sm tracking-wide">
-              Whose press kit?
+              {t("title")}
             </h2>
             <p className="font-body text-white/45 text-xs mt-1 leading-relaxed">
-              Each artist has their own press kit and their own public address, so there
-              is no combined one to edit.
-              {scope.followsHeader &&
-                " Picking here also sets the artist in the header switcher."}
+              {t("body")}
+              {scope.followsHeader && ` ${t("followsHeader")}`}
             </p>
           </div>
         </div>
@@ -207,10 +209,10 @@ function ArtistPicker({ scope }: { scope: EditorScope }) {
                 </span>
                 <span className="min-w-0 flex-1 min-w-0">
                   <span className="font-body text-white text-sm block truncate">
-                    {profile.display_name ?? `Profile ${profile.id}`}
+                    {profile.display_name ?? t("profileFallback", { id: String(profile.id) })}
                   </span>
                   <span className="font-body text-white/35 text-[11px] block capitalize">
-                    {profile.role}
+                    {t.has(`roles.${profile.role}`) ? t(`roles.${profile.role}`) : profile.role}
                   </span>
                 </span>
               </button>
@@ -219,8 +221,7 @@ function ArtistPicker({ scope }: { scope: EditorScope }) {
         </ul>
 
         <Notice>
-          Only artists you own can be edited. A profile shared with you can be read, but
-          its public page is not yours to change.
+          {t("ownOnly")}
         </Notice>
       </div>
     </Panel>
@@ -237,6 +238,7 @@ function EditorForProfile({
   profile: ProfileSummary | null;
   scope: EditorScope;
 }) {
+  const t = useTranslations("dashboard.pressKit.editor");
   const kit = usePressKit(profileId, profile?.display_name ?? "");
   const { toast, show } = useToast();
 
@@ -262,25 +264,25 @@ function EditorForProfile({
     if (!publicUrl) return;
     try {
       await navigator.clipboard.writeText(publicUrl);
-      show("Link copied");
+      show(t("linkCopied"));
     } catch {
-      show("Could not copy — long-press the link instead", "bad");
+      show(t("copyFailed"), "bad");
     }
-  }, [publicUrl, show]);
+  }, [publicUrl, show, t]);
 
   const onSave = useCallback(async () => {
     const ok = await kit.save();
-    show(ok ? "Press kit saved" : "Could not save — see the message above", ok ? "ok" : "bad");
-  }, [kit, show]);
+    show(ok ? t("saved") : t("saveFailedToast"), ok ? "ok" : "bad");
+  }, [kit, show, t]);
 
   const onPublish = useCallback(async () => {
     const ok = kit.isPublished ? await kit.unpublish() : await kit.publish();
     if (!ok) {
-      show("Could not change publish state", "bad");
+      show(t("publishFailedToast"), "bad");
       return;
     }
-    show(kit.isPublished ? "Press kit is now private" : "Press kit is live");
-  }, [kit, show]);
+    show(kit.isPublished ? t("nowPrivate") : t("nowLive"));
+  }, [kit, show, t]);
 
   const themeName = useMemo(() => pageTheme(kit.draft.kit.theme).name, [kit.draft.kit.theme]);
 
@@ -298,10 +300,10 @@ function EditorForProfile({
     <div className="flex flex-col gap-4 pb-24">
       {/* Who is being edited — a label needs this stated, not inferred. */}
       <p className="font-body text-white/45 text-xs">
-        Editing the press kit for{" "}
-        <span className="text-white/90">
-          {kit.draft.artist.name || profile?.display_name || `profile ${profileId}`}
-        </span>
+        {t.rich("editingFor", {
+          name: kit.draft.artist.name || profile?.display_name || t("profileFallbackLower", { id: String(profileId) }),
+          b: (c) => <span className="text-white/90">{c}</span>,
+        })}
         {scope.profiles.length > 1 && (
           <>
             {" · "}
@@ -310,7 +312,7 @@ function EditorForProfile({
               onClick={scope.clear}
               className="underline underline-offset-2 hover:text-white/80 transition-colors focus-visible:outline-none focus-visible:text-white"
             >
-              change artist
+              {t("changeArtist")}
             </button>
           </>
         )}
@@ -320,12 +322,12 @@ function EditorForProfile({
         <FailureNotice
           title={
             kit.loadFailure.status === 404
-              ? "Your press kit has not been created on the server yet"
-              : "Could not load your press kit"
+              ? t("notCreated")
+              : t("loadFailed")
           }
           error={
             kit.loadFailure.status === 404
-              ? "You can lay it out here, but nothing will save until the press-kit API is live."
+              ? t("notCreatedHint")
               : kit.loadFailure.error
           }
           errors={kit.loadFailure.errors}
@@ -342,12 +344,12 @@ function EditorForProfile({
               <StatusChip published={kit.isPublished} />
               <div className="min-w-0">
                 <p className="font-body text-white text-[13px] truncate">
-                  {addressLabel ?? "No web address yet"}
+                  {addressLabel ?? t("noAddress")}
                 </p>
                 <p className="font-body text-white/35 text-[11px]">
                   {kit.isPublished
-                    ? "Anyone with this link can see your kit."
-                    : "Nobody can see this yet."}
+                    ? t("anyoneCanSee")
+                    : t("nobodyCanSee")}
                 </p>
               </div>
             </div>
@@ -355,7 +357,7 @@ function EditorForProfile({
             <div className="flex items-center gap-2 flex-wrap">
               <SecondaryButton onClick={() => void copyAddress()} disabled={!publicUrl}>
                 <Copy size={13} aria-hidden />
-                Copy link
+                {t("copyLink")}
               </SecondaryButton>
 
               {publicUrl && kit.isPublished && (
@@ -366,7 +368,7 @@ function EditorForProfile({
                   className="font-body text-[12px] rounded-full px-4 py-2 border border-white/12 text-white/70 hover:text-white hover:border-white/30 transition-colors inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#E5342F]"
                 >
                   <ExternalLink size={13} aria-hidden />
-                  View
+                  {t("view")}
                 </a>
               )}
 
@@ -378,7 +380,7 @@ function EditorForProfile({
                   className="font-body text-[12px] rounded-full px-4 py-2 border border-white/12 text-white/70 hover:text-white hover:border-white/30 transition-colors inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#E5342F]"
                 >
                   <Download size={13} aria-hidden />
-                  Download PDF
+                  {t("downloadPdf")}
                 </a>
               )}
 
@@ -390,14 +392,14 @@ function EditorForProfile({
                 ) : (
                   <Eye size={13} aria-hidden />
                 )}
-                {kit.isPublished ? "Unpublish" : "Publish"}
+                {kit.isPublished ? t("unpublish") : t("publish")}
               </SecondaryButton>
             </div>
           </div>
 
           {kit.publishFailure && (
             <FailureNotice
-              title="Publish state unchanged"
+              title={t("publishUnchanged")}
               error={kit.publishFailure.error}
               errors={kit.publishFailure.errors}
             />
@@ -420,25 +422,24 @@ function EditorForProfile({
                   }}
                   aria-hidden
                 />
-                {themeName} theme
+                {t("themeButton", { name: themeName })}
               </SecondaryButton>
               <SecondaryButton onClick={() => setAddressOpen(true)}>
                 <Globe size={13} aria-hidden />
-                Web address
+                {t("webAddress")}
               </SecondaryButton>
               <SecondaryButton onClick={() => setThemeOpen(true)}>
                 <Palette size={13} aria-hidden />
-                Headline style
+                {t("headlineStyle")}
               </SecondaryButton>
             </div>
           ) : (
             <div className="border-t border-white/[0.05] pt-4">
               <h2 className="font-heading text-white uppercase text-[12px] tracking-[0.14em]">
-                Artist page
+                {t("artistPage")}
               </h2>
               <p className="font-body text-white/45 text-xs mt-1.5 leading-relaxed max-w-prose">
-                Your website. Fans listen, co-sign you, book you, and read your press
-                kit — all on one link.
+                {t("artistPageBody")}
               </p>
             </div>
           )}
@@ -447,15 +448,14 @@ function EditorForProfile({
             <ModeToggle mode={mode} onChange={setMode} />
             <p className="font-body text-white/35 text-[11px] ml-auto text-right">
               {mode === "preview"
-                ? "Updates live as you edit"
-                : "Preview to see the public view"}
+                ? t("updatesLive")
+                : t("previewHint")}
             </p>
           </div>
 
           {kit.isPublished && kit.isDirty && (
             <Notice tone="warning">
-              Your page is live and you have unsaved changes. Visitors still see the last
-              saved version until you save.
+              {t("liveUnsaved")}
             </Notice>
           )}
         </div>
@@ -473,7 +473,7 @@ function EditorForProfile({
           <EditorSections
             kit={kit}
             profileId={profileId}
-            artistName={kit.draft.artist.name || profile?.display_name || "this artist"}
+            artistName={kit.draft.artist.name || profile?.display_name || t("thisArtist")}
           />
         </>
       )}
@@ -512,9 +512,10 @@ function ModeToggle({
   mode: "preview" | "edit";
   onChange: (mode: "preview" | "edit") => void;
 }) {
+  const t = useTranslations("dashboard.pressKit.editor");
   const options = [
-    { key: "preview", label: "Preview", Icon: Eye },
-    { key: "edit", label: "Edit", Icon: Pencil },
+    { key: "preview", label: t("preview"), Icon: Eye },
+    { key: "edit", label: t("edit"), Icon: Pencil },
   ] as const;
 
   return (
@@ -543,6 +544,7 @@ function ModeToggle({
 }
 
 function StatusChip({ published }: { published: boolean }) {
+  const t = useTranslations("dashboard.pressKit.editor");
   return (
     <span
       className="font-body text-[10px] uppercase tracking-wider rounded-full px-2.5 py-1 border shrink-0 flex items-center gap-1.5"
@@ -553,15 +555,16 @@ function StatusChip({ published }: { published: boolean }) {
       }}
     >
       {published ? <Check size={10} aria-hidden /> : <EyeOff size={10} aria-hidden />}
-      {published ? "Live" : "Draft"}
+      {published ? t("live") : t("draft")}
     </span>
   );
 }
 
 function SaveBar({ kit, onSave }: { kit: UsePressKit; onSave: () => void }) {
+  const t = useTranslations("dashboard.pressKit.editor");
   if (!kit.isDirty && !kit.saveFailure) {
     return kit.savedAt ? (
-      <p className="font-body text-white/30 text-[11px] text-center">All changes saved.</p>
+      <p className="font-body text-white/30 text-[11px] text-center">{t("allSaved")}</p>
     ) : null;
   }
 
@@ -570,7 +573,7 @@ function SaveBar({ kit, onSave }: { kit: UsePressKit; onSave: () => void }) {
       <div className="pointer-events-auto max-w-3xl mx-auto flex flex-col gap-2">
         {kit.saveFailure && (
           <FailureNotice
-            title="Your changes were not saved"
+            title={t("notSaved")}
             error={kit.saveFailure.error}
             errors={kit.saveFailure.errors}
           />
@@ -579,13 +582,13 @@ function SaveBar({ kit, onSave }: { kit: UsePressKit; onSave: () => void }) {
         <div className="flex items-center gap-3 rounded-2xl border border-white/[0.09] bg-[#180F0F] px-4 py-3 shadow-[0_14px_40px_rgba(0,0,0,0.6)]">
           <AlertTriangle size={15} className="shrink-0" style={{ color: ACCENT_TEXT }} aria-hidden />
           <p className="font-body text-white/70 text-[12px] flex-1 min-w-0">
-            You have unsaved changes.
+            {t("unsaved")}
           </p>
           <SecondaryButton onClick={kit.discard} disabled={kit.isSaving}>
-            Discard
+            {t("discard")}
           </SecondaryButton>
           <PrimaryButton onClick={onSave} disabled={kit.isSaving}>
-            {kit.isSaving ? "Saving…" : "Save"}
+            {kit.isSaving ? t("saving") : t("save")}
           </PrimaryButton>
         </div>
       </div>

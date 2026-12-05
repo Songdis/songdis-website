@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Copy, Link2, Lock, ShieldAlert } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { publicKitLabel, publicKitOrigin, slugify } from "@/lib/api/press-kit";
 import type { SlugState } from "@/lib/hooks/usePressKit";
 import { PrimaryButton, SecondaryButton, Sheet } from "./primitives";
@@ -32,6 +33,7 @@ export function AddressSheet({
     if (open) setValue(slug.current ?? slugify(suggestedFrom));
   }, [open, slug.current, suggestedFrom]);
 
+  const t = useTranslations("dashboard.pressKit.address");
   const currentLabel = publicKitLabel(slug.current);
   const origin = publicKitOrigin().replace(/^https?:\/\//, "");
   const changed = value.trim().toLowerCase() !== (slug.current ?? "");
@@ -40,18 +42,18 @@ export function AddressSheet({
     <Sheet
       open={open}
       onClose={onClose}
-      title="Your web address"
-      subtitle="This is the link you send to a blog, a promoter or a playlist curator."
+      title={t("title")}
+      subtitle={t("subtitle")}
     >
       {/* Current address */}
       <div className="rounded-xl border border-white/[0.08] bg-black/25 px-4 py-3 flex items-center gap-3">
         <Link2 size={16} className="text-white/35 shrink-0" aria-hidden />
         <div className="min-w-0 flex-1 min-w-0">
           <p className="font-body text-[10px] uppercase tracking-[0.12em] text-white/35">
-            Current
+            {t("current")}
           </p>
           <p className="font-body text-white text-sm font-medium truncate mt-0.5">
-            {currentLabel ?? "Not set yet"}
+            {currentLabel ?? t("notSet")}
           </p>
         </div>
         <button
@@ -62,7 +64,7 @@ export function AddressSheet({
           style={{ color: ACCENT_TEXT }}
         >
           <Copy size={13} aria-hidden />
-          Copy
+          {t("copy")}
         </button>
       </div>
 
@@ -70,9 +72,7 @@ export function AddressSheet({
         <p className="font-body text-[11px] text-white/40 flex items-start gap-2 -mt-1">
           <Lock size={12} className="mt-px shrink-0" aria-hidden />
           <span>
-            The link works only once the kit is published. Until then it returns
-            &ldquo;not found&rdquo; — which is deliberate, so an unpublished address
-            cannot be probed for.
+            {t("unpublishedNote")}
           </span>
         </p>
       )}
@@ -83,7 +83,7 @@ export function AddressSheet({
           htmlFor="pk-slug"
           className="font-body text-[10px] uppercase tracking-[0.14em] text-white/40 block mb-2"
         >
-          Change the address
+          {t("change")}
         </label>
 
         <div
@@ -111,7 +111,7 @@ export function AddressSheet({
               onCheck(next);
             }}
             className="flex-1 min-w-0 bg-transparent border-none outline-none font-body text-white text-sm py-2"
-            placeholder="your-name"
+            placeholder={t("placeholder")}
           />
         </div>
 
@@ -119,24 +119,18 @@ export function AddressSheet({
           {slug.problem === "taken" && (
             <SlugProblemNote
               icon={<ShieldAlert size={12} aria-hidden />}
-              headline="That address is already taken"
-              body={
-                slug.message ??
-                "Another artist claimed it first. Stage names are not unique on Songdis, so the earliest claim keeps the clean address."
-              }
-              suggestion={`Try ${value}-music, ${value}-official, or ${value}2.`}
+              headline={t("takenTitle")}
+              body={slug.message ?? t("takenBody")}
+              suggestion={t("takenSuggestion", { value })}
             />
           )}
 
           {slug.problem === "reserved" && (
             <SlugProblemNote
               icon={<Lock size={12} aria-hidden />}
-              headline="That word is reserved by Songdis"
-              body={
-                slug.message ??
-                "It is used by the platform itself, so it can never be an artist address."
-              }
-              suggestion="Add a word to it, or use your full artist name."
+              headline={t("reservedTitle")}
+              body={slug.message ?? t("reservedBody")}
+              suggestion={t("reservedSuggestion")}
             />
           )}
 
@@ -144,20 +138,19 @@ export function AddressSheet({
             slug.problem !== "taken" &&
             slug.problem !== "reserved" && (
               <p className="font-body text-[11px]" style={{ color: ACCENT_TEXT }}>
-                {slug.message ?? "That address cannot be used."}
+                {slug.message ?? t("invalid")}
               </p>
             )}
 
           {!slug.problem && slug.savedAt && !changed && (
-            <p className="font-body text-[11px] text-white/45">Address updated.</p>
+            <p className="font-body text-[11px] text-white/45">{t("updated")}</p>
           )}
         </div>
       </div>
 
       {changed && (
         <p className="font-body text-[11px] text-white/45 leading-relaxed">
-          Changing this breaks any link you have already shared — the old address stops
-          working immediately and does not redirect.
+          {t("changeWarning")}
         </p>
       )}
 
@@ -166,9 +159,9 @@ export function AddressSheet({
           onClick={() => void onSave(value)}
           disabled={!changed || slug.saving || value.trim() === ""}
         >
-          {slug.saving ? "Saving…" : "Save address"}
+          {slug.saving ? t("saving") : t("save")}
         </PrimaryButton>
-        <SecondaryButton onClick={onClose}>Cancel</SecondaryButton>
+        <SecondaryButton onClick={onClose}>{t("cancel")}</SecondaryButton>
       </div>
     </Sheet>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useFormatter, useTranslations } from "next-intl";
 import {
   createTopup,
   downloadFansTemplate,
@@ -31,6 +32,7 @@ const outlinePill =
   "w-full font-heading text-white uppercase text-xs tracking-[0.18em] rounded-full border border-white/20 hover:border-white/50 min-h-[48px] transition-colors";
 
 export function ShoutOutPage() {
+  const t = useTranslations("dashboard.shoutOut");
   const [data, setData] = useState<ShoutOutOverview | null>(null);
   const [error, setError] = useState<string | null>(null);
   // Back from the Bachs payment page: ?topup=<reference>.
@@ -53,12 +55,12 @@ export function ShoutOutPage() {
 
   const apply = useCallback((res: Awaited<ReturnType<typeof getShoutOut>>) => {
     if (res.error || !res.data) {
-      setError(res.error ?? "Could not load Shout Out.");
+      setError(res.error ?? t("loadFailed"));
       return;
     }
     setError(null);
     setData(res.data);
-  }, []);
+  }, [t]);
 
   const load = useCallback(() => {
     getShoutOut().then(apply);
@@ -79,11 +81,11 @@ export function ShoutOutPage() {
     <div className="flex flex-col gap-4 sm:gap-5 max-w-6xl">
       <div className="mb-1 max-w-3xl">
         <h2 className="font-body font-bold text-white text-[26px] sm:text-3xl leading-tight tracking-tight">
-          New release, show or merch? Reach your fans directly. No algorithm.
+          {t("headline")}
         </h2>
         <p className="font-body text-white/50 text-sm mt-2">
-          {data.free_monthly} free emails every month
-          {data.free_remaining < data.free_monthly ? ` · ${data.free_remaining} left this month` : ""}
+          {t("freeMonthly", { count: data.free_monthly })}
+          {data.free_remaining < data.free_monthly ? ` · ${t("freeLeft", { count: data.free_remaining })}` : ""}
         </p>
       </div>
 
@@ -91,21 +93,21 @@ export function ShoutOutPage() {
       <div className="grid gap-4 sm:gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(320px,380px)] items-start">
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:col-start-2 lg:row-start-1">
           <div className={`${panel} p-4 sm:p-5 flex flex-col min-w-0`}>
-            <p className="font-body text-white/55 text-sm">Balance</p>
+            <p className="font-body text-white/55 text-sm">{t("balance")}</p>
             <BalanceAmount kobo={data.balance_kobo} />
-            <p className="font-body text-white/45 text-xs mt-1 flex-1">Only pay for what you send</p>
+            <p className="font-body text-white/45 text-xs mt-1 flex-1">{t("payAsYouGo")}</p>
             <button onClick={() => setTopupOpen(true)} className={`${outlinePill} mt-4`}>
-              Top up
+              {t("topUp")}
             </button>
           </div>
           <div className={`${panel} p-4 sm:p-5 flex flex-col min-w-0`}>
-            <p className="font-body text-white/55 text-sm">Fans</p>
+            <p className="font-body text-white/55 text-sm">{t("fans")}</p>
             <p className="font-heading text-white text-3xl mt-1">{data.fans.total.toLocaleString()}</p>
             <p className="font-body text-white/45 text-xs mt-1 flex-1">
-              {data.fans.unsubscribed ? `${data.fans.unsubscribed} unsubscribed` : "From your pre-saves"}
+              {data.fans.unsubscribed ? t("unsubscribed", { count: data.fans.unsubscribed }) : t("fromPresaves")}
             </p>
             <button onClick={() => setFansOpen(true)} className={`${redPill} mt-4 min-h-[48px]`}>
-              Add fans
+              {t("addFans")}
             </button>
           </div>
         </div>
@@ -169,6 +171,7 @@ function Compose({
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const [preview, setPreview] = useState<{ from: string; reply_to: string; subject: string; html: string } | null>(null);
   const [previewing, setPreviewing] = useState(false);
+  const t = useTranslations("dashboard.shoutOut");
 
   useEffect(() => {
     let alive = true;
@@ -185,7 +188,7 @@ function Compose({
   const recipients = quote?.recipients ?? 0;
   const short = (quote?.shortfall_kobo ?? 0) > 0;
   const ready = !!artistId && subject.trim().length >= 3 && body.trim().length >= 5 && recipients > 0;
-  const priceTag = quote && quote.cost_kobo === 0 ? "Free" : naira(quote?.cost_kobo ?? 0);
+  const priceTag = quote && quote.cost_kobo === 0 ? t("free") : naira(quote?.cost_kobo ?? 0);
 
   const payload = () => ({
     artist_profile_id: artistId as number,
@@ -201,7 +204,7 @@ function Compose({
     const res = await previewShoutOut(payload());
     setPreviewing(false);
     if (res.error || !res.data) {
-      setMessage({ ok: false, text: res.errors?.link_url?.[0] ?? res.error ?? "Could not load the preview." });
+      setMessage({ ok: false, text: res.errors?.link_url?.[0] ?? res.error ?? t("previewFailed") });
       return;
     }
     setPreview(res.data);
@@ -224,26 +227,26 @@ function Compose({
     setLink("");
     onSent({
       channel: "email",
-      title: "Shout Out sent",
-      detail: `On its way to ${n.toLocaleString()} fan${n === 1 ? "" : "s"} by email · ${priceTag}`,
+      title: t("sentTitle"),
+      detail: `${t("onItsWayEmail", { count: n })} · ${priceTag}`,
     });
   };
 
   if (data.artists.length === 0) {
     return (
       <div className={`${panel} p-5`}>
-        <p className="font-body text-white/60 text-sm">Create an artist profile first. Shout Outs are sent in your artist name.</p>
+        <p className="font-body text-white/60 text-sm">{t("noArtist")}</p>
       </div>
     );
   }
 
   return (
     <div className={`${panel} p-5 sm:p-7`}>
-      <p className="font-heading text-white uppercase text-base tracking-[0.12em]">New Shout Out</p>
+      <p className="font-heading text-white uppercase text-base tracking-[0.12em]">{t("newShoutOut")}</p>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-5 mt-5">
         <label>
-          <span className={fieldLabel}>From</span>
+          <span className={fieldLabel}>{t("from")}</span>
           <select
             value={artistId ?? ""}
             onChange={(e) => {
@@ -261,16 +264,16 @@ function Compose({
         </label>
         {channel === "email" && (
           <label>
-            <span className={fieldLabel}>To</span>
+            <span className={fieldLabel}>{t("to")}</span>
             <select
               value={releaseId ?? ""}
               onChange={(e) => setReleaseId(e.target.value ? Number(e.target.value) : null)}
               className={selectField}
             >
-              <option value="">All {artist?.stage_name ? `${artist.stage_name}'s` : ""} fans ({(artist?.fans ?? 0).toLocaleString()})</option>
+              <option value="">{artist?.stage_name ? t("allArtistFans", { name: artist.stage_name, count: artist?.fans ?? 0 }) : t("allFans", { count: artist?.fans ?? 0 })}</option>
               {artistReleases.map((r) => (
                 <option key={r.id} value={r.id}>
-                  Pre-saved {r.title} ({r.fans.toLocaleString()})
+                  {t("presavedRelease", { title: r.title, count: r.fans })}
                 </option>
               ))}
             </select>
@@ -278,9 +281,9 @@ function Compose({
         )}
       </div>
 
-      <span className={`${fieldLabel} mt-5`}>Send via</span>
+      <span className={`${fieldLabel} mt-5`}>{t("sendVia")}</span>
       <div className="grid grid-cols-2 gap-3">
-        <ChannelTile selected={channel === "email"} onClick={() => setChannel("email")} price={naira(data.price_kobo)} label="Email">
+        <ChannelTile selected={channel === "email"} onClick={() => setChannel("email")} price={naira(data.price_kobo)} label={t("email")}>
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <rect x="3" y="5" width="18" height="14" rx="2.5" />
             <path d="m3.5 6.5 8.5 6.5 8.5-6.5" />
@@ -292,7 +295,7 @@ function Compose({
           onClick={canWhatsApp ? () => setChannel("whatsapp") : undefined}
           price={naira(data.whatsapp_price_kobo)}
           label="WhatsApp"
-          note={canWhatsApp ? "Countdown & updates" : data.whatsapp.release_day ? "Release day only, sent automatically" : "Coming soon"}
+          note={canWhatsApp ? t("waNote") : data.whatsapp.release_day ? t("waReleaseDay") : t("comingSoon")}
         >
           <WhatsAppLogo size={28} />
         </ChannelTile>
@@ -303,69 +306,69 @@ function Compose({
       ) : (
       <>
       <label className="block mt-5">
-        <span className={fieldLabel}>Subject</span>
-        <input value={subject} onChange={(e) => setSubject(e.target.value)} maxLength={150} placeholder="New music this Friday" className={field} />
+        <span className={fieldLabel}>{t("subject")}</span>
+        <input value={subject} onChange={(e) => setSubject(e.target.value)} maxLength={150} placeholder={t("subjectPlaceholder")} className={field} />
       </label>
 
       <label className="block mt-5">
-        <span className={fieldLabel}>Message</span>
+        <span className={fieldLabel}>{t("message")}</span>
         <textarea
           value={body}
           onChange={(e) => setBody(e.target.value)}
           maxLength={5000}
           rows={5}
-          placeholder="My new single drops Friday. You heard it first."
+          placeholder={t("messagePlaceholder")}
           className={`${field} resize-y min-h-[140px]`}
         />
       </label>
 
-      <span className={`${fieldLabel} mt-5`}>Button</span>
+      <span className={`${fieldLabel} mt-5`}>{t("button")}</span>
       <div className="grid grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-2.5">
-        <select value={buttonLabel} onChange={(e) => setButtonLabel(e.target.value)} className={selectField} aria-label="Button text">
+        <select value={buttonLabel} onChange={(e) => setButtonLabel(e.target.value)} className={selectField} aria-label={t("buttonText")}>
           {data.button_labels.map((l) => (
             <option key={l} value={l}>
               {l}
             </option>
           ))}
         </select>
-        <input value={link} onChange={(e) => setLink(e.target.value)} placeholder="Paste link" inputMode="url" className={field} aria-label="Button link" />
+        <input value={link} onChange={(e) => setLink(e.target.value)} placeholder={t("pasteLink")} inputMode="url" className={field} aria-label={t("buttonLink")} />
       </div>
 
       <div className="mt-7">
         {recipients === 0 ? (
           <button onClick={onAddFans} className={redPill}>
-            Add fans to send
+            {t("addFansToSend")}
           </button>
         ) : short ? (
           <button onClick={onTopUp} className={redPill}>
-            Top up {naira(quote!.shortfall_kobo)} to send
+            {t("topUpToSend", { amount: naira(quote!.shortfall_kobo) })}
           </button>
         ) : confirming ? (
           <div className="flex flex-col gap-2 animate-[so-in_220ms_ease-out]">
             <p className="font-body text-white/55 text-xs text-center">
-              Send to {recipients.toLocaleString()} fan{recipients === 1 ? "" : "s"} for {priceTag}?
+              {t("confirmSend", { count: recipients, price: priceTag })}
             </p>
             <button onClick={send} className={`${redPill} active:scale-[0.98]`} disabled={sending}>
-              {sending ? <Sending /> : `Confirm · ${priceTag}`}
+              {sending ? <Sending /> : `${t("confirm")} · ${priceTag}`}
             </button>
             <button onClick={() => setConfirming(false)} disabled={sending} className="font-body text-white/50 hover:text-white text-sm py-1">
-              Cancel
+              {t("cancel")}
             </button>
           </div>
         ) : (
           <button onClick={() => setConfirming(true)} className={redPill} disabled={!ready}>
-            Send · {priceTag}
+            {t("send")} · {priceTag}
           </button>
         )}
 
         {quote && recipients > 0 && quote.free_applied > 0 && quote.cost_kobo > 0 && (
           <p className="font-body text-white/40 text-xs text-center mt-2">
-            {quote.free_applied} free, then {naira(quote.price_kobo)} each
+            {t("freeThen", { count: quote.free_applied, price: naira(quote.price_kobo) })}
           </p>
         )}
 
         <button onClick={openPreview} disabled={!artistId || previewing} className="block mx-auto mt-4 font-body text-white/80 hover:text-white text-sm underline underline-offset-4 decoration-white/40">
-          {previewing ? "Loading preview…" : "Preview"}
+          {previewing ? t("loadingPreview") : t("preview")}
         </button>
 
         {message && (
@@ -444,6 +447,7 @@ function WhatsAppForm({
   const [confirming, setConfirming] = useState(false);
   const [sending, setSending] = useState(false);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  const tr = useTranslations("dashboard.shoutOut");
 
   const template = templates.find((t) => t.key === kind) ?? templates[0];
   const release = releases.find((r) => r.id === releaseId);
@@ -462,7 +466,7 @@ function WhatsAppForm({
   if (releases.length === 0) {
     return (
       <p className="font-body text-white/55 text-sm mt-5">
-        None of this artist&apos;s pre-save fans have a WhatsApp number yet. WhatsApp messages go to the fans who pre-saved one of their releases.
+        {tr("waNoFans")}
       </p>
     );
   }
@@ -496,8 +500,8 @@ function WhatsAppForm({
     setDate("");
     onSent({
       channel: "whatsapp",
-      title: "Sent on WhatsApp",
-      detail: `On its way to ${recipients.toLocaleString()} fan${recipients === 1 ? "" : "s"} · ${priceTag}`,
+      title: tr("sentWaTitle"),
+      detail: `${tr("onItsWay", { count: recipients })} · ${priceTag}`,
     });
   };
 
@@ -505,11 +509,11 @@ function WhatsAppForm({
     <>
       {data.whatsapp.release_day && (
         <p className="font-body text-white/45 text-xs mt-4 leading-relaxed">
-          On release day, fans who pre-saved already get a WhatsApp automatically. Use these for the build-up and for anything new after.
+          {tr("waReleaseDayNote")}
         </p>
       )}
 
-      <span className={`${fieldLabel} mt-5`}>Message</span>
+      <span className={`${fieldLabel} mt-5`}>{tr("message")}</span>
       <div className="grid grid-cols-2 gap-2.5">
         {templates.map((t) => (
           <button
@@ -527,11 +531,11 @@ function WhatsAppForm({
       </div>
 
       <label className="block mt-5">
-        <span className={fieldLabel}>To fans who pre-saved</span>
+        <span className={fieldLabel}>{tr("toPresavers")}</span>
         <select value={releaseId ?? ""} onChange={(e) => setReleaseId(Number(e.target.value))} className={selectField}>
           {releases.map((r) => (
             <option key={r.id} value={r.id}>
-              {r.title} ({r.whatsapp_fans.toLocaleString()} on WhatsApp)
+              {tr("onWhatsApp", { title: r.title, count: r.whatsapp_fans })}
             </option>
           ))}
         </select>
@@ -539,49 +543,49 @@ function WhatsAppForm({
 
       {template?.needs === "date" ? (
         <label className="block mt-5">
-          <span className={fieldLabel}>Release date</span>
+          <span className={fieldLabel}>{tr("releaseDate")}</span>
           <input type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} className={`${field} [color-scheme:dark]`} />
         </label>
       ) : (
         <label className="block mt-5">
-          <span className={fieldLabel}>Link</span>
-          <input value={link} onChange={(e) => setLink(e.target.value)} placeholder="Video, visualiser or lyrics link" inputMode="url" className={field} />
+          <span className={fieldLabel}>{tr("link")}</span>
+          <input value={link} onChange={(e) => setLink(e.target.value)} placeholder={tr("linkPlaceholder")} inputMode="url" className={field} />
         </label>
       )}
 
-      <span className={`${fieldLabel} mt-5`}>What fans get</span>
+      <span className={`${fieldLabel} mt-5`}>{tr("whatFansGet")}</span>
       <div className="rounded-2xl bg-[#0B141A] p-3.5">
         <div className="max-w-[92%] rounded-xl rounded-tl-sm bg-[#202C33] px-3.5 py-2.5 font-body text-[14px] leading-relaxed text-[#E9EDEF] whitespace-pre-line break-words">
           {text}
           <p className="text-[#8696A0] text-xs mt-1.5">Reply STOP to opt out</p>
         </div>
       </div>
-      <p className="font-body text-white/35 text-[11px] mt-2">&quot;Ada&quot; is a sample name; each fan sees their own. WhatsApp only allows approved messages, so the wording is fixed.</p>
+      <p className="font-body text-white/35 text-[11px] mt-2">{tr("waSampleNote")}</p>
 
       <div className="mt-7">
         {recipients === 0 ? (
           <button className={redPill} disabled>
-            No fans to send to
+            {tr("noFansToSend")}
           </button>
         ) : short ? (
           <button onClick={onTopUp} className={redPill}>
-            Top up {naira(quote!.shortfall_kobo)} to send
+            {tr("topUpToSend", { amount: naira(quote!.shortfall_kobo) })}
           </button>
         ) : confirming ? (
           <div className="flex flex-col gap-2 animate-[so-in_220ms_ease-out]">
             <p className="font-body text-white/55 text-xs text-center">
-              Send to {recipients.toLocaleString()} fan{recipients === 1 ? "" : "s"} for {priceTag}?
+              {tr("confirmSend", { count: recipients, price: priceTag })}
             </p>
             <button onClick={send} className={`${redPill} active:scale-[0.98]`} disabled={sending}>
-              {sending ? <Sending /> : `Confirm · ${priceTag}`}
+              {sending ? <Sending /> : `${tr("confirm")} · ${priceTag}`}
             </button>
             <button onClick={() => setConfirming(false)} disabled={sending} className="font-body text-white/50 hover:text-white text-sm py-1">
-              Cancel
+              {tr("cancel")}
             </button>
           </div>
         ) : (
           <button onClick={() => setConfirming(true)} className={redPill} disabled={!ready}>
-            Send on WhatsApp · {priceTag}
+            {tr("sendOnWhatsApp")} · {priceTag}
           </button>
         )}
 
@@ -600,15 +604,16 @@ function PreviewModal({
   preview: { from: string; reply_to: string; subject: string; html: string };
   onClose: () => void;
 }) {
+  const t = useTranslations("dashboard.shoutOut");
   return (
-    <Sheet onClose={onClose} label="Email preview" wide>
+    <Sheet onClose={onClose} label={t("emailPreview")} wide>
       <div className="px-5 pt-5 pb-3 border-b border-white/[0.06] font-body text-xs leading-relaxed">
-        <p className="text-white/45">From <span className="text-white/85">{preview.from}</span></p>
-        <p className="text-white/45">Replies go to <span className="text-white/85">{preview.reply_to}</span></p>
+        <p className="text-white/45">{t.rich("previewFrom", { value: preview.from, b: (c) => <span className="text-white/85">{c}</span> })}</p>
+        <p className="text-white/45">{t.rich("previewReplyTo", { value: preview.reply_to, b: (c) => <span className="text-white/85">{c}</span> })}</p>
         <p className="text-white text-sm font-semibold mt-1 truncate">{preview.subject}</p>
       </div>
-      <iframe title="Email preview" srcDoc={preview.html} sandbox="" className="w-full flex-1 min-h-[60vh] bg-[#f4f4f5]" />
-      <p className="font-body text-white/35 text-[11px] px-5 py-3">Exactly what a fan sees. &quot;Ada&quot; is a sample name; each fan sees their own.</p>
+      <iframe title={t("emailPreview")} srcDoc={preview.html} sandbox="" className="w-full flex-1 min-h-[60vh] bg-[#f4f4f5]" />
+      <p className="font-body text-white/35 text-[11px] px-5 py-3">{t("previewNote")}</p>
     </Sheet>
   );
 }
@@ -630,6 +635,7 @@ function AddFansModal({
   const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
   const [fileName, setFileName] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  const t = useTranslations("dashboard.shoutOut");
 
   const upload = async () => {
     const file = fileRef.current?.files?.[0];
@@ -644,35 +650,33 @@ function AddFansModal({
     }
     const d = res.data;
     const notes = [
-      d?.already_added ? `${d.already_added} already on your list` : null,
-      d?.missing_whatsapp ? `${d.missing_whatsapp} skipped: no valid WhatsApp number` : null,
-      d?.missing_email ? `${d.missing_email} skipped: no valid email` : null,
-      d?.missing_name ? `${d.missing_name} skipped: no name` : null,
-      d?.email_cannot_receive
-        ? `${d.email_cannot_receive} skipped: email address can't receive mail (check for typos like gmial.com)`
-        : null,
+      d?.already_added ? t("import.already", { count: d.already_added }) : null,
+      d?.missing_whatsapp ? t("import.noWhatsApp", { count: d.missing_whatsapp }) : null,
+      d?.missing_email ? t("import.noEmail", { count: d.missing_email }) : null,
+      d?.missing_name ? t("import.noName", { count: d.missing_name }) : null,
+      d?.email_cannot_receive ? t("import.cannotReceive", { count: d.email_cannot_receive }) : null,
     ].filter(Boolean);
     setResult({
       ok: (d?.added ?? 0) > 0 || notes.length === 0,
-      text: `Added ${d?.added ?? 0} fan${d?.added === 1 ? "" : "s"}.${notes.length ? " " + notes.join(" · ") + "." : ""}`,
+      text: `${t("import.added", { count: d?.added ?? 0 })}${notes.length ? " " + notes.join(" · ") + "." : ""}`,
     });
     onDone();
   };
 
   return (
-    <Sheet onClose={onClose} label="Add fans">
+    <Sheet onClose={onClose} label={t("addFans")}>
       <div className="p-6">
-        <p className="font-heading text-white uppercase text-base tracking-[0.12em]">Add fans</p>
+        <p className="font-heading text-white uppercase text-base tracking-[0.12em]">{t("addFans")}</p>
         <p className="font-body text-white/55 text-sm mt-2">
-          Fans who pre-save your releases are added automatically. You can also upload a list.
+          {t("import.intro")}
         </p>
 
         <div className="mt-4 rounded-2xl bg-[#0D0808] border border-white/[0.07] p-4">
-          <p className="font-body text-white/80 text-sm font-semibold">Your file needs these columns</p>
+          <p className="font-body text-white/80 text-sm font-semibold">{t("import.columns")}</p>
           <ul className="font-body text-white/60 text-sm mt-2 space-y-1">
-            <li><span className="text-white">email</span>: required</li>
-            <li><span className="text-white">whatsapp</span>: required, with the country code, e.g. +2348012345678</li>
-            <li><span className="text-white">name</span>: required (first name is fine)</li>
+            <li><span className="text-white">email</span>: {t("import.colEmail")}</li>
+            <li><span className="text-white">whatsapp</span>: {t("import.colWhatsApp")}</li>
+            <li><span className="text-white">name</span>: {t("import.colName")}</li>
           </ul>
           <button
             onClick={downloadFansTemplate}
@@ -681,7 +685,7 @@ function AddFansModal({
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 19h16" />
             </svg>
-            Download template
+            {t("import.template")}
           </button>
         </div>
 
@@ -689,16 +693,16 @@ function AddFansModal({
           onClick={() => fileRef.current?.click()}
           className="mt-5 w-full rounded-2xl border border-dashed border-white/20 hover:border-white/40 bg-[#0D0808] px-4 py-6 font-body text-white/70 text-sm text-center"
         >
-          {fileName ?? "Choose a CSV file"}
-          <span className="block text-white/35 text-xs mt-1">CSV with a name, email and WhatsApp for every fan</span>
+          {fileName ?? t("import.chooseFile")}
+          <span className="block text-white/35 text-xs mt-1">{t("import.fileHint")}</span>
         </button>
         <input ref={fileRef} type="file" accept=".csv,text/csv" className="hidden" onChange={(e) => setFileName(e.target.files?.[0]?.name ?? null)} />
 
         {releases.length === 0 ? (
-          <p className="font-body text-[#ff6b6b] text-sm mt-4">Upload a release first. Fans are added to the release they&apos;re fans of.</p>
+          <p className="font-body text-[#ff6b6b] text-sm mt-4">{t("import.noRelease")}</p>
         ) : (
           <label className="block mt-4">
-            <span className={fieldLabel}>Which release are these fans for?</span>
+            <span className={fieldLabel}>{t("import.whichRelease")}</span>
             <select value={releaseId ?? ""} onChange={(e) => setReleaseId(Number(e.target.value))} className={selectField}>
               {releases.map((r) => (
                 <option key={r.id} value={r.id}>
@@ -711,11 +715,11 @@ function AddFansModal({
 
         <label className="flex items-start gap-2.5 mt-4 cursor-pointer">
           <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 w-4 h-4 accent-[#C30100]" />
-          <span className="font-body text-white/65 text-sm">These fans agreed to hear from me by email and WhatsApp.</span>
+          <span className="font-body text-white/65 text-sm">{t("import.consent")}</span>
         </label>
 
         <button onClick={upload} disabled={!consent || !fileName || !releaseId || busy} className={`${redPill} mt-5`}>
-          {busy ? "Adding…" : "Add fans"}
+          {busy ? t("adding") : t("addFans")}
         </button>
         {result && <p className={`font-body text-sm text-center mt-3 ${result.ok ? "text-[#25D366]" : "text-[#ff6b6b]"}`}>{result.text}</p>}
       </div>
@@ -727,6 +731,8 @@ function AddFansModal({
 
 function History({ data }: { data: ShoutOutOverview }) {
   const [tab, setTab] = useState<"sends" | "balance">("sends");
+  const tr = useTranslations("dashboard.shoutOut");
+  const format = useFormatter();
 
   return (
     <div className={`${panel} p-5 sm:p-7`}>
@@ -737,14 +743,14 @@ function History({ data }: { data: ShoutOutOverview }) {
             onClick={() => setTab(t)}
             className={`font-heading uppercase text-[11px] tracking-[0.16em] ${tab === t ? "text-white" : "text-white/35 hover:text-white/60"}`}
           >
-            {t === "sends" ? "Sent" : "Balance history"}
+            {t === "sends" ? tr("history.sent") : tr("history.balance")}
           </button>
         ))}
       </div>
 
       {tab === "sends" ? (
         data.broadcasts.length === 0 ? (
-          <p className="font-body text-white/40 text-sm mt-4">Nothing sent yet.</p>
+          <p className="font-body text-white/40 text-sm mt-4">{tr("history.nothingSent")}</p>
         ) : (
           <ul className="mt-1 divide-y divide-white/[0.05]">
             {data.broadcasts.map((b) => (
@@ -753,26 +759,26 @@ function History({ data }: { data: ShoutOutOverview }) {
                   <p className="font-body text-white text-sm truncate">{b.subject}</p>
                   <p className="font-body text-white/40 text-xs mt-0.5">
                     {b.channel === "whatsapp" ? "WhatsApp · " : ""}
-                    {b.type === "release_live" ? "Release is live · " : ""}
-                    {statusText(b)}
+                    {b.type === "release_live" ? `${tr("history.releaseLive")} · ` : ""}
+                    {statusText(b, tr)}
                   </p>
                 </div>
                 <p className="font-body text-white/60 text-xs shrink-0">
-                  {b.charged_kobo - b.refunded_kobo === 0 ? "Free" : naira(b.charged_kobo - b.refunded_kobo)}
+                  {b.charged_kobo - b.refunded_kobo === 0 ? tr("free") : naira(b.charged_kobo - b.refunded_kobo)}
                 </p>
               </li>
             ))}
           </ul>
         )
       ) : data.ledger.length === 0 ? (
-        <p className="font-body text-white/40 text-sm mt-4">No top-ups or charges yet.</p>
+        <p className="font-body text-white/40 text-sm mt-4">{tr("history.noLedger")}</p>
       ) : (
         <ul className="mt-1 divide-y divide-white/[0.05]">
           {data.ledger.map((l) => (
             <li key={l.id} className="py-3.5 flex items-center justify-between gap-3">
               <div className="min-w-0">
                 <p className="font-body text-white text-sm truncate">{l.description}</p>
-                <p className="font-body text-white/35 text-xs mt-0.5">{new Date(l.created_at).toLocaleString()}</p>
+                <p className="font-body text-white/35 text-xs mt-0.5">{format.dateTime(new Date(l.created_at), { dateStyle: "medium", timeStyle: "short" })}</p>
               </div>
               <p className={`font-body text-sm shrink-0 ${l.amount_kobo >= 0 ? "text-[#25D366]" : "text-white/70"}`}>
                 {l.amount_kobo >= 0 ? "+" : "−"}
@@ -786,24 +792,24 @@ function History({ data }: { data: ShoutOutOverview }) {
   );
 }
 
-function statusText(b: ShoutOutOverview["broadcasts"][number]): string {
+function statusText(b: ShoutOutOverview["broadcasts"][number], t: ReturnType<typeof useTranslations>): string {
   switch (b.status) {
     case "awaiting_funds":
-      return `Waiting for a top-up · ${b.recipients_count} fans`;
+      return t("status.awaiting", { count: b.recipients_count });
     case "queued":
       if (b.scheduled_for && new Date(b.scheduled_for).getTime() > Date.now()) {
         const d = new Date(b.scheduled_for);
         const today = d.toDateString() === new Date().toDateString();
         const time = d.toLocaleTimeString("en-NG", { hour: "numeric", minute: "2-digit", timeZone: "Africa/Lagos" });
-        return `Goes out ${today ? "today" : "tomorrow"} at ${time} · ${b.recipients_count} fans`;
+        return t(today ? "status.goesOutToday" : "status.goesOutTomorrow", { time, count: b.recipients_count });
       }
-      return `Sending to ${b.recipients_count} fans…`;
+      return t("status.sending", { count: b.recipients_count });
     case "sending":
-      return `Sending to ${b.recipients_count} fans…`;
+      return t("status.sending", { count: b.recipients_count });
     case "sent":
-      return `Sent to ${b.sent_count} fan${b.sent_count === 1 ? "" : "s"}${b.failed_count ? ` · ${b.failed_count} not delivered` : ""}`;
+      return `${t("status.sent", { count: b.sent_count })}${b.failed_count ? ` · ${t("status.notDelivered", { count: b.failed_count })}` : ""}`;
     default:
-      return "Could not be sent · refunded";
+      return t("status.failed");
   }
 }
 
@@ -827,6 +833,7 @@ function TopupModal({
   const [topup, setTopup] = useState<ShoutOutTopup | null>(null);
   const [copied, setCopied] = useState(false);
   const reference = topup?.reference ?? returningReference;
+  const t = useTranslations("dashboard.shoutOut");
 
   // Watch for the payment: the balance is credited by Bachs's webhook, not the redirect.
   useEffect(() => {
@@ -852,7 +859,7 @@ function TopupModal({
     const res = await createTopup(Number(amount));
     if (res.error || !res.data) {
       setBusy(false);
-      setError(res.errors?.amount?.[0] ?? res.error ?? "Something went wrong.");
+      setError(res.errors?.amount?.[0] ?? res.error ?? t("somethingWrong"));
       return;
     }
     if (res.data.checkout_url) {
@@ -864,18 +871,18 @@ function TopupModal({
   };
 
   return (
-    <Sheet onClose={onClose} label="Top up">
+    <Sheet onClose={onClose} label={t("topUp")}>
       <div className="p-6">
-        <p className="font-heading text-white uppercase text-base tracking-[0.12em]">Top up</p>
+        <p className="font-heading text-white uppercase text-base tracking-[0.12em]">{t("topUp")}</p>
 
         {reference && !topup ? (
           <p className="font-body text-white/60 text-sm mt-5 flex items-center gap-2">
             <span className="inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-            Confirming your payment…
+            {t("topup.confirming")}
           </p>
         ) : !topup ? (
           <>
-            <span className={`${fieldLabel} mt-5`}>Amount (₦)</span>
+            <span className={`${fieldLabel} mt-5`}>{t("topup.amount")}</span>
             <input type="number" inputMode="numeric" min={minKobo / 100} value={amount} onChange={(e) => setAmount(e.target.value)} className={field} />
             <div className="flex gap-2 mt-3 flex-wrap">
               {[2000, 5000, 10000, 25000].map((v) => (
@@ -892,37 +899,37 @@ function TopupModal({
             </div>
             {error && <p className="font-body text-[#ff6b6b] text-sm mt-3">{error}</p>}
             <button onClick={start} disabled={busy || Number(amount) * 100 < minKobo} className={`${redPill} mt-6`}>
-              {busy ? "Opening payment…" : `Pay ₦${Number(amount || 0).toLocaleString()}`}
+              {busy ? t("topup.opening") : t("topup.pay", { amount: `₦${Number(amount || 0).toLocaleString()}` })}
             </button>
-            <p className="font-body text-white/40 text-xs text-center mt-3">Card or bank transfer, on a secure payment page.</p>
+            <p className="font-body text-white/40 text-xs text-center mt-3">{t("topup.secure")}</p>
           </>
         ) : topup.status === "paid" ? (
           <div className="mt-6 text-center">
-            <p className="font-heading text-[#25D366] text-2xl">{naira(topup.amount_received_kobo)} added</p>
-            <p className="font-body text-white/50 text-sm mt-2">Your balance is ready to use.</p>
+            <p className="font-heading text-[#25D366] text-2xl">{t("topup.added", { amount: naira(topup.amount_received_kobo) })}</p>
+            <p className="font-body text-white/50 text-sm mt-2">{t("topup.ready")}</p>
             <button onClick={onClose} className={`${redPill} mt-6`}>
-              Done
+              {t("done")}
             </button>
           </div>
         ) : !topup.account_number ? (
           <div className="mt-5">
             <p className="font-body text-white/60 text-sm flex items-center gap-2">
               <span className="inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-              {topup.status === "expired" ? "This payment page expired. Start a new top-up." : "Confirming your payment…"}
+              {topup.status === "expired" ? t("topup.expired") : t("topup.confirming")}
             </p>
             <p className="font-body text-white/40 text-xs mt-2">
-              Bank transfers can take a minute. Your balance updates by itself, so you can close this.
+              {t("topup.transferDelay")}
             </p>
             {topup.checkout_url && topup.status === "pending" && (
               <a href={topup.checkout_url} className="block mt-4 font-body text-white/80 hover:text-white text-sm underline underline-offset-4 decoration-white/40">
-                Haven&apos;t paid yet? Back to the payment page
+                {t("topup.backToPayment")}
               </a>
             )}
           </div>
         ) : (
           <div className="mt-5">
             <p className="font-body text-white/60 text-sm">
-              Transfer <span className="text-white font-semibold">{naira(topup.amount_requested_kobo)}</span> to:
+              {t.rich("topup.transferTo", { amount: naira(topup.amount_requested_kobo), b: (c) => <span className="text-white font-semibold">{c}</span> })}
             </p>
             <div className="mt-3 rounded-2xl bg-[#0D0808] border border-white/[0.07] p-4">
               <p className="font-body text-white/45 text-xs">{topup.bank_name}</p>
@@ -935,14 +942,14 @@ function TopupModal({
                   }}
                   className="font-body text-[#ff5a4f] text-sm shrink-0"
                 >
-                  {copied ? "Copied" : "Copy"}
+                  {copied ? t("copied") : t("copy")}
                 </button>
               </div>
               <p className="font-body text-white/55 text-xs mt-1">{topup.account_name}</p>
             </div>
             <p className="font-body text-white/45 text-xs mt-3 flex items-center gap-2">
               <span className="inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-              Waiting for your transfer. Your balance updates by itself, so you can close this.
+              {t("topup.waiting")}
             </p>
           </div>
         )}
@@ -954,6 +961,7 @@ function TopupModal({
 /* ── Bottom sheet on mobile, centred dialog on web ── */
 
 function Sheet({ children, onClose, label, wide = false }: { children: React.ReactNode; onClose: () => void; label: string; wide?: boolean }) {
+  const t = useTranslations("dashboard.shoutOut");
   return (
     <div
       className="fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-6"
@@ -966,7 +974,7 @@ function Sheet({ children, onClose, label, wide = false }: { children: React.Rea
         className={`relative w-full ${wide ? "sm:max-w-xl" : "sm:max-w-md"} max-h-[92vh] flex flex-col overflow-hidden rounded-t-3xl sm:rounded-3xl border border-white/[0.08] bg-[#140C0C]`}
         onClick={(e) => e.stopPropagation()}
       >
-        <button onClick={onClose} className="absolute top-3 right-3 z-10 w-9 h-9 flex items-center justify-center text-white/45 hover:text-white" aria-label="Close">
+        <button onClick={onClose} className="absolute top-3 right-3 z-10 w-9 h-9 flex items-center justify-center text-white/45 hover:text-white" aria-label={t("close")}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
         </button>
         <div className="overflow-y-auto flex flex-col flex-1">{children}</div>
@@ -993,10 +1001,11 @@ interface SentInfo {
 }
 
 function Sending() {
+  const t = useTranslations("dashboard.shoutOut");
   return (
     <span className="inline-flex items-center justify-center gap-2.5">
       <span className="w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin" aria-hidden />
-      Sending…
+      {t("sending")}
     </span>
   );
 }

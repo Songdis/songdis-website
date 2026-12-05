@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AlertTriangle, Check, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { ACCENT_TEXT } from "./theme";
 
 
@@ -284,6 +285,7 @@ export function FailureNotice({
   onRetry?: () => void;
   tone?: "error" | "warning";
 }) {
+  const t = useTranslations("dashboard.pressKit.prim");
   const fields = Object.entries(errors ?? {});
   const accent = tone === "warning" ? "#fab219" : "#d03b3b";
 
@@ -297,7 +299,7 @@ export function FailureNotice({
         <AlertTriangle size={14} style={{ color: accent }} className="mt-px shrink-0" aria-hidden />
         <span>
           {title && <span className="block text-white/90">{title}</span>}
-          <span className={title ? "text-white/70" : ""}>{error ?? "Something went wrong."}</span>
+          <span className={title ? "text-white/70" : ""}>{error ?? t("somethingWrong")}</span>
         </span>
       </p>
 
@@ -318,7 +320,7 @@ export function FailureNotice({
           onClick={onRetry}
           className="self-start font-body text-[11px] text-white/70 hover:text-white border border-white/10 hover:border-white/25 rounded-full px-3 py-1 transition-colors"
         >
-          Try again
+          {t("tryAgain")}
         </button>
       )}
     </div>

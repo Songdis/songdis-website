@@ -12,6 +12,7 @@
 import { Check } from "lucide-react";
 import type { HeadlineFont, PressKitTheme } from "@/lib/api/press-kit";
 import { PrimaryButton, Sheet } from "./primitives";
+import { useTranslations } from "next-intl";
 import { HEADLINE_OPTIONS, PAGE_THEMES } from "./theme";
 
 export function ThemeSheet({
@@ -29,21 +30,22 @@ export function ThemeSheet({
   onTheme: (theme: PressKitTheme) => void;
   onHeadlineFont: (font: HeadlineFont) => void;
 }) {
+  const tr = useTranslations("dashboard.pressKit.theme");
   return (
     <Sheet
       open={open}
       onClose={onClose}
-      title="Page theme"
-      subtitle="Pick a look for your press kit. The preview updates as you tap — nothing is public until you save and publish."
+      title={tr("title")}
+      subtitle={tr("subtitle")}
       footer={
         <PrimaryButton full onClick={onClose}>
-          Done
+          {tr("done")}
         </PrimaryButton>
       }
     >
       <div
         role="radiogroup"
-        aria-label="Page theme"
+        aria-label={tr("title")}
         className="grid grid-cols-2 gap-2.5 sm:gap-3"
       >
         {PAGE_THEMES.map((t) => {
@@ -91,7 +93,7 @@ export function ThemeSheet({
                 {t.name}
               </span>
               <span className="font-body text-white/35 text-[11px] block mt-0.5">
-                {t.description}
+                {tr.has(`descriptions.${t.key}`) ? tr(`descriptions.${t.key}`) : t.description}
               </span>
             </button>
           );
@@ -100,9 +102,9 @@ export function ThemeSheet({
 
       <div>
         <p className="font-body text-[10px] uppercase tracking-[0.14em] text-white/40 mb-2.5">
-          Headline style
+          {tr("headline")}
         </p>
-        <div role="radiogroup" aria-label="Headline style" className="flex gap-2">
+        <div role="radiogroup" aria-label={tr("headline")} className="flex gap-2">
           {HEADLINE_OPTIONS.map((option) => {
             const active = option.key === headlineFont;
             return (
@@ -119,7 +121,7 @@ export function ThemeSheet({
                   active ? "border-white" : "border-white/10 hover:border-white/30",
                 ].join(" ")}
               >
-                {option.label}
+                {tr.has(`fonts.${option.key}`) ? tr(`fonts.${option.key}`) : option.label}
               </button>
             );
           })}
