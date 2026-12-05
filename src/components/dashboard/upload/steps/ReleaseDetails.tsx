@@ -7,7 +7,7 @@ import Link from "next/link";
 import type { UploadState, AdditionalArtist, StepFieldErrors } from "../UploadModal";
 import { StepHeader, StepProgress, StepActions } from "../UploadModal";
 import { getProfile } from "@/lib/api/auth";
-import { getLabelPermission, uploadArtwork, fitArtworkToSpec, type FittedArtwork } from "@/lib/api/music";
+import { getLabelPermission, uploadArtwork, fitArtworkToSpec } from "@/lib/api/music";
 import type { UploadProgress } from "@/lib/api/music";
 import ArtistProfileModal from "@/components/dashboard/settings/ArtistProfileModal";
 import type { ArtistProfile } from "@/components/dashboard/settings/ArtistProfileModal";
@@ -106,7 +106,6 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
 
 
   const [artworkError, setArtworkError] = useState<string | null>(null);
-  const [artworkNotes, setArtworkNotes] = useState<{ quality: FittedArtwork["quality"]; warnings: string[] } | null>(null);
   const [fixing, setFixing] = useState(false);
   const [uploadProgress, setUploadProgress] = useState<UploadProgress | null>(null);
 
@@ -265,7 +264,6 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
         artworkFile: null,
         artworkSizes: null,
       });
-      setArtworkNotes(result.warnings.length ? { quality: result.quality, warnings: result.warnings } : null);
     } catch (err) {
       update({ artwork: null, artworkFile: null });
       setArtworkError(err instanceof Error ? err.message : "Could not fix this artwork. Please try another image.");
@@ -282,7 +280,6 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
     if (!file) return;
 
     setArtworkError(null);
-    setArtworkNotes(null);
 
     const isJpeg = file.type === "image/jpeg" || /\.jpe?g$/i.test(file.name);
     const dims = await readDimensions(file);
@@ -382,31 +379,6 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
             >
               Choose another image
             </button>
-          </div>
-        )}
-
-        {artworkNotes && !uploading && (
-          <div className={`mb-5 rounded-xl border p-4 ${artworkNotes.quality === "low" ? "border-amber-400/40 bg-amber-400/[0.07]" : "border-white/10 bg-white/[0.03]"}`}>
-            <p className="font-body text-white text-sm font-medium mb-1">
-              {artworkNotes.quality === "low" ? "Your artwork is ready, but it may look soft" : "We made your artwork 3000×3000"}
-            </p>
-            <ul className="font-body text-white/55 text-xs leading-relaxed mb-3 list-disc pl-4 space-y-1">
-              {artworkNotes.warnings.map((w) => <li key={w}>{w}</li>)}
-            </ul>
-            <div className="flex flex-wrap gap-2">
-              <button
-                onClick={() => setArtworkNotes(null)}
-                className="font-body text-xs text-white bg-[#C30100] rounded-full px-4 py-2.5 hover:bg-[#a80000] transition-colors min-h-[40px]"
-              >
-                Looks good
-              </button>
-              <button
-                onClick={() => { setArtworkNotes(null); fileRef.current?.click(); }}
-                className="font-body text-xs text-white border border-white/20 rounded-full px-4 py-2.5 hover:border-white/40 transition-colors min-h-[40px]"
-              >
-                Choose another image
-              </button>
-            </div>
           </div>
         )}
 
