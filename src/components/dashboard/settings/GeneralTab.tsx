@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { request } from "@/lib/api/core";
 import { useToast } from "@/components/ui/Toast";
 import PhotoCropper from "./PhotoCropper";
@@ -101,6 +102,7 @@ export function GeneralTab() {
 
   const [isSaving, setIsSaving] = useState(false);
   const { success, error: toastError, loading: toastLoading, dismiss } = useToast();
+  const t = useTranslations("dashboard.settings.general");
 
 
   console.log(avatarUrl, 'avatarPreview');
@@ -133,7 +135,7 @@ export function GeneralTab() {
     if (fileInputRef.current) fileInputRef.current.value = "";
     if (!file) return;
     if (!file.type.startsWith("image/")) {
-      toastError("That isn't a photo", "Choose a JPG, PNG or WebP image.");
+      toastError(t("notPhoto"), t("notPhotoBody"));
       return;
     }
     setCropSrc(URL.createObjectURL(file));
@@ -145,7 +147,7 @@ export function GeneralTab() {
     setAvatarPreview(URL.createObjectURL(file));
 
     setIsUploadingAvatar(true);
-    const toastId = toastLoading("Uploading photo...");
+    const toastId = toastLoading(t("uploadingPhoto"));
     try {
       const formData = new FormData();
       formData.append("avatar", file);
@@ -163,7 +165,7 @@ export function GeneralTab() {
       dismiss(toastId);
 
       if (!res.ok) {
-        toastError("Photo upload failed", json?.message ?? "Please try again.");
+        toastError(t("uploadFailed"), json?.message ?? t("tryAgain"));
         setAvatarPreview("");
       } else {
         const d = json?.data ?? json;
@@ -176,17 +178,17 @@ export function GeneralTab() {
           true
         );
         if (saved.error) {
-          toastError("Photo not saved", saved.error);
+          toastError(t("photoNotSaved"), saved.error);
           setAvatarPreview("");
         } else {
           setAvatarUrl(url);
           clearUserCache();
-          success("Profile photo updated", "Your new photo is saved.");
+          success(t("photoUpdated"), t("photoUpdatedBody"));
         }
       }
     } catch {
       dismiss(toastId);
-      toastError("Photo upload failed", "Network error.");
+      toastError(t("uploadFailed"), t("networkError"));
       setAvatarPreview("");
     } finally {
       setIsUploadingAvatar(false);
@@ -212,9 +214,9 @@ export function GeneralTab() {
       true
     );
     if (res.error) {
-      toastError("Update failed", res.error);
+      toastError(t("updateFailed"), res.error);
     } else {
-      success("Profile updated!", "Your changes have been saved.");
+      success(t("updated"), t("updatedBody"));
       setIsEditingIdentity(false);
       // Sync avatar_url from response if returned
       const updated = (res.data as Record<string, unknown>)?.user as Record<string, unknown> | undefined;
@@ -249,9 +251,9 @@ export function GeneralTab() {
             className="flex items-center gap-2 font-montserrat text-white text-sm border border-white/20 rounded-full px-4 py-2 hover:border-white/40 transition-colors disabled:opacity-40"
           >
             <CameraIcon />
-            {isUploadingAvatar ? "Uploading..." : "Change Photo"}
+            {isUploadingAvatar ? t("uploading") : t("changePhoto")}
           </button>
-          <p className="font-montserrat text-white/30 text-xs mt-2">Any size of JPG, PNG or WebP. You can crop it next.</p>
+          <p className="font-montserrat text-white/30 text-xs mt-2">{t("photoHint")}</p>
         </div>
         {/* Hidden file input */}
         <input
@@ -274,7 +276,7 @@ export function GeneralTab() {
         {/* Name + email — read-only by default, unlock with edit */}
         <div className="rounded-xl border border-white/[0.06] bg-[#0E0808] px-4 py-3 flex items-center justify-between">
           <div>
-            <p className="font-montserrat text-white/40 text-[10px] uppercase tracking-wider mb-0.5">Account Identity</p>
+            <p className="font-montserrat text-white/40 text-[10px] uppercase tracking-wider mb-0.5">{t("identity")}</p>
             <p className="font-montserrat text-white text-sm">{[firstName, lastName].filter(Boolean).join(" ") || "—"}</p>
             <p className="font-montserrat text-white/40 text-xs mt-0.5">{email || "—"}</p>
           </div>
@@ -283,35 +285,35 @@ export function GeneralTab() {
             className="flex items-center gap-1.5 font-montserrat text-white/50 text-xs border border-white/10 hover:border-white/25 rounded-full px-3 py-1.5 transition-colors hover:text-white shrink-0"
           >
             <PencilIcon />
-            {isEditingIdentity ? "Cancel" : "Edit"}
+            {isEditingIdentity ? t("cancel") : t("edit")}
           </button>
         </div>
 
         {/* Show name fields only when editing — email is never editable */}
         {isEditingIdentity && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <Field label="First Name">
-              <Input value={firstName} onChange={setFirstName} placeholder="Enter first name" />
+            <Field label={t("firstName")}>
+              <Input value={firstName} onChange={setFirstName} placeholder={t("firstNamePlaceholder")} />
             </Field>
-            <Field label="Last Name">
-              <Input value={lastName} onChange={setLastName} placeholder="Enter last name" />
+            <Field label={t("lastName")}>
+              <Input value={lastName} onChange={setLastName} placeholder={t("lastNamePlaceholder")} />
             </Field>
           </div>
         )}
 
-        <Field label="Address">
-          <Input value={address} onChange={setAddress} placeholder="Enter your address" />
+        <Field label={t("address")}>
+          <Input value={address} onChange={setAddress} placeholder={t("addressPlaceholder")} />
         </Field>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <Field label="City">
-            <Input value={city} onChange={setCity} placeholder="City" />
+          <Field label={t("city")}>
+            <Input value={city} onChange={setCity} placeholder={t("city")} />
           </Field>
-          <Field label="State">
-            <Input value={state} onChange={setState} placeholder="State" />
+          <Field label={t("state")}>
+            <Input value={state} onChange={setState} placeholder={t("state")} />
           </Field>
-          <Field label="Zip Code">
-            <Input value={zip} onChange={setZip} placeholder="Zip" />
+          <Field label={t("zip")}>
+            <Input value={zip} onChange={setZip} placeholder={t("zipShort")} />
           </Field>
         </div>
 
@@ -321,7 +323,7 @@ export function GeneralTab() {
             disabled={isSaving}
             className="font-nulshock text-white uppercase text-xs tracking-widest rounded-full border border-[#C30100] bg-[#C30100]/10 hover:bg-[#C30100] px-8 py-3.5 transition-all disabled:opacity-40"
           >
-            {isSaving ? "Saving..." : "Update Changes"}
+            {isSaving ? t("saving") : t("update")}
           </button>
         </div>
       </div>

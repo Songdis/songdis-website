@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { forgetPromo, savedPromo } from "@/lib/billing/promoCapture";
 import { previewPromo, redeemPromo, formatMoney, type PromoPreview } from "@/lib/api/billing";
 import { useToast } from "@/components/ui/Toast";
@@ -26,6 +27,7 @@ export default function PromoInput({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const { success, error: toastError } = useToast();
+  const t = useTranslations("billing.promo");
 
   // A code that came in a link (campaign QR) or was typed at sign-up is applied once, as soon
   // as a plan is there to price it against. Not "used up" here: checkout records the redemption.
@@ -52,7 +54,7 @@ export default function PromoInput({
       const preview = res.data;
 
       if (!preview?.valid) {
-        setError(preview?.message ?? res.error ?? "That promo code is not valid.");
+        setError(preview?.message ?? res.error ?? t("invalid"));
         onApplied(null);
         // A link's code that can't be used by this person (already used, not a first-timer,
         // ended) is dropped, so it doesn't come back on every visit.
@@ -68,7 +70,7 @@ export default function PromoInput({
           return;
         }
 
-        success("Promo applied", redeem.message ?? "Your plan is now active.");
+        success(t("applied"), redeem.message ?? t("planActive"));
         setCode("");
         onApplied(null);
         onRedeemed();
@@ -76,9 +78,9 @@ export default function PromoInput({
       }
 
       onApplied(preview);
-      success("Promo applied", `${preview.discount_label} will be applied at checkout.`);
+      success(t("applied"), t("atCheckout", { discount: preview.discount_label ?? "" }));
     } catch {
-      toastError("Promo failed", "Something went wrong. Please try again.");
+      toastError(t("failed"), t("wentWrong"));
     } finally {
       setLoading(false);
     }
@@ -99,15 +101,15 @@ export default function PromoInput({
           </span>
           <div className="min-w-0">
             <p className="font-montserrat text-white text-xs">
-              Code <span className="font-semibold">{applied.code}</span> applied
+              {t.rich("codeApplied", { code: applied.code ?? "", b: (c) => <span className="font-semibold">{c}</span> })}
               {applied.saving !== undefined && applied.currency
-                ? ` — you save ${formatMoney(applied.saving, applied.currency)}`
+                ? ` — ${t("youSave", { amount: formatMoney(applied.saving, applied.currency) })}`
                 : ""}
             </p>
             <p className="font-montserrat text-white/40 text-[11px] mt-0.5">
               {applied.applies_to === "lifetime"
-                ? "Applies to every renewal."
-                : "Applies to your first payment only."}
+                ? t("everyRenewal")
+                : t("firstOnly")}
             </p>
           </div>
         </div>
@@ -116,7 +118,7 @@ export default function PromoInput({
           onClick={clear}
           className="shrink-0 font-montserrat text-white/40 hover:text-white text-[11px] underline underline-offset-2 transition-colors"
         >
-          Remove
+          {t("remove")}
         </button>
       </div>
     );
@@ -132,7 +134,7 @@ export default function PromoInput({
             setError(null);
           }}
           onKeyDown={(e) => e.key === "Enter" && apply()}
-          placeholder="Enter promo code"
+          placeholder={t("placeholder")}
           className={[
             "flex-1 bg-[#0E0808] border rounded-lg px-4 py-2.5 font-montserrat text-white text-sm placeholder:text-white/25 outline-none transition-colors",
             error ? "border-[#C30100]/60" : "border-white/10 focus:border-[#C30100]",
@@ -148,7 +150,7 @@ export default function PromoInput({
               <path d="M21 12a9 9 0 11-6.219-8.56" />
             </svg>
           )}
-          {loading ? "Checking..." : "Apply"}
+          {loading ? t("checking") : t("apply")}
         </button>
       </div>
 

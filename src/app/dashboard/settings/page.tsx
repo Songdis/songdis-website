@@ -1,5 +1,5 @@
 "use client";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import LanguageTab from "@/components/dashboard/settings/LanguageTab";
 import { useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -107,6 +107,7 @@ function ArtistProfileTab() {
   const [showSubscribePrompt, setShowSubscribePrompt] = useState(false);
   const { isLocked, artists } = useBilling(0);
   const router = useRouter();
+  const t = useTranslations("dashboard.settings.profiles");
   // "Finish now" on the dashboard links here with ?finish=<artist id>: open that artist's editor.
   const finishId = useSearchParams().get("finish");
 
@@ -190,16 +191,18 @@ function ArtistProfileTab() {
             </div>
             <div>
               <p className="font-nulshock text-white text-sm uppercase tracking-wide">
-                Artist Profiles
+                {t("title")}
               </p>
               <p className="font-montserrat text-xs mt-0.5">
                 <span className="text-white/40">
-                  {profiles.length} artist profile{profiles.length === 1 ? "" : "s"} created
-                  {artists && (artists.limit === null ? " · unlimited on your plan" : ` of ${artists.limit}`)}
+                  {artists && artists.limit !== null
+                    ? t("createdOf", { count: profiles.length, limit: artists.limit })
+                    : t("created", { count: profiles.length })}
+                  {artists && artists.limit === null && ` · ${t("unlimited")}`}
                 </span>
                 {isAtLimit && (
                   <span className="text-[#C30100] ml-2">
-                    Limit reached — move up a plan to add more artists
+                    {t("limitReached")}
                   </span>
                 )}
               </p>
@@ -209,11 +212,11 @@ function ArtistProfileTab() {
 
         {isLoading ? (
           <p className="font-montserrat text-white/30 text-sm text-center py-8">
-            Loading profiles...
+            {t("loading")}
           </p>
         ) : profiles.length === 0 ? (
           <p className="font-montserrat text-white/30 text-sm text-center py-8">
-            No artist profiles yet.
+            {t("none")}
           </p>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mb-4">
@@ -233,7 +236,7 @@ function ArtistProfileTab() {
         >
           <span className="text-white/40 text-2xl leading-none">+</span>
           <span className="font-montserrat text-white/50 text-sm">
-            {profiles.length === 0 ? "Create Your First Artist Profile" : "Add Another Artist"}
+            {profiles.length === 0 ? t("createFirst") : t("addAnother")}
           </span>
         </button>
       </div>
@@ -241,9 +244,9 @@ function ArtistProfileTab() {
  
       <ConfirmDialog
         open={showSubscribePrompt}
-        title={profiles.length === 0 ? "Choose a plan to continue" : "Upgrade to add another artist"}
-        confirmLabel="View Plans"
-        cancelLabel="Not now"
+        title={profiles.length === 0 ? t("choosePlan") : t("upgradeToAdd")}
+        confirmLabel={t("viewPlans")}
+        cancelLabel={t("notNow")}
         onConfirm={() => {
           setShowSubscribePrompt(false);
           router.replace("/dashboard/settings?tab=subscription");
@@ -251,17 +254,13 @@ function ArtistProfileTab() {
         onCancel={() => setShowSubscribePrompt(false)}
         message={
           profiles.length === 0 ? (
-            <p>
-              Artist profiles are part of every plan. Pick one and you can create
-              your profile and start releasing straight away.
-            </p>
+            <p>{t("everyPlan")}</p>
           ) : (
             <p>
-              Your current plan covers{" "}
-              <span className="text-white font-medium">
-                {artists?.limit ?? 1} artist{(artists?.limit ?? 1) === 1 ? "" : "s"}
-              </span>
-              . Move up a plan to add more.
+              {t.rich("planCovers", {
+                count: artists?.limit ?? 1,
+                b: (c) => <span className="text-white font-medium">{c}</span>,
+              })}
             </p>
           )
         }
@@ -298,6 +297,7 @@ function ProfileCard({
   profile: ArtistProfile;
   onEdit: () => void;
 }) {
+  const t = useTranslations("dashboard.settings.profiles");
   return (
     <div className="rounded-2xl border border-white/[0.06] bg-[#0E0808] overflow-hidden">
       {/* Red header */}
@@ -362,7 +362,7 @@ function ProfileCard({
           className="mt-4 w-full flex items-center justify-center gap-2 font-montserrat text-white text-xs border border-white/20 rounded-full py-2.5 hover:border-white/40 transition-colors min-h-[44px]"
         >
           <EditIcon />
-          Edit Profile
+          {t("edit")}
         </button>
       </div>
     </div>
@@ -375,28 +375,33 @@ function AyoAITab() {
   const [autoDraft, setAutoDraft] = useState(true);
   const [trendAlerts, setTrendAlerts] = useState(true);
   const [artworkSuggestions, setArtworkSuggestions] = useState(true);
+  const t = useTranslations("dashboard.settings.ayo");
   const items = [
     {
-      label: "Proactive Insights",
-      desc: "Show Ayo tips across all pages",
+      id: "proactive",
+      label: t("proactive"),
+      desc: t("proactiveDesc"),
       checked: proactive,
       toggle: () => setProactive(!proactive),
     },
     {
-      label: "Pitch Auto-Draft",
-      desc: "Auto-generate pitches for new releases",
+      id: "autoDraft",
+      label: t("autoDraft"),
+      desc: t("autoDraftDesc"),
       checked: autoDraft,
       toggle: () => setAutoDraft(!autoDraft),
     },
     {
-      label: "Trend Alerts",
-      desc: "Notify when genre trends match your style",
+      id: "trends",
+      label: t("trends"),
+      desc: t("trendsDesc"),
       checked: trendAlerts,
       toggle: () => setTrendAlerts(!trendAlerts),
     },
     {
-      label: "Artwork Suggestions",
-      desc: "Suggest themes when you upload",
+      id: "artwork",
+      label: t("artwork"),
+      desc: t("artworkDesc"),
       checked: artworkSuggestions,
       toggle: () => setArtworkSuggestions(!artworkSuggestions),
     },
@@ -404,12 +409,12 @@ function AyoAITab() {
   return (
     <div className="rounded-2xl border border-dashed border-[#C30100]/30 bg-[#180F0F] p-6">
       <p className="font-nulshock text-white uppercase text-sm tracking-wide mb-5">
-        Ayo AI Preferences
+        {t("title")}
       </p>
       <div className="flex flex-col gap-0 divide-y divide-white/[0.04]">
         {items.map((item) => (
           <div
-            key={item.label}
+            key={item.id}
             className="flex items-center justify-between py-4 gap-3"
           >
             <div className="min-w-0">
@@ -430,22 +435,26 @@ function NotificationTab() {
   const [streamMilestones, setStreamMilestones] = useState(true);
   const [earningsUpdates, setEarningsUpdates] = useState(true);
   const [playlistApprovals, setPlaylistApprovals] = useState(true);
+  const t = useTranslations("dashboard.settings.notifications");
   const items = [
     {
-      label: "Stream Milestones",
-      desc: "At 100, 1K, 10K streams",
+      id: "milestones",
+      label: t("milestones"),
+      desc: t("milestonesDesc"),
       checked: streamMilestones,
       toggle: () => setStreamMilestones(!streamMilestones),
     },
     {
-      label: "Earnings Updates",
-      desc: "Weekly summary email",
+      id: "earnings",
+      label: t("earnings"),
+      desc: t("earningsDesc"),
       checked: earningsUpdates,
       toggle: () => setEarningsUpdates(!earningsUpdates),
     },
     {
-      label: "Playlist Approvals",
-      desc: "When your track gets added",
+      id: "playlists",
+      label: t("playlists"),
+      desc: t("playlistsDesc"),
       checked: playlistApprovals,
       toggle: () => setPlaylistApprovals(!playlistApprovals),
     },
@@ -453,12 +462,12 @@ function NotificationTab() {
   return (
     <div className="rounded-2xl border border-dashed border-[#C30100]/30 bg-[#180F0F] p-6">
       <p className="font-nulshock text-white uppercase text-sm tracking-wide mb-5">
-        Notifications
+        {t("title")}
       </p>
       <div className="flex flex-col gap-0 divide-y divide-white/[0.04]">
         {items.map((item) => (
           <div
-            key={item.label}
+            key={item.id}
             className="flex items-center justify-between py-4 gap-3"
           >
             <div className="min-w-0">
@@ -482,20 +491,21 @@ function SecurityTab() {
   const [showCurrent, setShowCurrent] = useState(false);
   const [showNew, setShowNew] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
+  const t = useTranslations("dashboard.settings.security");
   return (
     <div className="rounded-2xl border border-dashed border-[#C30100]/30 bg-[#180F0F] p-6">
       <p className="font-nulshock text-white uppercase text-sm tracking-wide mb-1">
-        Password & Security
+        {t("title")}
       </p>
       <p className="font-montserrat text-white/40 text-xs mb-6">
-        Manage your account security settings
+        {t("subtitle")}
       </p>
       <div className="flex flex-col gap-4">
-        <Field label="Current Password">
+        <Field label={t("current")}>
           <Input
             value={current}
             onChange={setCurrent}
-            placeholder="Enter password"
+            placeholder={t("placeholder")}
             type={showCurrent ? "text" : "password"}
             icon={
               <EyeToggle
@@ -505,22 +515,22 @@ function SecurityTab() {
             }
           />
         </Field>
-        <Field label="New Password">
+        <Field label={t("new")}>
           <Input
             value={newPass}
             onChange={setNewPass}
-            placeholder="Enter password"
+            placeholder={t("placeholder")}
             type={showNew ? "text" : "password"}
             icon={
               <EyeToggle show={showNew} onToggle={() => setShowNew(!showNew)} />
             }
           />
         </Field>
-        <Field label="Confirm New Password">
+        <Field label={t("confirm")}>
           <Input
             value={confirm}
             onChange={setConfirm}
-            placeholder="Enter password"
+            placeholder={t("placeholder")}
             type={showConfirm ? "text" : "password"}
             icon={
               <EyeToggle
@@ -532,7 +542,7 @@ function SecurityTab() {
         </Field>
         <div className="flex justify-end mt-2">
           <button className="font-nulshock text-white uppercase text-xs tracking-widest rounded-full border border-[#C30100] bg-[#C30100]/10 hover:bg-[#C30100] px-8 py-3.5 transition-all w-full min-h-[48px]">
-            Update Changes
+            {t("update")}
           </button>
         </div>
       </div>
@@ -577,6 +587,8 @@ function SubscriptionTab() {
   const [resuming, setResuming] = useState(false);
   const [confirmCancelOpen, setConfirmCancelOpen] = useState(false);
   const { success, error: toastError } = useToast();
+  const t = useTranslations("dashboard.settings.subscription");
+  const locale = useLocale();
 
   const handleCancel = async () => {
     setConfirmCancelOpen(false);
@@ -586,16 +598,16 @@ function SubscriptionTab() {
       const res = await cancelBilling();
 
       if (res.error) {
-        toastError("Cancellation failed", res.error);
+        toastError(t("cancelFailed"), res.error);
       } else {
         success(
-          "Subscription cancelled",
-          res.message ?? "You will keep access until your period ends."
+          t("cancelled"),
+          res.message ?? t("cancelledBody")
         );
         refreshBilling();
       }
     } catch {
-      toastError("Cancellation failed", "Something went wrong.");
+      toastError(t("cancelFailed"), t("wentWrong"));
     } finally {
       setCancelling(false);
     }
@@ -609,7 +621,7 @@ function SubscriptionTab() {
       const res = await resumeBilling();
 
       if (res.error) {
-        toastError("Could not resume", res.error);
+        toastError(t("resumeFailed"), res.error);
         return;
       }
 
@@ -618,10 +630,10 @@ function SubscriptionTab() {
         return;
       }
 
-      success("Subscription resumed", res.message ?? "Your plan will continue.");
+      success(t("resumed"), res.message ?? t("resumedBody"));
       refreshBilling();
     } catch {
-      toastError("Could not resume", "Something went wrong.");
+      toastError(t("resumeFailed"), t("wentWrong"));
     } finally {
       setResuming(false);
     }
@@ -637,17 +649,17 @@ function SubscriptionTab() {
       if (res.data?.portal_url) {
         window.location.href = res.data.portal_url;
       } else {
-        toastError("Unavailable", res.error ?? "Billing portal could not be opened.");
+        toastError(t("unavailable"), res.error ?? t("portalFailed"));
       }
     } catch {
-      toastError("Unavailable", "Billing portal could not be opened.");
+      toastError(t("unavailable"), t("portalFailed"));
     } finally {
       setOpeningPortal(false);
     }
   };
 
   const dateStr = endDate
-    ? new Date(endDate).toLocaleDateString("en-US", {
+    ? new Date(endDate).toLocaleDateString(locale, {
         month: "short",
         day: "numeric",
         year: "numeric",
@@ -657,10 +669,10 @@ function SubscriptionTab() {
   return (
     <div className="rounded-2xl border border-dashed border-[#C30100]/30 bg-[#180F0F] p-6">
       <p className="font-nulshock text-white uppercase text-sm tracking-wide mb-1">
-        Subscription
+        {t("title")}
       </p>
       <p className="font-montserrat text-white/40 text-xs mb-6">
-        Manage your plan and billing
+        {t("subtitle")}
       </p>
 
       {/* Current plan summary */}
@@ -670,21 +682,21 @@ function SubscriptionTab() {
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
                 <p className="font-nulshock text-white uppercase text-xs tracking-wide">
-                  {planName ?? "Active plan"}
+                  {planName ?? t("activePlan")}
                 </p>
                 {isTrialing && (
                   <span className="font-montserrat text-[10px] rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/25 px-2 py-0.5">
-                    Free trial
+                    {t("trial")}
                   </span>
                 )}
                 {status?.source === "legacy" && (
                   <span className="font-montserrat text-[10px] rounded-full bg-white/[0.06] text-white/50 border border-white/10 px-2 py-0.5">
-                    Existing plan
+                    {t("existing")}
                   </span>
                 )}
                 {status?.cancel_at_period_end && (
                   <span className="font-montserrat text-[10px] rounded-full bg-[#C30100]/15 text-[#C30100] border border-[#C30100]/30 px-2 py-0.5">
-                    Cancels at period end
+                    {t("cancelsAtEnd")}
                   </span>
                 )}
               </div>
@@ -692,14 +704,14 @@ function SubscriptionTab() {
               <p className="font-montserrat text-white/40 text-[11px] mt-1.5">
                 {dateStr
                   ? autoRenew && !status?.cancel_at_period_end
-                    ? `Renews automatically on ${dateStr}`
-                    : `Access until ${dateStr}`
-                  : "Active"}
+                    ? t("renewsOn", { date: dateStr })
+                    : t("accessUntil", { date: dateStr })
+                  : t("active")}
                 {daysUntilExpiry !== null && daysUntilExpiry <= 14 && daysUntilExpiry >= 0
                   ? ` · ${
                       daysUntilExpiry === 0
-                        ? "expires today"
-                        : `${daysUntilExpiry} day${daysUntilExpiry === 1 ? "" : "s"} left`
+                        ? t("expiresToday")
+                        : t("daysLeft", { count: daysUntilExpiry })
                     }`
                   : ""}
               </p>
@@ -707,7 +719,7 @@ function SubscriptionTab() {
 
               {renewsManually && !status?.cancel_at_period_end && (
                 <p className="font-montserrat text-white/30 text-[11px] mt-1">
-                  This plan does not renew automatically — pay again before it ends to stay active.
+                  {t("manualRenew")}
                 </p>
               )}
             </div>
@@ -721,7 +733,7 @@ function SubscriptionTab() {
                   </span>
                 </p>
                 <p className="font-montserrat text-white/30 text-[10px]">
-                  artist profile{status.artists.limit === 1 ? "" : "s"}
+                  {t("profilesLabel", { count: status.artists.limit ?? 2 })}
                 </p>
               </div>
             )}
@@ -732,8 +744,7 @@ function SubscriptionTab() {
       {!isLoading && isExpired && (
         <div className="mb-6 rounded-xl border border-[#C30100]/30 bg-[#C30100]/[0.07] px-4 py-3">
           <p className="font-montserrat text-white text-xs">
-            Your subscription {dateStr ? `expired on ${dateStr}` : "has expired"}. Choose a plan
-            below to restore access.
+            {dateStr ? t("expiredOn", { date: dateStr }) : t("expired")}
           </p>
         </div>
       )}
@@ -750,7 +761,7 @@ function SubscriptionTab() {
               disabled={openingPortal}
               className="font-nulshock uppercase text-[10px] tracking-widest rounded-full border border-white/20 px-5 py-2.5 text-white/70 hover:text-white hover:border-white/40 transition-colors disabled:opacity-40 min-h-[44px]"
             >
-              {openingPortal ? "Opening..." : "Manage Payment Method"}
+              {openingPortal ? t("opening") : t("managePayment")}
             </button>
           )}
 
@@ -765,7 +776,7 @@ function SubscriptionTab() {
                   <path d="M21 12a9 9 0 11-6.219-8.56" />
                 </svg>
               )}
-              {resuming ? "Resuming..." : "Keep My Subscription"}
+              {resuming ? t("resuming") : t("keep")}
             </button>
           ) : (
             <button
@@ -786,7 +797,7 @@ function SubscriptionTab() {
                   <path d="M21 12a9 9 0 11-6.219-8.56" />
                 </svg>
               )}
-              {cancelling ? "Cancelling..." : "Cancel Subscription"}
+              {cancelling ? t("cancelling") : t("cancel")}
             </button>
           )}
         </div>
@@ -795,15 +806,15 @@ function SubscriptionTab() {
       {status?.cancel_at_period_end && (
         <p className="font-montserrat text-white/35 text-[11px] text-center mt-3">
           {status.end_date
-            ? `Your plan ends on ${new Date(status.end_date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}. Change your mind any time before then.`
-            : "Change your mind any time before your plan ends."}
+            ? t("endsOn", { date: new Date(status.end_date).toLocaleDateString(locale, { month: "short", day: "numeric", year: "numeric" }) })
+            : t("changeMind")}
         </p>
       )}
 
       <div className="flex items-center justify-center gap-2 mt-5">
         <span className="w-2 h-2 rounded-full bg-[#C30100]" />
         <p className="font-montserrat text-white/40 text-xs">
-          Need a custom solution? Contact our sales team for enterprise options.
+          {t("enterprise")}
         </p>
       </div>
 
@@ -811,30 +822,25 @@ function SubscriptionTab() {
         open={confirmCancelOpen}
         destructive
         busy={cancelling}
-        title="Cancel your subscription?"
-        confirmLabel="Yes, cancel it"
-        cancelLabel="Keep my plan"
+        title={t("confirmTitle")}
+        confirmLabel={t("confirmYes")}
+        cancelLabel={t("confirmKeep")}
         onConfirm={handleCancel}
         onCancel={() => setConfirmCancelOpen(false)}
         message={
           <>
             <p>
-              You keep everything until{" "}
-              <span className="text-white font-medium">
-                {status?.end_date
-                  ? new Date(status.end_date).toLocaleDateString("en-US", {
-                      month: "long",
-                      day: "numeric",
-                      year: "numeric",
-                    })
-                  : "the end of your current billing period"}
-              </span>
-              . Nothing is charged after that.
+              {t.rich("keepUntil", {
+                date: status?.end_date
+                  ? new Date(status.end_date).toLocaleDateString(locale, { month: "long", day: "numeric", year: "numeric" })
+                  : t("periodEnd"),
+                b: (c) => <span className="text-white font-medium">{c}</span>,
+              })}
             </p>
             <p className="mt-2 text-white/40">
               {autoRenew
-                ? "You can change your mind any time before then."
-                : "Your releases stay live until then, and you can resubscribe whenever you like."}
+                ? t("changeMindThen")
+                : t("releasesStayLive")}
             </p>
           </>
         }
@@ -1078,10 +1084,11 @@ function InstagramIcon() {
 }
 
 export default function SettingsPage() {
+  const tTabs = useTranslations("dashboard.settings.tabs");
   return (
     <Suspense
       fallback={
-        <DashboardLayout pageTitle="Settings">
+        <DashboardLayout pageTitle={tTabs("pageTitle")}>
           <div className="flex justify-center py-20">
             <svg className="animate-spin" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C30100" strokeWidth="2">
               <path d="M21 12a9 9 0 11-6.219-8.56" />

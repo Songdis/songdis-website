@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 
 
 const EXIT_MS = 150;
@@ -21,8 +22,8 @@ export default function ConfirmDialog({
   open,
   title,
   message,
-  confirmLabel = "Confirm",
-  cancelLabel = "Never mind",
+  confirmLabel,
+  cancelLabel,
   destructive = false,
   busy = false,
   onConfirm,
@@ -30,6 +31,7 @@ export default function ConfirmDialog({
 }: ConfirmDialogProps) {
   const [isMounted, setIsMounted] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
+  const t = useTranslations("common.confirm");
   const cancelRef = useRef<HTMLButtonElement>(null);
 
 
@@ -172,7 +174,7 @@ export default function ConfirmDialog({
             disabled={busy}
             className="flex-1 font-heading uppercase text-[10px] tracking-widest rounded-full border border-white/20 py-3 text-white/70 hover:text-white hover:border-white/40 transition-colors disabled:opacity-40 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
           >
-            {cancelLabel}
+            {cancelLabel ?? t("cancel")}
           </button>
 
           <button
@@ -191,7 +193,7 @@ export default function ConfirmDialog({
                 <path d="M21 12a9 9 0 11-6.219-8.56" />
               </svg>
             )}
-            {busy ? "Working..." : confirmLabel}
+            {busy ? t("working") : (confirmLabel ?? t("confirm"))}
           </button>
         </div>
       </div>

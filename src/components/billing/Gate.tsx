@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { useBilling } from "@/lib/hooks/useBilling";
 import type { Entitlements } from "@/lib/api/billing";
@@ -22,6 +23,7 @@ export default function Gate({
   description,
 }: GateProps) {
   const { isLoading, can, planName, isActive } = useBilling();
+  const t = useTranslations("billing.gate");
 
   if (isLoading) {
     return (
@@ -51,12 +53,12 @@ export default function Gate({
 
   return (
     <UpgradePrompt
-      title={title ?? "Upgrade to unlock this"}
+      title={title ?? t("title")}
       description={
         description ??
         (isActive && planName
-          ? `This feature isn't included in your ${planName} plan.`
-          : "An active subscription is required to use this feature.")
+          ? t("notIncluded", { plan: planName })
+          : t("needsSubscription"))
       }
     />
   );
@@ -69,6 +71,7 @@ export function UpgradePrompt({
   title: string;
   description: string;
 }) {
+  const t = useTranslations("billing.gate");
   return (
     <div className="rounded-2xl border border-dashed border-[#C30100]/30 bg-[#180F0F] p-10 flex flex-col items-center text-center">
       <div className="w-12 h-12 rounded-full bg-[#C30100]/15 flex items-center justify-center mb-4">
@@ -98,7 +101,7 @@ export function UpgradePrompt({
         href="/dashboard/settings?tab=subscription"
         className="mt-6 font-nulshock text-white uppercase text-[10px] tracking-widest rounded-full border border-[#C30100] bg-[#C30100]/10 hover:bg-[#C30100] px-6 py-3 transition-all"
       >
-        View Plans
+        {t("viewPlans")}
       </Link>
     </div>
   );

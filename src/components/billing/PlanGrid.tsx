@@ -1,11 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
   getBillingPlans,
   createCheckout,
   formatMoney,
-  intervalLabel,
   type BillingPlan,
   type BillingPrice,
   type BillingInterval,
@@ -43,6 +43,7 @@ export default function PlanGrid({ onChanged }: PlanGridProps) {
   const [crypto, setCrypto] = useState(false);
 
   const { success, error: toastError, info } = useToast();
+  const t = useTranslations("billing.plans");
 
   const load = useCallback(async () => {
     const res = await getBillingPlans();
@@ -127,7 +128,7 @@ export default function PlanGrid({ onChanged }: PlanGridProps) {
         price_id: price.id,
         promo_code: promo?.valid && !promo.grants_access ? promo.code : undefined,
       },
-      what: `my SongDis ${plan.name} plan`,
+      what: t("payForMeWhat", { plan: plan.name }),
     });
   };
 
@@ -141,7 +142,7 @@ export default function PlanGrid({ onChanged }: PlanGridProps) {
       });
 
       if (res.error || !res.data?.checkout_url) {
-        toastError("Checkout failed", res.error ?? "No checkout URL was returned.");
+        toastError(t("checkoutFailed"), res.error ?? t("noCheckoutUrl"));
         return;
       }
 
@@ -150,27 +151,27 @@ export default function PlanGrid({ onChanged }: PlanGridProps) {
           case "checkout.completed":
 
             setAwaitingWebhook(true);
-            success("Payment received", "Activating your plan…");
+            success(t("paymentReceived"), t("activating"));
             pollUntilActive();
             break;
 
           case "checkout.failed":
-            toastError("Payment failed", "Your payment did not go through. Please try again.");
+            toastError(t("paymentFailed"), t("paymentFailedBody"));
             break;
 
           case "checkout.expired":
-            toastError("Session expired", "That checkout expired. Please start again.");
+            toastError(t("sessionExpired"), t("sessionExpiredBody"));
             break;
 
           case "checkout.error":
-            toastError("Checkout error", String(event.data?.message ?? "Something went wrong."));
+            toastError(t("checkoutError"), String(event.data?.message ?? t("wentWrong")));
             break;
         }
       });
     } catch (e) {
       toastError(
-        "Checkout unavailable",
-        e instanceof Error ? e.message : "Could not open the payment window."
+        t("checkoutUnavailable"),
+        e instanceof Error ? e.message : t("windowFailed")
       );
     } finally {
       setBusyPriceId(null);
@@ -194,7 +195,7 @@ export default function PlanGrid({ onChanged }: PlanGridProps) {
         setAwaitingWebhook(false);
         await load();
         onChanged();
-        success("You're all set", `Your ${sub.plan?.name ?? ""} plan is active.`);
+        success(t("allSet"), t("planActive", { plan: sub.plan?.name ?? "" }));
         return;
       }
 
@@ -203,8 +204,8 @@ export default function PlanGrid({ onChanged }: PlanGridProps) {
         await load();
         onChanged();
         info(
-          "Still processing",
-          "Your payment is confirmed. Your plan will activate shortly: refresh in a moment."
+          t("stillProcessing"),
+          t("stillProcessingBody")
         );
         return;
       }
@@ -213,7 +214,7 @@ export default function PlanGrid({ onChanged }: PlanGridProps) {
     };
 
     setTimeout(tick, 2000);
-  }, [load, onChanged, status?.current_price_id, status?.end_date, success, info]);
+  }, [load, onChanged, status?.current_price_id, status?.end_date, success, info, t]);
 
   if (loading) {
     return (
@@ -229,7 +230,7 @@ export default function PlanGrid({ onChanged }: PlanGridProps) {
     return (
       <div className="text-center py-12">
         <p className="font-montserrat text-white/40 text-sm">
-          No plans are available right now. Please try again later.
+          {t("noPlans")}
         </p>
       </div>
     );
@@ -255,7 +256,7 @@ export default function PlanGrid({ onChanged }: PlanGridProps) {
                   : "text-white/40 hover:text-white/70",
               ].join(" ")}
             >
-              {value === "month" ? "Monthly" : "Yearly"}
+              {value === "month" ? t("monthly") : t("yearly")}
             </button>
           ))}
         </div>
@@ -293,7 +294,7 @@ export default function PlanGrid({ onChanged }: PlanGridProps) {
         {currencyChoices.length > 1 && (
           <div className="flex items-center gap-2 flex-wrap justify-center">
             <label htmlFor="plan-currency" className="font-montserrat text-white/35 text-[11px]">
-              Show prices in
+              {t("showPricesIn")}
             </label>
             <select
               id="plan-currency"
@@ -360,7 +361,7 @@ export default function PlanGrid({ onChanged }: PlanGridProps) {
             <path d="M21 12a9 9 0 11-6.219-8.56" />
           </svg>
           <p className="font-montserrat text-white text-xs">
-            Confirming your payment — this usually takes a few seconds.
+            {t("confirming")}
           </p>
         </div>
       )}
@@ -405,6 +406,7 @@ function PlanCard({
   onSubscribe: () => void;
   onPayForMe: () => void;
 }) {
+  const t = useTranslations("billing.plans");
   // What this card quotes. `priceIn` returns the server's own derived figure for the
   // chosen currency, or falls back to the price's own — it never converts client-side,
   // so the number shown is always one checkout can actually charge.
@@ -442,15 +444,15 @@ function PlanCard({
 
   const label = price.is_current
     ? renewable
-      ? `Renew ${plan.name}`
-      : "Current Plan"
+      ? t("renew", { plan: plan.name })
+      : t("current")
     : !price.ready
-      ? "Unavailable"
+      ? t("unavailable")
       : !price.available
-        ? "Not available"
+        ? t("notAvailable")
         : promo?.valid && !promo.grants_access
-          ? `Get ${plan.name} — ${promo.discount_label}`
-          : `Get ${plan.name}`;
+          ? t("getWithPromo", { plan: plan.name, promo: promo.discount_label ?? "" })
+          : t("get", { plan: plan.name });
 
   return (
     <div
@@ -463,7 +465,7 @@ function PlanCard({
       {price.is_current && (
         <div className="flex justify-center mb-3">
           <span className="font-montserrat text-white text-[10px] border border-white/20 rounded-full px-3 py-1">
-            Current Plan
+            {t("current")}
           </span>
         </div>
       )}
@@ -471,7 +473,7 @@ function PlanCard({
       {plan.is_popular && !price.is_current && (
         <div className="absolute -top-2.5 left-1/2 -translate-x-1/2">
           <span className="font-nulshock uppercase text-[9px] tracking-widest bg-[#C30100] text-white rounded-full px-3 py-1">
-            Most Popular
+            {t("popular")}
           </span>
         </div>
       )}
@@ -496,23 +498,23 @@ function PlanCard({
             : formatMoney(discounted ?? price.amount, price.currency)}
         </span>
         <span className="font-montserrat text-white/30 text-xs">
-          /{intervalLabel(price.interval)}
+          /{t(`interval.${price.interval}`)}
         </span>
       </div>
 
       <p className="font-montserrat text-white/80 text-sm font-bold mb-1.5 leading-snug">
-        {price.auto_renews ? "Renews automatically" : "Renew manually each period"}
+        {price.auto_renews ? t("autoRenews") : t("manualRenew")}
         {price.trial_days ? (
           <>
             <span className="text-white/25 font-normal"> · </span>
-            <span className="text-[#C30100]">{price.trial_days}-day free trial</span>
+            <span className="text-[#C30100]">{t("trial", { count: price.trial_days })}</span>
           </>
         ) : null}
       </p>
 
       {discounted !== null && promo?.applies_to === "first_cycle" && (
         <p className="font-montserrat text-green-400/80 text-[10px] mb-2">
-          First {intervalLabel(price.interval)} only, then {formatMoney(price.amount, price.currency)}
+          {t("firstOnly", { interval: t(`interval.${price.interval}`), price: formatMoney(price.amount, price.currency) })}
         </p>
       )}
 
@@ -545,7 +547,7 @@ function PlanCard({
             <path d="M21 12a9 9 0 11-6.219-8.56" />
           </svg>
         )}
-        {busy ? "Opening..." : label}
+        {busy ? t("opening") : label}
       </button>
 
       {/* Someone else pays: one-off bank transfer plans only (a card plan would renew on
@@ -556,7 +558,7 @@ function PlanCard({
           onClick={onPayForMe}
           className="mt-2 w-full font-montserrat text-[11px] text-white/50 hover:text-white underline underline-offset-2 transition-colors"
         >
-          Ask someone to pay for this
+          {t("askSomeone")}
         </button>
       )}
 

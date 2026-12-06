@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
   createProfile,
   lookupArtist,
@@ -49,6 +50,7 @@ export default function QuickArtistCreate({
   onClose: () => void;
   onSave: (p: ArtistProfile) => void;
 }) {
+  const t = useTranslations("dashboard.settings.quick");
   const [step, setStep] = useState<"find" | "details">("find");
 
   // Find
@@ -94,14 +96,14 @@ export default function QuickArtistCreate({
         if (mine !== seq.current) return;
         setSearching(false);
         if (res.data?.artist) choose(res.data.artist);
-        else setSearchError(res.error ?? "We couldn't find that Spotify artist link.");
+        else setSearchError(res.error ?? t("linkNotFound"));
         return;
       }
       const res = await searchSpotifyArtists(text);
       if (mine !== seq.current) return;
       setSearching(false);
       setResults((res.data?.artists ?? []).slice(0, 6));
-      if (res.error) setSearchError("Spotify search isn't answering right now. You can continue without it.");
+      if (res.error) setSearchError(t("searchDown"));
     }, link ? 0 : 400);
   };
 
@@ -125,12 +127,12 @@ export default function QuickArtistCreate({
 
   const create = async () => {
     const e: Record<string, string> = {};
-    if (stageName.trim().length < 2) e.stage_name = "Add the artist name.";
-    if (fullName.trim().split(/\s+/).length < 2) e.full_name = "Your full legal name, first and last, as on your ID.";
+    if (stageName.trim().length < 2) e.stage_name = t("errStageName");
+    if (fullName.trim().split(/\s+/).length < 2) e.full_name = t("errFullName");
     // WhatsApp is optional; a number given must look like one and come with consent.
     const hasWhatsApp = whatsapp.trim() !== "";
-    if (hasWhatsApp && whatsapp.replace(/\D/g, "").length < 7) e.whatsapp_number = "That WhatsApp number looks too short.";
-    if (hasWhatsApp && !consent) e.whatsapp_consent = "Tick the box so we can reach you on WhatsApp.";
+    if (hasWhatsApp && whatsapp.replace(/\D/g, "").length < 7) e.whatsapp_number = t("errWhatsapp");
+    if (hasWhatsApp && !consent) e.whatsapp_consent = t("errConsent");
     setErrors(e);
     if (Object.keys(e).length) return;
 
@@ -190,7 +192,7 @@ export default function QuickArtistCreate({
 
   const foundList = found
     ? [
-        ...(found.location ? ["Location"] : []),
+        ...(found.location ? [t("location")] : []),
         ...Object.keys(found.links ?? {}).map((k) => FOUND_LABELS[k] ?? k),
       ]
     : [];
@@ -201,7 +203,7 @@ export default function QuickArtistCreate({
       <div className="relative z-10 w-full max-w-[520px] rounded-2xl bg-[#140C0C] border border-white/[0.07] max-h-[90vh] overflow-y-auto mx-2 sm:mx-0">
         <button
           onClick={onClose}
-          aria-label="Close"
+          aria-label={t("close")}
           className="absolute top-5 right-5 text-white/40 hover:text-white transition-colors z-10 min-h-[44px] min-w-[44px] flex items-center justify-center"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M6 6l12 12M18 6L6 18" /></svg>
@@ -209,14 +211,14 @@ export default function QuickArtistCreate({
 
         <div className="p-6 sm:p-8">
           <p className="font-montserrat text-white/40 text-[11px] uppercase tracking-widest">
-            Step {step === "find" ? "1" : "2"} of 2
+            {t("stepOf", { step: step === "find" ? 1 : 2, total: 2 })}
           </p>
 
           {step === "find" ? (
             <>
-              <h2 className="font-nulshock text-white uppercase text-lg tracking-wide mt-2">Find your artist</h2>
+              <h2 className="font-nulshock text-white uppercase text-lg tracking-wide mt-2">{t("findTitle")}</h2>
               <p className="font-montserrat text-white/55 text-sm mt-1.5">
-                Search your artist name or paste your Spotify artist link. We&apos;ll bring in your photo and links.
+                {t("findBody")}
               </p>
 
               <div className="relative mt-5">
@@ -224,12 +226,12 @@ export default function QuickArtistCreate({
                   autoFocus
                   value={query}
                   onChange={(e) => search(e.target.value)}
-                  placeholder="Artist name or Spotify artist link"
-                  aria-label="Search Spotify for your artist name, or paste your Spotify artist link"
+                  placeholder={t("searchPlaceholder")}
+                  aria-label={t("searchLabel")}
                   className={inputCls + " pr-10"}
                 />
                 {searching && (
-                  <span className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 rounded-full border-2 border-white/20 border-t-white/70 animate-spin" aria-label="Searching" />
+                  <span className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 rounded-full border-2 border-white/20 border-t-white/70 animate-spin" aria-label={t("searching")} />
                 )}
               </div>
 
@@ -251,7 +253,7 @@ export default function QuickArtistCreate({
                           )}
                         </span>
                         <span className="flex-1 min-w-0 font-montserrat text-white text-sm truncate">{a.name}</span>
-                        <span className="font-montserrat text-[11px] text-white/50 border border-white/15 rounded-full px-3 py-1">That&apos;s me</span>
+                        <span className="font-montserrat text-[11px] text-white/50 border border-white/15 rounded-full px-3 py-1">{t("thatsMe")}</span>
                       </button>
                     </li>
                   ))}
@@ -259,7 +261,7 @@ export default function QuickArtistCreate({
               )}
 
               {!searching && query.trim().length >= 2 && !ARTIST_LINK.test(query) && results.length === 0 && !searchError && (
-                <p className="font-montserrat text-[12px] text-white/45 mt-3">No one by that name on Spotify.</p>
+                <p className="font-montserrat text-[12px] text-white/45 mt-3">{t("noOne")}</p>
               )}
 
               <button
@@ -267,13 +269,13 @@ export default function QuickArtistCreate({
                 onClick={withoutSpotify}
                 className="mt-6 font-montserrat text-white/60 text-[13px] underline underline-offset-4 hover:text-white"
               >
-                Not on Spotify yet? Continue without it
+                {t("withoutSpotify")}
               </button>
             </>
           ) : (
             <>
-              <h2 className="font-nulshock text-white uppercase text-lg tracking-wide mt-2">Almost done</h2>
-              <p className="font-montserrat text-white/55 text-sm mt-1.5">Two details we need for payments and contracts.</p>
+              <h2 className="font-nulshock text-white uppercase text-lg tracking-wide mt-2">{t("almostTitle")}</h2>
+              <p className="font-montserrat text-white/55 text-sm mt-1.5">{t("almostBody")}</p>
 
               {picked && (
                 <div className="mt-5 flex items-center gap-3 rounded-xl border border-green-500/25 bg-green-500/5 p-3">
@@ -287,10 +289,10 @@ export default function QuickArtistCreate({
                     <p className="font-montserrat text-white text-sm font-semibold truncate">{picked.name}</p>
                     <p className="font-montserrat text-[11.5px] text-white/50">
                       {looking
-                        ? "Bringing in your details…"
+                        ? t("bringing")
                         : foundList.length
-                          ? `Found on Spotify, plus ${foundList.join(", ")}`
-                          : "Found on Spotify. Photo and link added."}
+                          ? t("foundPlus", { items: foundList.join(", ") })
+                          : t("found")}
                     </p>
                   </div>
                   <button
@@ -298,7 +300,7 @@ export default function QuickArtistCreate({
                     onClick={() => setStep("find")}
                     className="font-montserrat text-[12px] text-white/45 hover:text-white min-h-[44px] px-2"
                   >
-                    Change
+                    {t("change")}
                   </button>
                 </div>
               )}
@@ -315,26 +317,26 @@ export default function QuickArtistCreate({
                 )}
 
                 <label className="flex flex-col gap-1.5">
-                  <span className="font-montserrat text-white/60 text-xs">Artist name</span>
-                  <input value={stageName} onChange={(e) => setStageName(e.target.value)} maxLength={50} className={inputCls} placeholder="The name fans know you by" />
+                  <span className="font-montserrat text-white/60 text-xs">{t("artistName")}</span>
+                  <input value={stageName} onChange={(e) => setStageName(e.target.value)} maxLength={50} className={inputCls} placeholder={t("artistNamePlaceholder")} />
                   {errors.stage_name && <span className="font-montserrat text-[12px] text-red-400">{errors.stage_name}</span>}
                 </label>
 
                 <label className="flex flex-col gap-1.5">
-                  <span className="font-montserrat text-white/60 text-xs">Your full legal name</span>
-                  <input value={fullName} onChange={(e) => setFullName(e.target.value)} autoComplete="name" className={inputCls} placeholder="As on your ID, for payments" />
+                  <span className="font-montserrat text-white/60 text-xs">{t("fullName")}</span>
+                  <input value={fullName} onChange={(e) => setFullName(e.target.value)} autoComplete="name" className={inputCls} placeholder={t("fullNamePlaceholder")} />
                   {errors.full_name && <span className="font-montserrat text-[12px] text-red-400">{errors.full_name}</span>}
                 </label>
 
                 <label className="flex flex-col gap-1.5">
-                  <span className="font-montserrat text-white/60 text-xs">WhatsApp number <span className="text-white/30">(optional)</span></span>
-                  <input value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} type="tel" autoComplete="tel" className={inputCls} placeholder="e.g. +234 803 123 4567" />
+                  <span className="font-montserrat text-white/60 text-xs">{t("whatsapp")} <span className="text-white/30">{t("optional")}</span></span>
+                  <input value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} type="tel" autoComplete="tel" className={inputCls} placeholder={t("whatsappPlaceholder")} />
                   {errors.whatsapp_number && <span className="font-montserrat text-[12px] text-red-400">{errors.whatsapp_number}</span>}
                 </label>
 
                 <label className="flex items-start gap-2.5 font-montserrat text-white/55 text-[12px] leading-relaxed">
                   <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#C30100]" />
-                  SongDis can send me updates about my music on WhatsApp.
+                  {t("consent")}
                 </label>
                 {errors.whatsapp_consent && <span className="font-montserrat text-[12px] text-red-400 -mt-2">{errors.whatsapp_consent}</span>}
 
@@ -343,10 +345,10 @@ export default function QuickArtistCreate({
                   disabled={saving}
                   className="mt-1 font-nulshock text-white uppercase text-xs tracking-widest rounded-full border border-[#C30100] bg-[#C30100] hover:brightness-110 py-3.5 transition-all min-h-[48px] disabled:opacity-60"
                 >
-                  {saving ? "Creating…" : "Create artist"}
+                  {saving ? t("creating") : t("create")}
                 </button>
                 <p className="font-montserrat text-white/35 text-[11.5px] text-center">
-                  You can add your date of birth and other details later from your dashboard.
+                  {t("later")}
                 </p>
               </form>
             </>

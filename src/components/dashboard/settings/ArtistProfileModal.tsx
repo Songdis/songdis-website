@@ -5,6 +5,7 @@ import { createProfile, updateProfile, searchSpotifyArtists, verifySpotifyUrl, l
 import QuickArtistCreate from "./QuickArtistCreate";
 import type { SpotifyArtist } from "@/lib/api/auth";
 import { useToast } from "@/components/ui/Toast";
+import { useTranslations, useLocale } from "next-intl";
 
 export type ProfileModalStep = "info" | "social";
 
@@ -129,6 +130,8 @@ function ArtistProfileEditor({
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [apiError, setApiError] = useState("");
   const { error: toastError } = useToast();
+  const t = useTranslations("dashboard.settings.modal");
+  const locale = useLocale();
 
   /* ── Spotify search state ── */
   const [searchQuery, setSearchQuery] = useState("");
@@ -270,7 +273,7 @@ function ArtistProfileEditor({
     if (res.data?.artist) {
       handleSelectArtist(res.data.artist);
     } else {
-      toastError("Not found", res.error ?? "We couldn't find that Spotify artist link.");
+      toastError(t("notFound"), res.error ?? t("linkNotFound"));
     }
   };
 
@@ -381,10 +384,10 @@ function ArtistProfileEditor({
         <div className="p-6 sm:p-8">
           <div className="text-center mb-6">
             <h2 className="font-nulshock text-white uppercase text-lg tracking-wide">
-              Artist Profile Setup
+              {t("title")}
             </h2>
             <p className="font-montserrat text-white/50 text-sm mt-1">
-              Create your professional artist profile
+              {t("subtitle")}
             </p>
           </div>
 
@@ -403,7 +406,7 @@ function ArtistProfileEditor({
                   1
                 </div>
                 <span className="font-montserrat text-white/40 text-[10px]">
-                  Personal Info
+                  {t("stepInfo")}
                 </span>
               </div>
               <div className="flex-1 h-px bg-white/10 mb-4" />
@@ -419,7 +422,7 @@ function ArtistProfileEditor({
                   2
                 </div>
                 <span className="font-montserrat text-white/40 text-[10px]">
-                  Social Links
+                  {t("stepSocial")}
                 </span>
               </div>
             </div>
@@ -429,9 +432,9 @@ function ArtistProfileEditor({
             <div className="flex flex-col gap-5">
               {isEdit && !profile?.dob && (
                 <div className="rounded-xl border border-[#C30100]/40 bg-[#C30100]/10 p-3">
-                  <p className="font-montserrat text-white text-sm font-semibold">Still needed: date of birth</p>
+                  <p className="font-montserrat text-white text-sm font-semibold">{t("dobNeeded")}</p>
                   <p className="font-montserrat text-white/60 text-xs mt-0.5">
-                    We need it before payouts and publishing. Add it below, then save.
+                    {t("dobNeededBody")}
                   </p>
                 </div>
               )}
@@ -446,15 +449,14 @@ function ArtistProfileEditor({
               <div className="rounded-xl border border-dashed border-[#C30100]/30 p-4">
                 <div className="flex items-center justify-between mb-0.5">
                   <p className="font-montserrat text-white text-xs font-semibold flex items-center gap-2">
-                    <SpotifyIcon /> Start with Spotify
+                    <SpotifyIcon /> {t("startSpotify")}
                   </p>
                 </div>
                 <p className="font-montserrat text-white/60 text-[11px] mb-1">
-                  Search your artist name or paste your Spotify artist link. We&apos;ll fill in your photo,
-                  location and social links, and you get a verified badge.
+                  {t("spotifyBody")}
                 </p>
                 <p className="font-montserrat text-white/35 text-[11px] mb-3">
-                  Not on Spotify yet? Skip this and fill in the details below.
+                  {t("notOnSpotify")}
                 </p>
 
                 {!selectedArtist ? (
@@ -462,14 +464,14 @@ function ArtistProfileEditor({
                     <Input
                       value={searchQuery}
                       onChange={handleArtistSearch}
-                      placeholder="Your artist name, or a Spotify artist link"
+                      placeholder={t("searchPlaceholder")}
                       icon={isSearching ? <SpinIcon /> : <SearchIcon />}
                     />
                     {showSearchResults && (
                       <div className="absolute z-40 w-full mt-1 bg-[#0E0808] border border-white/10 rounded-xl shadow-lg overflow-hidden">
                         {isSearching ? (
                           <div className="flex items-center gap-3 px-4 py-4 text-sm text-white/50 font-montserrat">
-                            <SpinIcon /> Searching Spotify...
+                            <SpinIcon /> {t("searching")}
                           </div>
                         ) : searchResults.length > 0 ? (
                           <ul className="max-h-72 overflow-y-auto divide-y divide-white/[0.06]">
@@ -495,10 +497,10 @@ function ArtistProfileEditor({
                                     <div className="font-montserrat text-white text-sm truncate">{artist.name}</div>
                                     <div className="flex items-center gap-3 text-[11px] text-white/40 mt-0.5">
                                       {artist.followers > 0 && (
-                                        <span>{artist.followers.toLocaleString()} followers</span>
+                                        <span>{t("followers", { count: artist.followers, formatted: artist.followers.toLocaleString(locale) })}</span>
                                       )}
                                       {artist.popularity > 0 && (
-                                        <span>{artist.popularity}% popularity</span>
+                                        <span>{t("popularity", { pct: artist.popularity })}</span>
                                       )}
                                     </div>
                                     {artist.genres?.length > 0 && (
@@ -514,10 +516,10 @@ function ArtistProfileEditor({
                         ) : (
                           <div className="px-4 py-4 font-montserrat">
                             <p className="text-sm text-white/50 mb-1">
-                              No artists found for &ldquo;{searchQuery}&rdquo;.
+                              {t("noArtists", { query: searchQuery })}
                             </p>
                             <p className="text-[11px] text-white/30">
-                              Try a different spelling, or paste your Spotify artist URL below.
+                              {t("tryDifferent")}
                             </p>
                           </div>
                         )}
@@ -545,10 +547,10 @@ function ArtistProfileEditor({
                         </div>
                         <div className="flex flex-wrap gap-3 text-[11px] text-white/50">
                           {selectedArtist.followers > 0 && (
-                            <span>{selectedArtist.followers.toLocaleString()} followers</span>
+                            <span>{t("followers", { count: selectedArtist.followers, formatted: selectedArtist.followers.toLocaleString(locale) })}</span>
                           )}
                           {selectedArtist.popularity > 0 && (
-                            <span>{selectedArtist.popularity}% popularity</span>
+                            <span>{t("popularity", { pct: selectedArtist.popularity })}</span>
                           )}
                         </div>
                         {selectedArtist.genres?.length > 0 && (
@@ -561,19 +563,19 @@ function ArtistProfileEditor({
                         type="button"
                         onClick={clearArtistSelection}
                         className="p-1.5 hover:bg-white/10 rounded-lg transition-colors shrink-0"
-                        title="Remove selection"
+                        title={t("removeSelection")}
                       >
                         <CloseIcon />
                       </button>
                     </div>
                     {isPrefilling ? (
                       <p className="mt-3 flex items-center gap-2 font-montserrat text-[11px] text-white/50">
-                        <SpinIcon /> Filling in your details…
+                        <SpinIcon /> {t("filling")}
                       </p>
                     ) : autoFilled.length > 0 ? (
                       <div className="mt-3">
                         <p className="font-montserrat text-[11px] text-green-400">
-                          Filled in for you: {autoFilled.join(", ")}. Check them before saving.
+                          {t("filled", { items: autoFilled.map((x) => (x === "Location" ? t("location") : x === "Bio" ? t("bio") : x)).join(", ") })}
                         </p>
                         {foundBio && (
                           <div className="mt-2 rounded-lg bg-white/[0.04] p-2.5">
@@ -586,7 +588,7 @@ function ArtistProfileEditor({
                               }}
                               className="mt-1 font-montserrat text-[11px] text-white/40 underline hover:text-white"
                             >
-                              Don&apos;t use this bio
+                              {t("dontUseBio")}
                             </button>
                           </div>
                         )}
@@ -598,41 +600,41 @@ function ArtistProfileEditor({
 
               {/* ── Personal Info ── */}
               <p className="font-montserrat text-white text-sm font-semibold">
-                Personal Information
+                {t("personal")}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <Field label="Full Name">
+                  <Field label={t("fullName")}>
                     <Input
                       value={fullName}
                       onChange={(v) => { setFullName(v); clearFieldError("full_name"); }}
-                      placeholder="Your full legal name"
+                      placeholder={t("fullNamePlaceholder")}
                     />
                   </Field>
                   {fieldErrors.full_name && <FieldError message={fieldErrors.full_name} />}
                 </div>
                 <div>
-                  <Field label="Stage Name">
+                  <Field label={t("stageName")}>
                     <Input
                       value={stageName}
                       onChange={isEdit ? undefined : (v) => { setStageName(v); clearFieldError("stage_name"); }}
-                      placeholder="Your artist name"
+                      placeholder={t("stageNamePlaceholder")}
                       disabled={isEdit}
                     />
                   </Field>
                   {isEdit && (
-                    <p className="mt-1.5 font-montserrat text-[11px] text-white/40">Stage names can&apos;t be changed. Contact support if yours needs correcting.</p>
+                    <p className="mt-1.5 font-montserrat text-[11px] text-white/40">{t("stageLocked")}</p>
                   )}
                   {fieldErrors.stage_name && <FieldError message={fieldErrors.stage_name} />}
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <Field label="Phone number">
+                  <Field label={t("phone")}>
                     <Input
                       value={phone}
                       onChange={(v) => { setPhone(v); clearFieldError("phone"); }}
-                      placeholder="Phone number"
+                      placeholder={t("phone")}
                     />
                   </Field>
                   {fieldErrors.phone && <FieldError message={fieldErrors.phone} />}
@@ -645,26 +647,26 @@ function ArtistProfileEditor({
                           onChange={(e) => { setWhatsappSameAsPhone(e.target.checked); clearFieldError("whatsapp_number"); }}
                           className="accent-[#25D366] w-4 h-4"
                         />
-                        <span className="font-body text-white/60 text-xs">This is also my WhatsApp number</span>
+                        <span className="font-body text-white/60 text-xs">{t("sameWhatsapp")}</span>
                       </label>
                       {!whatsappSameAsPhone && (
                         <div className="mt-2">
                           <Input
                             value={whatsapp}
                             onChange={(v) => { setWhatsapp(v); clearFieldError("whatsapp_number"); }}
-                            placeholder="WhatsApp number (optional), e.g. +2348012345678"
+                            placeholder={t("whatsappPlaceholder")}
                           />
                         </div>
                       )}
                       {(fieldErrors.whatsapp_number || fieldErrors.whatsapp_consent) && (
                         <FieldError message={fieldErrors.whatsapp_number ?? fieldErrors.whatsapp_consent} />
                       )}
-                      <p className="font-body text-white/30 text-[10px] mt-1">We&apos;ll send you updates from SongDis on WhatsApp.</p>
+                      <p className="font-body text-white/30 text-[10px] mt-1">{t("whatsappNote")}</p>
                     </div>
                   )}
                 </div>
                 <div>
-                  <Field label="Date of birth">
+                  <Field label={t("dob")}>
                     <Input
                       value={dob}
                       onChange={(v) => { setDob(v); clearFieldError("dob"); }}
@@ -677,11 +679,11 @@ function ArtistProfileEditor({
                 </div>
               </div>
               <div>
-                <Field label="Location">
+                <Field label={t("location")}>
                   <Input
                     value={location}
                     onChange={(v) => { setLocation(v); clearFieldError("location"); }}
-                    placeholder="City, Country"
+                    placeholder={t("locationPlaceholder")}
                   />
                 </Field>
                 {fieldErrors.location && <FieldError message={fieldErrors.location} />}
@@ -691,13 +693,13 @@ function ArtistProfileEditor({
                   onClick={onClose}
                   className="flex-1 font-nulshock text-white uppercase text-xs tracking-widest rounded-full border border-white/20 py-3.5 hover:border-white/40 transition-colors min-h-[48px]"
                 >
-                  Cancel
+                  {t("cancel")}
                 </button>
                 <button
                   onClick={() => setStep("social")}
                   className="flex-1 font-nulshock text-white uppercase text-xs tracking-widest rounded-full border border-[#C30100] bg-[#C30100]/10 hover:bg-[#C30100] py-3.5 transition-all min-h-[48px]"
                 >
-                  Continue
+                  {t("continue")}
                 </button>
               </div>
               {!isEdit && (
@@ -707,7 +709,7 @@ function ArtistProfileEditor({
                   disabled={isSaving}
                   className="self-center font-montserrat text-white/50 text-xs underline underline-offset-4 hover:text-white disabled:opacity-50"
                 >
-                  {isSaving ? "Creating…" : "Skip social links and create the profile now"}
+                  {isSaving ? t("creating") : t("skipSocial")}
                 </button>
               )}
             </div>
@@ -725,12 +727,11 @@ function ArtistProfileEditor({
 
               <div className="rounded-xl border border-dashed border-[#C30100]/30 p-3">
                 <p className="font-montserrat text-white/50 text-xs">
-                  All social links are optional. You can add them now or update
-                  your profile later.
+                  {t("socialOptional")}
                 </p>
               </div>
               <p className="font-montserrat text-white text-sm font-semibold">
-                Social Media
+                {t("socialMedia")}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -738,7 +739,7 @@ function ArtistProfileEditor({
                     <Input
                       value={twitter}
                       onChange={(v) => { setTwitter(v); clearFieldError("twitter_url"); }}
-                      placeholder="Twitter handle"
+                      placeholder={t("twitterPh")}
                     />
                   </Field>
                   {fieldErrors.twitter_url && <FieldError message={fieldErrors.twitter_url} />}
@@ -750,7 +751,7 @@ function ArtistProfileEditor({
                       className="accent-[#C30100]"
                     />
                     <span className="font-montserrat text-white/40 text-xs">
-                      I don&apos;t have Twitter
+                      {t("noAccount", { platform: "Twitter" })}
                     </span>
                   </label>
                 </div>
@@ -759,7 +760,7 @@ function ArtistProfileEditor({
                     <Input
                       value={instagram}
                       onChange={(v) => { setInstagram(v); clearFieldError("instagram_url"); }}
-                      placeholder="Instagram handle"
+                      placeholder={t("instagramPh")}
                     />
                   </Field>
                   {fieldErrors.instagram_url && <FieldError message={fieldErrors.instagram_url} />}
@@ -771,7 +772,7 @@ function ArtistProfileEditor({
                       className="accent-[#C30100]"
                     />
                     <span className="font-montserrat text-white/40 text-xs">
-                      I don&apos;t have Instagram
+                      {t("noAccount", { platform: "Instagram" })}
                     </span>
                   </label>
                 </div>
@@ -782,7 +783,7 @@ function ArtistProfileEditor({
                     <Input
                       value={facebook}
                       onChange={(v) => { setFacebook(v); clearFieldError("facebook_url"); }}
-                      placeholder="Facebook handle"
+                      placeholder={t("facebookPh")}
                     />
                   </Field>
                   {fieldErrors.facebook_url && <FieldError message={fieldErrors.facebook_url} />}
@@ -794,7 +795,7 @@ function ArtistProfileEditor({
                       className="accent-[#C30100]"
                     />
                     <span className="font-montserrat text-white/40 text-xs">
-                      I don&apos;t have Facebook
+                      {t("noAccount", { platform: "Facebook" })}
                     </span>
                   </label>
                 </div>
@@ -803,7 +804,7 @@ function ArtistProfileEditor({
                     <Input
                       value={appleMusic}
                       onChange={(v) => { setAppleMusic(v); clearFieldError("apple_music_url"); }}
-                      placeholder="Apple Music artist URL"
+                      placeholder={t("appleMusicPh")}
                     />
                   </Field>
                   {fieldErrors.apple_music_url && <FieldError message={fieldErrors.apple_music_url} />}
@@ -815,7 +816,7 @@ function ArtistProfileEditor({
                       className="accent-[#C30100]"
                     />
                     <span className="font-montserrat text-white/40 text-xs">
-                      I don&apos;t have Apple Music
+                      {t("noAccount", { platform: "Apple Music" })}
                     </span>
                   </label>
                 </div>
@@ -826,7 +827,7 @@ function ArtistProfileEditor({
                     <Input
                       value={tiktok}
                       onChange={(v) => { setTiktok(v); clearFieldError("tiktok_url"); }}
-                      placeholder="TikTok profile URL"
+                      placeholder={t("tiktokPh")}
                     />
                   </Field>
                   {fieldErrors.tiktok_url && <FieldError message={fieldErrors.tiktok_url} />}
@@ -838,7 +839,7 @@ function ArtistProfileEditor({
                       className="accent-[#C30100]"
                     />
                     <span className="font-montserrat text-white/40 text-xs">
-                      I don&apos;t have TikTok
+                      {t("noAccount", { platform: "TikTok" })}
                     </span>
                   </label>
                 </div>
@@ -847,7 +848,7 @@ function ArtistProfileEditor({
                     <Input
                       value={youtube}
                       onChange={(v) => { setYoutube(v); clearFieldError("youtube_url"); }}
-                      placeholder="YouTube channel URL"
+                      placeholder={t("youtubePh")}
                     />
                   </Field>
                   {fieldErrors.youtube_url && <FieldError message={fieldErrors.youtube_url} />}
@@ -859,7 +860,7 @@ function ArtistProfileEditor({
                       className="accent-[#C30100]"
                     />
                     <span className="font-montserrat text-white/40 text-xs">
-                      I don&apos;t have YouTube
+                      {t("noAccount", { platform: "YouTube" })}
                     </span>
                   </label>
                 </div>
@@ -869,14 +870,14 @@ function ArtistProfileEditor({
                   onClick={() => setStep("info")}
                   className="flex-1 font-nulshock text-white uppercase text-xs tracking-widest rounded-full border border-white/20 py-3.5 hover:border-white/40 transition-colors min-h-[48px]"
                 >
-                  Back
+                  {t("back")}
                 </button>
                 <button
                   onClick={handleSave}
                   disabled={isSaving}
                   className="flex-1 font-nulshock text-white uppercase text-xs tracking-widest rounded-full border border-[#C30100] bg-[#C30100]/10 hover:bg-[#C30100] py-3.5 transition-all min-h-[48px] disabled:opacity-40"
                 >
-                  {isSaving ? "Creating..." : isEdit ? "Save Changes" : "Create Profile"}
+                  {isSaving ? t("creating") : isEdit ? t("saveChanges") : t("createProfile")}
                 </button>
               </div>
             </div>

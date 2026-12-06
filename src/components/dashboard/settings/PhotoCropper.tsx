@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from "react";
 import Cropper, { type Area } from "react-easy-crop";
+import { useTranslations } from "next-intl";
 
 /**
  * Crop a profile photo to a square before it is uploaded. Any size of photo goes in; drag
@@ -20,6 +21,7 @@ export default function PhotoCropper({
   const [zoom, setZoom] = useState(1);
   const [area, setArea] = useState<Area | null>(null);
   const [busy, setBusy] = useState(false);
+  const t = useTranslations("dashboard.settings.cropper");
 
   const onCropComplete = useCallback((_: Area, pixels: Area) => setArea(pixels), []);
 
@@ -36,8 +38,8 @@ export default function PhotoCropper({
   return (
     <div className="fixed inset-0 z-[80] flex items-end justify-center bg-black/80 sm:items-center sm:p-6" role="dialog" aria-modal="true">
       <div className="w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl border border-white/10 bg-[#140C0C] p-5">
-        <p className="font-heading text-white uppercase text-sm tracking-wide">Adjust your photo</p>
-        <p className="font-body text-white/45 text-xs mt-1">Drag to position, zoom to fit.</p>
+        <p className="font-heading text-white uppercase text-sm tracking-wide">{t("title")}</p>
+        <p className="font-body text-white/45 text-xs mt-1">{t("hint")}</p>
 
         <div className="relative mt-4 aspect-square w-full overflow-hidden rounded-2xl bg-black">
           <Cropper
@@ -62,7 +64,7 @@ export default function PhotoCropper({
           step={0.01}
           value={zoom}
           onChange={(e) => setZoom(Number(e.target.value))}
-          aria-label="Zoom"
+          aria-label={t("zoom")}
           className="mt-4 w-full accent-[#C30100]"
         />
 
@@ -72,7 +74,7 @@ export default function PhotoCropper({
             onClick={onCancel}
             className="flex-1 min-h-[46px] rounded-full border border-white/15 font-heading text-[11px] uppercase tracking-widest text-white/70 hover:text-white"
           >
-            Cancel
+            {t("cancel")}
           </button>
           <button
             type="button"
@@ -80,7 +82,7 @@ export default function PhotoCropper({
             disabled={busy || !area}
             className="flex-1 min-h-[46px] rounded-full bg-[#C30100] font-heading text-[11px] uppercase tracking-widest text-white hover:bg-[#a80000] disabled:opacity-50"
           >
-            {busy ? "Saving…" : "Use photo"}
+            {busy ? t("saving") : t("use")}
           </button>
         </div>
       </div>
