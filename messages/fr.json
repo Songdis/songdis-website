@@ -2736,6 +2736,439 @@
         "tracks": "Titres",
         "uploadTrack": "Envoyer l’audio de ce titre"
       }
+    },
+    "videos": {
+      "page": {
+        "submitFailed": "Échec de l’envoi",
+        "tryAgain": "Veuillez réessayer.",
+        "submitted": "Vidéo envoyée",
+        "submittedBody": "Elle est en cours d’examen par notre équipe. Vous verrez son statut ici.",
+        "wentWrong": "Une erreur est survenue",
+        "back": "Retour",
+        "stepOf": "Étape {step} sur {total}",
+        "submitVideo": "Envoyer la vidéo",
+        "continue": "Continuer",
+        "fillRequired": "Remplissez les champs obligatoires de cette section pour continuer."
+      },
+      "problems": {
+        "count": "{count, plural, one {Un point doit être corrigé avant l’envoi.} other {# points doivent être corrigés avant l’envoi.}}",
+        "goTo": "Aller à la section {n}"
+      },
+      "sections": {
+        "s1": "Artiste et compte",
+        "s2": "Profil et réseaux sociaux",
+        "s3": "Informations sur la vidéo",
+        "s4": "Identifiants et audio",
+        "s5": "Déclaration IA",
+        "s6": "Crédits vidéo",
+        "s7": "Promotion et marketing",
+        "s8": "Date de sortie",
+        "s9": "Diffusion sur les plateformes",
+        "s10": "Informations Vevo",
+        "s11": "Description YouTube",
+        "s12": "Confirmation finale"
+      },
+      "status": {
+        "pending": "En attente",
+        "in_review": "En cours d’examen",
+        "live": "En ligne",
+        "rejected": "Refusée"
+      },
+      "list": {
+        "title": "Vidéos",
+        "subtitle": "Distribuez et suivez vos clips musicaux",
+        "submitNew": "Envoyer une nouvelle vidéo",
+        "upgrade": "Passer à Growth",
+        "stats": {
+          "total": "Total des vidéos",
+          "inReview": "En cours d’examen",
+          "live": "En ligne",
+          "plays": "Total des vues"
+        },
+        "emptyTitle": "Aucune vidéo pour l’instant",
+        "emptyBody": "Envoyez votre premier clip pour le distribuer sur les principales plateformes.",
+        "submitFirst": "Envoyer votre première vidéo"
+      },
+      "pre": {
+        "title": "Avant d’envoyer",
+        "subtitle": "Quelques informations utiles sur la distribution vidéo",
+        "covers": "Le formulaire comprend :",
+        "ack": "Je comprends les délais et les exigences des plateformes pour la distribution vidéo.",
+        "start": "Commencer l’envoi",
+        "notes": {
+          "growth": {
+            "title": "Inclus avec Growth",
+            "text": "La distribution vidéo fait partie de votre forfait Growth. Aucun paiement n’est requis pour un envoi."
+          },
+          "sections": {
+            "title": "Douze sections",
+            "text": "Le formulaire couvre votre compte, la vidéo, ses identifiants, les crédits, la promotion et la diffusion. Gardez sous la main votre UPC, votre ISRC et vos nombres d’abonnés."
+          },
+          "ahead": {
+            "title": "Envoyez 3 semaines à l’avance",
+            "text": "Votre date de mise en ligne doit être dans au moins 3 semaines, pour laisser le temps à l’examen, aux corrections, à la livraison, au traitement par les plateformes et au pitch."
+          },
+          "noGuarantee": {
+            "title": "L’examen n’est pas une garantie",
+            "text": "L’envoi ne garantit ni l’approbation, ni le placement sur les plateformes, ni le pitch en playlist, ni une date de sortie précise."
+          },
+          "royalties": {
+            "title": "Les redevances prennent du temps",
+            "text": "Les redevances vidéo arrivent 2 à 3 mois après la sortie, avec un relevé mensuel. Vous recevez 70 %."
+          },
+          "help": {
+            "title": "Besoin d’aide ?",
+            "text": "Contactez-nous en répondant par e-mail ou sur WhatsApp, réponse sous 24 h du lundi au vendredi."
+          }
+        }
+      },
+      "verify": {
+        "pendingBody": "Votre paiement est encore en cours de traitement. Cela prend généralement quelques minutes — votre vidéo apparaîtra une fois le paiement confirmé.",
+        "unreachable": "Impossible de joindre le serveur de paiement. Votre envoi est enregistré. Actualisez dans une minute ou contactez le support avec la référence : {ref}",
+        "noReference": "Aucune référence de paiement trouvée. Veuillez revenir à vos vidéos.",
+        "verifying": "Vérification du paiement",
+        "verifyingBody": "Un instant, nous confirmons auprès de la passerelle de paiement...",
+        "confirmed": "Paiement confirmé !",
+        "confirmedBody": "Votre vidéo a bien été reçue. Notre équipe va l’examiner et l’envoyer aux plateformes.",
+        "redirecting": "Redirection vers vos vidéos...",
+        "processing": "Paiement en cours",
+        "error": "Une erreur est survenue",
+        "goToVideos": "Aller à mes vidéos"
+      },
+      "form": {
+        "s1": {
+          "title": "Informations sur l’artiste et le compte",
+          "note": "Assurez-vous que ces informations correspondent aux métadonnées de la sortie audio, le cas échéant. Songdis examine chaque envoi avant la livraison.",
+          "age": "Oui — je confirme avoir au moins 18 ans.",
+          "agreement": "Oui, je comprends — en envoyant ce formulaire, je souscris aux services de distribution de clips de Songdis dans le cadre de mon contrat de distribution numérique.",
+          "firstName": "Prénom",
+          "lastName": "Nom",
+          "primaryEmail": "Adresse e-mail principale",
+          "additionalEmail": "Adresse e-mail supplémentaire",
+          "accountName": "Nom du compte Songdis",
+          "labelName": "Nom du label",
+          "labelHint": "Si vous n’êtes pas signé sur un label, indiquez votre nom d’artiste.",
+          "location": "Localisation de l’artiste",
+          "locationPlaceholder": "Ville / État / Province / Pays"
+        },
+        "s2": {
+          "title": "Profil de l’artiste et réseaux sociaux",
+          "note": "Indiquez tous les liens disponibles. Ils servent lors du pitch de votre vidéo : plus il y en a, plus le pitch est solide.",
+          "website": "Site web de l’artiste",
+          "optional": "Laissez vide ce que vous n’avez pas — aucun de ces champs n’est obligatoire."
+        },
+        "s3": {
+          "title": "Informations sur la vidéo",
+          "release": "À quelle sortie cette vidéo correspond-elle ?",
+          "releaseHint": "Facultatif, mais la sélectionner reprend les métadonnées de votre sortie audio pour que les deux concordent.",
+          "videoTitle": "Titre de la vidéo",
+          "videoTitleHint": "Uniquement le titre de la vidéo — n’incluez pas le nom de l’artiste.",
+          "videoType": "Type de vidéo",
+          "primaryArtists": "Artiste(s) principal(aux)",
+          "primaryArtistsHint": "Pour plusieurs artistes, séparez les noms par une virgule.",
+          "featured": "Artiste(s) invité(s)",
+          "remixers": "Remixeur(s)",
+          "writers": "Auteur(s)",
+          "writersHint": "Nom complet + rôle, par ex. John Doe — Auteur-compositeur. Un par ligne.",
+          "production": "Crédits de production et d’ingénierie",
+          "productionHint": "Nom complet + rôle, par ex. Jane Doe — Productrice. Un par ligne.",
+          "language": "Langue de la vidéo",
+          "genre": "Genre principal",
+          "loadingReleases": "Chargement de vos sorties…",
+          "noReleases": "Aucune sortie trouvée sur votre compte. Vous pouvez quand même remplir ces champs à la main.",
+          "searchReleases": "{count, plural, one {Rechercher parmi # sortie par titre ou artiste} other {Rechercher parmi # sorties par titre ou artiste}}",
+          "noMatch": "Aucun résultat pour « {query} ».",
+          "truncated": "Votre catalogue est plus grand que cette liste. Lancez une recherche pour l’affiner, ou remplissez les champs à la main.",
+          "spotifyWarning": "Vous avez choisi Spotify pour la diffusion, et Spotify n’accepte que les clips officiels. Choisissez Clip officiel ici, ou retirez Spotify à la section 9."
+        },
+        "s4": {
+          "title": "Identifiants de la vidéo et informations audio",
+          "upc": "UPC de la vidéo",
+          "isrc": "ISRC de la vidéo",
+          "generate": "Je n’en ai pas — Songdis doit le générer",
+          "upcPlaceholder": "par ex. 123456789012",
+          "isrcPlaceholder": "par ex. NGA123456789",
+          "audioIsrc": "ISRC audio",
+          "audioIsrcHint": "L’ISRC du titre audio de cette vidéo. Indiquez N/A uniquement si la vidéo ne va pas sur Spotify.",
+          "throughSongdis": "L’audio est-il distribué par Songdis ?",
+          "explicit": "Contient-elle du contenu audio ou vidéo explicite ?",
+          "alreadyReleased": "Cette vidéo a-t-elle déjà été publiée ailleurs ?",
+          "originalDate": "Date de sortie originale de la vidéo",
+          "thumbnail": "Miniature / visuel de la vidéo",
+          "thumbnailHint": "Le moment ou le passage de la vidéo à utiliser. La miniature peut être modifiée si elle ne respecte pas les exigences des plateformes.",
+          "thumbnailPlaceholder": "par ex. 00:42, ou le plan large du dernier refrain",
+          "fileLink": "Lien du fichier vidéo",
+          "fileLinkHint": "Collez un lien de partage Google Drive, WeTransfer ou Dropbox.",
+          "cover": "Image de couverture",
+          "coverHint": "1920×1080 ou 1:1, moins de 5 Mo.",
+          "haveIsrc": "J’ai l’ISRC audio",
+          "markNA": "Non éligible à Spotify — indiquer N/A",
+          "spotifyNeedsIsrc": "Spotify a besoin de l’ISRC audio pour associer la vidéo à votre titre. Ajoutez-le, ou retirez Spotify à la section 9.",
+          "yourFile": "Votre fichier vidéo",
+          "linkDetected": "Lien {provider} détecté",
+          "usingCover": "Pochette de votre sortie utilisée",
+          "clickToUpload": "Cliquez pour importer",
+          "useCover": "Utiliser plutôt la pochette de la sortie"
+        },
+        "s5": {
+          "title": "Déclaration de contenu IA",
+          "note": "Les plateformes exigent cette déclaration. Un élément IA non déclaré découvert plus tard peut faire retirer une vidéo, alors répondez selon la réalité.",
+          "images": "Images générées par IA dans la vidéo",
+          "audio": "Audio généré par IA dans la vidéo"
+        },
+        "s6": {
+          "title": "Crédits vidéo",
+          "director": "Réalisateur(s)",
+          "producer": "Producteur(s)",
+          "editor": "Monteur(s)",
+          "composer": "Compositeur(s)",
+          "other": "Autres crédits",
+          "otherHint": "Société de production, acteurs, directeur de la photographie, directeur artistique, chorégraphe, etc.",
+          "copyrightYear": "Année du copyright",
+          "copyrightText": "Texte du copyright",
+          "unsureHint": "En cas de doute, indiquez votre nom d’artiste ou le nom de votre label.",
+          "publishingYear": "Année d’édition",
+          "publishingText": "Texte d’édition"
+        },
+        "s7": {
+          "wholeNumbers": "Nombres entiers uniquement — sans lettres, virgules ni points.",
+          "title": "Promotion et marketing de la vidéo",
+          "note": "C’est la base du pitch. Indiquez N/A quand quelque chose ne s’applique pas plutôt que de laisser vide.",
+          "story": "Quelle est l’histoire ?",
+          "storyHint": "Tout ce qui nous aide à présenter cette vidéo. Indiquez N/A si cela ne s’applique pas.",
+          "press": "Presse confirmée",
+          "naHint": "Indiquez N/A si cela ne s’applique pas.",
+          "brands": "Partenariats de marque",
+          "bio": "Biographie de l’artiste",
+          "smartLink": "Pré-sauvegarde audio / smart link",
+          "travel": "Déplacements de l’artiste — LA / NY / Londres",
+          "travelHint": "Serez-vous dans l’une de ces villes au moment de la sortie ?",
+          "cities": "Villes",
+          "dates": "Dates",
+          "datesPlaceholder": "par ex. 12–19 novembre",
+          "followersX": "Abonnés X / Twitter",
+          "followersFacebook": "Abonnés Facebook",
+          "followersInstagram": "Abonnés Instagram"
+        },
+        "s8": {
+          "title": "Date de sortie de la vidéo",
+          "goLive": "Date de mise en ligne de la vidéo",
+          "aheadTitle": "Envoyez au moins 3 semaines à l’avance",
+          "aheadBody": "Votre date de mise en ligne doit être dans au moins 3 semaines. Ce délai sert à l’examen, aux corrections, à la livraison, au traitement par les plateformes et au pitch le cas échéant — la date la plus proche possible est le {date}."
+        },
+        "s9": {
+          "title": "Diffusion sur les plateformes",
+          "sendTo": "Envoyer mon clip vers",
+          "spotifyConfirm": "Je confirme que le titre audio de cette vidéo est également distribué par Songdis et qu’il est éligible à la diffusion de clips sur Spotify.",
+          "apple": "URL du profil d’artiste Apple Music",
+          "appleHint": "Si vous n’en avez pas, indiquez https://music.apple.com/",
+          "spotifyNote": "Clips officiels uniquement — changez le type de vidéo à la section 3 pour l’utiliser.",
+          "promoNote": "Sélection éditoriale : la livraison ne garantit pas le placement.",
+          "footnote": "Spotify n’accepte actuellement que les clips officiels. Promo Only fonctionne sur sélection, donc la livraison ne garantit pas le placement."
+        },
+        "s10": {
+          "title": "Informations Vevo",
+          "channel": "Nom de la chaîne Vevo",
+          "channelHint": "20 caractères maximum, VEVO compris, sans caractères spéciaux.",
+          "collab": "Chaîne Vevo du collaborateur",
+          "status": "Statut de la chaîne Vevo",
+          "description": "Description de la chaîne Vevo",
+          "nothingTitle": "Rien à faire ici",
+          "nothingBody": "Vous n’avez pas sélectionné Vevo / YouTube à la section 9, il n’y a donc aucune chaîne à configurer. Revenez à la section 9 si vous vouliez l’inclure.",
+          "statusNew": "NOUVELLE — à créer",
+          "statusActive": "ACTIVE — déjà créée",
+          "channelPlaceholder": "par ex. BURNABOYVEVO"
+        },
+        "s11": {
+          "title": "Description de la vidéo YouTube / Vevo",
+          "note": "Ce texte est publié tel quel comme description sous votre vidéo.",
+          "description": "Description de la vidéo",
+          "descriptionHint": "Incluez votre smart link, vos réseaux sociaux, les crédits vidéo, les paroles le cas échéant et au moins 3 hashtags.",
+          "keywords": "Mots-clés YouTube",
+          "keywordsHint": "Séparez les mots-clés par une virgule et une espace.",
+          "hashtagsOk": "{count} hashtags — l’exigence est remplie.",
+          "hashtagsMore": "{count} hashtags sur 3. Ajoutez-en {more}, par ex. #afrobeats."
+        },
+        "s12": {
+          "title": "Confirmation finale de l’envoi",
+          "accurate": "Les informations fournies sont exactes et complètes.",
+          "names": "Les noms des artistes et des contributeurs sont correctement orthographiés.",
+          "ai": "Le contenu généré par IA a été correctement déclaré.",
+          "noGuarantee": "Je comprends que l’envoi ne garantit ni l’approbation, ni le placement sur les plateformes, ni le pitch en playlist, ni une date de sortie précise.",
+          "corrections": "Je comprends que Songdis peut demander des corrections ou des informations supplémentaires.",
+          "owns": "Je détiens 100 % des droits sur cette vidéo, ou j’ai l’autorisation de toutes les personnes qui les détiennent.",
+          "noUnlicensed": "Aucun sample, logo, marque ou extrait protégé non autorisé n’apparaît dans cette vidéo.",
+          "notes": "Remarques supplémentaires",
+          "submittedBy": "Envoyé par"
+        },
+        "yes": "Oui",
+        "no": "Non",
+        "sectionOf": "Section {index} sur {total}",
+        "typeCode": "J’ai un code, je vais le saisir",
+        "ai": {
+          "none": "Aucun",
+          "some": "En partie",
+          "all": "Entièrement"
+        },
+        "types": {
+          "official-video": {
+            "name": "Clip officiel",
+            "description": "Le clip principal de votre chanson."
+          },
+          "lyric-video": {
+            "name": "Lyric video",
+            "description": "Les paroles de la chanson à l’écran."
+          },
+          "live-video": {
+            "name": "Vidéo live",
+            "description": "Une performance live ou en concert."
+          },
+          "visualizer": {
+            "name": "Visualizer",
+            "description": "Des visuels en boucle synchronisés avec la chanson."
+          },
+          "track-video": {
+            "name": "Vidéo audio",
+            "description": "Image fixe ou animation simple."
+          },
+          "animated-video": {
+            "name": "Vidéo animée",
+            "description": "Animation ou motion design du début à la fin."
+          },
+          "documentary": {
+            "name": "Documentaire / Making-of",
+            "description": "Un récit long format, ou des images du tournage."
+          },
+          "concert-video": {
+            "name": "Vidéo de concert"
+          },
+          "music-documentary": {
+            "name": "Documentaire musical"
+          },
+          "behind-the-scenes": {
+            "name": "Coulisses"
+          }
+        }
+      }
+    },
+    "label": {
+      "pageTitle": "Statistiques du label",
+      "title": "Artistes",
+      "streams": "Écoutes du roster",
+      "streamsSub": "Tous les artistes, période sélectionnée",
+      "noStreams": "Aucune écoute signalée pour la période sélectionnée. Élargissez la période si vos sorties sont plus anciennes.",
+      "unattributed": "{amount} non attribuables à un seul artiste — comptés ici, mais pas dans les lignes ci-dessous.",
+      "artists": "Artistes",
+      "artistsSub": "Dans votre roster",
+      "topArtist": "Artiste en tête",
+      "topArtistSub": "Par écoutes sur la période",
+      "profileN": "Profil {id}",
+      "noLeader": "Aucune écoute sur cette période, donc aucun artiste en tête.",
+      "yourArtists": "Vos artistes",
+      "yourArtistsSub": "Tous les artistes de votre label, par écoutes sur la période",
+      "inviteArtist": "Inviter un artiste",
+      "invite": {
+        "status": {
+          "expired": "Expirée",
+          "accepted": "Acceptée",
+          "revoked": "Révoquée",
+          "pending": "En attente"
+        },
+        "sent": "Invitation envoyée à {email}.",
+        "confirmRemove": "{email} perdra immédiatement l’accès aux données de {artist}. Continuer ?",
+        "confirmRemoveUnnamed": "{email} perdra immédiatement l’accès aux données de cet artiste. Continuer ?",
+        "confirmCancel": "Annuler l’invitation envoyée à {email} ?",
+        "title": "Accès artiste",
+        "subtitle": "Invitez un artiste à consulter ses propres performances",
+        "close": "Fermer",
+        "noProfiles": "Vous n’avez encore aucun profil d’artiste auquel inviter quelqu’un.",
+        "profileLabel": "Profil d’artiste",
+        "choose": "Choisir un artiste…",
+        "profileN": "Profil {id}",
+        "emailLabel": "E-mail de l’artiste",
+        "send": "Inviter",
+        "loading": "Chargement des invitations…",
+        "none": "Aucune invitation envoyée pour l’instant.",
+        "expires": "expire le {date}",
+        "removeAccess": "Retirer l’accès",
+        "cancelInvite": "Annuler l’invitation"
+      },
+      "table": {
+        "sortRoster": "Trier le roster",
+        "sort": "Trier",
+        "col": {
+          "streams": "Écoutes",
+          "share": "Part",
+          "name": "Nom",
+          "artist": "Artiste",
+          "trend": "Tendance",
+          "topPlatform": "Plateforme principale"
+        },
+        "ofRoster": "{share} du roster",
+        "empty": "Aucun artiste dans votre roster pour l’instant."
+      },
+      "upgrade": {
+        "nextPlan": "le forfait supérieur",
+        "title": "Passer à {plan}",
+        "close": "Fermer",
+        "unlimited": "Profils d’artiste illimités — vous en avez <b>{used}</b>",
+        "unlimitedOf": "Profils d’artiste illimités — vous en utilisez <b>{used}</b> sur {limit}",
+        "working": "Calcul de votre prix…",
+        "credit": "{count, plural, one {Crédit pour # jour non utilisé} other {Crédit pour # jours non utilisés}}",
+        "dueToday": "À payer aujourd’hui",
+        "oneWay": "{plan} ne pourra pas être rétrogradé vers un forfait inférieur par la suite.",
+        "continue": "Continuer vers le paiement",
+        "notNow": "Pas maintenant"
+      }
+    },
+    "ayo": {
+      "tabs": {
+        "chat": "Discuter avec Ayo",
+        "bio": "Générateur de bio"
+      },
+      "aiPowered": "Propulsé par l’IA",
+      "tagline": "Votre assistant d’intelligence musicale · Parle anglais, pidgin, igbo, haoussa et yoruba",
+      "bio": {
+        "failed": "Échec de la génération de la bio",
+        "saveFailed": "Échec de l’enregistrement de la bio",
+        "saved": "Bio enregistrée pour {name}",
+        "title": "Générateur de bio d’artiste",
+        "artistName": "Nom d’artiste",
+        "genre": "Genre",
+        "popularWork": "Œuvre phare",
+        "popularWorkHint": "Votre chanson, album ou réussite la plus connue",
+        "unique": "Qu’est-ce qui vous rend unique ?",
+        "uniqueHint": "Distinctions, réussites ou qualités qui vous distinguent",
+        "uniquePlaceholder": "par ex. 10 titres dans le Top 100 Billboard Nigeria, connu pour mêler afrobeats et highlife...",
+        "eg": "par ex. {example}",
+        "generating": "Génération...",
+        "generate": "Générer la bio",
+        "generated": "Bio générée",
+        "copied": "Bio copiée",
+        "copy": "Copier",
+        "saving": "Enregistrement...",
+        "savedShort": "Enregistrée",
+        "save": "Enregistrer sur le profil",
+        "short": "Bio courte",
+        "long": "Bio longue"
+      },
+      "chat": {
+        "welcome": "Salut ! Je suis Ayo, votre assistant d’intelligence musicale.\n\nJe peux vous aider à développer votre carrière, planifier vos sorties et vous repérer dans l’industrie musicale. Je peux aussi discuter en anglais, pidgin, igbo, haoussa et yoruba. Sur quoi voulez-vous travailler aujourd’hui ?",
+        "widgetWelcome": "Salut ! Je suis Ayo — votre assistant d’intelligence musicale.\n\nJe peux vous aider à développer votre carrière, planifier vos sorties et vous repérer dans l’industrie musicale. Sur quoi voulez-vous travailler aujourd’hui ?",
+        "chips": {
+          "pitch": "Rédiger mon pitch éditorial",
+          "plan": "Planifier ma prochaine sortie",
+          "grow": "M’aider à augmenter mes écoutes",
+          "bio": "Générer ma bio"
+        },
+        "connectionError": "Désolé, j’ai du mal à me connecter pour le moment. Veuillez réessayer dans un instant.",
+        "emptyReply": "Désolé, je n’ai pas réussi à formuler une réponse. Reposez votre question.",
+        "finish": "Terminez votre pensée",
+        "placeholder": "Demandez n’importe quoi à Ayo...",
+        "disclaimer": "Ayo est un assistant IA. Vérifiez toujours les décisions importantes avec des professionnels.",
+        "close": "Fermer le chat Ayo",
+        "open": "Ouvrir le chat Ayo"
+      }
     }
   }
 }

@@ -2736,6 +2736,439 @@
         "tracks": "Tracks",
         "uploadTrack": "Upload audio for this track"
       }
+    },
+    "videos": {
+      "page": {
+        "submitFailed": "Submission failed",
+        "tryAgain": "Please try again.",
+        "submitted": "Video submitted",
+        "submittedBody": "It is with our team for review. You will see its status here.",
+        "wentWrong": "Something went wrong",
+        "back": "Back",
+        "stepOf": "Step {step} of {total}",
+        "submitVideo": "Submit video",
+        "continue": "Continue",
+        "fillRequired": "Fill in the required fields on this section to continue."
+      },
+      "problems": {
+        "count": "{count, plural, one {One thing needs fixing before this can be submitted.} other {# things need fixing before this can be submitted.}}",
+        "goTo": "Go to section {n}"
+      },
+      "sections": {
+        "s1": "Artist & account",
+        "s2": "Profile & social links",
+        "s3": "Video information",
+        "s4": "Identifiers & audio",
+        "s5": "AI disclosure",
+        "s6": "Video credits",
+        "s7": "Promotion & marketing",
+        "s8": "Release date",
+        "s9": "Platform delivery",
+        "s10": "Vevo information",
+        "s11": "YouTube description",
+        "s12": "Final confirmation"
+      },
+      "status": {
+        "pending": "Pending",
+        "in_review": "In review",
+        "live": "Live",
+        "rejected": "Rejected"
+      },
+      "list": {
+        "title": "Videos",
+        "subtitle": "Distribute and track your music videos",
+        "submitNew": "Submit New Video",
+        "upgrade": "Upgrade to Growth",
+        "stats": {
+          "total": "Total Videos",
+          "inReview": "In Review",
+          "live": "Live",
+          "plays": "Total Plays"
+        },
+        "emptyTitle": "No videos yet",
+        "emptyBody": "Submit your first music video for distribution across major platforms.",
+        "submitFirst": "Submit your first video"
+      },
+      "pre": {
+        "title": "Before you submit",
+        "subtitle": "A few things to know about video distribution",
+        "covers": "The form covers:",
+        "ack": "I understand the timelines and platform requirements for video distribution.",
+        "start": "Start submission",
+        "notes": {
+          "growth": {
+            "title": "Included with Growth",
+            "text": "Video distribution is part of your Growth plan. There is nothing to pay for a submission."
+          },
+          "sections": {
+            "title": "Twelve sections",
+            "text": "The form covers your account, the video, its identifiers, credits, promotion and delivery. Have your UPC, ISRC and follower counts to hand."
+          },
+          "ahead": {
+            "title": "Submit 3 weeks ahead",
+            "text": "Your go-live date has to be at least 3 weeks away, to leave time for review, corrections, delivery, platform processing and pitching."
+          },
+          "noGuarantee": {
+            "title": "Review is not a guarantee",
+            "text": "Submitting does not guarantee approval, platform placement, playlist pitching, or a specific release date."
+          },
+          "royalties": {
+            "title": "Royalties take time",
+            "text": "Video royalties arrive 2-3 months after release, reported monthly. The split is 70% to you."
+          },
+          "help": {
+            "title": "Need help?",
+            "text": "Contact via email reply or WhatsApp, 24h response M-F."
+          }
+        }
+      },
+      "verify": {
+        "pendingBody": "Your payment is still being processed. It usually completes within a few minutes — your video will appear once confirmed.",
+        "unreachable": "We couldn’t reach the payment server. Your submission is saved. Please refresh in a minute, or contact support with reference: {ref}",
+        "noReference": "No payment reference found. Please go back to your videos.",
+        "verifying": "Verifying Payment",
+        "verifyingBody": "Just a moment while we confirm with the payment gateway...",
+        "confirmed": "Payment Confirmed!",
+        "confirmedBody": "Your video submission has been received. Our team will review it and get it to the platforms.",
+        "redirecting": "Redirecting to your videos...",
+        "processing": "Payment Processing",
+        "error": "Something Went Wrong",
+        "goToVideos": "Go to My Videos"
+      },
+      "form": {
+        "s1": {
+          "title": "Artist & account information",
+          "note": "Please make sure this matches the audio release metadata where applicable. Songdis reviews every submission before delivery.",
+          "age": "Yes — I confirm I am at least 18 years old.",
+          "agreement": "Yes, I understand — by submitting this form I am opting into Songdis Music Video Distribution services under my Digital Distribution Agreement.",
+          "firstName": "First name",
+          "lastName": "Last name",
+          "primaryEmail": "Primary email address",
+          "additionalEmail": "Additional email address",
+          "accountName": "Songdis account name",
+          "labelName": "Label name",
+          "labelHint": "If you are not under a label, enter your artist name.",
+          "location": "Artist location",
+          "locationPlaceholder": "City / State / Province / Country"
+        },
+        "s2": {
+          "title": "Artist profile & social links",
+          "note": "Please provide all available links. These are used when your video is pitched, so the more there are, the stronger the pitch.",
+          "website": "Artist website",
+          "optional": "Leave anything you do not have blank — none of these are required."
+        },
+        "s3": {
+          "title": "Video information",
+          "release": "Which release is this video for?",
+          "releaseHint": "Optional, but picking it fills in the metadata from your audio release so the two cannot disagree.",
+          "videoTitle": "Video title",
+          "videoTitleHint": "Video title only — do not include the artist name.",
+          "videoType": "Video type",
+          "primaryArtists": "Primary artist(s)",
+          "primaryArtistsHint": "For multiple artists, separate names with a comma.",
+          "featured": "Featured artist(s)",
+          "remixers": "Remixer(s)",
+          "writers": "Writer(s)",
+          "writersHint": "Full name + role, e.g. John Doe — Songwriter. One per line.",
+          "production": "Production & engineering credits",
+          "productionHint": "Full name + role, e.g. Jane Doe — Producer. One per line.",
+          "language": "Video language",
+          "genre": "Primary genre",
+          "loadingReleases": "Loading your releases…",
+          "noReleases": "No releases found on your account. You can still fill this in by hand.",
+          "searchReleases": "{count, plural, one {Search # release by title or artist} other {Search # releases by title or artist}}",
+          "noMatch": "Nothing matches “{query}”.",
+          "truncated": "Your catalogue is larger than this list. Search to narrow it, or fill the fields in by hand.",
+          "spotifyWarning": "You selected Spotify for delivery, and Spotify only accepts Official Music Videos. Either pick Official Music Video here, or remove Spotify in section 9."
+        },
+        "s4": {
+          "title": "Video identifiers & audio information",
+          "upc": "Video UPC",
+          "isrc": "Video ISRC",
+          "generate": "I don't have one — Songdis should generate it",
+          "upcPlaceholder": "e.g. 123456789012",
+          "isrcPlaceholder": "e.g. NGA123456789",
+          "audioIsrc": "Audio ISRC",
+          "audioIsrcHint": "The ISRC of the audio track this video is for. Only mark it N/A if the video is not going to Spotify.",
+          "throughSongdis": "Is the audio distributed through Songdis?",
+          "explicit": "Does this contain explicit audio or video content?",
+          "alreadyReleased": "Has this video already been released elsewhere?",
+          "originalDate": "Original video release date",
+          "thumbnail": "Video thumbnail / artwork",
+          "thumbnailHint": "Which timestamp or section of the video to use. The thumbnail may be changed if it does not meet platform requirements.",
+          "thumbnailPlaceholder": "e.g. 00:42, or the wide shot in the final chorus",
+          "fileLink": "Video file link",
+          "fileLinkHint": "Paste a shareable link from Google Drive, WeTransfer or Dropbox.",
+          "cover": "Cover image",
+          "coverHint": "1920×1080 or 1:1, under 5MB.",
+          "haveIsrc": "I have the audio ISRC",
+          "markNA": "Not eligible for Spotify — mark N/A",
+          "spotifyNeedsIsrc": "Spotify needs the audio ISRC to match the video to your track. Either add it, or remove Spotify in section 9.",
+          "yourFile": "Your video file",
+          "linkDetected": "{provider} link detected",
+          "usingCover": "Using your release cover art",
+          "clickToUpload": "Click to upload",
+          "useCover": "Use the release cover art instead"
+        },
+        "s5": {
+          "title": "AI content disclosure",
+          "note": "Platforms require this to be declared. An undisclosed AI element found later can get a video taken down, so answer it as it actually is.",
+          "images": "AI-generated images in the video",
+          "audio": "AI-generated audio in the video"
+        },
+        "s6": {
+          "title": "Video credits",
+          "director": "Director(s)",
+          "producer": "Producer(s)",
+          "editor": "Editor(s)",
+          "composer": "Composer(s)",
+          "other": "Other credits",
+          "otherHint": "Production company, actors, cinematographer, creative director, choreographer, and so on.",
+          "copyrightYear": "Copyright year",
+          "copyrightText": "Copyright text",
+          "unsureHint": "If unsure, put your artist name or label name.",
+          "publishingYear": "Publishing year",
+          "publishingText": "Publishing text"
+        },
+        "s7": {
+          "wholeNumbers": "Whole numbers only — no letters, commas or periods.",
+          "title": "Video promotion & marketing",
+          "note": "This is what a pitch is built from. Enter N/A where something does not apply rather than leaving it empty.",
+          "story": "What's the story?",
+          "storyHint": "Anything that helps us pitch this video. Enter N/A if not applicable.",
+          "press": "Confirmed press",
+          "naHint": "Enter N/A if not applicable.",
+          "brands": "Brand affiliations",
+          "bio": "Artist bio",
+          "smartLink": "Audio pre-save / smart link",
+          "travel": "Artist travel — LA / NY / London",
+          "travelHint": "Are you going to be in any of these cities around the release?",
+          "cities": "Cities",
+          "dates": "Dates",
+          "datesPlaceholder": "e.g. 12–19 November",
+          "followersX": "X / Twitter followers",
+          "followersFacebook": "Facebook followers",
+          "followersInstagram": "Instagram followers"
+        },
+        "s8": {
+          "title": "Video release date",
+          "goLive": "Video go-live date",
+          "aheadTitle": "Submit at least 3 weeks ahead",
+          "aheadBody": "Your go-live date needs to be at least 3 weeks away. That time goes on review, corrections, delivery, platform processing and pitching where applicable — the earliest date you can pick is {date}."
+        },
+        "s9": {
+          "title": "Video platform delivery",
+          "sendTo": "Send my music video to",
+          "spotifyConfirm": "I confirm that the audio track for this video is also distributed through Songdis and is eligible for Spotify Music Video delivery.",
+          "apple": "Apple Music artist profile URL",
+          "appleHint": "If you do not have one, enter https://music.apple.com/",
+          "spotifyNote": "Official Music Videos only — change the video type in section 3 to use this.",
+          "promoNote": "Curated: delivery does not guarantee placement.",
+          "footnote": "Spotify currently accepts Official Music Videos only. Promo Only is curated, so delivery there does not guarantee placement."
+        },
+        "s10": {
+          "title": "Vevo information",
+          "channel": "Vevo channel name",
+          "channelHint": "Maximum 20 characters including VEVO, and no special characters.",
+          "collab": "Collaborator Vevo channel",
+          "status": "Vevo channel status",
+          "description": "Vevo channel description",
+          "nothingTitle": "Nothing needed here",
+          "nothingBody": "You did not select Vevo / YouTube in section 9, so there is no channel to set up. Go back to section 9 if you meant to include it.",
+          "statusNew": "NEW — needs to be created",
+          "statusActive": "ACTIVE — already created",
+          "channelPlaceholder": "e.g. BURNABOYVEVO"
+        },
+        "s11": {
+          "title": "YouTube / Vevo video description",
+          "note": "This is published word for word as the description under your video.",
+          "description": "Video description",
+          "descriptionHint": "Include your smart link, social links, video credits, lyrics where applicable, and at least 3 hashtags.",
+          "keywords": "YouTube keywords",
+          "keywordsHint": "Separate keywords with a comma and a space.",
+          "hashtagsOk": "{count} hashtags — that meets the requirement.",
+          "hashtagsMore": "{count} of 3 hashtags. Add {more} more, e.g. #afrobeats."
+        },
+        "s12": {
+          "title": "Final submission confirmation",
+          "accurate": "Information provided is accurate and complete.",
+          "names": "Artist and contributor names are correctly spelled.",
+          "ai": "AI-generated content has been properly disclosed.",
+          "noGuarantee": "I understand submission does not guarantee approval, platform placement, playlist pitching, or a specific release date.",
+          "corrections": "I understand Songdis may request corrections or additional information.",
+          "owns": "I own 100% of the rights to this video, or have permission from everyone who does.",
+          "noUnlicensed": "No unlicensed samples, logos, brands or copyrighted footage appear in this video.",
+          "notes": "Additional notes",
+          "submittedBy": "Submitted by"
+        },
+        "yes": "Yes",
+        "no": "No",
+        "sectionOf": "Section {index} of {total}",
+        "typeCode": "I have a code, let me type it",
+        "ai": {
+          "none": "None",
+          "some": "Some",
+          "all": "All"
+        },
+        "types": {
+          "official-video": {
+            "name": "Official Music Video",
+            "description": "The main music video for your song."
+          },
+          "lyric-video": {
+            "name": "Lyric Video",
+            "description": "The song’s lyrics on screen."
+          },
+          "live-video": {
+            "name": "Live Video",
+            "description": "A live or concert performance."
+          },
+          "visualizer": {
+            "name": "Visualizer",
+            "description": "Looping visuals synced to the song."
+          },
+          "track-video": {
+            "name": "Track Video",
+            "description": "Static image or simple animation."
+          },
+          "animated-video": {
+            "name": "Animated Video",
+            "description": "Animation or motion graphics throughout."
+          },
+          "documentary": {
+            "name": "Documentary / Making Of",
+            "description": "Long-form story, or footage from the shoot."
+          },
+          "concert-video": {
+            "name": "Concert Video"
+          },
+          "music-documentary": {
+            "name": "Music Documentary"
+          },
+          "behind-the-scenes": {
+            "name": "Behind the Scenes"
+          }
+        }
+      }
+    },
+    "label": {
+      "pageTitle": "Label Statistics",
+      "title": "Roster",
+      "streams": "Roster streams",
+      "streamsSub": "All artists, selected range",
+      "noStreams": "No streams reported for the selected range. Widen the range if your releases are older than it.",
+      "unattributed": "{amount} not attributable to a single artist — counted here, not in the rows below.",
+      "artists": "Artists",
+      "artistsSub": "On your roster",
+      "topArtist": "Top artist",
+      "topArtistSub": "By streams in range",
+      "profileN": "Profile {id}",
+      "noLeader": "No streams in this range, so no artist leads it.",
+      "yourArtists": "Your artists",
+      "yourArtistsSub": "Everyone on your label, by streams in range",
+      "inviteArtist": "Invite an artist",
+      "invite": {
+        "status": {
+          "expired": "Expired",
+          "accepted": "Accepted",
+          "revoked": "Revoked",
+          "pending": "Pending"
+        },
+        "sent": "Invitation sent to {email}.",
+        "confirmRemove": "{email} will immediately lose access to {artist}’s data. Continue?",
+        "confirmRemoveUnnamed": "{email} will immediately lose access to this artist’s data. Continue?",
+        "confirmCancel": "Cancel the invitation to {email}?",
+        "title": "Artist access",
+        "subtitle": "Invite an artist to see their own performance data",
+        "close": "Close",
+        "noProfiles": "You have no artist profiles to invite anyone to yet.",
+        "profileLabel": "Artist profile",
+        "choose": "Choose artist…",
+        "profileN": "Profile {id}",
+        "emailLabel": "Artist email",
+        "send": "Invite",
+        "loading": "Loading invitations…",
+        "none": "No invitations sent yet.",
+        "expires": "expires {date}",
+        "removeAccess": "Remove access",
+        "cancelInvite": "Cancel invitation"
+      },
+      "table": {
+        "sortRoster": "Sort roster",
+        "sort": "Sort",
+        "col": {
+          "streams": "Streams",
+          "share": "Share",
+          "name": "Name",
+          "artist": "Artist",
+          "trend": "Trend",
+          "topPlatform": "Top platform"
+        },
+        "ofRoster": "{share} of roster",
+        "empty": "No artists on your roster yet."
+      },
+      "upgrade": {
+        "nextPlan": "the next plan",
+        "title": "Upgrade to {plan}",
+        "close": "Close",
+        "unlimited": "Unlimited artist profiles — you have <b>{used}</b>",
+        "unlimitedOf": "Unlimited artist profiles — you have <b>{used}</b> of {limit}",
+        "working": "Working out your price…",
+        "credit": "{count, plural, one {Credit for # unused day} other {Credit for # unused days}}",
+        "dueToday": "Due today",
+        "oneWay": "{plan} cannot be downgraded to a lower plan later.",
+        "continue": "Continue to payment",
+        "notNow": "Not now"
+      }
+    },
+    "ayo": {
+      "tabs": {
+        "chat": "Chat with Ayo",
+        "bio": "Bio Generator"
+      },
+      "aiPowered": "AI Powered",
+      "tagline": "Your music intelligence assistant · Speaks English, Pidgin, Igbo, Hausa & Yoruba",
+      "bio": {
+        "failed": "Bio generation failed",
+        "saveFailed": "Failed to save bio",
+        "saved": "Bio saved to {name}",
+        "title": "Artist Bio Generator",
+        "artistName": "Artist Name",
+        "genre": "Genre",
+        "popularWork": "Popular Work",
+        "popularWorkHint": "Your most known song, album, or achievement",
+        "unique": "What makes you unique?",
+        "uniqueHint": "Accolades, achievements, or distinctive qualities",
+        "uniquePlaceholder": "e.g. 10 songs on Top 100 Billboard Nigeria, known for blending Afrobeats with Highlife...",
+        "eg": "e.g. {example}",
+        "generating": "Generating...",
+        "generate": "Generate Bio",
+        "generated": "Generated Bio",
+        "copied": "Bio copied",
+        "copy": "Copy",
+        "saving": "Saving...",
+        "savedShort": "Saved",
+        "save": "Save to Profile",
+        "short": "Short Bio",
+        "long": "Long Bio"
+      },
+      "chat": {
+        "welcome": "Hey! I’m Ayo, your music intelligence assistant.\n\nI can help you grow your career, plan releases, and navigate the music industry. I can also chat in English, Pidgin, Igbo, Hausa, and Yoruba. What would you like to work on today?",
+        "widgetWelcome": "Hey! I’m Ayo — your music intelligence assistant.\n\nI can help you grow your career, plan releases, and navigate the music industry. What would you like to work on today?",
+        "chips": {
+          "pitch": "Draft my editorial pitch",
+          "plan": "Plan my next release",
+          "grow": "Help me grow my streams",
+          "bio": "Generate bio"
+        },
+        "connectionError": "Sorry, I’m having trouble connecting right now. Please try again in a moment.",
+        "emptyReply": "Sorry, I didn’t manage to put that into words. Try asking again.",
+        "finish": "Finish that thought",
+        "placeholder": "Ask Ayo anything...",
+        "disclaimer": "Ayo is an AI assistant. Always verify important decisions with professionals.",
+        "close": "Close Ayo chat",
+        "open": "Open Ayo chat"
+      }
     }
   }
 }

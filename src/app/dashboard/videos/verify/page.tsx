@@ -2,6 +2,7 @@
 
 import { Suspense, useEffect, useState, useCallback } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { BASE_URL, getToken } from "@/lib/api/core";
 
 type Status = "verifying" | "success" | "pending" | "error";
@@ -9,6 +10,7 @@ type Status = "verifying" | "success" | "pending" | "error";
 function VideoVerifyContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
+  const t = useTranslations("dashboard.videos.verify");
   const reference = searchParams.get("reference");
   const [status, setStatus] = useState<Status>("verifying");
   const [message, setMessage] = useState("");
@@ -29,22 +31,22 @@ function VideoVerifyContent() {
         setTimeout(() => router.push("/dashboard/videos"), 2500);
       } else {
         setStatus("pending");
-        setMessage("Your payment is still being processed. It usually completes within a few minutes — your video will appear once confirmed.");
+        setMessage(t("pendingBody"));
       }
     } catch {
       setStatus("error");
-      setMessage(`We couldn't reach the payment server. Your submission is saved. Please refresh in a minute, or contact support with reference: ${ref}`);
+      setMessage(t("unreachable", { ref }));
     }
-  }, [router]);
+  }, [router, t]);
 
   useEffect(() => {
     if (!reference) {
       setStatus("error");
-      setMessage("No payment reference found. Please go back to your videos.");
+      setMessage(t("noReference"));
       return;
     }
     verify(reference);
-  }, [reference, verify]);
+  }, [reference, verify, t]);
 
   return (
     <div className="min-h-screen bg-[#0A0505] flex items-center justify-center p-4">
@@ -55,8 +57,8 @@ function VideoVerifyContent() {
             <svg className="animate-spin mx-auto mb-6" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#C30100" strokeWidth="2">
               <path d="M21 12a9 9 0 11-6.219-8.56"/>
             </svg>
-            <h2 className="font-heading text-white uppercase text-xl tracking-wide mb-2">Verifying Payment</h2>
-            <p className="font-body text-white/60 text-sm">Just a moment while we confirm with the payment gateway...</p>
+            <h2 className="font-heading text-white uppercase text-xl tracking-wide mb-2">{t("verifying")}</h2>
+            <p className="font-body text-white/60 text-sm">{t("verifyingBody")}</p>
           </>
         )}
 
@@ -70,13 +72,13 @@ function VideoVerifyContent() {
                 <path d="M20 32L28 40L44 24" stroke="#22c55e" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </div>
-            <h2 className="font-heading text-white uppercase text-xl tracking-wide mb-2">Payment Confirmed!</h2>
-            <p className="font-body text-white/60 text-sm mb-6">Your video submission has been received. Our team will review it and get it to the platforms.</p>
+            <h2 className="font-heading text-white uppercase text-xl tracking-wide mb-2">{t("confirmed")}</h2>
+            <p className="font-body text-white/60 text-sm mb-6">{t("confirmedBody")}</p>
             <p className="font-body text-white/30 text-xs flex items-center justify-center gap-2">
               <svg className="animate-spin" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M21 12a9 9 0 11-6.219-8.56"/>
               </svg>
-              Redirecting to your videos...
+              {t("redirecting")}
             </p>
           </>
         )}
@@ -88,10 +90,10 @@ function VideoVerifyContent() {
               <circle cx="32" cy="32" r="30" stroke="#eab308" strokeWidth="2" />
               <path d="M32 20V34L40 38" stroke="#eab308" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            <h2 className="font-heading text-white uppercase text-xl tracking-wide mb-2">Payment Processing</h2>
+            <h2 className="font-heading text-white uppercase text-xl tracking-wide mb-2">{t("processing")}</h2>
             <p className="font-body text-white/60 text-sm mb-6">{message}</p>
             <button onClick={() => router.push("/dashboard/videos")} className="w-full font-heading text-white uppercase text-xs tracking-widest rounded-full border border-[#C30100] bg-[#C30100]/10 hover:bg-[#C30100] py-4 transition-all">
-              Go to My Videos
+              {t("goToVideos")}
             </button>
           </>
         )}
@@ -103,10 +105,10 @@ function VideoVerifyContent() {
               <circle cx="32" cy="32" r="30" stroke="#C30100" strokeWidth="2" opacity="0.5" />
               <path d="M24 24L40 40M40 24L24 40" stroke="#C30100" strokeWidth="2.5" strokeLinecap="round" />
             </svg>
-            <h2 className="font-heading text-white uppercase text-xl tracking-wide mb-2">Something Went Wrong</h2>
+            <h2 className="font-heading text-white uppercase text-xl tracking-wide mb-2">{t("error")}</h2>
             <p className="font-body text-white/60 text-sm mb-6">{message}</p>
             <button onClick={() => router.push("/dashboard/videos")} className="w-full font-heading text-white uppercase text-xs tracking-widest rounded-full border border-[#C30100] bg-[#C30100]/10 hover:bg-[#C30100] py-4 transition-all">
-              Go to My Videos
+              {t("goToVideos")}
             </button>
           </>
         )}

@@ -2736,6 +2736,439 @@
         "tracks": "Faixas",
         "uploadTrack": "Enviar o áudio desta faixa"
       }
+    },
+    "videos": {
+      "page": {
+        "submitFailed": "Falha no envio",
+        "tryAgain": "Tente novamente.",
+        "submitted": "Vídeo enviado",
+        "submittedBody": "Ele está em análise pela nossa equipe. Você verá o status aqui.",
+        "wentWrong": "Algo deu errado",
+        "back": "Voltar",
+        "stepOf": "Etapa {step} de {total}",
+        "submitVideo": "Enviar vídeo",
+        "continue": "Continuar",
+        "fillRequired": "Preencha os campos obrigatórios desta seção para continuar."
+      },
+      "problems": {
+        "count": "{count, plural, one {Uma coisa precisa ser corrigida antes do envio.} other {# coisas precisam ser corrigidas antes do envio.}}",
+        "goTo": "Ir para a seção {n}"
+      },
+      "sections": {
+        "s1": "Artista e conta",
+        "s2": "Perfil e redes sociais",
+        "s3": "Informações do vídeo",
+        "s4": "Identificadores e áudio",
+        "s5": "Declaração de IA",
+        "s6": "Créditos do vídeo",
+        "s7": "Promoção e marketing",
+        "s8": "Data de lançamento",
+        "s9": "Entrega às plataformas",
+        "s10": "Informações do Vevo",
+        "s11": "Descrição do YouTube",
+        "s12": "Confirmação final"
+      },
+      "status": {
+        "pending": "Pendente",
+        "in_review": "Em análise",
+        "live": "No ar",
+        "rejected": "Recusado"
+      },
+      "list": {
+        "title": "Vídeos",
+        "subtitle": "Distribua e acompanhe seus clipes",
+        "submitNew": "Enviar novo vídeo",
+        "upgrade": "Fazer upgrade para o Growth",
+        "stats": {
+          "total": "Total de vídeos",
+          "inReview": "Em análise",
+          "live": "No ar",
+          "plays": "Total de visualizações"
+        },
+        "emptyTitle": "Nenhum vídeo ainda",
+        "emptyBody": "Envie seu primeiro clipe para distribuição nas principais plataformas.",
+        "submitFirst": "Enviar seu primeiro vídeo"
+      },
+      "pre": {
+        "title": "Antes de enviar",
+        "subtitle": "Algumas coisas que você precisa saber sobre a distribuição de vídeos",
+        "covers": "O formulário inclui:",
+        "ack": "Entendo os prazos e os requisitos das plataformas para a distribuição de vídeos.",
+        "start": "Começar envio",
+        "notes": {
+          "growth": {
+            "title": "Incluído no Growth",
+            "text": "A distribuição de vídeos faz parte do seu plano Growth. Não há nada a pagar por um envio."
+          },
+          "sections": {
+            "title": "Doze seções",
+            "text": "O formulário cobre sua conta, o vídeo, os identificadores, créditos, promoção e entrega. Tenha à mão seu UPC, ISRC e números de seguidores."
+          },
+          "ahead": {
+            "title": "Envie com 3 semanas de antecedência",
+            "text": "Sua data de estreia precisa estar a pelo menos 3 semanas, para dar tempo à análise, correções, entrega, processamento das plataformas e pitch."
+          },
+          "noGuarantee": {
+            "title": "A análise não é uma garantia",
+            "text": "Enviar não garante aprovação, posicionamento nas plataformas, pitch para playlists nem uma data de lançamento específica."
+          },
+          "royalties": {
+            "title": "Os royalties levam tempo",
+            "text": "Os royalties de vídeo chegam 2 a 3 meses após o lançamento, com relatórios mensais. Você fica com 70%."
+          },
+          "help": {
+            "title": "Precisa de ajuda?",
+            "text": "Fale com a gente respondendo ao e-mail ou pelo WhatsApp; respondemos em 24 h, de segunda a sexta."
+          }
+        }
+      },
+      "verify": {
+        "pendingBody": "Seu pagamento ainda está sendo processado. Normalmente leva alguns minutos — seu vídeo vai aparecer assim que for confirmado.",
+        "unreachable": "Não conseguimos acessar o servidor de pagamentos. Seu envio está salvo. Atualize em um minuto ou fale com o suporte informando a referência: {ref}",
+        "noReference": "Nenhuma referência de pagamento encontrada. Volte para seus vídeos.",
+        "verifying": "Verificando pagamento",
+        "verifyingBody": "Só um momento enquanto confirmamos com o gateway de pagamento...",
+        "confirmed": "Pagamento confirmado!",
+        "confirmedBody": "Recebemos seu vídeo. Nossa equipe vai analisá-lo e enviá-lo às plataformas.",
+        "redirecting": "Redirecionando para seus vídeos...",
+        "processing": "Processando pagamento",
+        "error": "Algo deu errado",
+        "goToVideos": "Ir para meus vídeos"
+      },
+      "form": {
+        "s1": {
+          "title": "Informações do artista e da conta",
+          "note": "Confira se estas informações batem com os metadados do lançamento em áudio, quando for o caso. A Songdis analisa cada envio antes da entrega.",
+          "age": "Sim — confirmo que tenho pelo menos 18 anos.",
+          "agreement": "Sim, eu entendo — ao enviar este formulário, estou aderindo aos serviços de distribuição de clipes da Songdis nos termos do meu Contrato de Distribuição Digital.",
+          "firstName": "Nome",
+          "lastName": "Sobrenome",
+          "primaryEmail": "E-mail principal",
+          "additionalEmail": "E-mail adicional",
+          "accountName": "Nome da conta Songdis",
+          "labelName": "Nome do selo",
+          "labelHint": "Se você não tem selo, informe seu nome artístico.",
+          "location": "Localização do artista",
+          "locationPlaceholder": "Cidade / Estado / Província / País"
+        },
+        "s2": {
+          "title": "Perfil do artista e redes sociais",
+          "note": "Informe todos os links disponíveis. Eles são usados no pitch do seu vídeo, então quanto mais, melhor.",
+          "website": "Site do artista",
+          "optional": "Deixe em branco o que você não tiver — nenhum destes campos é obrigatório."
+        },
+        "s3": {
+          "title": "Informações do vídeo",
+          "release": "Este vídeo é de qual lançamento?",
+          "releaseHint": "Opcional, mas ao escolher, os metadados do seu lançamento em áudio são preenchidos para que os dois não divirjam.",
+          "videoTitle": "Título do vídeo",
+          "videoTitleHint": "Apenas o título do vídeo — não inclua o nome do artista.",
+          "videoType": "Tipo de vídeo",
+          "primaryArtists": "Artista(s) principal(is)",
+          "primaryArtistsHint": "Para vários artistas, separe os nomes com vírgula.",
+          "featured": "Artista(s) convidado(s)",
+          "remixers": "Remixer(s)",
+          "writers": "Compositor(es)",
+          "writersHint": "Nome completo + função, ex.: John Doe — Compositor. Um por linha.",
+          "production": "Créditos de produção e engenharia",
+          "productionHint": "Nome completo + função, ex.: Jane Doe — Produtora. Um por linha.",
+          "language": "Idioma do vídeo",
+          "genre": "Gênero principal",
+          "loadingReleases": "Carregando seus lançamentos…",
+          "noReleases": "Nenhum lançamento encontrado na sua conta. Você ainda pode preencher isto manualmente.",
+          "searchReleases": "{count, plural, one {Pesquisar # lançamento por título ou artista} other {Pesquisar # lançamentos por título ou artista}}",
+          "noMatch": "Nada corresponde a “{query}”.",
+          "truncated": "Seu catálogo é maior que esta lista. Pesquise para filtrar ou preencha os campos manualmente.",
+          "spotifyWarning": "Você escolheu o Spotify para a entrega, e o Spotify só aceita clipes oficiais. Escolha Clipe oficial aqui ou remova o Spotify na seção 9."
+        },
+        "s4": {
+          "title": "Identificadores do vídeo e informações de áudio",
+          "upc": "UPC do vídeo",
+          "isrc": "ISRC do vídeo",
+          "generate": "Não tenho — a Songdis deve gerar",
+          "upcPlaceholder": "ex.: 123456789012",
+          "isrcPlaceholder": "ex.: NGA123456789",
+          "audioIsrc": "ISRC do áudio",
+          "audioIsrcHint": "O ISRC da faixa de áudio deste vídeo. Marque N/A somente se o vídeo não for para o Spotify.",
+          "throughSongdis": "O áudio é distribuído pela Songdis?",
+          "explicit": "Contém áudio ou vídeo explícito?",
+          "alreadyReleased": "Este vídeo já foi lançado em outro lugar?",
+          "originalDate": "Data de lançamento original do vídeo",
+          "thumbnail": "Miniatura / arte do vídeo",
+          "thumbnailHint": "Qual momento ou trecho do vídeo usar. A miniatura pode ser alterada se não atender aos requisitos das plataformas.",
+          "thumbnailPlaceholder": "ex.: 00:42, ou o plano aberto do último refrão",
+          "fileLink": "Link do arquivo de vídeo",
+          "fileLinkHint": "Cole um link de compartilhamento do Google Drive, WeTransfer ou Dropbox.",
+          "cover": "Imagem de capa",
+          "coverHint": "1920×1080 ou 1:1, até 5 MB.",
+          "haveIsrc": "Tenho o ISRC do áudio",
+          "markNA": "Não elegível para o Spotify — marcar N/A",
+          "spotifyNeedsIsrc": "O Spotify precisa do ISRC do áudio para associar o vídeo à sua faixa. Adicione-o ou remova o Spotify na seção 9.",
+          "yourFile": "Seu arquivo de vídeo",
+          "linkDetected": "Link do {provider} detectado",
+          "usingCover": "Usando a capa do seu lançamento",
+          "clickToUpload": "Clique para enviar",
+          "useCover": "Usar a capa do lançamento"
+        },
+        "s5": {
+          "title": "Declaração de conteúdo de IA",
+          "note": "As plataformas exigem esta declaração. Um elemento de IA não declarado descoberto depois pode fazer o vídeo ser removido, então responda de acordo com a realidade.",
+          "images": "Imagens geradas por IA no vídeo",
+          "audio": "Áudio gerado por IA no vídeo"
+        },
+        "s6": {
+          "title": "Créditos do vídeo",
+          "director": "Diretor(es)",
+          "producer": "Produtor(es)",
+          "editor": "Editor(es)",
+          "composer": "Compositor(es)",
+          "other": "Outros créditos",
+          "otherHint": "Produtora, atores, diretor de fotografia, diretor criativo, coreógrafo e assim por diante.",
+          "copyrightYear": "Ano do copyright",
+          "copyrightText": "Texto do copyright",
+          "unsureHint": "Se não tiver certeza, coloque seu nome artístico ou o nome do selo.",
+          "publishingYear": "Ano de publicação",
+          "publishingText": "Texto de publicação"
+        },
+        "s7": {
+          "wholeNumbers": "Apenas números inteiros — sem letras, vírgulas ou pontos.",
+          "title": "Promoção e marketing do vídeo",
+          "note": "É a partir disto que o pitch é montado. Escreva N/A quando algo não se aplicar, em vez de deixar em branco.",
+          "story": "Qual é a história?",
+          "storyHint": "Qualquer coisa que nos ajude a apresentar este vídeo. Escreva N/A se não se aplicar.",
+          "press": "Imprensa confirmada",
+          "naHint": "Escreva N/A se não se aplicar.",
+          "brands": "Parcerias com marcas",
+          "bio": "Biografia do artista",
+          "smartLink": "Pré-save do áudio / smart link",
+          "travel": "Viagens do artista — LA / NY / Londres",
+          "travelHint": "Você vai estar em alguma destas cidades perto do lançamento?",
+          "cities": "Cidades",
+          "dates": "Datas",
+          "datesPlaceholder": "ex.: 12–19 de novembro",
+          "followersX": "Seguidores no X / Twitter",
+          "followersFacebook": "Seguidores no Facebook",
+          "followersInstagram": "Seguidores no Instagram"
+        },
+        "s8": {
+          "title": "Data de lançamento do vídeo",
+          "goLive": "Data de estreia do vídeo",
+          "aheadTitle": "Envie com pelo menos 3 semanas de antecedência",
+          "aheadBody": "Sua data de estreia precisa estar a pelo menos 3 semanas. Esse tempo vai para análise, correções, entrega, processamento das plataformas e pitch, quando for o caso — a data mais próxima que você pode escolher é {date}."
+        },
+        "s9": {
+          "title": "Entrega às plataformas",
+          "sendTo": "Enviar meu clipe para",
+          "spotifyConfirm": "Confirmo que a faixa de áudio deste vídeo também é distribuída pela Songdis e é elegível para a entrega de clipes no Spotify.",
+          "apple": "URL do perfil de artista no Apple Music",
+          "appleHint": "Se você não tiver um, informe https://music.apple.com/",
+          "spotifyNote": "Somente clipes oficiais — altere o tipo de vídeo na seção 3 para usar esta opção.",
+          "promoNote": "Curadoria: a entrega não garante posicionamento.",
+          "footnote": "No momento, o Spotify só aceita clipes oficiais. O Promo Only tem curadoria, então a entrega lá não garante posicionamento."
+        },
+        "s10": {
+          "title": "Informações do Vevo",
+          "channel": "Nome do canal Vevo",
+          "channelHint": "No máximo 20 caracteres, incluindo VEVO, sem caracteres especiais.",
+          "collab": "Canal Vevo do colaborador",
+          "status": "Status do canal Vevo",
+          "description": "Descrição do canal Vevo",
+          "nothingTitle": "Nada a fazer aqui",
+          "nothingBody": "Você não selecionou Vevo / YouTube na seção 9, então não há canal para configurar. Volte à seção 9 se quiser incluí-lo.",
+          "statusNew": "NOVO — precisa ser criado",
+          "statusActive": "ATIVO — já criado",
+          "channelPlaceholder": "ex.: BURNABOYVEVO"
+        },
+        "s11": {
+          "title": "Descrição do vídeo no YouTube / Vevo",
+          "note": "Este texto é publicado exatamente como está, como descrição abaixo do seu vídeo.",
+          "description": "Descrição do vídeo",
+          "descriptionHint": "Inclua seu smart link, redes sociais, créditos do vídeo, letra quando for o caso e pelo menos 3 hashtags.",
+          "keywords": "Palavras-chave do YouTube",
+          "keywordsHint": "Separe as palavras-chave com vírgula e espaço.",
+          "hashtagsOk": "{count} hashtags — isso atende ao requisito.",
+          "hashtagsMore": "{count} de 3 hashtags. Adicione mais {more}, ex.: #afrobeats."
+        },
+        "s12": {
+          "title": "Confirmação final do envio",
+          "accurate": "As informações fornecidas estão corretas e completas.",
+          "names": "Os nomes dos artistas e colaboradores estão escritos corretamente.",
+          "ai": "O conteúdo gerado por IA foi devidamente declarado.",
+          "noGuarantee": "Entendo que o envio não garante aprovação, posicionamento nas plataformas, pitch para playlists nem uma data de lançamento específica.",
+          "corrections": "Entendo que a Songdis pode solicitar correções ou informações adicionais.",
+          "owns": "Tenho 100% dos direitos deste vídeo, ou permissão de todos que os têm.",
+          "noUnlicensed": "Nenhum sample, logotipo, marca ou imagem protegida sem licença aparece neste vídeo.",
+          "notes": "Observações adicionais",
+          "submittedBy": "Enviado por"
+        },
+        "yes": "Sim",
+        "no": "Não",
+        "sectionOf": "Seção {index} de {total}",
+        "typeCode": "Tenho um código, vou digitá-lo",
+        "ai": {
+          "none": "Nenhum",
+          "some": "Em parte",
+          "all": "Tudo"
+        },
+        "types": {
+          "official-video": {
+            "name": "Clipe oficial",
+            "description": "O clipe principal da sua música."
+          },
+          "lyric-video": {
+            "name": "Lyric video",
+            "description": "A letra da música na tela."
+          },
+          "live-video": {
+            "name": "Vídeo ao vivo",
+            "description": "Uma apresentação ao vivo ou show."
+          },
+          "visualizer": {
+            "name": "Visualizer",
+            "description": "Visuais em loop sincronizados com a música."
+          },
+          "track-video": {
+            "name": "Vídeo de faixa",
+            "description": "Imagem estática ou animação simples."
+          },
+          "animated-video": {
+            "name": "Vídeo animado",
+            "description": "Animação ou motion graphics do começo ao fim."
+          },
+          "documentary": {
+            "name": "Documentário / Making of",
+            "description": "Uma história em formato longo, ou imagens das gravações."
+          },
+          "concert-video": {
+            "name": "Vídeo de show"
+          },
+          "music-documentary": {
+            "name": "Documentário musical"
+          },
+          "behind-the-scenes": {
+            "name": "Bastidores"
+          }
+        }
+      }
+    },
+    "label": {
+      "pageTitle": "Estatísticas do selo",
+      "title": "Artistas",
+      "streams": "Streams do elenco",
+      "streamsSub": "Todos os artistas, período selecionado",
+      "noStreams": "Nenhum stream registrado no período selecionado. Amplie o período se seus lançamentos forem mais antigos.",
+      "unattributed": "{amount} não atribuíveis a um único artista — contados aqui, mas não nas linhas abaixo.",
+      "artists": "Artistas",
+      "artistsSub": "No seu elenco",
+      "topArtist": "Artista em destaque",
+      "topArtistSub": "Por streams no período",
+      "profileN": "Perfil {id}",
+      "noLeader": "Nenhum stream neste período, então nenhum artista lidera.",
+      "yourArtists": "Seus artistas",
+      "yourArtistsSub": "Todos do seu selo, por streams no período",
+      "inviteArtist": "Convidar um artista",
+      "invite": {
+        "status": {
+          "expired": "Expirado",
+          "accepted": "Aceito",
+          "revoked": "Revogado",
+          "pending": "Pendente"
+        },
+        "sent": "Convite enviado para {email}.",
+        "confirmRemove": "{email} vai perder imediatamente o acesso aos dados de {artist}. Continuar?",
+        "confirmRemoveUnnamed": "{email} vai perder imediatamente o acesso aos dados deste artista. Continuar?",
+        "confirmCancel": "Cancelar o convite para {email}?",
+        "title": "Acesso do artista",
+        "subtitle": "Convide um artista para ver os próprios dados de desempenho",
+        "close": "Fechar",
+        "noProfiles": "Você ainda não tem perfis de artista para convidar alguém.",
+        "profileLabel": "Perfil de artista",
+        "choose": "Escolha o artista…",
+        "profileN": "Perfil {id}",
+        "emailLabel": "E-mail do artista",
+        "send": "Convidar",
+        "loading": "Carregando convites…",
+        "none": "Nenhum convite enviado ainda.",
+        "expires": "expira em {date}",
+        "removeAccess": "Remover acesso",
+        "cancelInvite": "Cancelar convite"
+      },
+      "table": {
+        "sortRoster": "Ordenar elenco",
+        "sort": "Ordenar",
+        "col": {
+          "streams": "Streams",
+          "share": "Participação",
+          "name": "Nome",
+          "artist": "Artista",
+          "trend": "Tendência",
+          "topPlatform": "Principal plataforma"
+        },
+        "ofRoster": "{share} do elenco",
+        "empty": "Ainda não há artistas no seu elenco."
+      },
+      "upgrade": {
+        "nextPlan": "o próximo plano",
+        "title": "Fazer upgrade para {plan}",
+        "close": "Fechar",
+        "unlimited": "Perfis de artista ilimitados — você tem <b>{used}</b>",
+        "unlimitedOf": "Perfis de artista ilimitados — você tem <b>{used}</b> de {limit}",
+        "working": "Calculando seu preço…",
+        "credit": "{count, plural, one {Crédito por # dia não usado} other {Crédito por # dias não usados}}",
+        "dueToday": "A pagar hoje",
+        "oneWay": "Não será possível fazer downgrade do {plan} para um plano inferior depois.",
+        "continue": "Continuar para o pagamento",
+        "notNow": "Agora não"
+      }
+    },
+    "ayo": {
+      "tabs": {
+        "chat": "Converse com o Ayo",
+        "bio": "Gerador de bio"
+      },
+      "aiPowered": "Com IA",
+      "tagline": "Seu assistente de inteligência musical · Fala inglês, pidgin, igbo, hauçá e iorubá",
+      "bio": {
+        "failed": "Falha ao gerar a bio",
+        "saveFailed": "Falha ao salvar a bio",
+        "saved": "Bio salva em {name}",
+        "title": "Gerador de bio do artista",
+        "artistName": "Nome artístico",
+        "genre": "Gênero",
+        "popularWork": "Trabalho mais conhecido",
+        "popularWorkHint": "Sua música, álbum ou conquista mais conhecida",
+        "unique": "O que torna você único?",
+        "uniqueHint": "Prêmios, conquistas ou qualidades marcantes",
+        "uniquePlaceholder": "ex.: 10 músicas no Top 100 da Billboard Nigéria, conhecido por misturar afrobeats com highlife...",
+        "eg": "ex.: {example}",
+        "generating": "Gerando...",
+        "generate": "Gerar bio",
+        "generated": "Bio gerada",
+        "copied": "Bio copiada",
+        "copy": "Copiar",
+        "saving": "Salvando...",
+        "savedShort": "Salva",
+        "save": "Salvar no perfil",
+        "short": "Bio curta",
+        "long": "Bio longa"
+      },
+      "chat": {
+        "welcome": "Oi! Eu sou o Ayo, seu assistente de inteligência musical.\n\nPosso ajudar você a crescer na carreira, planejar lançamentos e se orientar na indústria da música. Também posso conversar em inglês, pidgin, igbo, hauçá e iorubá. No que você quer trabalhar hoje?",
+        "widgetWelcome": "Oi! Eu sou o Ayo — seu assistente de inteligência musical.\n\nPosso ajudar você a crescer na carreira, planejar lançamentos e se orientar na indústria da música. No que você quer trabalhar hoje?",
+        "chips": {
+          "pitch": "Escreva meu pitch editorial",
+          "plan": "Planeje meu próximo lançamento",
+          "grow": "Me ajude a aumentar meus streams",
+          "bio": "Gerar bio"
+        },
+        "connectionError": "Desculpe, estou com problemas de conexão agora. Tente novamente daqui a pouco.",
+        "emptyReply": "Desculpe, não consegui colocar isso em palavras. Tente perguntar de novo.",
+        "finish": "Termine esse raciocínio",
+        "placeholder": "Pergunte qualquer coisa ao Ayo...",
+        "disclaimer": "O Ayo é um assistente de IA. Sempre confirme decisões importantes com profissionais.",
+        "close": "Fechar chat do Ayo",
+        "open": "Abrir chat do Ayo"
+      }
     }
   }
 }

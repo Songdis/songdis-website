@@ -2736,6 +2736,439 @@
         "tracks": "Waƙoƙi",
         "uploadTrack": "Loda sautin wannan waƙa"
       }
+    },
+    "videos": {
+      "page": {
+        "submitFailed": "Aikawa bai yi nasara ba",
+        "tryAgain": "Don Allah sake gwadawa.",
+        "submitted": "An aika bidiyo",
+        "submittedBody": "Ƙungiyarmu tana dubawa. Za ka ga matsayinsa a nan.",
+        "wentWrong": "Wani abu ya faru",
+        "back": "Koma",
+        "stepOf": "Mataki {step} cikin {total}",
+        "submitVideo": "Aika bidiyo",
+        "continue": "Ci gaba",
+        "fillRequired": "Cika wuraren da ake buƙata a wannan sashe don ci gaba."
+      },
+      "problems": {
+        "count": "{count, plural, one {Abu ɗaya yana buƙatar gyara kafin a aika.} other {Abubuwa # suna buƙatar gyara kafin a aika.}}",
+        "goTo": "Je zuwa sashe {n}"
+      },
+      "sections": {
+        "s1": "Mawaƙi da asusu",
+        "s2": "Bayanin martaba da hanyoyin sada zumunta",
+        "s3": "Bayanin bidiyo",
+        "s4": "Lambobin shaida da sauti",
+        "s5": "Bayyana AI",
+        "s6": "Waɗanda suka yi bidiyo",
+        "s7": "Talla da kasuwanci",
+        "s8": "Ranar fitarwa",
+        "s9": "Isarwa zuwa dandamali",
+        "s10": "Bayanin Vevo",
+        "s11": "Bayanin YouTube",
+        "s12": "Tabbatarwa ta ƙarshe"
+      },
+      "status": {
+        "pending": "Yana jira",
+        "in_review": "Ana dubawa",
+        "live": "Ya fita",
+        "rejected": "An ƙi"
+      },
+      "list": {
+        "title": "Bidiyo",
+        "subtitle": "Rarraba ka kuma bibiyi bidiyon waƙoƙinka",
+        "submitNew": "Aika sabon bidiyo",
+        "upgrade": "Haɓaka zuwa Growth",
+        "stats": {
+          "total": "Jimillar bidiyo",
+          "inReview": "Ana dubawa",
+          "live": "Sun fita",
+          "plays": "Jimillar kallo"
+        },
+        "emptyTitle": "Babu bidiyo tukuna",
+        "emptyBody": "Aika bidiyon waƙarka na farko don a rarraba shi a manyan dandamali.",
+        "submitFirst": "Aika bidiyonka na farko"
+      },
+      "pre": {
+        "title": "Kafin ka aika",
+        "subtitle": "Wasu abubuwa da ya kamata ka sani game da rarraba bidiyo",
+        "covers": "Fom ɗin ya ƙunshi:",
+        "ack": "Na fahimci lokutan da kuma buƙatun dandamali na rarraba bidiyo.",
+        "start": "Fara aikawa",
+        "notes": {
+          "growth": {
+            "title": "Yana cikin Growth",
+            "text": "Rarraba bidiyo wani ɓangare ne na shirin Growth naka. Babu abin da za ka biya don aikawa."
+          },
+          "sections": {
+            "title": "Sassa goma sha biyu",
+            "text": "Fom ɗin ya shafi asusunka, bidiyon, lambobin shaidarsa, waɗanda suka yi shi, talla da isarwa. Ka tanadi UPC, ISRC da adadin mabiyanka."
+          },
+          "ahead": {
+            "title": "Aika makonni 3 kafin lokaci",
+            "text": "Ranar fitowar bidiyo dole ta kasance aƙalla makonni 3 nan gaba, don a sami lokacin dubawa, gyara, isarwa, sarrafawar dandamali da tallatawa."
+          },
+          "noGuarantee": {
+            "title": "Dubawa ba tabbaci ba ne",
+            "text": "Aikawa ba ta tabbatar da amincewa, matsayi a dandamali, tallatawa a playlist, ko takamaiman ranar fitarwa ba."
+          },
+          "royalties": {
+            "title": "Kuɗin haƙƙi yana ɗaukar lokaci",
+            "text": "Kuɗin haƙƙin bidiyo yana zuwa watanni 2-3 bayan fitarwa, tare da rahoto kowane wata. Kai kana samun 70%."
+          },
+          "help": {
+            "title": "Kana buƙatar taimako?",
+            "text": "Tuntuɓe mu ta hanyar mayar da imel ko ta WhatsApp; muna amsawa cikin awa 24, Litinin zuwa Juma’a."
+          }
+        }
+      },
+      "verify": {
+        "pendingBody": "Ana ci gaba da sarrafa biyanka. Yawanci yana kammala cikin ’yan mintuna — bidiyonka zai bayyana da zarar an tabbatar.",
+        "unreachable": "Ba mu iya isa sabar biyan kuɗi ba. An adana abin da ka aika. Don Allah sabunta shafin bayan minti ɗaya, ko tuntuɓi tallafi da wannan lambar: {ref}",
+        "noReference": "Ba a sami lambar biyan kuɗi ba. Don Allah koma zuwa bidiyonka.",
+        "verifying": "Ana tabbatar da biyan kuɗi",
+        "verifyingBody": "Jira ɗan lokaci yayin da muke tabbatarwa da ƙofar biyan kuɗi...",
+        "confirmed": "An tabbatar da biyan kuɗi!",
+        "confirmedBody": "Mun karɓi bidiyonka. Ƙungiyarmu za ta duba shi ta tura shi zuwa dandamali.",
+        "redirecting": "Ana kai ka zuwa bidiyonka...",
+        "processing": "Ana sarrafa biyan kuɗi",
+        "error": "Wani abu ya faru",
+        "goToVideos": "Je zuwa bidiyona"
+      },
+      "form": {
+        "s1": {
+          "title": "Bayanin mawaƙi da asusu",
+          "note": "Don Allah tabbatar wannan ya dace da bayanan fitar sauti inda ya shafa. Songdis tana duba kowane abin da aka aiko kafin isarwa.",
+          "age": "Eh — na tabbatar shekaruna sun kai aƙalla 18.",
+          "agreement": "Eh, na fahimta — ta hanyar aika wannan fom, ina shiga ayyukan Rarraba Bidiyon Waƙa na Songdis ƙarƙashin Yarjejeniyar Rarraba Dijital ta.",
+          "firstName": "Sunan farko",
+          "lastName": "Sunan iyali",
+          "primaryEmail": "Babban adireshin imel",
+          "additionalEmail": "Ƙarin adireshin imel",
+          "accountName": "Sunan asusun Songdis",
+          "labelName": "Sunan kamfanin waƙa",
+          "labelHint": "Idan ba ka ƙarƙashin kamfanin waƙa, rubuta sunan mawaƙinka.",
+          "location": "Wurin da mawaƙi yake",
+          "locationPlaceholder": "Birni / Jiha / Lardi / Ƙasa"
+        },
+        "s2": {
+          "title": "Bayanin mawaƙi da hanyoyin sada zumunta",
+          "note": "Don Allah saka duk hanyoyin da ake da su. Ana amfani da su lokacin tallata bidiyonka, idan sun yi yawa, tallatawar ta fi ƙarfi.",
+          "website": "Gidan yanar mawaƙi",
+          "optional": "Bar duk abin da ba ka da shi babu komai — babu ɗaya daga cikinsu da ake buƙata dole."
+        },
+        "s3": {
+          "title": "Bayanin bidiyo",
+          "release": "Wannan bidiyon na wane fitarwa ne?",
+          "releaseHint": "Ba dole ba ne, amma zaɓar sa zai cika bayanai daga fitar sautinka don kada su saɓa.",
+          "videoTitle": "Taken bidiyo",
+          "videoTitleHint": "Taken bidiyo kaɗai — kada ka saka sunan mawaƙi.",
+          "videoType": "Nau’in bidiyo",
+          "primaryArtists": "Babban mawaƙi (mawaƙa)",
+          "primaryArtistsHint": "Idan mawaƙa sun yi yawa, raba sunayensu da waƙafi.",
+          "featured": "Mawaƙi (mawaƙa) baƙo",
+          "remixers": "Masu remix",
+          "writers": "Marubuta",
+          "writersHint": "Cikakken suna + rawa, misali John Doe — Marubucin waƙa. Ɗaya a kowane layi.",
+          "production": "Masu shirya waƙa da injiniya",
+          "productionHint": "Cikakken suna + rawa, misali Jane Doe — Mai shiryawa. Ɗaya a kowane layi.",
+          "language": "Harshen bidiyo",
+          "genre": "Babban salon waƙa",
+          "loadingReleases": "Ana loda fitattunka…",
+          "noReleases": "Babu fitarwa a asusunka. Har yanzu za ka iya cika wannan da hannu.",
+          "searchReleases": "{count, plural, one {Nemi cikin fitarwa # ta take ko mawaƙi} other {Nemi cikin fitattu # ta take ko mawaƙi}}",
+          "noMatch": "Babu abin da ya dace da “{query}”.",
+          "truncated": "Kundin waƙoƙinka ya fi wannan jeri girma. Yi bincike don taƙaita shi, ko cika wuraren da hannu.",
+          "spotifyWarning": "Ka zaɓi Spotify don isarwa, kuma Spotify tana karɓar Bidiyon Waƙa na Hukuma kaɗai. Zaɓi Bidiyon Waƙa na Hukuma a nan, ko cire Spotify a sashe na 9."
+        },
+        "s4": {
+          "title": "Lambobin shaidar bidiyo da bayanin sauti",
+          "upc": "UPC na bidiyo",
+          "isrc": "ISRC na bidiyo",
+          "generate": "Ba ni da shi — Songdis ta ƙirƙira shi",
+          "upcPlaceholder": "misali 123456789012",
+          "isrcPlaceholder": "misali NGA123456789",
+          "audioIsrc": "ISRC na sauti",
+          "audioIsrcHint": "ISRC na waƙar sauti da wannan bidiyon yake. Rubuta N/A kawai idan bidiyon ba zai je Spotify ba.",
+          "throughSongdis": "Shin Songdis ce ke rarraba sautin?",
+          "explicit": "Yana da sauti ko bidiyo da bai dace da yara ba?",
+          "alreadyReleased": "An taɓa fitar da wannan bidiyon a wani wuri?",
+          "originalDate": "Asalin ranar fitar bidiyo",
+          "thumbnail": "Ƙaramin hoto / zane na bidiyo",
+          "thumbnailHint": "Wane lokaci ko ɓangare na bidiyon za a yi amfani da shi. Ana iya canza ƙaramin hoton idan bai cika buƙatun dandamali ba.",
+          "thumbnailPlaceholder": "misali 00:42, ko hoto mai faɗi a amshi na ƙarshe",
+          "fileLink": "Hanyar fayil ɗin bidiyo",
+          "fileLinkHint": "Liƙa hanyar rabawa daga Google Drive, WeTransfer ko Dropbox.",
+          "cover": "Hoton bango",
+          "coverHint": "1920×1080 ko 1:1, ƙasa da 5MB.",
+          "haveIsrc": "Ina da ISRC na sauti",
+          "markNA": "Bai dace da Spotify ba — rubuta N/A",
+          "spotifyNeedsIsrc": "Spotify tana buƙatar ISRC na sauti don haɗa bidiyon da waƙarka. Saka shi, ko cire Spotify a sashe na 9.",
+          "yourFile": "Fayil ɗin bidiyonka",
+          "linkDetected": "An gano hanyar {provider}",
+          "usingCover": "Ana amfani da bangon fitarwarka",
+          "clickToUpload": "Danna don ɗorawa",
+          "useCover": "Yi amfani da bangon fitarwa maimakon haka"
+        },
+        "s5": {
+          "title": "Bayyana abubuwan AI",
+          "note": "Dandamali suna buƙatar a bayyana wannan. Idan aka gano abin AI da ba a bayyana ba daga baya, ana iya cire bidiyon, don haka amsa yadda yake a zahiri.",
+          "images": "Hotunan da AI ta ƙirƙira a bidiyon",
+          "audio": "Sautin da AI ta ƙirƙira a bidiyon"
+        },
+        "s6": {
+          "title": "Waɗanda suka yi bidiyo",
+          "director": "Darakta (daraktoci)",
+          "producer": "Mai shiryawa (masu shiryawa)",
+          "editor": "Mai gyara (masu gyara)",
+          "composer": "Mai tsara waƙa (masu tsarawa)",
+          "other": "Sauran waɗanda suka taimaka",
+          "otherHint": "Kamfanin shiryawa, ’yan wasa, mai ɗaukar hoto, daraktan ƙirƙira, mai koyar da rawa, da sauransu.",
+          "copyrightYear": "Shekarar haƙƙin mallaka",
+          "copyrightText": "Rubutun haƙƙin mallaka",
+          "unsureHint": "Idan ba ka da tabbas, saka sunan mawaƙinka ko sunan kamfanin waƙarka.",
+          "publishingYear": "Shekarar wallafa",
+          "publishingText": "Rubutun wallafa"
+        },
+        "s7": {
+          "wholeNumbers": "Cikakkun lambobi kawai — babu harafi, waƙafi ko digo.",
+          "title": "Tallata da kasuwancin bidiyo",
+          "note": "Daga nan ake gina tallatawa. Rubuta N/A inda wani abu bai shafe ka ba maimakon barin shi babu komai.",
+          "story": "Menene labarin?",
+          "storyHint": "Duk abin da zai taimaka mana mu tallata wannan bidiyon. Rubuta N/A idan bai shafa ba.",
+          "press": "Kafofin watsa labarai da aka tabbatar",
+          "naHint": "Rubuta N/A idan bai shafa ba.",
+          "brands": "Haɗin gwiwa da kamfanoni",
+          "bio": "Tarihin mawaƙi",
+          "smartLink": "Pre-save na sauti / hanya mai wayo",
+          "travel": "Tafiyar mawaƙi — LA / NY / London",
+          "travelHint": "Za ka kasance a ɗaya daga cikin waɗannan biranen a lokacin fitarwa?",
+          "cities": "Birane",
+          "dates": "Kwanaki",
+          "datesPlaceholder": "misali 12–19 Nuwamba",
+          "followersX": "Mabiya a X / Twitter",
+          "followersFacebook": "Mabiya a Facebook",
+          "followersInstagram": "Mabiya a Instagram"
+        },
+        "s8": {
+          "title": "Ranar fitar bidiyo",
+          "goLive": "Ranar fitowar bidiyo",
+          "aheadTitle": "Aika aƙalla makonni 3 kafin lokaci",
+          "aheadBody": "Ranar fitowar bidiyo dole ta kasance aƙalla makonni 3 nan gaba. Wannan lokacin na dubawa ne, gyara, isarwa, sarrafawar dandamali da tallatawa inda ya shafa — ranar da ta fi kusa da za ka iya zaɓa ita ce {date}."
+        },
+        "s9": {
+          "title": "Isar da bidiyo zuwa dandamali",
+          "sendTo": "Aika bidiyon waƙata zuwa",
+          "spotifyConfirm": "Na tabbatar Songdis ce ke rarraba waƙar sauti ta wannan bidiyon ma, kuma ta cancanci isar da Bidiyon Waƙa a Spotify.",
+          "apple": "URL na shafin mawaƙi a Apple Music",
+          "appleHint": "Idan ba ka da shi, rubuta https://music.apple.com/",
+          "spotifyNote": "Bidiyon Waƙa na Hukuma kaɗai — canza nau’in bidiyo a sashe na 3 don amfani da wannan.",
+          "promoNote": "Ana zaɓa: isarwa ba ta tabbatar da samun matsayi ba.",
+          "footnote": "A yanzu Spotify tana karɓar Bidiyon Waƙa na Hukuma kaɗai. Promo Only tana zaɓa, don haka isarwa can ba ta tabbatar da samun matsayi ba."
+        },
+        "s10": {
+          "title": "Bayanin Vevo",
+          "channel": "Sunan tashar Vevo",
+          "channelHint": "Haruffa 20 a mafi yawa tare da VEVO, kuma babu alamomi na musamman.",
+          "collab": "Tashar Vevo ta abokin haɗin gwiwa",
+          "status": "Matsayin tashar Vevo",
+          "description": "Bayanin tashar Vevo",
+          "nothingTitle": "Babu abin da ake buƙata a nan",
+          "nothingBody": "Ba ka zaɓi Vevo / YouTube a sashe na 9 ba, don haka babu tashar da za a saita. Koma sashe na 9 idan kana so ka saka ta.",
+          "statusNew": "SABUWA — dole a ƙirƙira ta",
+          "statusActive": "TANA AIKI — an riga an ƙirƙira ta",
+          "channelPlaceholder": "misali BURNABOYVEVO"
+        },
+        "s11": {
+          "title": "Bayanin bidiyo na YouTube / Vevo",
+          "note": "Ana wallafa wannan kalma da kalma a matsayin bayani a ƙarƙashin bidiyonka.",
+          "description": "Bayanin bidiyo",
+          "descriptionHint": "Saka hanyarka mai wayo, hanyoyin sada zumunta, waɗanda suka yi bidiyon, kalmomin waƙa inda ya shafa, da aƙalla hashtag 3.",
+          "keywords": "Kalmomin bincike na YouTube",
+          "keywordsHint": "Raba kalmomin bincike da waƙafi da sarari.",
+          "hashtagsOk": "Hashtag {count} — wannan ya cika buƙata.",
+          "hashtagsMore": "Hashtag {count} cikin 3. Ƙara {more}, misali #afrobeats."
+        },
+        "s12": {
+          "title": "Tabbatarwa ta ƙarshe na aikawa",
+          "accurate": "Bayanan da aka bayar daidai ne kuma cikakku.",
+          "names": "An rubuta sunayen mawaƙa da masu taimakawa daidai.",
+          "ai": "An bayyana abubuwan da AI ta ƙirƙira yadda ya kamata.",
+          "noGuarantee": "Na fahimci cewa aikawa ba ta tabbatar da amincewa, matsayi a dandamali, tallatawa a playlist, ko takamaiman ranar fitarwa ba.",
+          "corrections": "Na fahimci cewa Songdis na iya neman gyara ko ƙarin bayani.",
+          "owns": "Ina da kashi 100% na haƙƙin wannan bidiyon, ko ina da izini daga duk masu shi.",
+          "noUnlicensed": "Babu sample, tambari, alama ko hoton haƙƙin mallaka marar lasisi a wannan bidiyon.",
+          "notes": "Ƙarin bayani",
+          "submittedBy": "Wanda ya aika"
+        },
+        "yes": "Eh",
+        "no": "A’a",
+        "sectionOf": "Sashe {index} cikin {total}",
+        "typeCode": "Ina da lamba, bari in rubuta ta",
+        "ai": {
+          "none": "Babu",
+          "some": "Wani ɓangare",
+          "all": "Duka"
+        },
+        "types": {
+          "official-video": {
+            "name": "Bidiyon Waƙa na Hukuma",
+            "description": "Babban bidiyon waƙa na waƙarka."
+          },
+          "lyric-video": {
+            "name": "Bidiyon kalmomin waƙa",
+            "description": "Kalmomin waƙar a kan allo."
+          },
+          "live-video": {
+            "name": "Bidiyon kai tsaye",
+            "description": "Wasan kai tsaye ko na kide-kide."
+          },
+          "visualizer": {
+            "name": "Visualizer",
+            "description": "Hotuna masu maimaituwa da suka dace da waƙar."
+          },
+          "track-video": {
+            "name": "Bidiyon waƙa",
+            "description": "Hoto tsayayye ko motsi mai sauƙi."
+          },
+          "animated-video": {
+            "name": "Bidiyon zane mai motsi",
+            "description": "Zane mai motsi daga farko har ƙarshe."
+          },
+          "documentary": {
+            "name": "Shirin gaskiya / Yadda aka yi shi",
+            "description": "Dogon labari, ko hotuna daga wurin ɗaukar bidiyo."
+          },
+          "concert-video": {
+            "name": "Bidiyon kide-kide"
+          },
+          "music-documentary": {
+            "name": "Shirin gaskiya na waƙa"
+          },
+          "behind-the-scenes": {
+            "name": "Bayan fage"
+          }
+        }
+      }
+    },
+    "label": {
+      "pageTitle": "Ƙididdigar kamfanin waƙa",
+      "title": "Mawaƙa",
+      "streams": "Saurare na mawaƙa",
+      "streamsSub": "Duk mawaƙa, lokacin da aka zaɓa",
+      "noStreams": "Babu saurare da aka bayar da rahoto a lokacin da aka zaɓa. Faɗaɗa lokacin idan fitattunka sun girme shi.",
+      "unattributed": "{amount} ba za a iya danganta su da mawaƙi ɗaya ba — an ƙirga su a nan, ba a layukan da ke ƙasa ba.",
+      "artists": "Mawaƙa",
+      "artistsSub": "A jerinka",
+      "topArtist": "Mawaƙin da ke kan gaba",
+      "topArtistSub": "Ta saurare a lokacin",
+      "profileN": "Bayanin martaba {id}",
+      "noLeader": "Babu saurare a wannan lokacin, don haka babu mawaƙin da ke kan gaba.",
+      "yourArtists": "Mawaƙanka",
+      "yourArtistsSub": "Duk mawaƙan kamfaninka, ta saurare a lokacin",
+      "inviteArtist": "Gayyaci mawaƙi",
+      "invite": {
+        "status": {
+          "expired": "Ya ƙare",
+          "accepted": "An karɓa",
+          "revoked": "An soke",
+          "pending": "Yana jira"
+        },
+        "sent": "An aika gayyata zuwa {email}.",
+        "confirmRemove": "{email} zai rasa damar ganin bayanan {artist} nan take. Ci gaba?",
+        "confirmRemoveUnnamed": "{email} zai rasa damar ganin bayanan wannan mawaƙi nan take. Ci gaba?",
+        "confirmCancel": "Soke gayyatar da aka aika wa {email}?",
+        "title": "Damar mawaƙi",
+        "subtitle": "Gayyaci mawaƙi ya ga bayanan aikinsa",
+        "close": "Rufe",
+        "noProfiles": "Ba ka da bayanin martabar mawaƙi da za ka gayyaci wani zuwa gare shi tukuna.",
+        "profileLabel": "Bayanin martabar mawaƙi",
+        "choose": "Zaɓi mawaƙi…",
+        "profileN": "Bayanin martaba {id}",
+        "emailLabel": "Imel na mawaƙi",
+        "send": "Gayyata",
+        "loading": "Ana loda gayyatoci…",
+        "none": "Ba ka aika gayyata ko ɗaya ba tukuna.",
+        "expires": "zai ƙare {date}",
+        "removeAccess": "Cire dama",
+        "cancelInvite": "Soke gayyata"
+      },
+      "table": {
+        "sortRoster": "Jera mawaƙa",
+        "sort": "Jera",
+        "col": {
+          "streams": "Saurare",
+          "share": "Kaso",
+          "name": "Suna",
+          "artist": "Mawaƙi",
+          "trend": "Yanayi",
+          "topPlatform": "Babban dandamali"
+        },
+        "ofRoster": "{share} na jimilla",
+        "empty": "Babu mawaƙa a jerinka tukuna."
+      },
+      "upgrade": {
+        "nextPlan": "shiri na gaba",
+        "title": "Haɓaka zuwa {plan}",
+        "close": "Rufe",
+        "unlimited": "Bayanin martabar mawaƙa marasa iyaka — kana da <b>{used}</b>",
+        "unlimitedOf": "Bayanin martabar mawaƙa marasa iyaka — ka yi amfani da <b>{used}</b> cikin {limit}",
+        "working": "Ana ƙididdige farashinka…",
+        "credit": "{count, plural, one {Ragi na kwana # da ba a yi amfani da shi ba} other {Ragi na kwanaki # da ba a yi amfani da su ba}}",
+        "dueToday": "Abin da za a biya yau",
+        "oneWay": "Ba za a iya rage {plan} zuwa ƙaramin shiri daga baya ba.",
+        "continue": "Ci gaba zuwa biya",
+        "notNow": "Ba yanzu ba"
+      }
+    },
+    "ayo": {
+      "tabs": {
+        "chat": "Yi hira da Ayo",
+        "bio": "Mai ƙirƙirar tarihi"
+      },
+      "aiPowered": "Da ƙarfin AI",
+      "tagline": "Mataimakinka na basirar waƙa · Yana magana da Turanci, Pidgin, Igbo, Hausa da Yarbanci",
+      "bio": {
+        "failed": "Ƙirƙirar tarihi bai yi nasara ba",
+        "saveFailed": "Adana tarihi bai yi nasara ba",
+        "saved": "An adana tarihi ga {name}",
+        "title": "Mai ƙirƙirar tarihin mawaƙi",
+        "artistName": "Sunan mawaƙi",
+        "genre": "Salon waƙa",
+        "popularWork": "Shahararren aiki",
+        "popularWorkHint": "Waƙarka, kundi ko nasarar da aka fi sani",
+        "unique": "Me ya bambanta ka?",
+        "uniqueHint": "Kyaututtuka, nasarori, ko halaye na musamman",
+        "uniquePlaceholder": "misali waƙoƙi 10 a Top 100 na Billboard Nigeria, sananne wajen haɗa Afrobeats da Highlife...",
+        "eg": "misali {example}",
+        "generating": "Ana ƙirƙira...",
+        "generate": "Ƙirƙiri tarihi",
+        "generated": "Tarihin da aka ƙirƙira",
+        "copied": "An kwafi tarihi",
+        "copy": "Kwafi",
+        "saving": "Ana adanawa...",
+        "savedShort": "An adana",
+        "save": "Adana a bayanin martaba",
+        "short": "Gajeren tarihi",
+        "long": "Dogon tarihi"
+      },
+      "chat": {
+        "welcome": "Sannu! Ni ne Ayo, mataimakinka na basirar waƙa.\n\nZan iya taimaka maka ka bunƙasa aikinka, tsara fitattu, da fahimtar masana’antar waƙa. Zan iya kuma yin hira da Turanci, Pidgin, Igbo, Hausa da Yarbanci. Me kake so mu yi aiki a kai yau?",
+        "widgetWelcome": "Sannu! Ni ne Ayo — mataimakinka na basirar waƙa.\n\nZan iya taimaka maka ka bunƙasa aikinka, tsara fitattu, da fahimtar masana’antar waƙa. Me kake so mu yi aiki a kai yau?",
+        "chips": {
+          "pitch": "Rubuta mini tallata ga editoci",
+          "plan": "Tsara fitarwata ta gaba",
+          "grow": "Taimaka mini in ƙara saurarena",
+          "bio": "Ƙirƙiri tarihi"
+        },
+        "connectionError": "Yi haƙuri, ina fuskantar matsalar haɗi a yanzu. Don Allah sake gwadawa nan ba da jimawa ba.",
+        "emptyReply": "Yi haƙuri, ban iya bayyana hakan da kalmomi ba. Sake tambaya.",
+        "finish": "Kammala wannan tunanin",
+        "placeholder": "Tambayi Ayo komai...",
+        "disclaimer": "Ayo mataimaki ne na AI. Koyaushe tabbatar da muhimman shawarwari tare da ƙwararru.",
+        "close": "Rufe hirar Ayo",
+        "open": "Buɗe hirar Ayo"
+      }
     }
   }
 }

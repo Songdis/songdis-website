@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { chatStream, type ChatMessage } from "@/lib/api/ayo";
 
 interface Message {
@@ -11,14 +12,6 @@ interface Message {
   chips?: string[];
   timestamp: Date;
 }
-
-const INITIAL_MESSAGE: Message = {
-  id: "initial",
-  role: "ayo",
-  content: "Hey! I'm Ayo \u2014 your music intelligence assistant.\n\nI can help you grow your career, plan releases, and navigate the music industry. What would you like to work on today?",
-  chips: ["Draft my editorial pitch", "Plan my next release", "Help me grow my streams"],
-  timestamp: new Date(),
-};
 
 function AyoBubble({ message, onChipClick }: { message: Message; onChipClick?: (chip: string) => void }) {
   return (
@@ -77,8 +70,15 @@ function TypingIndicator() {
 const EXIT_MS = 150;
 
 export default function AyoChatWidget() {
+  const t = useTranslations("dashboard.ayo.chat");
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([INITIAL_MESSAGE]);
+  const [messages, setMessages] = useState<Message[]>(() => [{
+    id: "initial",
+    role: "ayo",
+    content: t("widgetWelcome"),
+    chips: [t("chips.pitch"), t("chips.plan"), t("chips.grow")],
+    timestamp: new Date(),
+  }]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -175,14 +175,14 @@ export default function AyoChatWidget() {
           id: `err-${Date.now()}`,
           role: "ayo",
           content: error
-            ? "Sorry, I'm having trouble connecting right now. Please try again in a moment."
-            : "Sorry, I didn't manage to put that into words. Try asking again.",
+            ? t("connectionError")
+            : t("emptyReply"),
           timestamp: new Date(),
         }]);
       } else {
         setMessages((prev) => prev.map((m) =>
           m.id === replyId
-            ? { ...m, content: finalReply, chips: truncated || error ? ["Finish that thought"] : undefined }
+            ? { ...m, content: finalReply, chips: truncated || error ? [t("finish")] : undefined }
             : m
         ));
       }
@@ -190,7 +190,7 @@ export default function AyoChatWidget() {
       setMessages((prev) => [...prev, {
         id: `err-${Date.now()}`,
         role: "ayo",
-        content: "Sorry, I'm having trouble connecting right now. Please try again in a moment.",
+        content: t("connectionError"),
         timestamp: new Date(),
       }]);
     } finally {
@@ -256,7 +256,7 @@ export default function AyoChatWidget() {
                   onKeyDown={(e) => {
                     if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(input); }
                   }}
-                  placeholder="Ask Ayo anything..."
+                  placeholder={t("placeholder")}
                   rows={1}
                   className="flex-1 bg-transparent font-body text-white text-base placeholder:text-white/25 outline-none resize-none max-h-20"
                 />
@@ -271,7 +271,7 @@ export default function AyoChatWidget() {
                 </button>
               </div>
               <p className="font-body text-white/20 text-[9px] text-center mt-1.5">
-                Ayo is an AI assistant. Always verify important decisions with professionals.
+                {t("disclaimer")}
               </p>
             </div>
           </div>
@@ -290,7 +290,7 @@ export default function AyoChatWidget() {
             : "bg-[#C30100] hover:bg-[#a80000] hover:scale-105",
           "motion-reduce:transition-none motion-reduce:transform-none",
         ].join(" ")}
-        aria-label={isOpen ? "Close Ayo chat" : "Open Ayo chat"}
+        aria-label={isOpen ? t("close") : t("open")}
         aria-expanded={isOpen}
       >
       

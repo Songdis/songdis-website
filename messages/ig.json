@@ -2736,6 +2736,439 @@
         "tracks": "Egwu",
         "uploadTrack": "Bugo ụda maka egwu a"
       }
+    },
+    "videos": {
+      "page": {
+        "submitFailed": "Iziga adaghị",
+        "tryAgain": "Biko nwaa ọzọ.",
+        "submitted": "Ezigala vidiyo",
+        "submittedBody": "Otu anyị na-enyocha ya. Ị ga-ahụ ọnọdụ ya ebe a.",
+        "wentWrong": "Ihe adaghị nke ọma",
+        "back": "Laghachi",
+        "stepOf": "Nzọụkwụ {step} n’ime {total}",
+        "submitVideo": "Zipu vidiyo",
+        "continue": "Gaa n’ihu",
+        "fillRequired": "Dejupụta ebe ndị dị mkpa na ngalaba a ka ị gaa n’ihu."
+      },
+      "problems": {
+        "count": "{count, plural, other {Ihe # chọrọ mmezi tupu ịzipu ya.}}",
+        "goTo": "Gaa na ngalaba {n}"
+      },
+      "sections": {
+        "s1": "Onye egwu na akaụntụ",
+        "s2": "Profaịlụ na njikọ soshal",
+        "s3": "Ozi vidiyo",
+        "s4": "Njirimara na ụda",
+        "s5": "Nkwupụta AI",
+        "s6": "Ndị sonyere na vidiyo",
+        "s7": "Mgbasa ozi na ahịa",
+        "s8": "Ụbọchị mwepụta",
+        "s9": "Iziga na nyiwe",
+        "s10": "Ozi Vevo",
+        "s11": "Nkọwa YouTube",
+        "s12": "Nkwenye ikpeazụ"
+      },
+      "status": {
+        "pending": "Na-echere",
+        "in_review": "A na-enyocha ya",
+        "live": "Ọ pụtala",
+        "rejected": "Ajụrụ ya"
+      },
+      "list": {
+        "title": "Vidiyo",
+        "subtitle": "Kesaa ma soro vidiyo egwu gị",
+        "submitNew": "Zipu vidiyo ọhụrụ",
+        "upgrade": "Kwalite gaa na Growth",
+        "stats": {
+          "total": "Vidiyo niile",
+          "inReview": "A na-enyocha",
+          "live": "Pụtara",
+          "plays": "Ọnụ ọgụgụ nlele"
+        },
+        "emptyTitle": "Enweghị vidiyo ọ bụla ugbu a",
+        "emptyBody": "Zipu vidiyo egwu mbụ gị ka e kesaa ya na nyiwe ndị bụ isi.",
+        "submitFirst": "Zipu vidiyo mbụ gị"
+      },
+      "pre": {
+        "title": "Tupu ị zipu",
+        "subtitle": "Ihe ole na ole ị ga-amara maka nkesa vidiyo",
+        "covers": "Fọm a gụnyere:",
+        "ack": "Aghọtara m oge na ihe nyiwe chọrọ maka nkesa vidiyo.",
+        "start": "Malite iziga",
+        "notes": {
+          "growth": {
+            "title": "Ọ dị na Growth",
+            "text": "Nkesa vidiyo bụ akụkụ nke atụmatụ Growth gị. Ọ dịghị ihe ị ga-akwụ maka iziga."
+          },
+          "sections": {
+            "title": "Ngalaba iri na abụọ",
+            "text": "Fọm a metụtara akaụntụ gị, vidiyo ahụ, njirimara ya, ndị sonyere, mgbasa ozi na iziga. Nwee UPC, ISRC na ọnụ ọgụgụ ndị na-eso gị n’aka."
+          },
+          "ahead": {
+            "title": "Zipu izu 3 tupu oge",
+            "text": "Ụbọchị vidiyo ga-apụta ga-adịrịrị ọ dịkarịa ala izu 3 n’ihu, ka oge dị maka nyocha, mmezi, iziga, nhazi nyiwe na ịkwalite."
+          },
+          "noGuarantee": {
+            "title": "Nyocha abụghị nkwa",
+            "text": "Iziga ekwesighị na a ga-akwado ya, tinye ya n’ọnọdụ na nyiwe, kwalite ya na playlist, ma ọ bụ ụbọchị mwepụta a kapịrị ọnụ."
+          },
+          "royalties": {
+            "title": "Ego ụgwọ ọrụ na-ewe oge",
+            "text": "Ego ụgwọ ọrụ vidiyo na-abịa ọnwa 2-3 mgbe mwepụta gasịrị, ya na akụkọ kwa ọnwa. Òkè gị bụ 70%."
+          },
+          "help": {
+            "title": "Ị chọrọ enyemaka?",
+            "text": "Kpọtụrụ anyị site n’ịza email ma ọ bụ na WhatsApp; anyị na-aza n’ime awa 24, Mọnde ruo Fraịde."
+          }
+        }
+      },
+      "verify": {
+        "pendingBody": "A ka na-ahazi ịkwụ ụgwọ gị. Ọ na-agwụkarị n’ime nkeji ole na ole — vidiyo gị ga-apụta ozugbo e kwadoro ya.",
+        "unreachable": "Anyị enweghị ike iru sava ịkwụ ụgwọ. Echekwala ihe i zitere. Biko megharịa mgbe otu nkeji gachara, ma ọ bụ kpọtụrụ ndị enyemaka were nọmba ntụaka a: {ref}",
+        "noReference": "Ahụghị nọmba ntụaka ịkwụ ụgwọ. Biko laghachi na vidiyo gị.",
+        "verifying": "Na-enyocha ịkwụ ụgwọ",
+        "verifyingBody": "Chere ntakịrị ka anyị na-ekwenye ya na ọnụ ụzọ ịkwụ ụgwọ...",
+        "confirmed": "Ekwenyela ịkwụ ụgwọ!",
+        "confirmedBody": "Anyị anatala vidiyo gị. Otu anyị ga-enyocha ya ma ziga ya na nyiwe.",
+        "redirecting": "Na-akpọga gị na vidiyo gị...",
+        "processing": "A na-ahazi ịkwụ ụgwọ",
+        "error": "Ihe adaghị nke ọma",
+        "goToVideos": "Gaa na vidiyo m"
+      },
+      "form": {
+        "s1": {
+          "title": "Ozi onye egwu na akaụntụ",
+          "note": "Biko jide n’aka na nke a dabara na metadata mwepụta ụda ebe ọ metụtara. Songdis na-enyocha ihe ọ bụla e zitere tupu e nyefee ya.",
+          "age": "Ee — ekwenyere m na m gbara ọ dịkarịa ala afọ 18.",
+          "agreement": "Ee, aghọtara m — site n’iziga fọm a, ana m abanye n’ọrụ Nkesa Vidiyo Egwu nke Songdis n’okpuru Nkwekọrịta Nkesa Dijitalụ m.",
+          "firstName": "Aha mbụ",
+          "lastName": "Aha nna",
+          "primaryEmail": "Adreesị email bụ isi",
+          "additionalEmail": "Adreesị email ọzọ",
+          "accountName": "Aha akaụntụ Songdis",
+          "labelName": "Aha ụlọ ọrụ egwu",
+          "labelHint": "Ọ bụrụ na ị nọghị n’okpuru ụlọ ọrụ egwu, dee aha onye egwu gị.",
+          "location": "Ebe onye egwu nọ",
+          "locationPlaceholder": "Obodo / Steeti / Mpaghara / Mba"
+        },
+        "s2": {
+          "title": "Profaịlụ onye egwu na njikọ soshal",
+          "note": "Biko tinye njikọ niile dị. A na-eji ha mgbe a na-akwalite vidiyo gị, ka ha na-adị ọtụtụ, ka ịkwalite ahụ na-esikwu ike.",
+          "website": "Weebụsaịtị onye egwu",
+          "optional": "Hapụ ihe ọ bụla ị na-enweghị n’efu — ọ dịghị nke n’ime ha dị mkpa."
+        },
+        "s3": {
+          "title": "Ozi vidiyo",
+          "release": "Mwepụta olee ka vidiyo a bụ maka ya?",
+          "releaseHint": "Ọ dịghị mkpa, mana ịhọrọ ya ga-ejupụta metadata site na mwepụta ụda gị ka ha abụọ ghara ịdị iche.",
+          "videoTitle": "Aha vidiyo",
+          "videoTitleHint": "Naanị aha vidiyo — etinyela aha onye egwu.",
+          "videoType": "Ụdị vidiyo",
+          "primaryArtists": "Onye egwu bụ isi",
+          "primaryArtistsHint": "Ọ bụrụ na ndị egwu dị ọtụtụ, jiri kọma kewaa aha ha.",
+          "featured": "Onye egwu a kpọrọ òkù",
+          "remixers": "Ndị remix",
+          "writers": "Ndị dere egwu",
+          "writersHint": "Aha zuru ezu + ọrụ, dịka John Doe — Onye dere egwu. Otu n’ahịrị ọ bụla.",
+          "production": "Ndị mepụtara na injinia",
+          "productionHint": "Aha zuru ezu + ọrụ, dịka Jane Doe — Onye mepụtara. Otu n’ahịrị ọ bụla.",
+          "language": "Asụsụ vidiyo",
+          "genre": "Ụdị egwu bụ isi",
+          "loadingReleases": "Na-ebugo mwepụta gị…",
+          "noReleases": "Enweghị mwepụta ọ bụla n’akaụntụ gị. Ị ka nwere ike iji aka dejupụta nke a.",
+          "searchReleases": "{count, plural, other {Chọọ n’ime mwepụta # site n’aha ma ọ bụ onye egwu}}",
+          "noMatch": "Ọ dịghị ihe dabara na “{query}”.",
+          "truncated": "Katalọgụ gị buru ibu karịa ndepụta a. Chọọ ka ọ dị warara, ma ọ bụ jiri aka dejupụta ebe ndị ahụ.",
+          "spotifyWarning": "Ị họọrọ Spotify maka iziga, Spotify na-anabata naanị Vidiyo Egwu Ọfịshịal. Họrọ Vidiyo Egwu Ọfịshịal ebe a, ma ọ bụ wepụ Spotify na ngalaba 9."
+        },
+        "s4": {
+          "title": "Njirimara vidiyo na ozi ụda",
+          "upc": "UPC vidiyo",
+          "isrc": "ISRC vidiyo",
+          "generate": "Enweghị m — ka Songdis mepụta ya",
+          "upcPlaceholder": "dịka 123456789012",
+          "isrcPlaceholder": "dịka NGA123456789",
+          "audioIsrc": "ISRC ụda",
+          "audioIsrcHint": "ISRC nke egwu ụda vidiyo a bụ maka ya. Dee N/A naanị ma ọ bụrụ na vidiyo ahụ anaghị aga Spotify.",
+          "throughSongdis": "Ọ bụ Songdis na-ekesa ụda ahụ?",
+          "explicit": "Ọ nwere ụda ma ọ bụ vidiyo na-ekwesịghị ụmụaka?",
+          "alreadyReleased": "E wepụtala vidiyo a ebe ọzọ?",
+          "originalDate": "Ụbọchị mbụ e wepụtara vidiyo",
+          "thumbnail": "Obere foto / nka vidiyo",
+          "thumbnailHint": "Oge ma ọ bụ akụkụ vidiyo a ga-eji. Enwere ike ịgbanwe obere foto ahụ ma ọ bụrụ na ọ kwekọghị n’ihe nyiwe chọrọ.",
+          "thumbnailPlaceholder": "dịka 00:42, ma ọ bụ foto sara mbara na korọs ikpeazụ",
+          "fileLink": "Njikọ faịlụ vidiyo",
+          "fileLinkHint": "Mado njikọ nkekọrịta sitere na Google Drive, WeTransfer ma ọ bụ Dropbox.",
+          "cover": "Foto mkpuchi",
+          "coverHint": "1920×1080 ma ọ bụ 1:1, erughị 5MB.",
+          "haveIsrc": "Enwere m ISRC ụda ahụ",
+          "markNA": "Ekwesighị Spotify — dee N/A",
+          "spotifyNeedsIsrc": "Spotify chọrọ ISRC ụda iji jikọta vidiyo ahụ na egwu gị. Tinye ya, ma ọ bụ wepụ Spotify na ngalaba 9.",
+          "yourFile": "Faịlụ vidiyo gị",
+          "linkDetected": "Achọpụtara njikọ {provider}",
+          "usingCover": "A na-eji mkpuchi mwepụta gị",
+          "clickToUpload": "Pịa ka ị bulite",
+          "useCover": "Jiri mkpuchi mwepụta kama"
+        },
+        "s5": {
+          "title": "Nkwupụta ihe AI mepụtara",
+          "note": "Nyiwe chọrọ ka e kwupụta nke a. Ọ bụrụ na a chọpụta ihe AI e kwupụtaghị mgbe e mesịrị, enwere ike iwepụ vidiyo ahụ, ya mere zaa ya dịka ọ dị n’ezie.",
+          "images": "Foto AI mepụtara na vidiyo",
+          "audio": "Ụda AI mepụtara na vidiyo"
+        },
+        "s6": {
+          "title": "Ndị sonyere na vidiyo",
+          "director": "Onye nduzi",
+          "producer": "Onye mepụtara",
+          "editor": "Onye ndezi",
+          "composer": "Onye dere egwu",
+          "other": "Ndị ọzọ sonyere",
+          "otherHint": "Ụlọ ọrụ mmepụta, ndị na-eme ihe nkiri, onye na-ese foto, onye nduzi okike, onye nkuzi egwu, na ndị ọzọ.",
+          "copyrightYear": "Afọ ikike nwebiisinka",
+          "copyrightText": "Ederede ikike nwebiisinka",
+          "unsureHint": "Ọ bụrụ na o doghị gị anya, dee aha onye egwu gị ma ọ bụ aha ụlọ ọrụ egwu gị.",
+          "publishingYear": "Afọ mbipụta",
+          "publishingText": "Ederede mbipụta"
+        },
+        "s7": {
+          "wholeNumbers": "Naanị ọnụọgụ zuru ezu — enweghị mkpụrụedemede, kọma ma ọ bụ ntụpọ.",
+          "title": "Mgbasa ozi na ahịa vidiyo",
+          "note": "Ọ bụ site na nke a ka e si ewu ịkwalite. Dee N/A ebe ihe na-emetụtaghị gị kama ịhapụ ya n’efu.",
+          "story": "Gịnị bụ akụkọ ya?",
+          "storyHint": "Ihe ọ bụla ga-enyere anyị aka ịkwalite vidiyo a. Dee N/A ma ọ bụrụ na ọ metụtaghị.",
+          "press": "Ndị nta akụkọ ekwenyere",
+          "naHint": "Dee N/A ma ọ bụrụ na ọ metụtaghị.",
+          "brands": "Mmekọrịta na ụdị ngwaahịa",
+          "bio": "Akụkọ ndụ onye egwu",
+          "smartLink": "Pre-save ụda / njikọ smart",
+          "travel": "Njem onye egwu — LA / NY / London",
+          "travelHint": "Ị ga-anọ n’otu n’ime obodo ndị a n’oge mwepụta?",
+          "cities": "Obodo",
+          "dates": "Ụbọchị",
+          "datesPlaceholder": "dịka 12–19 Nọvemba",
+          "followersX": "Ndị na-eso na X / Twitter",
+          "followersFacebook": "Ndị na-eso na Facebook",
+          "followersInstagram": "Ndị na-eso na Instagram"
+        },
+        "s8": {
+          "title": "Ụbọchị mwepụta vidiyo",
+          "goLive": "Ụbọchị vidiyo ga-apụta",
+          "aheadTitle": "Zipu ọ dịkarịa ala izu 3 tupu oge",
+          "aheadBody": "Ụbọchị vidiyo ga-apụta ga-adịrịrị ọ dịkarịa ala izu 3 n’ihu. Oge ahụ bụ maka nyocha, mmezi, iziga, nhazi nyiwe na ịkwalite ebe ọ metụtara — ụbọchị kacha nso ị nwere ike ịhọrọ bụ {date}."
+        },
+        "s9": {
+          "title": "Iziga vidiyo na nyiwe",
+          "sendTo": "Ziga vidiyo egwu m na",
+          "spotifyConfirm": "Ekwenyere m na Songdis na-ekesakwa egwu ụda vidiyo a, na ọ kwesịrị maka iziga Vidiyo Egwu na Spotify.",
+          "apple": "URL profaịlụ onye egwu na Apple Music",
+          "appleHint": "Ọ bụrụ na ị nweghị, dee https://music.apple.com/",
+          "spotifyNote": "Naanị Vidiyo Egwu Ọfịshịal — gbanwee ụdị vidiyo na ngalaba 3 ka ị jiri nke a.",
+          "promoNote": "A na-ahọrọ ya: iziga ekwesighị na ọ ga-enweta ọnọdụ.",
+          "footnote": "Ugbu a Spotify na-anabata naanị Vidiyo Egwu Ọfịshịal. Promo Only na-ahọrọ, ya mere iziga ebe ahụ ekwesighị na ọ ga-enweta ọnọdụ."
+        },
+        "s10": {
+          "title": "Ozi Vevo",
+          "channel": "Aha ọwa Vevo",
+          "channelHint": "Ọ karịghị mkpụrụedemede 20 gụnyere VEVO, na-enweghị akara pụrụ iche.",
+          "collab": "Ọwa Vevo onye mmekọ",
+          "status": "Ọnọdụ ọwa Vevo",
+          "description": "Nkọwa ọwa Vevo",
+          "nothingTitle": "Ọ dịghị ihe a chọrọ ebe a",
+          "nothingBody": "Ị họrọghị Vevo / YouTube na ngalaba 9, ya mere ọ dịghị ọwa a ga-ahazi. Laghachi na ngalaba 9 ma ọ bụrụ na ị chọrọ itinye ya.",
+          "statusNew": "ỌHỤRỤ — a ga-emepụta ya",
+          "statusActive": "NA-ARỤ ỌRỤ — emepụtalarị ya",
+          "channelPlaceholder": "dịka BURNABOYVEVO"
+        },
+        "s11": {
+          "title": "Nkọwa vidiyo YouTube / Vevo",
+          "note": "A ga-ebipụta nke a otu o si dị dịka nkọwa n’okpuru vidiyo gị.",
+          "description": "Nkọwa vidiyo",
+          "descriptionHint": "Tinye njikọ smart gị, njikọ soshal, ndị sonyere na vidiyo, abụ egwu ebe ọ metụtara, na ọ dịkarịa ala hashtag 3.",
+          "keywords": "Mkpụrụokwu YouTube",
+          "keywordsHint": "Jiri kọma na oghere kewaa mkpụrụokwu ndị ahụ.",
+          "hashtagsOk": "Hashtag {count} — nke ahụ ezuola.",
+          "hashtagsMore": "Hashtag {count} n’ime 3. Tinyekwuo {more}, dịka #afrobeats."
+        },
+        "s12": {
+          "title": "Nkwenye ikpeazụ maka iziga",
+          "accurate": "Ozi e nyere ziri ezi ma zuo oke.",
+          "names": "Edere aha ndị egwu na ndị sonyere nke ọma.",
+          "ai": "E kwupụtala ihe AI mepụtara nke ọma.",
+          "noGuarantee": "Aghọtara m na iziga ekwesighị na a ga-akwado ya, tinye ya n’ọnọdụ na nyiwe, kwalite ya na playlist, ma ọ bụ ụbọchị mwepụta a kapịrị ọnụ.",
+          "corrections": "Aghọtara m na Songdis nwere ike ịrịọ mmezi ma ọ bụ ozi ndị ọzọ.",
+          "owns": "Enwere m 100% ikike vidiyo a, ma ọ bụ enwere m ikike site n’aka onye ọ bụla nwere ya.",
+          "noUnlicensed": "Ọ dịghị sample, akara, ụdị ngwaahịa ma ọ bụ foto nwere nwebiisinka na-enweghị ikike dị na vidiyo a.",
+          "notes": "Ndetu ndị ọzọ",
+          "submittedBy": "Onye zitere ya"
+        },
+        "yes": "Ee",
+        "no": "Mba",
+        "sectionOf": "Ngalaba {index} n’ime {total}",
+        "typeCode": "Enwere m koodu, ka m pịnye ya",
+        "ai": {
+          "none": "Ọ dịghị",
+          "some": "Ụfọdụ",
+          "all": "Ha niile"
+        },
+        "types": {
+          "official-video": {
+            "name": "Vidiyo Egwu Ọfịshịal",
+            "description": "Vidiyo egwu bụ isi maka egwu gị."
+          },
+          "lyric-video": {
+            "name": "Vidiyo abụ egwu",
+            "description": "Okwu egwu ahụ na ihuenyo."
+          },
+          "live-video": {
+            "name": "Vidiyo ndụ",
+            "description": "Ihe ngosi ndụ ma ọ bụ konsat."
+          },
+          "visualizer": {
+            "name": "Visualizer",
+            "description": "Foto na-emegharị onwe ya dabara na egwu."
+          },
+          "track-video": {
+            "name": "Vidiyo egwu",
+            "description": "Foto na-adịghị agagharị ma ọ bụ animation dị mfe."
+          },
+          "animated-video": {
+            "name": "Vidiyo animation",
+            "description": "Animation ma ọ bụ motion graphics site na mmalite ruo na njedebe."
+          },
+          "documentary": {
+            "name": "Akwụkwọ akụkọ / Otu e si mee ya",
+            "description": "Akụkọ ogologo, ma ọ bụ foto site n’ebe a na-ese vidiyo."
+          },
+          "concert-video": {
+            "name": "Vidiyo konsat"
+          },
+          "music-documentary": {
+            "name": "Akwụkwọ akụkọ egwu"
+          },
+          "behind-the-scenes": {
+            "name": "N’azụ ihe nkiri"
+          }
+        }
+      }
+    },
+    "label": {
+      "pageTitle": "Ọnụ ọgụgụ ụlọ ọrụ egwu",
+      "title": "Ndị egwu",
+      "streams": "Ọnụ ọgụgụ ige ndị egwu",
+      "streamsSub": "Ndị egwu niile, oge a họọrọ",
+      "noStreams": "Enweghị ige ọ bụla e kọrọ maka oge a họọrọ. Mee ka oge ahụ sawanye ma ọ bụrụ na mwepụta gị tọrọ karịa ya.",
+      "unattributed": "{amount} enweghị ike ijikọ ya na otu onye egwu — a gụrụ ya ebe a, ọ bụghị n’ahịrị ndị dị n’okpuru.",
+      "artists": "Ndị egwu",
+      "artistsSub": "Na ndepụta gị",
+      "topArtist": "Onye egwu kacha elu",
+      "topArtistSub": "Site n’ige n’oge ahụ",
+      "profileN": "Profaịlụ {id}",
+      "noLeader": "Enweghị ige n’oge a, ya mere ọ dịghị onye egwu na-edu.",
+      "yourArtists": "Ndị egwu gị",
+      "yourArtistsSub": "Onye ọ bụla nọ n’ụlọ ọrụ gị, site n’ige n’oge ahụ",
+      "inviteArtist": "Kpọọ onye egwu òkù",
+      "invite": {
+        "status": {
+          "expired": "Oge ya agafeela",
+          "accepted": "Anabatala ya",
+          "revoked": "Akagbuola ya",
+          "pending": "Na-echere"
+        },
+        "sent": "Ezigala òkù na {email}.",
+        "confirmRemove": "{email} ga-atụfu ohere ịhụ data {artist} ozugbo. Ị ga-aga n’ihu?",
+        "confirmRemoveUnnamed": "{email} ga-atụfu ohere ịhụ data onye egwu a ozugbo. Ị ga-aga n’ihu?",
+        "confirmCancel": "Kagbuo òkù e zitere {email}?",
+        "title": "Ohere onye egwu",
+        "subtitle": "Kpọọ onye egwu òkù ka ọ hụ data arụmọrụ nke ya",
+        "close": "Mechie",
+        "noProfiles": "Ị nwebeghị profaịlụ onye egwu ọ bụla ị ga-akpọ mmadụ òkù na ya.",
+        "profileLabel": "Profaịlụ onye egwu",
+        "choose": "Họrọ onye egwu…",
+        "profileN": "Profaịlụ {id}",
+        "emailLabel": "Email onye egwu",
+        "send": "Kpọọ òkù",
+        "loading": "Na-ebugo òkù…",
+        "none": "Ị zibeghị òkù ọ bụla.",
+        "expires": "ga-agwụ {date}",
+        "removeAccess": "Wepụ ohere",
+        "cancelInvite": "Kagbuo òkù"
+      },
+      "table": {
+        "sortRoster": "Hazie ndị egwu",
+        "sort": "Hazie",
+        "col": {
+          "streams": "Ige",
+          "share": "Òkè",
+          "name": "Aha",
+          "artist": "Onye egwu",
+          "trend": "Ọnọdụ",
+          "topPlatform": "Nyiwe bụ isi"
+        },
+        "ofRoster": "{share} n’ime ha niile",
+        "empty": "Enweghị onye egwu na ndepụta gị ugbu a."
+      },
+      "upgrade": {
+        "nextPlan": "atụmatụ na-esote",
+        "title": "Kwalite gaa na {plan}",
+        "close": "Mechie",
+        "unlimited": "Profaịlụ ndị egwu na-enweghị njedebe — ị nwere <b>{used}</b>",
+        "unlimitedOf": "Profaịlụ ndị egwu na-enweghị njedebe — i jirila <b>{used}</b> n’ime {limit}",
+        "working": "Na-agbakọ ọnụ ahịa gị…",
+        "credit": "{count, plural, other {Ego nlọghachi maka ụbọchị # ị jibeghị}}",
+        "dueToday": "Ihe ị ga-akwụ taa",
+        "oneWay": "A gaghị enwe ike ibelata {plan} gaa n’atụmatụ dị ala mgbe e mesịrị.",
+        "continue": "Gaa n’ịkwụ ụgwọ",
+        "notNow": "Ọ bụghị ugbu a"
+      }
+    },
+    "ayo": {
+      "tabs": {
+        "chat": "Soro Ayo kparịta",
+        "bio": "Onye na-emepụta akụkọ ndụ"
+      },
+      "aiPowered": "Site na AI",
+      "tagline": "Onye enyemaka ọgụgụ isi egwu gị · Ọ na-asụ Bekee, Pidgin, Igbo, Hausa na Yoruba",
+      "bio": {
+        "failed": "Imepụta akụkọ ndụ adaghị",
+        "saveFailed": "Ichekwa akụkọ ndụ adaghị",
+        "saved": "Echekwala akụkọ ndụ maka {name}",
+        "title": "Onye na-emepụta akụkọ ndụ onye egwu",
+        "artistName": "Aha onye egwu",
+        "genre": "Ụdị egwu",
+        "popularWork": "Ọrụ a ma ama",
+        "popularWorkHint": "Egwu, album ma ọ bụ ihe ịga nke ọma gị kacha ama",
+        "unique": "Gịnị mere gị iche?",
+        "uniqueHint": "Onyinye, ihe ịga nke ọma, ma ọ bụ àgwà ndị pụrụ iche",
+        "uniquePlaceholder": "dịka egwu 10 na Top 100 Billboard Nigeria, a ma ya maka ịgwakọta Afrobeats na Highlife...",
+        "eg": "dịka {example}",
+        "generating": "Na-emepụta...",
+        "generate": "Mepụta akụkọ ndụ",
+        "generated": "Akụkọ ndụ e mepụtara",
+        "copied": "Edepụtala akụkọ ndụ",
+        "copy": "Depụta",
+        "saving": "Na-echekwa...",
+        "savedShort": "Echekwala",
+        "save": "Chekwaa na profaịlụ",
+        "short": "Akụkọ ndụ dị mkpụmkpụ",
+        "long": "Akụkọ ndụ dị ogologo"
+      },
+      "chat": {
+        "welcome": "Ndewo! Abụ m Ayo, onye enyemaka ọgụgụ isi egwu gị.\n\nEnwere m ike inyere gị aka ito ọrụ gị, hazie mwepụta, ma mara ụzọ gị n’ụlọ ọrụ egwu. Enwekwara m ike iso gị kparịta na Bekee, Pidgin, Igbo, Hausa na Yoruba. Gịnị ka ị chọrọ ịrụ taa?",
+        "widgetWelcome": "Ndewo! Abụ m Ayo — onye enyemaka ọgụgụ isi egwu gị.\n\nEnwere m ike inyere gị aka ito ọrụ gị, hazie mwepụta, ma mara ụzọ gị n’ụlọ ọrụ egwu. Gịnị ka ị chọrọ ịrụ taa?",
+        "chips": {
+          "pitch": "Dee m ihe ịkwalite maka ndị nchịkọta akụkọ",
+          "plan": "Hazie mwepụta m na-esote",
+          "grow": "Nyere m aka ime ka ige m baa ụba",
+          "bio": "Mepụta akụkọ ndụ"
+        },
+        "connectionError": "Ndo, enwere m nsogbu njikọ ugbu a. Biko nwaa ọzọ n’oge na-adịghị anya.",
+        "emptyReply": "Ndo, enweghị m ike ikwupụta nke ahụ n’okwu. Nwaa ịjụ ọzọ.",
+        "finish": "Mechaa echiche ahụ",
+        "placeholder": "Jụọ Ayo ihe ọ bụla...",
+        "disclaimer": "Ayo bụ onye enyemaka AI. Na-ekwenye mgbe niile mkpebi dị mkpa na ndị ọkachamara.",
+        "close": "Mechie mkparịta ụka Ayo",
+        "open": "Mepee mkparịta ụka Ayo"
+      }
     }
   }
 }

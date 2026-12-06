@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import { ArrowUpDown, ArrowDown, ArrowUp } from "lucide-react";
 import { Sparkline } from "@/components/dashboard/analytics-v2/charts";
 import { Shimmer } from "@/components/dashboard/analytics-v2/primitives";
@@ -15,11 +16,7 @@ import type { Roster, RosterArtist } from "@/lib/api/analytics-v2";
 
 type SortKey = "streams" | "name" | "share";
 
-const SORT_OPTIONS: Array<{ key: SortKey; label: string }> = [
-  { key: "streams", label: "Streams" },
-  { key: "share", label: "Share" },
-  { key: "name", label: "Name" },
-];
+const SORT_OPTIONS: SortKey[] = ["streams", "share", "name"];
 
 function shareLabel(share: number): string {
   return share > 0 && share < 0.001 ? "<0.1%" : `${(share * 100).toFixed(1)}%`;
@@ -78,24 +75,25 @@ function MobileSort({
   asc: boolean;
   onSort: (k: SortKey) => void;
 }) {
+  const t = useTranslations("dashboard.label.table");
   const Arrow = asc ? ArrowUp : ArrowDown;
 
   return (
     <div
       role="group"
-      aria-label="Sort roster"
+      aria-label={t("sortRoster")}
       className="flex flex-wrap items-center gap-1.5 border-b border-white/[0.06] px-4 pb-3 sm:px-5 md:hidden"
     >
       <span className="font-body text-[10px] uppercase tracking-wider" style={{ color: INK.muted }}>
-        Sort
+        {t("sort")}
       </span>
-      {SORT_OPTIONS.map((opt) => {
-        const active = opt.key === sort;
+      {SORT_OPTIONS.map((key) => {
+        const active = key === sort;
         return (
           <button
-            key={opt.key}
+            key={key}
             type="button"
-            onClick={() => onSort(opt.key)}
+            onClick={() => onSort(key)}
             aria-pressed={active}
             className={[
               "inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1 font-body text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C30100]",
@@ -104,7 +102,7 @@ function MobileSort({
                 : "border-transparent text-white/45 hover:border-white/10 hover:text-white/80",
             ].join(" ")}
           >
-            {opt.label}
+            {t(`col.${key}`)}
             {active && <Arrow className="h-3 w-3 shrink-0" aria-hidden />}
           </button>
         );
@@ -166,8 +164,9 @@ function ArtistCard({
   artist: RosterArtist;
   index: number;
 }) {
-  const points = (artist.trend ?? []).map((t) => ({ value: t.streams }));
-  const name = artist.name ?? `Profile ${artist.artist_profile_id}`;
+  const t = useTranslations("dashboard.label");
+  const points = (artist.trend ?? []).map((p) => ({ value: p.streams }));
+  const name = artist.name ?? t("profileN", { id: artist.artist_profile_id });
 
   return (
     <li
@@ -199,7 +198,7 @@ function ArtistCard({
                 {formatCompact(artist.streams)}
               </div>
               <div className="font-body text-[10px]" style={{ color: INK.muted }}>
-                {shareLabel(artist.share)} of roster
+                {t("table.ofRoster", { share: shareLabel(artist.share) })}
               </div>
             </div>
 
@@ -234,6 +233,7 @@ export function RosterTable({
   roster: Roster | null;
   isLoading: boolean;
 }) {
+  const t = useTranslations("dashboard.label");
   const [sort, setSort] = useState<SortKey>("streams");
   const [asc, setAsc] = useState(false);
 
@@ -274,7 +274,7 @@ export function RosterTable({
     return (
       <div className="px-4 pb-12 pt-4 text-center sm:px-5 sm:pb-16">
         <p className="font-body text-sm" style={{ color: INK.muted }}>
-          No artists on your roster yet.
+          {t("table.empty")}
         </p>
       </div>
     );
@@ -300,29 +300,29 @@ export function RosterTable({
           <thead>
             <tr style={{ borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
               <Header
-                label="Artist"
+                label={t("table.col.artist")}
                 k="name"
                 className="pl-4 sm:pl-5"
                 sort={sort}
                 asc={asc}
                 onSort={toggle}
               />
-              <Header label="Streams" k="streams" right sort={sort} asc={asc} onSort={toggle} />
-              <Header label="Share" k="share" right sort={sort} asc={asc} onSort={toggle} />
+              <Header label={t("table.col.streams")} k="streams" right sort={sort} asc={asc} onSort={toggle} />
+              <Header label={t("table.col.share")} k="share" right sort={sort} asc={asc} onSort={toggle} />
               <Header
-                label="Trend"
+                label={t("table.col.trend")}
                 className="hidden lg:table-cell"
                 sort={sort}
                 asc={asc}
                 onSort={toggle}
               />
-              <Header label="Top platform" sort={sort} asc={asc} onSort={toggle} />
+              <Header label={t("table.col.topPlatform")} sort={sort} asc={asc} onSort={toggle} />
             </tr>
           </thead>
 
           <tbody>
             {rows.map((a, i) => {
-              const points = (a.trend ?? []).map((t) => ({ value: t.streams }));
+              const points = (a.trend ?? []).map((p) => ({ value: p.streams }));
 
               return (
                 <tr
@@ -343,7 +343,7 @@ export function RosterTable({
                           className="truncate font-body text-sm font-semibold"
                           style={{ color: INK.primary }}
                         >
-                          {a.name ?? `Profile ${a.artist_profile_id}`}
+                          {a.name ?? t("profileN", { id: a.artist_profile_id })}
                         </div>
                       </div>
                     </div>

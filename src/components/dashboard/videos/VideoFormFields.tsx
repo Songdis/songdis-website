@@ -1,6 +1,7 @@
 "use client";
 
 import { useId } from "react";
+import { useTranslations } from "next-intl";
 
 /**
  * Form primitives for the music video submission form.
@@ -182,12 +183,13 @@ export function YesNo({
   value: boolean | null;
   onChange: (v: boolean) => void;
 }) {
+  const t = useTranslations("dashboard.videos.form");
   return (
     <Field label={label} hint={hint} required={required}>
       <div className="flex gap-2">
         {[
-          { v: true, name: "Yes" },
-          { v: false, name: "No" },
+          { v: true, name: t("yes") },
+          { v: false, name: t("no") },
         ].map((o) => (
           <button
             key={o.name}
@@ -309,10 +311,11 @@ export function PillGroup({
 
 /** Section heading plus the one line of context the paper form carries. */
 export function SectionHead({ index, title, note }: { index: number; title: string; note?: string }) {
+  const t = useTranslations("dashboard.videos.form");
   return (
     <div>
       <p className="font-body text-white/25 text-[10px] uppercase tracking-widest mb-1">
-        Section {index} of 12
+        {t("sectionOf", { index, total: 12 })}
       </p>
       <h2 className="font-heading text-white uppercase text-sm tracking-widest">{title}</h2>
       {note && <p className="font-body text-white/40 text-xs mt-1.5 leading-relaxed">{note}</p>}
@@ -346,6 +349,7 @@ export function CodeField({
   required?: boolean;
   placeholder?: string;
 }) {
+  const t = useTranslations("dashboard.videos.form");
   const id = useId();
   const isSentinel = value === sentinel;
 
@@ -364,7 +368,7 @@ export function CodeField({
         onClick={() => onChange(isSentinel ? "" : sentinel)}
         className="font-body text-[#C30100] text-[11px] hover:underline mt-1.5"
       >
-        {isSentinel ? "I have a code, let me type it" : sentinelLabel}
+        {isSentinel ? t("typeCode") : sentinelLabel}
       </button>
     </Field>
   );

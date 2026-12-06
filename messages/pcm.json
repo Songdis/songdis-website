@@ -2736,6 +2736,439 @@
         "tracks": "Tracks",
         "uploadTrack": "Upload audio for dis track"
       }
+    },
+    "videos": {
+      "page": {
+        "submitFailed": "Submission no go through",
+        "tryAgain": "Abeg try again.",
+        "submitted": "Video don submit",
+        "submittedBody": "Our team dey review am. You go see the status for here.",
+        "wentWrong": "Something no work",
+        "back": "Go back",
+        "stepOf": "Step {step} of {total}",
+        "submitVideo": "Submit video",
+        "continue": "Continue",
+        "fillRequired": "Fill the required fields for dis section make you fit continue."
+      },
+      "problems": {
+        "count": "{count, plural, one {One thing need fixing before you fit submit am.} other {# things need fixing before you fit submit am.}}",
+        "goTo": "Go section {n}"
+      },
+      "sections": {
+        "s1": "Artist & account",
+        "s2": "Profile & social links",
+        "s3": "Video info",
+        "s4": "Identifiers & audio",
+        "s5": "AI disclosure",
+        "s6": "Video credits",
+        "s7": "Promotion & marketing",
+        "s8": "Release date",
+        "s9": "Platform delivery",
+        "s10": "Vevo info",
+        "s11": "YouTube description",
+        "s12": "Final confirmation"
+      },
+      "status": {
+        "pending": "E dey wait",
+        "in_review": "Dem dey review am",
+        "live": "E don live",
+        "rejected": "Dem reject am"
+      },
+      "list": {
+        "title": "Videos",
+        "subtitle": "Distribute and track your music videos",
+        "submitNew": "Submit new video",
+        "upgrade": "Upgrade to Growth",
+        "stats": {
+          "total": "All videos",
+          "inReview": "Dem dey review",
+          "live": "Don live",
+          "plays": "All plays"
+        },
+        "emptyTitle": "No video yet",
+        "emptyBody": "Submit your first music video make we push am go the big platforms.",
+        "submitFirst": "Submit your first video"
+      },
+      "pre": {
+        "title": "Before you submit",
+        "subtitle": "Small things wey you suppose know about video distribution",
+        "covers": "Wetin dey inside the form:",
+        "ack": "I understand the timelines and wetin the platforms need for video distribution.",
+        "start": "Start submission",
+        "notes": {
+          "growth": {
+            "title": "E dey inside Growth",
+            "text": "Video distribution na part of your Growth plan. You no go pay anything to submit."
+          },
+          "sections": {
+            "title": "Twelve sections",
+            "text": "The form cover your account, the video, im identifiers, credits, promotion and delivery. Make your UPC, ISRC and follower numbers dey your hand."
+          },
+          "ahead": {
+            "title": "Submit 3 weeks before",
+            "text": "Your go-live date must be at least 3 weeks from now, make time dey for review, corrections, delivery, platform processing and pitching."
+          },
+          "noGuarantee": {
+            "title": "Review no be guarantee",
+            "text": "To submit no mean say dem go approve am, put am for platform, pitch am for playlist, or release am for one particular date."
+          },
+          "royalties": {
+            "title": "Royalties dey take time",
+            "text": "Video royalties dey land 2-3 months after release, with monthly report. You go collect 70%."
+          },
+          "help": {
+            "title": "You need help?",
+            "text": "Reach us by replying email or for WhatsApp, we dey reply inside 24h, Monday to Friday."
+          }
+        }
+      },
+      "verify": {
+        "pendingBody": "Your payment still dey process. E dey usually finish inside few minutes — your video go show once e confirm.",
+        "unreachable": "We no fit reach the payment server. Your submission don save. Abeg refresh after one minute, or contact support with dis reference: {ref}",
+        "noReference": "We no see any payment reference. Abeg go back to your videos.",
+        "verifying": "We dey check payment",
+        "verifyingBody": "Hold on small, we dey confirm with the payment gateway...",
+        "confirmed": "Payment don confirm!",
+        "confirmedBody": "We don receive your video. Our team go review am and send am go the platforms.",
+        "redirecting": "We dey carry you go your videos...",
+        "processing": "Payment dey process",
+        "error": "Something no work",
+        "goToVideos": "Go My Videos"
+      },
+      "form": {
+        "s1": {
+          "title": "Artist & account info",
+          "note": "Abeg make sure say dis one match the metadata of the audio release where e concern. Songdis dey review every submission before delivery.",
+          "age": "Yes — I confirm say I don reach 18 years.",
+          "agreement": "Yes, I understand — as I submit dis form, I dey join Songdis Music Video Distribution services under my Digital Distribution Agreement.",
+          "firstName": "First name",
+          "lastName": "Last name",
+          "primaryEmail": "Main email address",
+          "additionalEmail": "Extra email address",
+          "accountName": "Songdis account name",
+          "labelName": "Label name",
+          "labelHint": "If you no dey under any label, put your artist name.",
+          "location": "Where the artist dey",
+          "locationPlaceholder": "City / State / Province / Country"
+        },
+        "s2": {
+          "title": "Artist profile & social links",
+          "note": "Abeg put all the links wey you get. We dey use dem when we pitch your video, so the more dem plenty, the stronger the pitch.",
+          "website": "Artist website",
+          "optional": "Leave anything wey you no get empty — none of dem dey compulsory."
+        },
+        "s3": {
+          "title": "Video info",
+          "release": "Which release dis video belong to?",
+          "releaseHint": "E no compulsory, but if you pick am, e go fill the metadata from your audio release so the two no go scatter.",
+          "videoTitle": "Video title",
+          "videoTitleHint": "Na only the video title — no put artist name.",
+          "videoType": "Video type",
+          "primaryArtists": "Main artist(s)",
+          "primaryArtistsHint": "If artists plenty, separate the names with comma.",
+          "featured": "Featured artist(s)",
+          "remixers": "Remixer(s)",
+          "writers": "Writer(s)",
+          "writersHint": "Full name + role, e.g. John Doe — Songwriter. One for each line.",
+          "production": "Production & engineering credits",
+          "productionHint": "Full name + role, e.g. Jane Doe — Producer. One for each line.",
+          "language": "Video language",
+          "genre": "Main genre",
+          "loadingReleases": "We dey load your releases…",
+          "noReleases": "We no see any release for your account. You fit still fill am with hand.",
+          "searchReleases": "{count, plural, one {Search # release by title or artist} other {Search # releases by title or artist}}",
+          "noMatch": "Nothing match “{query}”.",
+          "truncated": "Your catalogue big pass dis list. Search make e short, or fill the fields with hand.",
+          "spotifyWarning": "You pick Spotify for delivery, and Spotify dey only collect Official Music Videos. Either pick Official Music Video here, or remove Spotify for section 9."
+        },
+        "s4": {
+          "title": "Video identifiers & audio info",
+          "upc": "Video UPC",
+          "isrc": "Video ISRC",
+          "generate": "I no get am — make Songdis generate am",
+          "upcPlaceholder": "e.g. 123456789012",
+          "isrcPlaceholder": "e.g. NGA123456789",
+          "audioIsrc": "Audio ISRC",
+          "audioIsrcHint": "The ISRC of the audio track wey dis video belong to. Only mark am N/A if the video no dey go Spotify.",
+          "throughSongdis": "Na Songdis dey distribute the audio?",
+          "explicit": "E get explicit audio or video content?",
+          "alreadyReleased": "Dem don release dis video for another place before?",
+          "originalDate": "Original video release date",
+          "thumbnail": "Video thumbnail / artwork",
+          "thumbnailHint": "Which timestamp or part of the video we go use. Dem fit change the thumbnail if e no meet platform requirements.",
+          "thumbnailPlaceholder": "e.g. 00:42, or the wide shot for the last chorus",
+          "fileLink": "Video file link",
+          "fileLinkHint": "Paste shareable link from Google Drive, WeTransfer or Dropbox.",
+          "cover": "Cover image",
+          "coverHint": "1920×1080 or 1:1, under 5MB.",
+          "haveIsrc": "I get the audio ISRC",
+          "markNA": "E no fit go Spotify — mark N/A",
+          "spotifyNeedsIsrc": "Spotify need the audio ISRC to match the video with your track. Add am, or remove Spotify for section 9.",
+          "yourFile": "Your video file",
+          "linkDetected": "{provider} link don show",
+          "usingCover": "We dey use your release cover art",
+          "clickToUpload": "Click to upload",
+          "useCover": "Use the release cover art instead"
+        },
+        "s5": {
+          "title": "AI content disclosure",
+          "note": "Platforms need make you declare dis one. If dem find AI wey you no declare later, dem fit pull the video down, so answer am as e really be.",
+          "images": "AI-generated images for the video",
+          "audio": "AI-generated audio for the video"
+        },
+        "s6": {
+          "title": "Video credits",
+          "director": "Director(s)",
+          "producer": "Producer(s)",
+          "editor": "Editor(s)",
+          "composer": "Composer(s)",
+          "other": "Other credits",
+          "otherHint": "Production company, actors, cinematographer, creative director, choreographer, and the rest.",
+          "copyrightYear": "Copyright year",
+          "copyrightText": "Copyright text",
+          "unsureHint": "If you no sure, put your artist name or label name.",
+          "publishingYear": "Publishing year",
+          "publishingText": "Publishing text"
+        },
+        "s7": {
+          "wholeNumbers": "Only whole numbers — no letters, commas or full stop.",
+          "title": "Video promotion & marketing",
+          "note": "Na from here we dey build pitch. Put N/A where something no concern you instead of leaving am empty.",
+          "story": "Wetin be the story?",
+          "storyHint": "Anything wey go help us pitch dis video. Put N/A if e no concern.",
+          "press": "Confirmed press",
+          "naHint": "Put N/A if e no concern.",
+          "brands": "Brand partnerships",
+          "bio": "Artist bio",
+          "smartLink": "Audio pre-save / smart link",
+          "travel": "Artist travel — LA / NY / London",
+          "travelHint": "You go dey any of these cities around the release?",
+          "cities": "Cities",
+          "dates": "Dates",
+          "datesPlaceholder": "e.g. 12–19 November",
+          "followersX": "X / Twitter followers",
+          "followersFacebook": "Facebook followers",
+          "followersInstagram": "Instagram followers"
+        },
+        "s8": {
+          "title": "Video release date",
+          "goLive": "Video go-live date",
+          "aheadTitle": "Submit at least 3 weeks before",
+          "aheadBody": "Your go-live date must be at least 3 weeks from now. That time na for review, corrections, delivery, platform processing and pitching where e concern — the earliest date wey you fit pick na {date}."
+        },
+        "s9": {
+          "title": "Video platform delivery",
+          "sendTo": "Send my music video go",
+          "spotifyConfirm": "I confirm say na Songdis dey distribute the audio track for dis video too, and e qualify for Spotify Music Video delivery.",
+          "apple": "Apple Music artist profile URL",
+          "appleHint": "If you no get, put https://music.apple.com/",
+          "spotifyNote": "Na only Official Music Videos — change the video type for section 3 to use dis one.",
+          "promoNote": "Dem dey select: delivery no mean say dem go place am.",
+          "footnote": "For now Spotify dey only collect Official Music Videos. Promo Only dey select, so to deliver there no mean say dem go place am."
+        },
+        "s10": {
+          "title": "Vevo info",
+          "channel": "Vevo channel name",
+          "channelHint": "Maximum 20 characters plus VEVO, and no special characters.",
+          "collab": "Collaborator Vevo channel",
+          "status": "Vevo channel status",
+          "description": "Vevo channel description",
+          "nothingTitle": "Nothing to do for here",
+          "nothingBody": "You no pick Vevo / YouTube for section 9, so no channel to set up. Go back to section 9 if you wan add am.",
+          "statusNew": "NEW — e need create",
+          "statusActive": "ACTIVE — e don dey",
+          "channelPlaceholder": "e.g. BURNABOYVEVO"
+        },
+        "s11": {
+          "title": "YouTube / Vevo video description",
+          "note": "Dem go publish dis one word for word as the description under your video.",
+          "description": "Video description",
+          "descriptionHint": "Put your smart link, social links, video credits, lyrics where e concern, and at least 3 hashtags.",
+          "keywords": "YouTube keywords",
+          "keywordsHint": "Separate keywords with comma and space.",
+          "hashtagsOk": "{count} hashtags — e don meet the requirement.",
+          "hashtagsMore": "{count} of 3 hashtags. Add {more} more, e.g. #afrobeats."
+        },
+        "s12": {
+          "title": "Final submission confirmation",
+          "accurate": "All the info wey I give correct and complete.",
+          "names": "Artist and contributor names spell well.",
+          "ai": "I don declare AI-generated content well.",
+          "noGuarantee": "I understand say to submit no mean say dem go approve am, put am for platform, pitch am for playlist, or release am for one particular date.",
+          "corrections": "I understand say Songdis fit ask for corrections or more info.",
+          "owns": "I get 100% of the rights to dis video, or I get permission from everybody wey get am.",
+          "noUnlicensed": "No unlicensed samples, logos, brands or copyrighted footage dey inside dis video.",
+          "notes": "Extra notes",
+          "submittedBy": "Who submit am"
+        },
+        "yes": "Yes",
+        "no": "No",
+        "sectionOf": "Section {index} of {total}",
+        "typeCode": "I get code, make I type am",
+        "ai": {
+          "none": "None",
+          "some": "Small",
+          "all": "All"
+        },
+        "types": {
+          "official-video": {
+            "name": "Official Music Video",
+            "description": "The main music video for your song."
+          },
+          "lyric-video": {
+            "name": "Lyric Video",
+            "description": "The song lyrics for screen."
+          },
+          "live-video": {
+            "name": "Live Video",
+            "description": "Live or concert performance."
+          },
+          "visualizer": {
+            "name": "Visualizer",
+            "description": "Visuals wey dey loop with the song."
+          },
+          "track-video": {
+            "name": "Track Video",
+            "description": "Still image or simple animation."
+          },
+          "animated-video": {
+            "name": "Animated Video",
+            "description": "Animation or motion graphics from start to finish."
+          },
+          "documentary": {
+            "name": "Documentary / Making Of",
+            "description": "Long story, or footage from the shoot."
+          },
+          "concert-video": {
+            "name": "Concert Video"
+          },
+          "music-documentary": {
+            "name": "Music Documentary"
+          },
+          "behind-the-scenes": {
+            "name": "Behind the Scenes"
+          }
+        }
+      }
+    },
+    "label": {
+      "pageTitle": "Label Statistics",
+      "title": "Roster",
+      "streams": "Roster streams",
+      "streamsSub": "All artists, the range wey you pick",
+      "noStreams": "No streams for the range wey you pick. Widen the range if your releases old pass am.",
+      "unattributed": "{amount} no fit enter one particular artist — we count am here, but e no dey the rows below.",
+      "artists": "Artists",
+      "artistsSub": "For your roster",
+      "topArtist": "Top artist",
+      "topArtistSub": "By streams for the range",
+      "profileN": "Profile {id}",
+      "noLeader": "No streams for dis range, so no artist dey lead.",
+      "yourArtists": "Your artists",
+      "yourArtistsSub": "Everybody for your label, by streams for the range",
+      "inviteArtist": "Invite artist",
+      "invite": {
+        "status": {
+          "expired": "E don expire",
+          "accepted": "Dem don accept",
+          "revoked": "E don cancel",
+          "pending": "E dey wait"
+        },
+        "sent": "Invitation don go {email}.",
+        "confirmRemove": "{email} go lose access to {artist} data immediately. You wan continue?",
+        "confirmRemoveUnnamed": "{email} go lose access to dis artist data immediately. You wan continue?",
+        "confirmCancel": "Cancel the invitation wey you send {email}?",
+        "title": "Artist access",
+        "subtitle": "Invite artist make dem see their own performance data",
+        "close": "Close",
+        "noProfiles": "You never get any artist profile wey you fit invite person to.",
+        "profileLabel": "Artist profile",
+        "choose": "Pick artist…",
+        "profileN": "Profile {id}",
+        "emailLabel": "Artist email",
+        "send": "Invite",
+        "loading": "We dey load invitations…",
+        "none": "You never send any invitation.",
+        "expires": "e go expire {date}",
+        "removeAccess": "Remove access",
+        "cancelInvite": "Cancel invitation"
+      },
+      "table": {
+        "sortRoster": "Sort roster",
+        "sort": "Sort",
+        "col": {
+          "streams": "Streams",
+          "share": "Share",
+          "name": "Name",
+          "artist": "Artist",
+          "trend": "Trend",
+          "topPlatform": "Top platform"
+        },
+        "ofRoster": "{share} of roster",
+        "empty": "No artist dey your roster yet."
+      },
+      "upgrade": {
+        "nextPlan": "the next plan",
+        "title": "Upgrade to {plan}",
+        "close": "Close",
+        "unlimited": "Unlimited artist profiles — you get <b>{used}</b>",
+        "unlimitedOf": "Unlimited artist profiles — you don use <b>{used}</b> of {limit}",
+        "working": "We dey calculate your price…",
+        "credit": "{count, plural, one {Credit for # day wey you no use} other {Credit for # days wey you no use}}",
+        "dueToday": "Wetin you go pay today",
+        "oneWay": "You no go fit downgrade {plan} to lower plan later.",
+        "continue": "Continue to payment",
+        "notNow": "No be now"
+      }
+    },
+    "ayo": {
+      "tabs": {
+        "chat": "Chat with Ayo",
+        "bio": "Bio Generator"
+      },
+      "aiPowered": "AI Powered",
+      "tagline": "Your music intelligence assistant · E dey yarn English, Pidgin, Igbo, Hausa & Yoruba",
+      "bio": {
+        "failed": "Bio no fit generate",
+        "saveFailed": "Bio no fit save",
+        "saved": "Bio don save for {name}",
+        "title": "Artist Bio Generator",
+        "artistName": "Artist name",
+        "genre": "Genre",
+        "popularWork": "Popular work",
+        "popularWorkHint": "Your song, album or achievement wey people sabi pass",
+        "unique": "Wetin make you different?",
+        "uniqueHint": "Awards, achievements, or wetin make you stand out",
+        "uniquePlaceholder": "e.g. 10 songs for Top 100 Billboard Nigeria, people sabi am for mixing Afrobeats with Highlife...",
+        "eg": "e.g. {example}",
+        "generating": "E dey generate...",
+        "generate": "Generate bio",
+        "generated": "Generated bio",
+        "copied": "Bio don copy",
+        "copy": "Copy",
+        "saving": "E dey save...",
+        "savedShort": "E don save",
+        "save": "Save to profile",
+        "short": "Short bio",
+        "long": "Long bio"
+      },
+      "chat": {
+        "welcome": "How far! Na me be Ayo, your music intelligence assistant.\n\nI fit help you grow your career, plan releases, and find your way for the music industry. I fit also yarn with you for English, Pidgin, Igbo, Hausa, and Yoruba. Wetin you wan work on today?",
+        "widgetWelcome": "How far! Na me be Ayo — your music intelligence assistant.\n\nI fit help you grow your career, plan releases, and find your way for the music industry. Wetin you wan work on today?",
+        "chips": {
+          "pitch": "Write my editorial pitch",
+          "plan": "Plan my next release",
+          "grow": "Help me grow my streams",
+          "bio": "Generate bio"
+        },
+        "connectionError": "Sorry, I dey get connection wahala now. Abeg try again small time.",
+        "emptyReply": "Sorry, I no fit put am for words. Try ask again.",
+        "finish": "Finish wetin you dey talk",
+        "placeholder": "Ask Ayo anything...",
+        "disclaimer": "Ayo na AI assistant. Always confirm important decisions with professionals.",
+        "close": "Close Ayo chat",
+        "open": "Open Ayo chat"
+      }
     }
   }
 }

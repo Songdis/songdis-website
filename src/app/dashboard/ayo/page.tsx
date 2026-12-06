@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, Suspense } from "react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
 import {
   chatStream,
@@ -22,14 +23,6 @@ interface Message {
   chips?: string[];
   timestamp: Date;
 }
-
-const INITIAL_MESSAGE: Message = {
-  id: "initial",
-  role: "ayo",
-  content: `Hey! I'm Ayo your music intelligence assistant.\n\nI can help you grow your career, plan releases, and navigate the music industry. I can also chat in English, Pidgin, Igbo, Hausa, and Yoruba. What would you like to work on today?`,
-  chips: ["Draft my editorial pitch", "Plan my next release", "Help me grow my streams", "Generate bio"],
-  timestamp: new Date(),
-};
 
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (
@@ -56,6 +49,7 @@ function BioGenerator() {
   const [isSaving, setIsSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const { toast, error: toastError } = useToast();
+  const t = useTranslations("dashboard.ayo.bio");
 
   const update = (k: string, v: string) => setForm((p) => ({ ...p, [k]: v }));
 
@@ -66,7 +60,7 @@ function BioGenerator() {
     setSaved(false);
     const res = await generateBio(form);
     if (res.error) {
-      toastError("Bio generation failed", res.error);
+      toastError(t("failed"), res.error);
     } else {
       setResult(res.data as BioResponse);
     }
@@ -79,10 +73,10 @@ function BioGenerator() {
     setIsSaving(true);
     const res = await saveBio(bioText, form.artist_name);
     if (res.error) {
-      toastError("Failed to save bio", res.error);
+      toastError(t("saveFailed"), res.error);
     } else {
       setSaved(true);
-      toast({ type: "success", title: `Bio saved to ${form.artist_name}` });
+      toast({ type: "success", title: t("saved", { name: form.artist_name }) });
     }
     setIsSaving(false);
   };
@@ -92,25 +86,25 @@ function BioGenerator() {
   return (
     <div className="flex flex-col gap-5 max-w-2xl">
       <div className="rounded-2xl border border-white/[0.06] bg-[#180F0F] p-6">
-        <h3 className="font-heading text-white uppercase text-sm tracking-wide mb-5">Artist Bio Generator</h3>
+        <h3 className="font-heading text-white uppercase text-sm tracking-wide mb-5">{t("title")}</h3>
         <div className="flex flex-col gap-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <Field label="Artist Name">
+            <Field label={t("artistName")}>
               <input value={form.artist_name} onChange={(e) => update("artist_name", e.target.value)}
-                placeholder="e.g. Vjazzy" className={inputCls} />
+                placeholder={t("eg", { example: "Vjazzy" })} className={inputCls} />
             </Field>
-            <Field label="Genre">
+            <Field label={t("genre")}>
               <input value={form.genre} onChange={(e) => update("genre", e.target.value)}
-                placeholder="e.g. Afrobeats" className={inputCls} />
+                placeholder={t("eg", { example: "Afrobeats" })} className={inputCls} />
             </Field>
           </div>
-          <Field label="Popular Work" hint="Your most known song, album, or achievement">
+          <Field label={t("popularWork")} hint={t("popularWorkHint")}>
             <input value={form.popular_work} onChange={(e) => update("popular_work", e.target.value)}
-              placeholder="e.g. Scatter the Place" className={inputCls} />
+              placeholder={t("eg", { example: "Scatter the Place" })} className={inputCls} />
           </Field>
-          <Field label="What makes you unique?" hint="Accolades, achievements, or distinctive qualities">
+          <Field label={t("unique")} hint={t("uniqueHint")}>
             <textarea value={form.uniqueness} onChange={(e) => update("uniqueness", e.target.value)}
-              placeholder="e.g. 10 songs on Top 100 Billboard Nigeria, known for blending Afrobeats with Highlife..."
+              placeholder={t("uniquePlaceholder")}
               rows={3} className={textareaCls} />
           </Field>
           <button
@@ -121,9 +115,9 @@ function BioGenerator() {
             {isLoading ? (
               <span className="flex items-center justify-center gap-2">
                 <svg className="animate-spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 12a9 9 0 11-6.219-8.56" /></svg>
-                Generating...
+                {t("generating")}
               </span>
-            ) : "Generate Bio"}
+            ) : t("generate")}
           </button>
         </div>
       </div>
@@ -132,13 +126,13 @@ function BioGenerator() {
       {result && bio && (
         <div className="rounded-2xl border border-[#C30100]/30 bg-[#180F0F] p-6">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="font-heading text-white uppercase text-sm tracking-wide">Generated Bio</h3>
+            <h3 className="font-heading text-white uppercase text-sm tracking-wide">{t("generated")}</h3>
             <div className="flex items-center gap-2">
               <button
-                onClick={() => { navigator.clipboard.writeText(bio); toast({ type: "success", title: "Bio copied" }); }}
+                onClick={() => { navigator.clipboard.writeText(bio); toast({ type: "success", title: t("copied") }); }}
                 className="font-body text-white/50 text-xs border border-white/10 hover:border-white/25 rounded-full px-3 py-1.5 transition-colors hover:text-white flex items-center gap-1.5"
               >
-                <CopyIcon /> Copy
+                <CopyIcon /> {t("copy")}
               </button>
               <button
                 onClick={handleSave}
@@ -146,7 +140,7 @@ function BioGenerator() {
                 className="font-body text-xs border border-[#C30100]/50 hover:border-[#C30100] rounded-full px-3 py-1.5 transition-colors flex items-center gap-1.5 disabled:opacity-50"
                 style={{ color: saved ? "#22c55e" : "#C30100" }}
               >
-                {isSaving ? "Saving..." : saved ? "Saved" : "Save to Profile"}
+                {isSaving ? t("saving") : saved ? t("savedShort") : t("save")}
               </button>
             </div>
           </div>
@@ -154,13 +148,13 @@ function BioGenerator() {
 
           {result.short_bio && result.short_bio !== bio && (
             <div className="mt-4 pt-4 border-t border-white/[0.06]">
-              <p className="font-body text-white/40 text-xs uppercase tracking-wider mb-2">Short Bio</p>
+              <p className="font-body text-white/40 text-xs uppercase tracking-wider mb-2">{t("short")}</p>
               <p className="font-body text-white/60 text-sm leading-relaxed">{result.short_bio}</p>
             </div>
           )}
           {result.long_bio && result.long_bio !== bio && (
             <div className="mt-4 pt-4 border-t border-white/[0.06]">
-              <p className="font-body text-white/40 text-xs uppercase tracking-wider mb-2">Long Bio</p>
+              <p className="font-body text-white/40 text-xs uppercase tracking-wider mb-2">{t("long")}</p>
               <p className="font-body text-white/60 text-sm leading-relaxed whitespace-pre-wrap">{result.long_bio}</p>
             </div>
           )}
@@ -224,7 +218,14 @@ function TypingIndicator() {
 }
 
 function ChatTab({ initialMessage }: { initialMessage?: string }) {
-  const [messages, setMessages] = useState<Message[]>([INITIAL_MESSAGE]);
+  const t = useTranslations("dashboard.ayo.chat");
+  const [messages, setMessages] = useState<Message[]>(() => [{
+    id: "initial",
+    role: "ayo",
+    content: t("welcome"),
+    chips: [t("chips.pitch"), t("chips.plan"), t("chips.grow"), t("chips.bio")],
+    timestamp: new Date(),
+  }]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -320,8 +321,8 @@ function ChatTab({ initialMessage }: { initialMessage?: string }) {
           id: `err-${Date.now()}`,
           role: "ayo",
           content: error
-            ? "Sorry, I'm having trouble connecting right now. Please try again in a moment."
-            : "Sorry, I didn't manage to put that into words. Try asking again.",
+            ? t("connectionError")
+            : t("emptyReply"),
           timestamp: new Date(),
         }]);
       } else {
@@ -332,7 +333,7 @@ function ChatTab({ initialMessage }: { initialMessage?: string }) {
             ? {
                 ...m,
                 content: finalReply,
-                chips: truncated || error ? ["Finish that thought"] : undefined,
+                chips: truncated || error ? [t("finish")] : undefined,
               }
             : m
         ));
@@ -341,7 +342,7 @@ function ChatTab({ initialMessage }: { initialMessage?: string }) {
       setMessages((prev) => [...prev, {
         id: `err-${Date.now()}`,
         role: "ayo",
-        content: "Sorry, I'm having trouble connecting right now. Please try again in a moment.",
+        content: t("connectionError"),
         timestamp: new Date(),
       }]);
     } finally {
@@ -385,7 +386,7 @@ function ChatTab({ initialMessage }: { initialMessage?: string }) {
             onKeyDown={(e) => {
               if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(input); }
             }}
-            placeholder="Ask Ayo anything..."
+            placeholder={t("placeholder")}
             rows={1}
             className="flex-1 bg-transparent font-body text-white text-base placeholder:text-white/25 outline-none resize-none"
           />
@@ -398,7 +399,7 @@ function ChatTab({ initialMessage }: { initialMessage?: string }) {
           </button>
         </div>
         <p className="font-body text-white/20 text-[10px] text-center mt-2">
-          Ayo is an AI assistant. Always verify important decisions with professionals.
+          {t("disclaimer")}
         </p>
       </div>
     </div>
@@ -408,10 +409,11 @@ function ChatTab({ initialMessage }: { initialMessage?: string }) {
 function AyoAIContent() {
   const searchParams = useSearchParams();
   const [tab, setTab] = useState<Tab>("chat");
+  const t = useTranslations("dashboard.ayo");
 
   const tabs: { id: Tab; label: string }[] = [
-    { id: "chat", label: "Chat with Ayo" },
-    { id: "bio", label: "Bio Generator" },
+    { id: "chat", label: t("tabs.chat") },
+    { id: "bio", label: t("tabs.bio") },
   ];
 
   return (
@@ -427,10 +429,10 @@ function AyoAIContent() {
             <div>
               <div className="flex items-center gap-2">
                 <p className="font-heading text-white uppercase text-sm tracking-wide">Ayo</p>
-                <span className="font-body text-[10px] text-yellow-400 bg-yellow-400/10 border border-yellow-400/30 rounded-full px-2 py-0.5 uppercase tracking-wider">AI Powered</span>
+                <span className="font-body text-[10px] text-yellow-400 bg-yellow-400/10 border border-yellow-400/30 rounded-full px-2 py-0.5 uppercase tracking-wider">{t("aiPowered")}</span>
               </div>
               <p className="font-body text-white/50 text-xs mt-0.5">
-                Your music intelligence assistant · Speaks English, Pidgin, Igbo, Hausa & Yoruba
+                {t("tagline")}
               </p>
             </div>
           </div>
@@ -438,16 +440,16 @@ function AyoAIContent() {
 
         {/* Tabs */}
         <div className="flex items-center gap-4 sm:gap-6 border-b border-white/[0.06] overflow-x-auto">
-          {tabs.map((t) => (
+          {tabs.map((tb) => (
             <button
-              key={t.id}
-              onClick={() => setTab(t.id)}
+              key={tb.id}
+              onClick={() => setTab(tb.id)}
               className={[
                 "font-heading uppercase text-sm tracking-wide pb-3 border-b-2 transition-all",
-                tab === t.id ? "text-white border-white" : "text-white/40 border-transparent hover:text-white/70",
+                tab === tb.id ? "text-white border-white" : "text-white/40 border-transparent hover:text-white/70",
               ].join(" ")}
             >
-              {t.label}
+              {tb.label}
             </button>
           ))}
         </div>

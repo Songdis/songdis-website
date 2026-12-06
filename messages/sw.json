@@ -2736,6 +2736,439 @@
         "tracks": "Nyimbo",
         "uploadTrack": "Pakia sauti ya wimbo huu"
       }
+    },
+    "videos": {
+      "page": {
+        "submitFailed": "Uwasilishaji umeshindikana",
+        "tryAgain": "Tafadhali jaribu tena.",
+        "submitted": "Video imewasilishwa",
+        "submittedBody": "Timu yetu inaikagua. Utaona hali yake hapa.",
+        "wentWrong": "Hitilafu imetokea",
+        "back": "Rudi",
+        "stepOf": "Hatua {step} kati ya {total}",
+        "submitVideo": "Wasilisha video",
+        "continue": "Endelea",
+        "fillRequired": "Jaza sehemu za lazima za kifungu hiki ili kuendelea."
+      },
+      "problems": {
+        "count": "{count, plural, one {Jambo moja linahitaji kurekebishwa kabla ya kuwasilisha.} other {Mambo # yanahitaji kurekebishwa kabla ya kuwasilisha.}}",
+        "goTo": "Nenda kwenye kifungu {n}"
+      },
+      "sections": {
+        "s1": "Msanii na akaunti",
+        "s2": "Wasifu na viungo vya mitandao",
+        "s3": "Taarifa za video",
+        "s4": "Vitambulisho na sauti",
+        "s5": "Ufichuzi wa AI",
+        "s6": "Sifa za video",
+        "s7": "Utangazaji na masoko",
+        "s8": "Tarehe ya kutolewa",
+        "s9": "Usambazaji kwa majukwaa",
+        "s10": "Taarifa za Vevo",
+        "s11": "Maelezo ya YouTube",
+        "s12": "Uthibitisho wa mwisho"
+      },
+      "status": {
+        "pending": "Inasubiri",
+        "in_review": "Inakaguliwa",
+        "live": "Iko hewani",
+        "rejected": "Imekataliwa"
+      },
+      "list": {
+        "title": "Video",
+        "subtitle": "Sambaza na fuatilia video zako za muziki",
+        "submitNew": "Wasilisha video mpya",
+        "upgrade": "Pandisha hadi Growth",
+        "stats": {
+          "total": "Jumla ya video",
+          "inReview": "Zinakaguliwa",
+          "live": "Ziko hewani",
+          "plays": "Jumla ya kutazamwa"
+        },
+        "emptyTitle": "Bado hakuna video",
+        "emptyBody": "Wasilisha video yako ya kwanza ya muziki ili isambazwe kwenye majukwaa makubwa.",
+        "submitFirst": "Wasilisha video yako ya kwanza"
+      },
+      "pre": {
+        "title": "Kabla ya kuwasilisha",
+        "subtitle": "Mambo machache ya kujua kuhusu usambazaji wa video",
+        "covers": "Fomu inajumuisha:",
+        "ack": "Ninaelewa muda unaohitajika na masharti ya majukwaa kwa usambazaji wa video.",
+        "start": "Anza kuwasilisha",
+        "notes": {
+          "growth": {
+            "title": "Imejumuishwa kwenye Growth",
+            "text": "Usambazaji wa video ni sehemu ya mpango wako wa Growth. Hakuna malipo kwa uwasilishaji."
+          },
+          "sections": {
+            "title": "Vifungu kumi na viwili",
+            "text": "Fomu inahusu akaunti yako, video, vitambulisho vyake, sifa, utangazaji na usambazaji. Kuwa na UPC, ISRC na idadi ya wafuasi wako karibu."
+          },
+          "ahead": {
+            "title": "Wasilisha wiki 3 kabla",
+            "text": "Tarehe ya kwenda hewani lazima iwe angalau wiki 3 mbele, ili kuacha muda wa ukaguzi, marekebisho, usambazaji, uchakataji wa majukwaa na kupendekeza."
+          },
+          "noGuarantee": {
+            "title": "Ukaguzi si hakikisho",
+            "text": "Kuwasilisha hakuhakikishi kuidhinishwa, nafasi kwenye majukwaa, kupendekezwa kwenye playlist, wala tarehe maalum ya kutolewa."
+          },
+          "royalties": {
+            "title": "Mirabaha huchukua muda",
+            "text": "Mirabaha ya video hufika miezi 2-3 baada ya kutolewa, na ripoti kila mwezi. Wewe unapata 70%."
+          },
+          "help": {
+            "title": "Unahitaji msaada?",
+            "text": "Wasiliana nasi kwa kujibu barua pepe au kupitia WhatsApp; tunajibu ndani ya saa 24, Jumatatu hadi Ijumaa."
+          }
+        }
+      },
+      "verify": {
+        "pendingBody": "Malipo yako bado yanachakatwa. Kwa kawaida hukamilika ndani ya dakika chache — video yako itaonekana yakithibitishwa.",
+        "unreachable": "Hatukuweza kufikia seva ya malipo. Uwasilishaji wako umehifadhiwa. Tafadhali onyesha upya baada ya dakika moja, au wasiliana na msaada ukitaja kumbukumbu: {ref}",
+        "noReference": "Hakuna kumbukumbu ya malipo iliyopatikana. Tafadhali rudi kwenye video zako.",
+        "verifying": "Inathibitisha malipo",
+        "verifyingBody": "Subiri kidogo tunapothibitisha na lango la malipo...",
+        "confirmed": "Malipo yamethibitishwa!",
+        "confirmedBody": "Video yako imepokelewa. Timu yetu itaikagua na kuipeleka kwenye majukwaa.",
+        "redirecting": "Inakupeleka kwenye video zako...",
+        "processing": "Malipo yanachakatwa",
+        "error": "Hitilafu imetokea",
+        "goToVideos": "Nenda kwenye video zangu"
+      },
+      "form": {
+        "s1": {
+          "title": "Taarifa za msanii na akaunti",
+          "note": "Tafadhali hakikisha hizi zinalingana na metadata ya toleo la sauti inapohusika. Songdis hukagua kila uwasilishaji kabla ya usambazaji.",
+          "age": "Ndiyo — ninathibitisha kuwa nina umri wa angalau miaka 18.",
+          "agreement": "Ndiyo, ninaelewa — kwa kuwasilisha fomu hii ninajiunga na huduma za Songdis za Usambazaji wa Video za Muziki chini ya Mkataba wangu wa Usambazaji wa Kidijitali.",
+          "firstName": "Jina la kwanza",
+          "lastName": "Jina la mwisho",
+          "primaryEmail": "Barua pepe kuu",
+          "additionalEmail": "Barua pepe ya ziada",
+          "accountName": "Jina la akaunti ya Songdis",
+          "labelName": "Jina la lebo",
+          "labelHint": "Kama huna lebo, andika jina lako la kisanii.",
+          "location": "Mahali msanii alipo",
+          "locationPlaceholder": "Jiji / Jimbo / Mkoa / Nchi"
+        },
+        "s2": {
+          "title": "Wasifu wa msanii na viungo vya mitandao",
+          "note": "Tafadhali weka viungo vyote vinavyopatikana. Vinatumika video yako inapopendekezwa, kwa hiyo vikiwa vingi, ndivyo pendekezo linavyokuwa na nguvu.",
+          "website": "Tovuti ya msanii",
+          "optional": "Acha wazi chochote usichokuwa nacho — hakuna kati ya hivi kilicho cha lazima."
+        },
+        "s3": {
+          "title": "Taarifa za video",
+          "release": "Video hii ni ya toleo gani?",
+          "releaseHint": "Si lazima, lakini ukilichagua litajaza metadata kutoka kwa toleo lako la sauti ili viwili visitofautiane.",
+          "videoTitle": "Jina la video",
+          "videoTitleHint": "Jina la video pekee — usiweke jina la msanii.",
+          "videoType": "Aina ya video",
+          "primaryArtists": "Msanii (wasanii) mkuu",
+          "primaryArtistsHint": "Kwa wasanii wengi, tenganisha majina kwa koma.",
+          "featured": "Msanii (wasanii) aliyeshirikishwa",
+          "remixers": "Waremixi",
+          "writers": "Watunzi",
+          "writersHint": "Jina kamili + jukumu, mf. John Doe — Mtunzi. Mmoja kwa kila mstari.",
+          "production": "Sifa za utayarishaji na uhandisi",
+          "productionHint": "Jina kamili + jukumu, mf. Jane Doe — Mtayarishaji. Mmoja kwa kila mstari.",
+          "language": "Lugha ya video",
+          "genre": "Mtindo mkuu",
+          "loadingReleases": "Inapakia matoleo yako…",
+          "noReleases": "Hakuna matoleo kwenye akaunti yako. Bado unaweza kujaza hii kwa mkono.",
+          "searchReleases": "{count, plural, one {Tafuta kati ya toleo # kwa jina au msanii} other {Tafuta kati ya matoleo # kwa jina au msanii}}",
+          "noMatch": "Hakuna kinacholingana na “{query}”.",
+          "truncated": "Katalogi yako ni kubwa kuliko orodha hii. Tafuta ili kupunguza, au jaza sehemu kwa mkono.",
+          "spotifyWarning": "Umechagua Spotify kwa usambazaji, na Spotify inakubali Video Rasmi za Muziki pekee. Chagua Video Rasmi ya Muziki hapa, au ondoa Spotify kwenye kifungu cha 9."
+        },
+        "s4": {
+          "title": "Vitambulisho vya video na taarifa za sauti",
+          "upc": "UPC ya video",
+          "isrc": "ISRC ya video",
+          "generate": "Sina — Songdis iitengeneze",
+          "upcPlaceholder": "mf. 123456789012",
+          "isrcPlaceholder": "mf. NGA123456789",
+          "audioIsrc": "ISRC ya sauti",
+          "audioIsrcHint": "ISRC ya wimbo wa sauti wa video hii. Weka N/A tu kama video haiendi Spotify.",
+          "throughSongdis": "Je, sauti inasambazwa kupitia Songdis?",
+          "explicit": "Je, ina maudhui ya sauti au video yasiyofaa kwa watoto?",
+          "alreadyReleased": "Je, video hii imeshatolewa mahali pengine?",
+          "originalDate": "Tarehe asili ya kutolewa kwa video",
+          "thumbnail": "Picha ndogo / sanaa ya video",
+          "thumbnailHint": "Muda au sehemu ipi ya video itumike. Picha ndogo inaweza kubadilishwa isipokidhi masharti ya majukwaa.",
+          "thumbnailPlaceholder": "mf. 00:42, au picha pana kwenye kiitikio cha mwisho",
+          "fileLink": "Kiungo cha faili ya video",
+          "fileLinkHint": "Bandika kiungo cha kushiriki kutoka Google Drive, WeTransfer au Dropbox.",
+          "cover": "Picha ya jalada",
+          "coverHint": "1920×1080 au 1:1, chini ya 5MB.",
+          "haveIsrc": "Nina ISRC ya sauti",
+          "markNA": "Haistahili Spotify — weka N/A",
+          "spotifyNeedsIsrc": "Spotify inahitaji ISRC ya sauti kuunganisha video na wimbo wako. Iongeze, au ondoa Spotify kwenye kifungu cha 9.",
+          "yourFile": "Faili yako ya video",
+          "linkDetected": "Kiungo cha {provider} kimetambuliwa",
+          "usingCover": "Inatumia jalada la toleo lako",
+          "clickToUpload": "Bofya kupakia",
+          "useCover": "Tumia jalada la toleo badala yake"
+        },
+        "s5": {
+          "title": "Ufichuzi wa maudhui ya AI",
+          "note": "Majukwaa yanahitaji hili litangazwe. Kipengele cha AI kisichotangazwa kikigunduliwa baadaye kinaweza kufanya video iondolewe, kwa hiyo jibu kama kilivyo kweli.",
+          "images": "Picha zilizotengenezwa na AI kwenye video",
+          "audio": "Sauti iliyotengenezwa na AI kwenye video"
+        },
+        "s6": {
+          "title": "Sifa za video",
+          "director": "Mwongozaji (waongozaji)",
+          "producer": "Mtayarishaji (watayarishaji)",
+          "editor": "Mhariri (wahariri)",
+          "composer": "Mtunzi wa muziki (watunzi)",
+          "other": "Sifa nyingine",
+          "otherHint": "Kampuni ya utayarishaji, waigizaji, mpiga picha mkuu, mkurugenzi wa ubunifu, mpangaji wa densi, na kadhalika.",
+          "copyrightYear": "Mwaka wa hakimiliki",
+          "copyrightText": "Maandishi ya hakimiliki",
+          "unsureHint": "Kama huna uhakika, weka jina lako la kisanii au jina la lebo.",
+          "publishingYear": "Mwaka wa uchapishaji",
+          "publishingText": "Maandishi ya uchapishaji"
+        },
+        "s7": {
+          "wholeNumbers": "Namba kamili tu — bila herufi, koma wala nukta.",
+          "title": "Utangazaji na masoko ya video",
+          "note": "Hiki ndicho pendekezo hujengwa nacho. Andika N/A pale ambapo kitu hakihusiki badala ya kuacha wazi.",
+          "story": "Hadithi ni ipi?",
+          "storyHint": "Chochote kinachotusaidia kupendekeza video hii. Andika N/A kama haihusiki.",
+          "press": "Vyombo vya habari vilivyothibitishwa",
+          "naHint": "Andika N/A kama haihusiki.",
+          "brands": "Ushirikiano na chapa",
+          "bio": "Wasifu wa msanii",
+          "smartLink": "Pre-save ya sauti / kiungo mahiri",
+          "travel": "Safari za msanii — LA / NY / London",
+          "travelHint": "Utakuwa katika mojawapo ya miji hii karibu na kutolewa?",
+          "cities": "Miji",
+          "dates": "Tarehe",
+          "datesPlaceholder": "mf. 12–19 Novemba",
+          "followersX": "Wafuasi wa X / Twitter",
+          "followersFacebook": "Wafuasi wa Facebook",
+          "followersInstagram": "Wafuasi wa Instagram"
+        },
+        "s8": {
+          "title": "Tarehe ya kutolewa kwa video",
+          "goLive": "Tarehe ya video kwenda hewani",
+          "aheadTitle": "Wasilisha angalau wiki 3 kabla",
+          "aheadBody": "Tarehe ya kwenda hewani lazima iwe angalau wiki 3 mbele. Muda huo unatumika kwa ukaguzi, marekebisho, usambazaji, uchakataji wa majukwaa na kupendekeza inapohusika — tarehe ya mapema zaidi unayoweza kuchagua ni {date}."
+        },
+        "s9": {
+          "title": "Usambazaji kwa majukwaa ya video",
+          "sendTo": "Tuma video yangu ya muziki kwa",
+          "spotifyConfirm": "Ninathibitisha kuwa wimbo wa sauti wa video hii pia unasambazwa kupitia Songdis na unastahili usambazaji wa Video za Muziki za Spotify.",
+          "apple": "URL ya wasifu wa msanii kwenye Apple Music",
+          "appleHint": "Kama huna, andika https://music.apple.com/",
+          "spotifyNote": "Video Rasmi za Muziki pekee — badilisha aina ya video kwenye kifungu cha 3 ili kutumia hii.",
+          "promoNote": "Huchaguliwa: usambazaji hauhakikishi nafasi.",
+          "footnote": "Kwa sasa Spotify inakubali Video Rasmi za Muziki pekee. Promo Only huchagua, kwa hiyo kusambaza huko hakuhakikishi nafasi."
+        },
+        "s10": {
+          "title": "Taarifa za Vevo",
+          "channel": "Jina la chaneli ya Vevo",
+          "channelHint": "Herufi 20 zaidi pamoja na VEVO, bila alama maalum.",
+          "collab": "Chaneli ya Vevo ya mshirika",
+          "status": "Hali ya chaneli ya Vevo",
+          "description": "Maelezo ya chaneli ya Vevo",
+          "nothingTitle": "Hakuna kinachohitajika hapa",
+          "nothingBody": "Hukuchagua Vevo / YouTube kwenye kifungu cha 9, kwa hiyo hakuna chaneli ya kusanidi. Rudi kifungu cha 9 kama ulikusudia kuiweka.",
+          "statusNew": "MPYA — inahitaji kuundwa",
+          "statusActive": "INATUMIKA — tayari imeundwa",
+          "channelPlaceholder": "mf. BURNABOYVEVO"
+        },
+        "s11": {
+          "title": "Maelezo ya video ya YouTube / Vevo",
+          "note": "Haya huchapishwa neno kwa neno kama maelezo chini ya video yako.",
+          "description": "Maelezo ya video",
+          "descriptionHint": "Weka kiungo chako mahiri, viungo vya mitandao, sifa za video, mashairi inapohusika, na angalau hashtag 3.",
+          "keywords": "Maneno muhimu ya YouTube",
+          "keywordsHint": "Tenganisha maneno muhimu kwa koma na nafasi.",
+          "hashtagsOk": "Hashtag {count} — hiyo inakidhi sharti.",
+          "hashtagsMore": "Hashtag {count} kati ya 3. Ongeza {more} zaidi, mf. #afrobeats."
+        },
+        "s12": {
+          "title": "Uthibitisho wa mwisho wa uwasilishaji",
+          "accurate": "Taarifa zilizotolewa ni sahihi na kamili.",
+          "names": "Majina ya wasanii na wachangiaji yameandikwa kwa usahihi.",
+          "ai": "Maudhui yaliyotengenezwa na AI yametangazwa ipasavyo.",
+          "noGuarantee": "Ninaelewa kuwa kuwasilisha hakuhakikishi kuidhinishwa, nafasi kwenye majukwaa, kupendekezwa kwenye playlist, wala tarehe maalum ya kutolewa.",
+          "corrections": "Ninaelewa kuwa Songdis inaweza kuomba marekebisho au taarifa za ziada.",
+          "owns": "Ninamiliki 100% ya haki za video hii, au nina ruhusa kutoka kwa wote wanaozimiliki.",
+          "noUnlicensed": "Hakuna sampuli, nembo, chapa wala picha zenye hakimiliki zisizo na leseni kwenye video hii.",
+          "notes": "Maelezo ya ziada",
+          "submittedBy": "Imewasilishwa na"
+        },
+        "yes": "Ndiyo",
+        "no": "Hapana",
+        "sectionOf": "Kifungu {index} kati ya {total}",
+        "typeCode": "Nina msimbo, niache niuandike",
+        "ai": {
+          "none": "Hakuna",
+          "some": "Baadhi",
+          "all": "Yote"
+        },
+        "types": {
+          "official-video": {
+            "name": "Video Rasmi ya Muziki",
+            "description": "Video kuu ya muziki ya wimbo wako."
+          },
+          "lyric-video": {
+            "name": "Video ya mashairi",
+            "description": "Mashairi ya wimbo kwenye skrini."
+          },
+          "live-video": {
+            "name": "Video ya moja kwa moja",
+            "description": "Onyesho la moja kwa moja au tamasha."
+          },
+          "visualizer": {
+            "name": "Visualizer",
+            "description": "Picha zinazojirudia zinazoendana na wimbo."
+          },
+          "track-video": {
+            "name": "Video ya wimbo",
+            "description": "Picha tuli au uhuishaji rahisi."
+          },
+          "animated-video": {
+            "name": "Video ya uhuishaji",
+            "description": "Uhuishaji au michoro inayosonga mwanzo hadi mwisho."
+          },
+          "documentary": {
+            "name": "Makala / Jinsi ilivyotengenezwa",
+            "description": "Hadithi ndefu, au picha za wakati wa kurekodi."
+          },
+          "concert-video": {
+            "name": "Video ya tamasha"
+          },
+          "music-documentary": {
+            "name": "Makala ya muziki"
+          },
+          "behind-the-scenes": {
+            "name": "Nyuma ya pazia"
+          }
+        }
+      }
+    },
+    "label": {
+      "pageTitle": "Takwimu za lebo",
+      "title": "Wasanii",
+      "streams": "Usikilizaji wa wasanii",
+      "streamsSub": "Wasanii wote, kipindi kilichochaguliwa",
+      "noStreams": "Hakuna usikilizaji ulioripotiwa kwa kipindi kilichochaguliwa. Panua kipindi kama matoleo yako ni ya zamani zaidi.",
+      "unattributed": "{amount} haziwezi kuhusishwa na msanii mmoja — zimehesabiwa hapa, si kwenye mistari iliyo chini.",
+      "artists": "Wasanii",
+      "artistsSub": "Kwenye orodha yako",
+      "topArtist": "Msanii anayeongoza",
+      "topArtistSub": "Kwa usikilizaji ndani ya kipindi",
+      "profileN": "Wasifu {id}",
+      "noLeader": "Hakuna usikilizaji katika kipindi hiki, kwa hiyo hakuna msanii anayeongoza.",
+      "yourArtists": "Wasanii wako",
+      "yourArtistsSub": "Wote kwenye lebo yako, kwa usikilizaji ndani ya kipindi",
+      "inviteArtist": "Alika msanii",
+      "invite": {
+        "status": {
+          "expired": "Imeisha muda",
+          "accepted": "Imekubaliwa",
+          "revoked": "Imebatilishwa",
+          "pending": "Inasubiri"
+        },
+        "sent": "Mwaliko umetumwa kwa {email}.",
+        "confirmRemove": "{email} atapoteza mara moja ufikiaji wa data za {artist}. Endelea?",
+        "confirmRemoveUnnamed": "{email} atapoteza mara moja ufikiaji wa data za msanii huyu. Endelea?",
+        "confirmCancel": "Ghairi mwaliko kwa {email}?",
+        "title": "Ufikiaji wa msanii",
+        "subtitle": "Alika msanii aone data za utendaji wake mwenyewe",
+        "close": "Funga",
+        "noProfiles": "Bado huna wasifu wa wasanii wa kumwalika mtu.",
+        "profileLabel": "Wasifu wa msanii",
+        "choose": "Chagua msanii…",
+        "profileN": "Wasifu {id}",
+        "emailLabel": "Barua pepe ya msanii",
+        "send": "Alika",
+        "loading": "Inapakia mialiko…",
+        "none": "Bado hujatuma mwaliko wowote.",
+        "expires": "inaisha {date}",
+        "removeAccess": "Ondoa ufikiaji",
+        "cancelInvite": "Ghairi mwaliko"
+      },
+      "table": {
+        "sortRoster": "Panga wasanii",
+        "sort": "Panga",
+        "col": {
+          "streams": "Usikilizaji",
+          "share": "Sehemu",
+          "name": "Jina",
+          "artist": "Msanii",
+          "trend": "Mwenendo",
+          "topPlatform": "Jukwaa kuu"
+        },
+        "ofRoster": "{share} ya jumla",
+        "empty": "Bado hakuna wasanii kwenye orodha yako."
+      },
+      "upgrade": {
+        "nextPlan": "mpango unaofuata",
+        "title": "Pandisha hadi {plan}",
+        "close": "Funga",
+        "unlimited": "Wasifu wa wasanii bila kikomo — una <b>{used}</b>",
+        "unlimitedOf": "Wasifu wa wasanii bila kikomo — una <b>{used}</b> kati ya {limit}",
+        "working": "Inakokotoa bei yako…",
+        "credit": "{count, plural, one {Salio kwa siku # isiyotumika} other {Salio kwa siku # zisizotumika}}",
+        "dueToday": "Unalipa leo",
+        "oneWay": "{plan} haiwezi kushushwa hadi mpango wa chini baadaye.",
+        "continue": "Endelea kwenye malipo",
+        "notNow": "Si sasa"
+      }
+    },
+    "ayo": {
+      "tabs": {
+        "chat": "Ongea na Ayo",
+        "bio": "Kitengeneza wasifu"
+      },
+      "aiPowered": "Inaendeshwa na AI",
+      "tagline": "Msaidizi wako wa akili ya muziki · Anaongea Kiingereza, Pidgin, Kiigbo, Kihausa na Kiyoruba",
+      "bio": {
+        "failed": "Kutengeneza wasifu kumeshindikana",
+        "saveFailed": "Kuhifadhi wasifu kumeshindikana",
+        "saved": "Wasifu umehifadhiwa kwa {name}",
+        "title": "Kitengeneza wasifu wa msanii",
+        "artistName": "Jina la msanii",
+        "genre": "Mtindo",
+        "popularWork": "Kazi maarufu",
+        "popularWorkHint": "Wimbo, albamu au mafanikio yako yanayojulikana zaidi",
+        "unique": "Nini kinakufanya wa kipekee?",
+        "uniqueHint": "Tuzo, mafanikio au sifa zinazokutofautisha",
+        "uniquePlaceholder": "mf. Nyimbo 10 kwenye Top 100 ya Billboard Nigeria, anayejulikana kwa kuchanganya Afrobeats na Highlife...",
+        "eg": "mf. {example}",
+        "generating": "Inatengeneza...",
+        "generate": "Tengeneza wasifu",
+        "generated": "Wasifu uliotengenezwa",
+        "copied": "Wasifu umenakiliwa",
+        "copy": "Nakili",
+        "saving": "Inahifadhi...",
+        "savedShort": "Umehifadhiwa",
+        "save": "Hifadhi kwenye wasifu",
+        "short": "Wasifu mfupi",
+        "long": "Wasifu mrefu"
+      },
+      "chat": {
+        "welcome": "Habari! Mimi ni Ayo, msaidizi wako wa akili ya muziki.\n\nNinaweza kukusaidia kukuza kazi yako, kupanga matoleo, na kuelewa tasnia ya muziki. Pia ninaweza kuongea kwa Kiingereza, Pidgin, Kiigbo, Kihausa na Kiyoruba. Ungependa tufanyie kazi nini leo?",
+        "widgetWelcome": "Habari! Mimi ni Ayo — msaidizi wako wa akili ya muziki.\n\nNinaweza kukusaidia kukuza kazi yako, kupanga matoleo, na kuelewa tasnia ya muziki. Ungependa tufanyie kazi nini leo?",
+        "chips": {
+          "pitch": "Niandikie pendekezo la wahariri",
+          "plan": "Panga toleo langu lijalo",
+          "grow": "Nisaidie kuongeza usikilizaji wangu",
+          "bio": "Tengeneza wasifu"
+        },
+        "connectionError": "Samahani, nina tatizo la kuunganisha kwa sasa. Tafadhali jaribu tena baada ya muda mfupi.",
+        "emptyReply": "Samahani, sikuweza kuliweka hilo kwa maneno. Jaribu kuuliza tena.",
+        "finish": "Malizia wazo hilo",
+        "placeholder": "Muulize Ayo chochote...",
+        "disclaimer": "Ayo ni msaidizi wa AI. Daima thibitisha maamuzi muhimu na wataalamu.",
+        "close": "Funga gumzo la Ayo",
+        "open": "Fungua gumzo la Ayo"
+      }
     }
   }
 }

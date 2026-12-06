@@ -2736,6 +2736,439 @@
         "tracks": "曲目",
         "uploadTrack": "上传此曲目的音频"
       }
+    },
+    "videos": {
+      "page": {
+        "submitFailed": "提交失败",
+        "tryAgain": "请重试。",
+        "submitted": "视频已提交",
+        "submittedBody": "我们的团队正在审核。你可以在这里查看状态。",
+        "wentWrong": "出了点问题",
+        "back": "返回",
+        "stepOf": "第 {step} 步，共 {total} 步",
+        "submitVideo": "提交视频",
+        "continue": "继续",
+        "fillRequired": "请填写本部分的必填项后继续。"
+      },
+      "problems": {
+        "count": "{count, plural, other {提交前还有 # 处需要修改。}}",
+        "goTo": "前往第 {n} 部分"
+      },
+      "sections": {
+        "s1": "艺人与账户",
+        "s2": "简介与社交链接",
+        "s3": "视频信息",
+        "s4": "识别码与音频",
+        "s5": "AI 声明",
+        "s6": "视频署名",
+        "s7": "推广与营销",
+        "s8": "发布日期",
+        "s9": "平台投放",
+        "s10": "Vevo 信息",
+        "s11": "YouTube 描述",
+        "s12": "最终确认"
+      },
+      "status": {
+        "pending": "待处理",
+        "in_review": "审核中",
+        "live": "已上线",
+        "rejected": "已拒绝"
+      },
+      "list": {
+        "title": "视频",
+        "subtitle": "发行并追踪你的音乐视频",
+        "submitNew": "提交新视频",
+        "upgrade": "升级到 Growth",
+        "stats": {
+          "total": "视频总数",
+          "inReview": "审核中",
+          "live": "已上线",
+          "plays": "总播放量"
+        },
+        "emptyTitle": "还没有视频",
+        "emptyBody": "提交你的第一支音乐视频，发行到各大平台。",
+        "submitFirst": "提交你的第一支视频"
+      },
+      "pre": {
+        "title": "提交前须知",
+        "subtitle": "关于视频发行的几点说明",
+        "covers": "表单包括：",
+        "ack": "我了解视频发行的时间要求和平台要求。",
+        "start": "开始提交",
+        "notes": {
+          "growth": {
+            "title": "Growth 套餐已包含",
+            "text": "视频发行包含在你的 Growth 套餐中，提交无需付费。"
+          },
+          "sections": {
+            "title": "共十二个部分",
+            "text": "表单涵盖你的账户、视频、识别码、署名、推广和投放。请准备好 UPC、ISRC 和粉丝数。"
+          },
+          "ahead": {
+            "title": "提前 3 周提交",
+            "text": "上线日期须在至少 3 周之后，以便留出审核、修改、交付、平台处理和推荐的时间。"
+          },
+          "noGuarantee": {
+            "title": "审核不代表保证",
+            "text": "提交并不保证通过审核、获得平台展示位、歌单推荐或特定的发布日期。"
+          },
+          "royalties": {
+            "title": "版税需要时间",
+            "text": "视频版税在发布后 2-3 个月到账，按月结算。你可获得 70%。"
+          },
+          "help": {
+            "title": "需要帮助？",
+            "text": "回复邮件或通过 WhatsApp 联系我们，周一至周五 24 小时内回复。"
+          }
+        }
+      },
+      "verify": {
+        "pendingBody": "你的付款仍在处理中，通常几分钟内完成——确认后视频就会出现。",
+        "unreachable": "无法连接支付服务器。你的提交已保存。请一分钟后刷新，或联系客服并提供参考号：{ref}",
+        "noReference": "未找到付款参考号。请返回你的视频页面。",
+        "verifying": "正在验证付款",
+        "verifyingBody": "请稍候，我们正在与支付网关确认...",
+        "confirmed": "付款已确认！",
+        "confirmedBody": "我们已收到你的视频。团队会进行审核并投放到各平台。",
+        "redirecting": "正在跳转到你的视频...",
+        "processing": "付款处理中",
+        "error": "出了点问题",
+        "goToVideos": "前往我的视频"
+      },
+      "form": {
+        "s1": {
+          "title": "艺人与账户信息",
+          "note": "如适用，请确保与音频发行的元数据一致。Songdis 会在交付前审核每一份提交。",
+          "age": "是——我确认我已年满 18 岁。",
+          "agreement": "是的，我了解——提交此表单即表示我依据我的数字发行协议选择使用 Songdis 音乐视频发行服务。",
+          "firstName": "名",
+          "lastName": "姓",
+          "primaryEmail": "主要邮箱地址",
+          "additionalEmail": "其他邮箱地址",
+          "accountName": "Songdis 账户名称",
+          "labelName": "厂牌名称",
+          "labelHint": "如果你没有签约厂牌，请填写你的艺名。",
+          "location": "艺人所在地",
+          "locationPlaceholder": "城市 / 州 / 省 / 国家"
+        },
+        "s2": {
+          "title": "艺人简介与社交链接",
+          "note": "请提供所有可用链接。推荐你的视频时会用到它们，越多越有说服力。",
+          "website": "艺人网站",
+          "optional": "没有的可以留空——这些都不是必填项。"
+        },
+        "s3": {
+          "title": "视频信息",
+          "release": "这支视频对应哪个发行？",
+          "releaseHint": "可选，但选择后会自动填入音频发行的元数据，确保两者一致。",
+          "videoTitle": "视频标题",
+          "videoTitleHint": "只填视频标题——不要包含艺人名称。",
+          "videoType": "视频类型",
+          "primaryArtists": "主要艺人",
+          "primaryArtistsHint": "多位艺人请用逗号分隔。",
+          "featured": "合作艺人",
+          "remixers": "混音师",
+          "writers": "词曲作者",
+          "writersHint": "全名 + 角色，例如 John Doe — 词曲作者。每行一位。",
+          "production": "制作与工程署名",
+          "productionHint": "全名 + 角色，例如 Jane Doe — 制作人。每行一位。",
+          "language": "视频语言",
+          "genre": "主要流派",
+          "loadingReleases": "正在加载你的发行…",
+          "noReleases": "你的账户中没有发行。你仍可以手动填写。",
+          "searchReleases": "{count, plural, other {按标题或艺人搜索 # 个发行}}",
+          "noMatch": "没有与“{query}”匹配的结果。",
+          "truncated": "你的作品目录比此列表更大。请搜索缩小范围，或手动填写。",
+          "spotifyWarning": "你选择了投放到 Spotify，而 Spotify 只接受官方音乐视频。请在此选择官方音乐视频，或在第 9 部分移除 Spotify。"
+        },
+        "s4": {
+          "title": "视频识别码与音频信息",
+          "upc": "视频 UPC",
+          "isrc": "视频 ISRC",
+          "generate": "我没有——由 Songdis 生成",
+          "upcPlaceholder": "例如 123456789012",
+          "isrcPlaceholder": "例如 NGA123456789",
+          "audioIsrc": "音频 ISRC",
+          "audioIsrcHint": "该视频对应音轨的 ISRC。只有视频不投放 Spotify 时才可标记为 N/A。",
+          "throughSongdis": "音频是否通过 Songdis 发行？",
+          "explicit": "是否包含露骨的音频或视频内容？",
+          "alreadyReleased": "这支视频是否已在其他地方发布？",
+          "originalDate": "视频原始发布日期",
+          "thumbnail": "视频缩略图 / 封面",
+          "thumbnailHint": "要使用视频中的哪个时间点或片段。如不符合平台要求，缩略图可能会被更换。",
+          "thumbnailPlaceholder": "例如 00:42，或最后一段副歌的远景镜头",
+          "fileLink": "视频文件链接",
+          "fileLinkHint": "粘贴 Google Drive、WeTransfer 或 Dropbox 的分享链接。",
+          "cover": "封面图片",
+          "coverHint": "1920×1080 或 1:1，小于 5MB。",
+          "haveIsrc": "我有音频 ISRC",
+          "markNA": "不适用于 Spotify——标记为 N/A",
+          "spotifyNeedsIsrc": "Spotify 需要音频 ISRC 才能将视频与你的音轨匹配。请添加，或在第 9 部分移除 Spotify。",
+          "yourFile": "你的视频文件",
+          "linkDetected": "已检测到 {provider} 链接",
+          "usingCover": "使用你的发行封面",
+          "clickToUpload": "点击上传",
+          "useCover": "改用发行封面"
+        },
+        "s5": {
+          "title": "AI 内容声明",
+          "note": "平台要求声明此项。日后若发现未声明的 AI 元素，视频可能被下架，请如实回答。",
+          "images": "视频中的 AI 生成图像",
+          "audio": "视频中的 AI 生成音频"
+        },
+        "s6": {
+          "title": "视频署名",
+          "director": "导演",
+          "producer": "制片人",
+          "editor": "剪辑师",
+          "composer": "作曲",
+          "other": "其他署名",
+          "otherHint": "制作公司、演员、摄影指导、创意总监、编舞等。",
+          "copyrightYear": "版权年份",
+          "copyrightText": "版权文本",
+          "unsureHint": "如不确定，请填写你的艺名或厂牌名称。",
+          "publishingYear": "出版年份",
+          "publishingText": "出版文本"
+        },
+        "s7": {
+          "wholeNumbers": "只能填写整数——不要包含字母、逗号或句点。",
+          "title": "视频推广与营销",
+          "note": "推荐内容就是根据这些信息撰写的。不适用的项请填写 N/A，不要留空。",
+          "story": "背后的故事是什么？",
+          "storyHint": "任何有助于我们推荐这支视频的信息。不适用请填写 N/A。",
+          "press": "已确认的媒体报道",
+          "naHint": "不适用请填写 N/A。",
+          "brands": "品牌合作",
+          "bio": "艺人简介",
+          "smartLink": "音频预存 / 智能链接",
+          "travel": "艺人行程——洛杉矶 / 纽约 / 伦敦",
+          "travelHint": "发布前后你会在这些城市吗？",
+          "cities": "城市",
+          "dates": "日期",
+          "datesPlaceholder": "例如 11 月 12–19 日",
+          "followersX": "X / Twitter 粉丝数",
+          "followersFacebook": "Facebook 粉丝数",
+          "followersInstagram": "Instagram 粉丝数"
+        },
+        "s8": {
+          "title": "视频发布日期",
+          "goLive": "视频上线日期",
+          "aheadTitle": "至少提前 3 周提交",
+          "aheadBody": "上线日期须在至少 3 周之后。这段时间用于审核、修改、交付、平台处理以及适用时的推荐——你最早可选的日期是 {date}。"
+        },
+        "s9": {
+          "title": "视频平台投放",
+          "sendTo": "将我的音乐视频发送到",
+          "spotifyConfirm": "我确认这支视频的音轨也通过 Songdis 发行，并符合 Spotify 音乐视频投放的条件。",
+          "apple": "Apple Music 艺人主页链接",
+          "appleHint": "如果没有，请填写 https://music.apple.com/",
+          "spotifyNote": "仅限官方音乐视频——请在第 3 部分更改视频类型后使用。",
+          "promoNote": "人工精选：投放不保证获得展示位。",
+          "footnote": "Spotify 目前只接受官方音乐视频。Promo Only 为人工精选，投放不保证获得展示位。"
+        },
+        "s10": {
+          "title": "Vevo 信息",
+          "channel": "Vevo 频道名称",
+          "channelHint": "最多 20 个字符（含 VEVO），不能有特殊字符。",
+          "collab": "合作艺人的 Vevo 频道",
+          "status": "Vevo 频道状态",
+          "description": "Vevo 频道简介",
+          "nothingTitle": "此处无需填写",
+          "nothingBody": "你在第 9 部分没有选择 Vevo / YouTube，因此无需设置频道。如果你想加上，请返回第 9 部分。",
+          "statusNew": "新建——需要创建",
+          "statusActive": "已启用——已经创建",
+          "channelPlaceholder": "例如 BURNABOYVEVO"
+        },
+        "s11": {
+          "title": "YouTube / Vevo 视频描述",
+          "note": "此内容会原样发布为视频下方的描述。",
+          "description": "视频描述",
+          "descriptionHint": "请包含你的智能链接、社交链接、视频署名、适用时的歌词，以及至少 3 个话题标签。",
+          "keywords": "YouTube 关键词",
+          "keywordsHint": "关键词之间用逗号加空格分隔。",
+          "hashtagsOk": "{count} 个话题标签——已满足要求。",
+          "hashtagsMore": "已有 {count} / 3 个话题标签。请再添加 {more} 个，例如 #afrobeats。"
+        },
+        "s12": {
+          "title": "最终提交确认",
+          "accurate": "所提供的信息准确完整。",
+          "names": "艺人和参与者的姓名拼写正确。",
+          "ai": "AI 生成内容已如实声明。",
+          "noGuarantee": "我了解提交并不保证通过审核、获得平台展示位、歌单推荐或特定的发布日期。",
+          "corrections": "我了解 Songdis 可能要求修改或补充信息。",
+          "owns": "我拥有这支视频 100% 的权利，或已获得所有权利人的许可。",
+          "noUnlicensed": "本视频中没有未经授权的采样、标志、品牌或受版权保护的画面。",
+          "notes": "补充说明",
+          "submittedBy": "提交人"
+        },
+        "yes": "是",
+        "no": "否",
+        "sectionOf": "第 {index} 部分，共 {total} 部分",
+        "typeCode": "我有代码，我来输入",
+        "ai": {
+          "none": "无",
+          "some": "部分",
+          "all": "全部"
+        },
+        "types": {
+          "official-video": {
+            "name": "官方音乐视频",
+            "description": "你歌曲的主打音乐视频。"
+          },
+          "lyric-video": {
+            "name": "歌词视频",
+            "description": "歌词显示在屏幕上。"
+          },
+          "live-video": {
+            "name": "现场视频",
+            "description": "现场或演唱会表演。"
+          },
+          "visualizer": {
+            "name": "视觉化视频",
+            "description": "与歌曲同步的循环画面。"
+          },
+          "track-video": {
+            "name": "音轨视频",
+            "description": "静态图片或简单动画。"
+          },
+          "animated-video": {
+            "name": "动画视频",
+            "description": "全程使用动画或动态图形。"
+          },
+          "documentary": {
+            "name": "纪录片 / 幕后制作",
+            "description": "长篇故事，或拍摄现场的画面。"
+          },
+          "concert-video": {
+            "name": "演唱会视频"
+          },
+          "music-documentary": {
+            "name": "音乐纪录片"
+          },
+          "behind-the-scenes": {
+            "name": "幕后花絮"
+          }
+        }
+      }
+    },
+    "label": {
+      "pageTitle": "厂牌数据",
+      "title": "艺人列表",
+      "streams": "旗下艺人播放量",
+      "streamsSub": "所有艺人，所选时间段",
+      "noStreams": "所选时间段内没有播放数据。如果你的发行早于该时间段，请扩大范围。",
+      "unattributed": "{amount} 无法归属到单个艺人——计入此处，但不计入下方各行。",
+      "artists": "艺人",
+      "artistsSub": "在你的艺人列表中",
+      "topArtist": "头部艺人",
+      "topArtistSub": "按时间段内播放量",
+      "profileN": "主页 {id}",
+      "noLeader": "该时间段内没有播放，因此没有领先的艺人。",
+      "yourArtists": "你的艺人",
+      "yourArtistsSub": "你厂牌的所有艺人，按时间段内播放量排序",
+      "inviteArtist": "邀请艺人",
+      "invite": {
+        "status": {
+          "expired": "已过期",
+          "accepted": "已接受",
+          "revoked": "已撤销",
+          "pending": "待接受"
+        },
+        "sent": "邀请已发送至 {email}。",
+        "confirmRemove": "{email} 将立即失去访问 {artist} 数据的权限。是否继续？",
+        "confirmRemoveUnnamed": "{email} 将立即失去访问该艺人数据的权限。是否继续？",
+        "confirmCancel": "取消发送给 {email} 的邀请？",
+        "title": "艺人访问权限",
+        "subtitle": "邀请艺人查看自己的表现数据",
+        "close": "关闭",
+        "noProfiles": "你还没有可以邀请别人的艺人主页。",
+        "profileLabel": "艺人主页",
+        "choose": "选择艺人…",
+        "profileN": "主页 {id}",
+        "emailLabel": "艺人邮箱",
+        "send": "邀请",
+        "loading": "正在加载邀请…",
+        "none": "还没有发送任何邀请。",
+        "expires": "{date} 过期",
+        "removeAccess": "移除权限",
+        "cancelInvite": "取消邀请"
+      },
+      "table": {
+        "sortRoster": "排序艺人列表",
+        "sort": "排序",
+        "col": {
+          "streams": "播放量",
+          "share": "占比",
+          "name": "名称",
+          "artist": "艺人",
+          "trend": "趋势",
+          "topPlatform": "主要平台"
+        },
+        "ofRoster": "占旗下总量 {share}",
+        "empty": "你的艺人列表中还没有艺人。"
+      },
+      "upgrade": {
+        "nextPlan": "更高一级套餐",
+        "title": "升级到 {plan}",
+        "close": "关闭",
+        "unlimited": "无限艺人主页——你已有 <b>{used}</b> 个",
+        "unlimitedOf": "无限艺人主页——你已使用 <b>{used}</b> / {limit} 个",
+        "working": "正在计算你的价格…",
+        "credit": "{count, plural, other {未使用的 # 天抵扣}}",
+        "dueToday": "今日应付",
+        "oneWay": "{plan} 以后无法降级到更低的套餐。",
+        "continue": "继续付款",
+        "notNow": "暂不"
+      }
+    },
+    "ayo": {
+      "tabs": {
+        "chat": "与 Ayo 聊天",
+        "bio": "简介生成器"
+      },
+      "aiPowered": "AI 驱动",
+      "tagline": "你的音乐智能助手 · 会说英语、皮钦语、伊博语、豪萨语和约鲁巴语",
+      "bio": {
+        "failed": "简介生成失败",
+        "saveFailed": "简介保存失败",
+        "saved": "简介已保存到 {name}",
+        "title": "艺人简介生成器",
+        "artistName": "艺名",
+        "genre": "流派",
+        "popularWork": "代表作",
+        "popularWorkHint": "你最知名的歌曲、专辑或成就",
+        "unique": "你有什么独特之处？",
+        "uniqueHint": "荣誉、成就或与众不同的特质",
+        "uniquePlaceholder": "例如 10 首歌进入尼日利亚 Billboard Top 100，以融合 Afrobeats 和 Highlife 著称...",
+        "eg": "例如 {example}",
+        "generating": "生成中...",
+        "generate": "生成简介",
+        "generated": "已生成的简介",
+        "copied": "简介已复制",
+        "copy": "复制",
+        "saving": "保存中...",
+        "savedShort": "已保存",
+        "save": "保存到主页",
+        "short": "短简介",
+        "long": "长简介"
+      },
+      "chat": {
+        "welcome": "嗨！我是 Ayo，你的音乐智能助手。\n\n我可以帮你发展事业、规划发行，并在音乐行业中找准方向。我还会用英语、皮钦语、伊博语、豪萨语和约鲁巴语聊天。今天想做点什么？",
+        "widgetWelcome": "嗨！我是 Ayo——你的音乐智能助手。\n\n我可以帮你发展事业、规划发行，并在音乐行业中找准方向。今天想做点什么？",
+        "chips": {
+          "pitch": "帮我写编辑推荐文案",
+          "plan": "规划我的下一次发行",
+          "grow": "帮我提升播放量",
+          "bio": "生成简介"
+        },
+        "connectionError": "抱歉，我现在连接有点问题。请稍后再试。",
+        "emptyReply": "抱歉，我没能把这个说清楚。请再问一次。",
+        "finish": "把话说完",
+        "placeholder": "问 Ayo 任何问题...",
+        "disclaimer": "Ayo 是 AI 助手。重要决定请务必咨询专业人士。",
+        "close": "关闭 Ayo 聊天",
+        "open": "打开 Ayo 聊天"
+      }
     }
   }
 }

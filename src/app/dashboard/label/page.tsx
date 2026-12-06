@@ -15,6 +15,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Users, ArrowRight, UserPlus } from "lucide-react";
 import { AnalyticsV2Shell } from "@/components/dashboard/analytics-v2/Shell";
 import { Card, CardHeader, CountUp, ErrorPanel } from "@/components/dashboard/analytics-v2/primitives";
@@ -26,6 +27,7 @@ import { BRAND, INK, formatCompact, formatFull } from "@/components/dashboard/an
 
 function RosterContent() {
   const router = useRouter();
+  const t = useTranslations("dashboard.label");
   const { profiles, select } = useAnalyticsV2();
   const { data: roster, isLoading, error, errors, refresh } = useRoster();
 
@@ -80,7 +82,7 @@ function RosterContent() {
       <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
         <Card index={0} glow className="sm:col-span-2 lg:col-span-1">
           <div className="p-4 sm:p-5">
-            <CardHeader title="Roster streams" subtitle="All artists, selected range" />
+            <CardHeader title={t("streams")} subtitle={t("streamsSub")} />
             <div
               className="truncate font-heading text-3xl leading-none tabular-nums sm:text-4xl"
               style={{ color: INK.primary }}
@@ -90,14 +92,12 @@ function RosterContent() {
             </div>
             {emptyRange && (
               <p className="mt-2 font-body text-[11px] leading-relaxed" style={{ color: INK.muted }}>
-                No streams reported for the selected range. Widen the range if your releases are
-                older than it.
+                {t("noStreams")}
               </p>
             )}
             {unattributed > 0 && (
               <p className="mt-2 font-body text-[11px] leading-relaxed" style={{ color: INK.muted }}>
-                {formatCompact(unattributed)} not attributable to a single artist — counted here,
-                not in the rows below.
+                {t("unattributed", { amount: formatCompact(unattributed) })}
               </p>
             )}
           </div>
@@ -105,7 +105,7 @@ function RosterContent() {
 
         <Card index={1}>
           <div className="p-4 sm:p-5">
-            <CardHeader title="Artists" subtitle="On your roster" />
+            <CardHeader title={t("artists")} subtitle={t("artistsSub")} />
             <div
               className="truncate font-heading text-3xl leading-none tabular-nums sm:text-4xl"
               style={{ color: INK.primary }}
@@ -117,7 +117,7 @@ function RosterContent() {
 
         <Card index={2}>
           <div className="p-4 sm:p-5">
-            <CardHeader title="Top artist" subtitle="By streams in range" />
+            <CardHeader title={t("topArtist")} subtitle={t("topArtistSub")} />
             {topArtist ? (
               <button
                 type="button"
@@ -129,7 +129,7 @@ function RosterContent() {
                   style={{ color: INK.primary }}
                   title={topArtist.name ?? undefined}
                 >
-                  {topArtist.name ?? `Profile ${topArtist.artist_profile_id}`}
+                  {topArtist.name ?? t("profileN", { id: topArtist.artist_profile_id })}
                 </span>
                 <ArrowRight
                   className="h-4 w-4 shrink-0 opacity-40 transition-opacity group-hover:opacity-80"
@@ -147,7 +147,7 @@ function RosterContent() {
                 </span>
                 {emptyRange && (
                   <p className="mt-2 font-body text-[11px] leading-relaxed" style={{ color: INK.muted }}>
-                    No streams in this range, so no artist leads it.
+                    {t("noLeader")}
                   </p>
                 )}
               </div>
@@ -159,8 +159,8 @@ function RosterContent() {
       <Card index={3}>
         <div className="px-4 pt-4 sm:px-5 sm:pt-5">
           <CardHeader
-            title="Your artists"
-            subtitle="Everyone on your label, by streams in range"
+            title={t("yourArtists")}
+            subtitle={t("yourArtistsSub")}
           />
         </div>
         <RosterTable roster={roster} isLoading={isLoading} />
@@ -174,7 +174,7 @@ function RosterContent() {
             className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 px-4 py-3 font-body text-sm text-white/70 transition-colors hover:border-white/25 hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C30100]"
           >
             <UserPlus className="h-4 w-4" aria-hidden />
-            Invite an artist
+            {t("inviteArtist")}
           </button>
 
           {inviteOpen && (
@@ -187,8 +187,9 @@ function RosterContent() {
 }
 
 export default function LabelRosterPage() {
+  const t = useTranslations("dashboard.label");
   return (
-    <AnalyticsV2Shell pageTitle="Label Statistics" pooled>
+    <AnalyticsV2Shell pageTitle={t("pageTitle")} pooled>
       <div className="flex min-w-0 items-center gap-2">
         <span
           className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
@@ -200,7 +201,7 @@ export default function LabelRosterPage() {
           className="truncate font-heading text-base uppercase tracking-wide sm:text-lg"
           style={{ color: INK.primary }}
         >
-          Roster
+          {t("title")}
         </h1>
       </div>
       <RosterContent />

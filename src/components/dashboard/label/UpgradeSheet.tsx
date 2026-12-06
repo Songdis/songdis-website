@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations, useLocale } from "next-intl";
 import { X, Loader2, ArrowRight, Infinity as InfinityIcon, AlertTriangle } from "lucide-react";
 import { INK, STATUS } from "@/components/dashboard/analytics-v2/theme";
 import { getUpgradeQuote, type UpgradeQuote } from "@/lib/api/billing-upgrade";
@@ -14,9 +15,10 @@ export interface UpgradeTrigger {
 }
 
 function Money({ currency, amount }: { currency: string; amount: number }) {
+  const locale = useLocale();
   return (
     <span className="whitespace-nowrap tabular-nums">
-      {currency} {amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+      {currency} {amount.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
     </span>
   );
 }
@@ -30,6 +32,7 @@ export function UpgradeSheet({
   onClose: () => void;
   onCheckout?: (priceId: number) => void;
 }) {
+  const t = useTranslations("dashboard.label.upgrade");
   const [quote, setQuote] = useState<UpgradeQuote | null>(null);
   const [loading, setLoading] = useState(Boolean(trigger.priceId));
   const [error, setError] = useState<string | null>(null);
@@ -59,13 +62,13 @@ export function UpgradeSheet({
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  const planName = trigger.upgrade_plan?.name ?? "the next plan";
+  const planName = trigger.upgrade_plan?.name ?? t("nextPlan");
 
   return (
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={`Upgrade to ${planName}`}
+      aria-label={t("title", { plan: planName })}
       className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto overscroll-contain p-3 sm:p-4"
     >
       <div aria-hidden onClick={onClose} className="fixed inset-0 bg-black/72 backdrop-blur-sm animate-fade-in" />
@@ -81,7 +84,7 @@ export function UpgradeSheet({
           <div className="mb-4 flex items-start justify-between gap-3 sm:gap-4">
             <div className="min-w-0">
               <h2 className="font-heading text-base uppercase tracking-wide text-white sm:text-lg">
-                Upgrade to {planName}
+                {t("title", { plan: planName })}
               </h2>
               <p className="mt-1 break-words font-body text-xs leading-relaxed" style={{ color: INK.muted }}>
                 {trigger.message}
@@ -89,7 +92,7 @@ export function UpgradeSheet({
             </div>
             <button
               onClick={onClose}
-              aria-label="Close"
+              aria-label={t("close")}
               className="-m-1.5 shrink-0 rounded p-1.5 text-white/40 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C30100]"
             >
               <X size={18} />
@@ -99,9 +102,11 @@ export function UpgradeSheet({
           <div className="mb-4 flex items-start gap-2 rounded-lg border border-white/[0.06] px-3 py-2.5">
             <InfinityIcon className="mt-0.5 h-4 w-4 shrink-0" style={{ color: "#E5342F" }} aria-hidden />
             <span className="min-w-0 font-body text-[13px] leading-relaxed sm:text-sm" style={{ color: INK.secondary }}>
-              Unlimited artist profiles — you have{" "}
-              <strong style={{ color: INK.primary }}>{trigger.artists_used}</strong>
-              {trigger.artist_limit !== null && ` of ${trigger.artist_limit}`}
+              {t.rich(trigger.artist_limit !== null ? "unlimitedOf" : "unlimited", {
+                used: trigger.artists_used,
+                limit: trigger.artist_limit ?? 0,
+                b: (c) => <strong style={{ color: INK.primary }}>{c}</strong>,
+              })}
             </span>
           </div>
 
@@ -109,7 +114,7 @@ export function UpgradeSheet({
             <div className="flex items-center gap-2 py-4">
               <Loader2 className="h-4 w-4 animate-spin" style={{ color: INK.faint }} aria-hidden />
               <span className="font-body text-xs" style={{ color: INK.muted }}>
-                Working out your price…
+                {t("working")}
               </span>
             </div>
           )}
@@ -132,7 +137,7 @@ export function UpgradeSheet({
 
               {quote.credit_applied > 0 && (
                 <Row
-                  label={`Credit for ${quote.credit_detail?.days_remaining ?? 0} unused days`}
+                  label={t("credit", { count: quote.credit_detail?.days_remaining ?? 0 })}
                   tone={STATUS.good}
                   bordered
                 >
@@ -140,7 +145,7 @@ export function UpgradeSheet({
                 </Row>
               )}
 
-              <Row label="Due today" bordered strong>
+              <Row label={t("dueToday")} bordered strong>
                 <Money currency={quote.currency} amount={quote.amount_due} />
               </Row>
             </div>
@@ -148,7 +153,7 @@ export function UpgradeSheet({
 
           {(quote?.one_way ?? true) && (
             <p className="mb-4 font-body text-[11px] leading-relaxed" style={{ color: INK.muted }}>
-              {quote?.one_way_notice ?? `${planName} cannot be downgraded to a lower plan later.`}
+              {quote?.one_way_notice ?? t("oneWay", { plan: planName })}
             </p>
           )}
 
@@ -159,7 +164,7 @@ export function UpgradeSheet({
               disabled={!trigger.priceId || loading}
               className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#C30100] px-4 py-2.5 font-body text-sm font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40 disabled:cursor-not-allowed disabled:opacity-40 xs:w-auto"
             >
-              Continue to payment
+              {t("continue")}
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
             </button>
             <button
@@ -168,7 +173,7 @@ export function UpgradeSheet({
               className="w-full whitespace-nowrap rounded-lg px-4 py-2.5 font-body text-sm transition-colors hover:text-white focus-visible:outline-none focus-visible:text-white xs:w-auto"
               style={{ color: INK.muted }}
             >
-              Not now
+              {t("notNow")}
             </button>
           </div>
         </div>
