@@ -1300,13 +1300,10 @@
       },
       "artistSearch": {
         "yourArtists": "Mawaƙanka",
-        "onSpotify": "A Spotify",
-        "searching": "Ana nema a Spotify…",
-        "followers": "{count, plural, one {mabiyi {formatted}} other {mabiya {formatted}}}",
-        "notOnSpotify": "Babu wanda ya dace a Spotify. Ba komai — bar sunan yadda ka rubuta shi.",
+        "searching": "Ana nema…",
+        "notOnSpotify": "Babu wanda ya dace. Ba komai — bar sunan yadda ka rubuta shi.",
         "notListed": "Ba ya cikin jerin? Ci gaba da rubuta sunan yadda ya kamata ya bayyana.",
-        "unavailable": "Binciken Spotify ba ya amsawa. Har yanzu za ka iya rubuta sunan.",
-        "linked": "An haɗa shi da bayanansa na Spotify"
+        "unavailable": "Bincike ba ya amsawa. Har yanzu za ka iya rubuta sunan."
       }
     },
     "earnings": {

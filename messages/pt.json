@@ -1300,13 +1300,10 @@
       },
       "artistSearch": {
         "yourArtists": "Seus artistas",
-        "onSpotify": "No Spotify",
-        "searching": "Buscando no Spotify…",
-        "followers": "{count, plural, one {{formatted} seguidor} other {{formatted} seguidores}}",
-        "notOnSpotify": "Nenhum resultado no Spotify. Tudo bem — mantenha o nome como digitado.",
+        "searching": "Buscando…",
+        "notOnSpotify": "Nenhum resultado. Tudo bem — mantenha o nome como digitado.",
         "notListed": "Não está na lista? Continue digitando o nome como deve aparecer.",
-        "unavailable": "A busca do Spotify não está respondendo. Você ainda pode digitar o nome.",
-        "linked": "Vinculado ao perfil dele no Spotify"
+        "unavailable": "A busca não está respondendo. Você ainda pode digitar o nome."
       }
     },
     "earnings": {

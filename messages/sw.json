@@ -1300,13 +1300,10 @@
       },
       "artistSearch": {
         "yourArtists": "Wasanii wako",
-        "onSpotify": "Kwenye Spotify",
-        "searching": "Inatafuta Spotify…",
-        "followers": "{count, plural, one {mfuasi {formatted}} other {wafuasi {formatted}}}",
-        "notOnSpotify": "Hakuna anayelingana Spotify. Si tatizo — acha jina kama ulivyoandika.",
+        "searching": "Inatafuta…",
+        "notOnSpotify": "Hakuna anayelingana. Si tatizo — acha jina kama ulivyoandika.",
         "notListed": "Hayupo kwenye orodha? Endelea kuandika jina jinsi linavyopaswa kuonekana.",
-        "unavailable": "Utafutaji wa Spotify haujibu. Bado unaweza kuandika jina.",
-        "linked": "Imeunganishwa na wasifu wake wa Spotify"
+        "unavailable": "Utafutaji haujibu. Bado unaweza kuandika jina."
       }
     },
     "earnings": {

@@ -1300,13 +1300,10 @@
       },
       "artistSearch": {
         "yourArtists": "فنانوك",
-        "onSpotify": "على Spotify",
-        "searching": "جارٍ البحث في Spotify…",
-        "followers": "{count, plural, zero {{formatted} متابع} one {متابع واحد} two {متابعان} few {{formatted} متابعين} many {{formatted} متابعًا} other {{formatted} متابع}}",
-        "notOnSpotify": "لا توجد نتيجة على Spotify. لا بأس — أبقِ الاسم كما كتبته.",
+        "searching": "جارٍ البحث…",
+        "notOnSpotify": "لا توجد نتيجة. لا بأس — أبقِ الاسم كما كتبته.",
         "notListed": "غير موجود في القائمة؟ تابع كتابة الاسم كما يجب أن يظهر.",
-        "unavailable": "بحث Spotify لا يستجيب. ما زال بإمكانك كتابة الاسم.",
-        "linked": "مرتبط بملفه على Spotify"
+        "unavailable": "البحث لا يستجيب. ما زال بإمكانك كتابة الاسم."
       }
     },
     "earnings": {

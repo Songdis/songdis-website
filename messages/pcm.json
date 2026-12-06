@@ -1300,13 +1300,10 @@
       },
       "artistSearch": {
         "yourArtists": "Your artists",
-        "onSpotify": "For Spotify",
-        "searching": "Dey search Spotify…",
-        "followers": "{count, plural, one {{formatted} follower} other {{formatted} followers}}",
-        "notOnSpotify": "Nothing match for Spotify. No wahala — leave the name as you type am.",
+        "searching": "Dey search…",
+        "notOnSpotify": "Nothing match. No wahala — leave the name as you type am.",
         "notListed": "E no dey the list? Continue to type the name the way e suppose show.",
-        "unavailable": "Spotify search no dey answer. You fit still type the name.",
-        "linked": "E don link to their Spotify profile"
+        "unavailable": "Search no dey answer. You fit still type the name."
       }
     },
     "earnings": {

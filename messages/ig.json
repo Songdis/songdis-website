@@ -1300,13 +1300,10 @@
       },
       "artistSearch": {
         "yourArtists": "Ndị na-abụ abụ gị",
-        "onSpotify": "Na Spotify",
-        "searching": "Na-achọ na Spotify…",
-        "followers": "{count, plural, other {ndị na-eso {formatted}}}",
-        "notOnSpotify": "Ọ dịghị ihe dabara na Spotify. Ọ dị mma — hapụ aha ahụ dịka i dere ya.",
+        "searching": "Na-achọ…",
+        "notOnSpotify": "Ọ dịghị ihe dabara. Ọ dị mma — hapụ aha ahụ dịka i dere ya.",
         "notListed": "Ọ nọghị na ndepụta? Gaa n’ihu dee aha ahụ dịka o kwesịrị ịpụta.",
-        "unavailable": "Ọchụchọ Spotify anaghị aza. Ị ka nwere ike ide aha ahụ.",
-        "linked": "E jikọtara ya na profaịlụ Spotify ya"
+        "unavailable": "Ọchụchọ anaghị aza. Ị ka nwere ike ide aha ahụ."
       }
     },
     "earnings": {

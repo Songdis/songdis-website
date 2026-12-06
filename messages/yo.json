@@ -1300,13 +1300,10 @@
       },
       "artistSearch": {
         "yourArtists": "Àwọn olórin rẹ",
-        "onSpotify": "Lórí Spotify",
-        "searching": "Ó ń wá a lórí Spotify…",
-        "followers": "{count, plural, other {ọmọlẹ́yìn {formatted}}}",
-        "notOnSpotify": "Kò sí èyí tó bá a mu lórí Spotify. Kò burú — fi orúkọ náà sílẹ̀ bí o ṣe tẹ̀ ẹ́.",
+        "searching": "Ó ń wá a…",
+        "notOnSpotify": "Kò sí èyí tó bá a mu. Kò burú — fi orúkọ náà sílẹ̀ bí o ṣe tẹ̀ ẹ́.",
         "notListed": "Kò sí nínú àkójọ? Máa tẹ orúkọ náà bí ó ṣe yẹ kí ó hàn.",
-        "unavailable": "Ìwádìí Spotify kò dáhùn. O ṣì lè tẹ orúkọ náà.",
-        "linked": "Ó ti so mọ́ profaili Spotify rẹ̀"
+        "unavailable": "Ìwádìí kò dáhùn. O ṣì lè tẹ orúkọ náà."
       }
     },
     "earnings": {

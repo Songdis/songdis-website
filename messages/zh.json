@@ -1300,13 +1300,10 @@
       },
       "artistSearch": {
         "yourArtists": "你的艺人",
-        "onSpotify": "Spotify 上",
-        "searching": "正在搜索 Spotify…",
-        "followers": "{count, plural, other {{formatted} 位粉丝}}",
-        "notOnSpotify": "Spotify 上没有匹配结果。没关系 — 保留你输入的名字即可。",
+        "searching": "搜索中…",
+        "notOnSpotify": "没有匹配结果。没关系 — 保留你输入的名字即可。",
         "notListed": "没找到？继续输入名字，按它应显示的样子填写。",
-        "unavailable": "Spotify 搜索暂无响应。你仍然可以直接输入名字。",
-        "linked": "已关联其 Spotify 主页"
+        "unavailable": "搜索暂无响应。你仍然可以直接输入名字。"
       }
     },
     "earnings": {
