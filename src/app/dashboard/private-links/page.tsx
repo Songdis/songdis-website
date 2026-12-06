@@ -297,7 +297,7 @@ export default function PrivateLinksPage() {
 
                         {/* Your answer, which whoever left the comment sees on the link. */}
                         {comment.reply_body && replyTo !== comment.id && (
-                          <div className="mt-2.5 pl-3 border-l-2 border-[#C30100]/40">
+                          <div className="mt-2.5 ps-3 border-s-2 border-[#C30100]/40">
                             <p className="font-body text-[#C30100] text-[11px]">{t("youReplied")}</p>
                             <p className="font-body text-white/60 text-[12px] leading-relaxed mt-0.5 whitespace-pre-line">
                               {comment.reply_body}

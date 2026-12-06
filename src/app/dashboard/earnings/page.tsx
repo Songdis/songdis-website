@@ -29,7 +29,7 @@ function StatCard({ label, value, icon, highlight, note }: {
       <p className="font-heading text-white text-2xl font-bold">{value}</p>
       {note && <p className="font-body text-white/40 text-[11px] leading-relaxed -mt-1">{note}</p>}
       {highlight && (
-        <div aria-hidden className="absolute bottom-0 right-0 w-24 h-24 pointer-events-none"
+        <div aria-hidden className="absolute bottom-0 end-0 w-24 h-24 pointer-events-none"
           style={{ background: "radial-gradient(circle at bottom right, rgba(195,1,0,0.4) 0%, transparent 70%)", filter: "blur(12px)" }} />
       )}
     </div>
@@ -273,7 +273,7 @@ export default function EarningsPage() {
                       <p className="font-body text-white text-sm font-medium">{splitName}</p>
                       <p className="font-body text-white/40 text-xs mt-0.5">{t("splits.yourShare", { pct: yourPct })}</p>
                     </div>
-                    <div className="text-right">
+                    <div className="text-end">
                       <p className="font-heading text-[#C30100] text-sm font-bold">
                         ${yourEarnings.toLocaleString("en-US", { minimumFractionDigits: 2 })}
                       </p>
@@ -400,7 +400,7 @@ function PauseNoticeIcon() {
 }
 
 function ChevronRightIcon() {
-  return <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="9 18 15 12 9 6"/></svg>;
+  return <svg className="rtl:-scale-x-100" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="9 18 15 12 9 6"/></svg>;
 }
 /** Colour and wording for a withdrawal's status: paid is green, failed or reversed red, in progress yellow. */
 function statusStyle(status: string): { cls: string; key?: string; label?: string } {

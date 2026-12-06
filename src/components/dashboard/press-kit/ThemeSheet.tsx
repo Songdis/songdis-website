@@ -58,14 +58,14 @@ export function ThemeSheet({
               aria-checked={active}
               onClick={() => onTheme(t.key)}
               className={[
-                "relative rounded-xl border p-3 text-left transition-colors overflow-hidden",
+                "relative rounded-xl border p-3 text-start transition-colors overflow-hidden",
                 "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#E5342F]",
                 active ? "border-white" : "border-white/10 hover:border-white/30",
               ].join(" ")}
             >
               {active && (
                 <span
-                  className="absolute top-2.5 right-2.5 w-4 h-4 rounded-full bg-white grid place-items-center"
+                  className="absolute top-2.5 end-2.5 w-4 h-4 rounded-full bg-white grid place-items-center"
                   aria-hidden
                 >
                   <Check size={10} className="text-black" strokeWidth={3.4} />
@@ -80,11 +80,11 @@ export function ThemeSheet({
                 aria-hidden
               >
                 <span
-                  className="absolute left-2.5 bottom-2.5 h-2 w-[52%] rounded-full"
+                  className="absolute start-2.5 bottom-2.5 h-2 w-[52%] rounded-full"
                   style={{ background: t.accent }}
                 />
                 <span
-                  className="absolute right-2.5 bottom-2 w-3 h-3 rounded-full"
+                  className="absolute end-2.5 bottom-2 w-3 h-3 rounded-full"
                   style={{ background: t.gold }}
                 />
               </span>

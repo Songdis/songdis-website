@@ -69,7 +69,7 @@ function SplitAgreementForm({ mode, split, musicUploadOptions, onClose, onSubmit
     <div className="fixed inset-0 z-50 flex items-center justify-center px-4 py-6">
       <div aria-hidden className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
       <div className="relative z-10 w-full max-w-[700px] rounded-2xl bg-[#1A0808] border border-white/[0.07] max-h-[90vh] overflow-y-auto mx-2 sm:mx-0">
-        <button onClick={onClose} className="absolute top-5 right-5 text-white/40 hover:text-white transition-colors">
+        <button onClick={onClose} className="absolute top-5 end-5 text-white/40 hover:text-white transition-colors">
           <CloseIcon />
         </button>
         <div className="p-8">
@@ -223,7 +223,7 @@ function DeleteModal({ onClose, onDelete, isLoading }: {
     <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
       <div aria-hidden className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
       <div className="relative z-10 w-full max-w-[500px] rounded-2xl bg-[#1A0808] border border-white/[0.07] p-6 sm:p-8 text-center mx-4 sm:mx-0">
-        <button onClick={onClose} className="absolute top-4 right-4 text-white/40 hover:text-white transition-colors">
+        <button onClick={onClose} className="absolute top-4 end-4 text-white/40 hover:text-white transition-colors">
           <CloseIcon />
         </button>
         <div className="flex justify-center mb-5">
@@ -296,16 +296,16 @@ function SplitCard({ split, onEdit, onDelete }: {
       <div className="border-t border-white/[0.05] pt-3">
         <div className="hidden sm:grid grid-cols-3 gap-2 mb-2">
           <p className="font-body text-white/30 text-[10px] uppercase tracking-wider">{t("collaborators")}</p>
-          <p className="font-body text-white/30 text-[10px] uppercase tracking-wider text-right">{t("role")}</p>
-          <p className="font-body text-white/30 text-[10px] uppercase tracking-wider text-right">{t("splitPct")}</p>
+          <p className="font-body text-white/30 text-[10px] uppercase tracking-wider text-end">{t("role")}</p>
+          <p className="font-body text-white/30 text-[10px] uppercase tracking-wider text-end">{t("splitPct")}</p>
         </div>
         {split.collaborators.map((c) => (
           <div key={c.email} className="flex flex-wrap sm:grid sm:grid-cols-3 gap-1 sm:gap-2 py-1.5">
             <span className="font-body text-white text-xs truncate">
               {c.name} {c.isYou && <span className="text-white/40">{t("you")}</span>}
             </span>
-            <span className="font-body text-white/60 text-xs text-right">{c.role === "Collaborator" ? t("roleCollaborator") : c.role}</span>
-            <span className="font-body text-white/60 text-xs text-right">{c.split}%</span>
+            <span className="font-body text-white/60 text-xs text-end">{c.role === "Collaborator" ? t("roleCollaborator") : c.role}</span>
+            <span className="font-body text-white/60 text-xs text-end">{c.split}%</span>
           </div>
         ))}
       </div>
@@ -446,7 +446,7 @@ export default function SplitrPage() {
               </div>
               <p className="font-heading text-white text-3xl font-bold">{s.value}</p>
               {s.highlight && (
-                <div aria-hidden className="absolute bottom-0 right-0 w-24 h-24 pointer-events-none"
+                <div aria-hidden className="absolute bottom-0 end-0 w-24 h-24 pointer-events-none"
                   style={{ background: "radial-gradient(circle at bottom right, rgba(195,1,0,0.4) 0%, transparent 70%)", filter: "blur(12px)" }} />
               )}
             </div>
@@ -563,8 +563,8 @@ export default function SplitrPage() {
               <div>
                 <div className="grid grid-cols-3 gap-2 mb-3">
                   <p className="font-body text-white/30 text-[10px] uppercase tracking-wider">{t("collaborators")}</p>
-                  <p className="font-body text-white/30 text-[10px] uppercase tracking-wider text-right">{t("role")}</p>
-                  <p className="font-body text-white/30 text-[10px] uppercase tracking-wider text-right">{t("viz.split")}</p>
+                  <p className="font-body text-white/30 text-[10px] uppercase tracking-wider text-end">{t("role")}</p>
+                  <p className="font-body text-white/30 text-[10px] uppercase tracking-wider text-end">{t("viz.split")}</p>
                 </div>
                 {vizCollabs.map((c) => (
                   <div key={c.email} className="grid grid-cols-3 gap-2 py-2">
@@ -574,8 +574,8 @@ export default function SplitrPage() {
                         {c.name} {c.isYou && <span className="text-white/40">{t("you")}</span>}
                       </span>
                     </div>
-                    <span className="font-body text-white/60 text-xs text-right">{c.role === "Collaborator" ? t("roleCollaborator") : c.role}</span>
-                    <span className="font-body text-white/60 text-xs text-right">{c.split}%</span>
+                    <span className="font-body text-white/60 text-xs text-end">{c.role === "Collaborator" ? t("roleCollaborator") : c.role}</span>
+                    <span className="font-body text-white/60 text-xs text-end">{c.split}%</span>
                   </div>
                 ))}
               </div>
@@ -645,10 +645,10 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   return <div className="flex flex-col gap-1.5"><label className="font-body text-white/70 text-xs">{label}</label>{children}</div>;
 }
 const inputCls  = "w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors";
-const selectCls = "w-full appearance-none bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm outline-none focus:border-[#C30100] transition-colors pr-8";
+const selectCls = "w-full appearance-none bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm outline-none focus:border-[#C30100] transition-colors pe-8";
 
 function CloseIcon() { return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>; }
-function ChevronIcon() { return <svg className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-white/30" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="6 9 12 15 18 9"/></svg>; }
+function ChevronIcon() { return <svg className="absolute end-3 top-1/2 -translate-y-1/2 pointer-events-none text-white/30" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="6 9 12 15 18 9"/></svg>; }
 function EditIcon() { return <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>; }
 function TrashIcon() { return <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg>; }
 function TrashLargeIcon() { return <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#C30100" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg>; }
@@ -698,7 +698,7 @@ function ReceivedSplit({ row, onChanged }: { row: SplitEarnings; onChanged: () =
             )}
           </p>
         </div>
-        <div className="text-right shrink-0">
+        <div className="text-end shrink-0">
           <p className="font-body text-white text-sm tabular-nums">{row.percentage}%</p>
           <p className="font-body text-white/40 text-[11px] tabular-nums">
             ${(Number(row.total_earnings) || 0).toFixed(2)}

@@ -50,7 +50,7 @@ export default function SessionBooked({
         </a>
       )}
 
-      <dl className="mt-6 space-y-2.5 rounded-xl border border-white/[0.07] bg-white/[0.02] p-4 text-left">
+      <dl className="mt-6 space-y-2.5 rounded-xl border border-white/[0.07] bg-white/[0.02] p-4 text-start">
         <div className="flex items-center justify-between gap-3">
           <dt className="font-body text-xs text-white/45">{t("profile")}</dt>
           <dd className="font-body text-xs font-semibold text-amber-400">{t("pendingIpi")}</dd>

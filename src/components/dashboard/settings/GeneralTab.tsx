@@ -46,10 +46,10 @@ function Input({
             ? "border-white/[0.06] text-white/50 cursor-not-allowed"
             : "border-white/10 focus:border-[#C30100]",
         ].join(" ")}
-        style={icon ? { paddingRight: "2.5rem" } : {}}
+        style={icon ? { paddingInlineEnd: "2.5rem" } : {}}
       />
       {icon && (
-        <div className="absolute right-3 top-1/2 -translate-y-1/2 text-white/30">{icon}</div>
+        <div className="absolute end-3 top-1/2 -translate-y-1/2 text-white/30">{icon}</div>
       )}
     </div>
   );

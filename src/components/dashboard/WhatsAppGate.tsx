@@ -120,7 +120,7 @@ function ProfileRow({
         aria-label={label ? `WhatsApp number for ${label}` : "WhatsApp number"}
         className="w-full rounded-full border border-white/[0.1] bg-black/30 px-5 py-3 font-body text-white text-base placeholder:text-white/25 focus:outline-none focus:border-[#25D366]/60"
       />
-      {error && <p className="font-body text-[#ff6b6b] text-[11px] mt-1.5 pl-4">{error}</p>}
+      {error && <p className="font-body text-[#ff6b6b] text-[11px] mt-1.5 ps-4">{error}</p>}
       <button
         onClick={save}
         disabled={saving || value.replace(/\D/g, "").length < 8}

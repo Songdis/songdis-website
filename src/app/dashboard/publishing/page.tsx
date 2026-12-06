@@ -756,7 +756,7 @@ function BackLink({ onClick }: { onClick: () => void }) {
       onClick={onClick}
       className="font-body text-xs text-white/40 transition-colors hover:text-white"
     >
-      ← {t("back")}
+      <span className="inline-block rtl:-scale-x-100">←</span> {t("back")}
     </button>
   );
 }

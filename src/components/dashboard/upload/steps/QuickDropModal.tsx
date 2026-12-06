@@ -234,7 +234,7 @@ export default function QuickDropModal({ onClose, onActivated, saveDraft }: Quic
         className="relative w-full max-w-[560px] rounded-2xl bg-[#1A0808] border border-white/[0.07] p-5 sm:p-8 max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
-        <button onClick={onClose} className="absolute top-5 right-5 text-white/40 hover:text-white transition-colors">
+        <button onClick={onClose} className="absolute top-5 end-5 text-white/40 hover:text-white transition-colors">
           <CloseIcon />
         </button>
 

@@ -25,7 +25,7 @@ const panel = "rounded-3xl border border-white/[0.07] bg-[#160F0F]";
 const fieldLabel = "font-body text-white/55 text-sm mb-2 block";
 const field =
   "w-full rounded-2xl border border-white/[0.09] bg-[#0D0808] px-4 py-3.5 font-body text-white text-[15px] placeholder:text-white/30 focus:outline-none focus:border-[#C30100]/70 transition-colors";
-const selectField = `${field} appearance-none pr-10 bg-no-repeat bg-[right_1rem_center] bg-[length:12px] bg-[url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23ffffff99' stroke-width='1.5'%3E%3Cpath d='M3 4.5 6 1.5 9 4.5M3 7.5 6 10.5 9 7.5'/%3E%3C/svg%3E")]`;
+const selectField = `${field} appearance-none pe-10 bg-no-repeat bg-[right_1rem_center] bg-[length:12px] bg-[url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23ffffff99' stroke-width='1.5'%3E%3Cpath d='M3 4.5 6 1.5 9 4.5M3 7.5 6 10.5 9 7.5'/%3E%3C/svg%3E")]`;
 const redPill =
   "w-full font-heading text-white uppercase text-xs tracking-[0.18em] rounded-full bg-[#C30100] hover:bg-[#a80000] disabled:opacity-40 disabled:cursor-not-allowed min-h-[52px] transition-colors shadow-[0_8px_24px_-8px_rgba(195,1,0,0.6)]";
 const outlinePill =
@@ -410,7 +410,7 @@ function ChannelTile({
       } ${disabled ? "cursor-not-allowed" : "hover:border-white/25"}`}
     >
       {selected && (
-        <span className="absolute top-2.5 right-2.5 w-6 h-6 rounded-full bg-[#C30100] flex items-center justify-center">
+        <span className="absolute top-2.5 end-2.5 w-6 h-6 rounded-full bg-[#C30100] flex items-center justify-center">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
         </span>
       )}
@@ -521,7 +521,7 @@ function WhatsAppForm({
             type="button"
             onClick={() => setKind(t.key)}
             aria-pressed={t.key === template?.key}
-            className={`rounded-2xl px-4 py-3 font-body text-sm text-left transition-colors ${
+            className={`rounded-2xl px-4 py-3 font-body text-sm text-start transition-colors ${
               t.key === template?.key ? "border-2 border-[#25D366] bg-[#0E1F14] text-white" : "border border-white/[0.09] bg-[#0D0808] text-white/70 hover:border-white/25"
             }`}
           >
@@ -555,7 +555,7 @@ function WhatsAppForm({
 
       <span className={`${fieldLabel} mt-5`}>{tr("whatFansGet")}</span>
       <div className="rounded-2xl bg-[#0B141A] p-3.5">
-        <div className="max-w-[92%] rounded-xl rounded-tl-sm bg-[#202C33] px-3.5 py-2.5 font-body text-[14px] leading-relaxed text-[#E9EDEF] whitespace-pre-line break-words">
+        <div className="max-w-[92%] rounded-xl rounded-ss-sm bg-[#202C33] px-3.5 py-2.5 font-body text-[14px] leading-relaxed text-[#E9EDEF] whitespace-pre-line break-words">
           {text}
           <p className="text-[#8696A0] text-xs mt-1.5">Reply STOP to opt out</p>
         </div>
@@ -974,7 +974,7 @@ function Sheet({ children, onClose, label, wide = false }: { children: React.Rea
         className={`relative w-full ${wide ? "sm:max-w-xl" : "sm:max-w-md"} max-h-[92vh] flex flex-col overflow-hidden rounded-t-3xl sm:rounded-3xl border border-white/[0.08] bg-[#140C0C]`}
         onClick={(e) => e.stopPropagation()}
       >
-        <button onClick={onClose} className="absolute top-3 right-3 z-10 w-9 h-9 flex items-center justify-center text-white/45 hover:text-white" aria-label={t("close")}>
+        <button onClick={onClose} className="absolute top-3 end-3 z-10 w-9 h-9 flex items-center justify-center text-white/45 hover:text-white" aria-label={t("close")}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
         </button>
         <div className="overflow-y-auto flex flex-col flex-1">{children}</div>

@@ -42,7 +42,7 @@ function Dropdown({ value, options, onChange }: {
       {open && (
         <>
           <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
-          <div className="absolute left-0 top-full mt-2 z-20 bg-[#1A0808] border border-white/[0.08] rounded-2xl overflow-hidden shadow-2xl min-w-[180px] py-1">
+          <div className="absolute start-0 top-full mt-2 z-20 bg-[#1A0808] border border-white/[0.08] rounded-2xl overflow-hidden shadow-2xl min-w-[180px] py-1">
             {options.map((opt) => (
               <button
                 key={opt.value}
@@ -84,7 +84,7 @@ function StatCard({ label, value, sub, icon, change, highlight }: {
       </div>
       {sub && <p className="font-body text-white/30 text-[11px]">{sub}</p>}
       {highlight && (
-        <div aria-hidden className="absolute bottom-0 right-0 w-24 h-24 pointer-events-none"
+        <div aria-hidden className="absolute bottom-0 end-0 w-24 h-24 pointer-events-none"
           style={{ background: "radial-gradient(circle at bottom right, rgba(195,1,0,0.4) 0%, transparent 70%)", filter: "blur(12px)" }} />
       )}
     </div>
@@ -239,7 +239,7 @@ export default function RoyaltyReportPage() {
 
         {/* Section filter */}
         <div className="flex flex-wrap items-center gap-3">
-          <p className="font-body text-white/40 text-xs uppercase tracking-widest mr-1">{t("view")}</p>
+          <p className="font-body text-white/40 text-xs uppercase tracking-widest me-1">{t("view")}</p>
           <Dropdown value={section} options={SECTIONS.map((s) => ({ value: s, label: t(`sections.${s}`) }))} onChange={(v) => { setSection(v); setPlatformPage(1); }} />
         </div>
 
@@ -267,7 +267,7 @@ export default function RoyaltyReportPage() {
                       <PlatformLogo logoUrl={p.logoUrl} name={p.name} />
                       <p className="font-body text-white text-sm">{p.name}</p>
                     </div>
-                    <div className="text-right">
+                    <div className="text-end">
                       <p className="font-body text-white text-sm font-semibold">${p.earnings.toFixed(2)}</p>
                       <p className="font-body text-white/40 text-xs">{t("streamsCount", { count: p.streams, formatted: p.streams.toLocaleString(locale) })}</p>
                     </div>
@@ -302,9 +302,9 @@ export default function RoyaltyReportPage() {
           {/* Table header */}
           <div className="hidden sm:grid grid-cols-5 gap-3 mt-5 mb-2 px-1">
             <div className="col-span-2" />
-            <p className="font-body text-white/30 text-xs text-right">{t("cols.earnings")}</p>
-            <p className="font-body text-white/30 text-xs text-right">{t("cols.streams")}</p>
-            <p className="font-body text-white/30 text-xs text-right">{t("cols.territories")}</p>
+            <p className="font-body text-white/30 text-xs text-end">{t("cols.earnings")}</p>
+            <p className="font-body text-white/30 text-xs text-end">{t("cols.streams")}</p>
+            <p className="font-body text-white/30 text-xs text-end">{t("cols.territories")}</p>
           </div>
 
           <div className="flex flex-col">
@@ -346,12 +346,12 @@ export default function RoyaltyReportPage() {
                   because the column headers are hidden at this width. sm+: `contents` dissolves the
                   wrapper so the three values drop back into the grid columns under their headers.
                 */}
-                <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 pl-8 sm:contents">
-                  <p className="font-body text-white/80 text-sm sm:text-right font-medium">{release.earnings}</p>
-                  <p className="font-body text-white/60 text-sm sm:text-right">
+                <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 ps-8 sm:contents">
+                  <p className="font-body text-white/80 text-sm sm:text-end font-medium">{release.earnings}</p>
+                  <p className="font-body text-white/60 text-sm sm:text-end">
                     {release.streams}<span className="sm:hidden text-white/30 text-xs"> {t("streamsWord")}</span>
                   </p>
-                  <p className="font-body text-white/60 text-sm sm:text-right">
+                  <p className="font-body text-white/60 text-sm sm:text-end">
                     {release.territories}<span className="sm:hidden text-white/30 text-xs"> {t("territoriesWord")}</span>
                   </p>
                 </div>
@@ -378,8 +378,8 @@ export default function RoyaltyReportPage() {
           {/* Table header */}
           <div className="hidden sm:grid grid-cols-4 gap-4 mt-5 mb-2 px-1">
             <div className="col-span-2" />
-            <p className="font-body text-white/30 text-xs text-right">{t("cols.earnings")}</p>
-            <p className="font-body text-white/30 text-xs text-right">{t("cols.streams")}</p>
+            <p className="font-body text-white/30 text-xs text-end">{t("cols.earnings")}</p>
+            <p className="font-body text-white/30 text-xs text-end">{t("cols.streams")}</p>
           </div>
 
           <div className="flex flex-col">
@@ -401,9 +401,9 @@ export default function RoyaltyReportPage() {
                   </div>
                 </div>
                 {/* Same phone treatment as Top Earning Releases: labelled, one line, `contents` at sm+. */}
-                <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 pl-12 sm:contents">
-                  <p className="font-body text-white/80 text-sm sm:text-right font-medium">{terr.earnings}</p>
-                  <p className="font-body text-white/60 text-sm sm:text-right">
+                <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 ps-12 sm:contents">
+                  <p className="font-body text-white/80 text-sm sm:text-end font-medium">{terr.earnings}</p>
+                  <p className="font-body text-white/60 text-sm sm:text-end">
                     {terr.streams}<span className="sm:hidden text-white/30 text-xs"> {t("streamsWord")}</span>
                   </p>
                 </div>
@@ -486,19 +486,19 @@ export default function RoyaltyReportPage() {
               <table className="w-full min-w-[500px]">
                 <thead>
                   <tr>
-                    <th className="text-left font-body text-white/30 text-[10px] uppercase tracking-wider font-medium pb-3 pl-1">{t("cols.month")}</th>
-                    <th className="text-right font-body text-white/30 text-[10px] uppercase tracking-wider font-medium pb-3">{t("cols.earnings")}</th>
-                    <th className="text-right font-body text-white/30 text-[10px] uppercase tracking-wider font-medium pb-3">{t("cols.streams")}</th>
-                    <th className="text-right font-body text-white/30 text-[10px] uppercase tracking-wider font-medium pb-3 pr-1">{t("cols.avgRate")}</th>
+                    <th className="text-start font-body text-white/30 text-[10px] uppercase tracking-wider font-medium pb-3 ps-1">{t("cols.month")}</th>
+                    <th className="text-end font-body text-white/30 text-[10px] uppercase tracking-wider font-medium pb-3">{t("cols.earnings")}</th>
+                    <th className="text-end font-body text-white/30 text-[10px] uppercase tracking-wider font-medium pb-3">{t("cols.streams")}</th>
+                    <th className="text-end font-body text-white/30 text-[10px] uppercase tracking-wider font-medium pb-3 pe-1">{t("cols.avgRate")}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {[...monthlyTrends].reverse().map((m, i) => (
                     <tr key={i} className="border-t border-white/[0.04] hover:bg-white/[0.02] transition-colors">
-                      <td className="py-3 font-body text-white/90 text-xs font-medium pl-1">{formatMonth(m.month, locale)}</td>
-                      <td className="py-3 font-body text-[#C30100] text-xs font-semibold text-right">${m.earnings.toFixed(2)}</td>
-                      <td className="py-3 font-body text-white/60 text-xs text-right">{m.streams.toLocaleString(locale)}</td>
-                      <td className="py-3 font-body text-white/60 text-xs text-right pr-1">${m.avgRate.toFixed(6)}</td>
+                      <td className="py-3 font-body text-white/90 text-xs font-medium ps-1">{formatMonth(m.month, locale)}</td>
+                      <td className="py-3 font-body text-[#C30100] text-xs font-semibold text-end">${m.earnings.toFixed(2)}</td>
+                      <td className="py-3 font-body text-white/60 text-xs text-end">{m.streams.toLocaleString(locale)}</td>
+                      <td className="py-3 font-body text-white/60 text-xs text-end pe-1">${m.avgRate.toFixed(6)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -593,7 +593,7 @@ function ExportModal({ onClose, data }: {
     <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
       <div aria-hidden className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
       <div className="relative z-10 w-full max-w-[420px] rounded-2xl bg-[#1A0808] border border-white/[0.07] p-8">
-        <button onClick={onClose} className="absolute top-4 right-4 text-white/40 hover:text-white transition-colors">
+        <button onClick={onClose} className="absolute top-4 end-4 text-white/40 hover:text-white transition-colors">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
         <h2 className="font-heading text-white uppercase text-lg tracking-wide mb-2">{t("exportData")}</h2>

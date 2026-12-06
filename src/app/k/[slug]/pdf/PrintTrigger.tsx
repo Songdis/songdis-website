@@ -40,7 +40,7 @@ export default function PrintTrigger() {
     <button
       type="button"
       onClick={() => window.print()}
-      className="fixed bottom-5 right-5 z-50 rounded-full bg-[#C30100] px-5 py-3 text-[13px] font-semibold uppercase tracking-[0.1em] text-white shadow-lg transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5342F] print:hidden"
+      className="fixed bottom-5 end-5 z-50 rounded-full bg-[#C30100] px-5 py-3 text-[13px] font-semibold uppercase tracking-[0.1em] text-white shadow-lg transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5342F] print:hidden"
     >
       Download PDF
     </button>

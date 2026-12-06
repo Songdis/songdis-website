@@ -304,7 +304,7 @@ export function FailureNotice({
       </p>
 
       {fields.length > 0 && (
-        <ul className="flex flex-col gap-1.5 pl-6">
+        <ul className="flex flex-col gap-1.5 ps-6">
           {fields.map(([field, messages]) => (
             <li key={field} className="font-body text-white/65 text-[11px]">
               <span className="text-white/40">{prettyField(field)}: </span>

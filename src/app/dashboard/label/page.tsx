@@ -122,7 +122,7 @@ function RosterContent() {
               <button
                 type="button"
                 onClick={() => openArtist(topArtist.artist_profile_id)}
-                className="group flex w-full items-center justify-between gap-3 text-left focus-visible:outline-none"
+                className="group flex w-full items-center justify-between gap-3 text-start focus-visible:outline-none"
               >
                 <span
                   className="min-w-0 flex-1 truncate font-heading text-xl leading-tight sm:text-2xl"
@@ -132,7 +132,7 @@ function RosterContent() {
                   {topArtist.name ?? t("profileN", { id: topArtist.artist_profile_id })}
                 </span>
                 <ArrowRight
-                  className="h-4 w-4 shrink-0 opacity-40 transition-opacity group-hover:opacity-80"
+                  className="h-4 w-4 shrink-0 opacity-40 transition-opacity group-hover:opacity-80 rtl:-scale-x-100"
                   style={{ color: INK.secondary }}
                   aria-hidden
                 />

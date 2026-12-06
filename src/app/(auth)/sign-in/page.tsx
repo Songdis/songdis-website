@@ -97,7 +97,7 @@ function SignInInner() {
           <div className="flex justify-end">
             <Link
               href="/forgot-password"
-              className="font-body text-[#C30100] text-xs hover:text-red-400 transition-colors inline-flex items-center min-h-[44px] px-2 -mr-2"
+              className="font-body text-[#C30100] text-xs hover:text-red-400 transition-colors inline-flex items-center min-h-[44px] px-2 -me-2"
             >
               {t("signIn.forgot")}
             </Link>

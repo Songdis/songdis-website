@@ -1224,12 +1224,12 @@ export default function UploadModal({
       <div aria-hidden className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm" onClick={handleClose} />
       <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto py-6 px-4">
         <div className="relative w-full max-w-[900px] rounded-2xl bg-[#1A0808] border border-white/[0.07] my-auto" onClick={(e) => e.stopPropagation()}>
-          <button onClick={handleClose} aria-label={tr("close")} className="absolute top-5 right-5 z-10 text-white/40 hover:text-white transition-colors">
+          <button onClick={handleClose} aria-label={tr("close")} className="absolute top-5 end-5 z-10 text-white/40 hover:text-white transition-colors">
             <CloseIcon />
           </button>
           <StepToaster toast={stepToast} />
           {lastAutoSavedAt && !isEditing && state.step !== "select-type" && (
-            <p className="absolute top-6 right-14 z-10 hidden sm:block font-body text-[11px] text-white/35">
+            <p className="absolute top-6 end-14 z-10 hidden sm:block font-body text-[11px] text-white/35">
               Draft saved automatically
             </p>
           )}
@@ -1350,7 +1350,7 @@ export default function UploadModal({
                           {formatReviewValue(c.from)}
                         </p>
                         <p className="text-white break-words whitespace-pre-wrap">
-                          <span className="text-white/30 mr-1.5">→</span>
+                          <span className="inline-block text-white/30 me-1.5 rtl:-scale-x-100">→</span>
                           {formatReviewValue(c.to)}
                         </p>
                       </div>
@@ -1502,18 +1502,18 @@ function DraftPicker({ drafts, onPick, onStartNew }: { drafts: DraftChoice[]; on
   };
   return (
     <div className="p-5 sm:p-8">
-      <p className="font-heading text-white uppercase text-lg tracking-wide pr-8">{tr("draftPickerTitle")}</p>
+      <p className="font-heading text-white uppercase text-lg tracking-wide pe-8">{tr("draftPickerTitle")}</p>
       <p className="font-body text-white/45 text-sm mt-1">
         {tr("draftPickerText", { count: drafts.length })}
       </p>
 
-      <ul className="mt-6 flex flex-col gap-2 max-h-[50vh] overflow-y-auto pr-1">
+      <ul className="mt-6 flex flex-col gap-2 max-h-[50vh] overflow-y-auto pe-1">
         {drafts.map((d) => (
           <li key={d.id}>
             <button
               type="button"
               onClick={() => onPick(d.id)}
-              className="w-full flex items-center gap-3 rounded-xl border border-white/[0.08] bg-white/[0.02] p-3 text-left transition-colors hover:border-[#C30100]/50 hover:bg-[#C30100]/[0.06]"
+              className="w-full flex items-center gap-3 rounded-xl border border-white/[0.08] bg-white/[0.02] p-3 text-start transition-colors hover:border-[#C30100]/50 hover:bg-[#C30100]/[0.06]"
             >
               {d.artwork ? (
                 // eslint-disable-next-line @next/next/no-img-element

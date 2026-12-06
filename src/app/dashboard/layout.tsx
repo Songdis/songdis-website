@@ -6,8 +6,6 @@ export default function DashboardSegmentLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div dir="ltr">
-      <AnalyticsV2Provider>{children}</AnalyticsV2Provider>
-    </div>
+    <AnalyticsV2Provider>{children}</AnalyticsV2Provider>
   );
 }

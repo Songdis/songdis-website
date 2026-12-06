@@ -14,7 +14,7 @@ export default function SubmittedModal({ onClose, onPitchDSPs }: SubmittedProps)
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
       <div aria-hidden className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
       <div className="relative z-10 w-full max-w-[520px] rounded-2xl bg-[#1A0808] border border-white/[0.07] p-6 sm:p-10 text-center overflow-hidden max-h-[90vh] overflow-y-auto">
-        <button onClick={onClose} className="absolute top-5 right-5 text-white/40 hover:text-white transition-colors">
+        <button onClick={onClose} className="absolute top-5 end-5 text-white/40 hover:text-white transition-colors">
           <CloseIcon />
         </button>
 
@@ -42,7 +42,7 @@ export default function SubmittedModal({ onClose, onPitchDSPs }: SubmittedProps)
         <div className="relative h-40 mb-6 sm:mb-8 flex items-center justify-center scale-75 sm:scale-100">
           {/* Back card: TIDAL */}
           <div
-            className="absolute w-56 rounded-xl bg-[#0E1420] border border-blue-400/[0.15] p-4 text-left shadow-lg"
+            className="absolute w-56 rounded-xl bg-[#0E1420] border border-blue-400/[0.15] p-4 text-start shadow-lg"
             style={{ transform: "translate(-64px, -18px) rotate(-10deg)", zIndex: 1 }}
           >
             <div className="flex items-center gap-2.5 mb-8">
@@ -56,7 +56,7 @@ export default function SubmittedModal({ onClose, onPitchDSPs }: SubmittedProps)
 
           {/* Middle card: Spotify */}
           <div
-            className="absolute w-56 rounded-xl bg-[#0E1410] border border-green-400/[0.15] p-4 text-left shadow-lg"
+            className="absolute w-56 rounded-xl bg-[#0E1410] border border-green-400/[0.15] p-4 text-start shadow-lg"
             style={{ transform: "translate(-24px, -6px) rotate(-5deg)", zIndex: 2 }}
           >
             <div className="flex items-center gap-2.5 mb-8">
@@ -70,7 +70,7 @@ export default function SubmittedModal({ onClose, onPitchDSPs }: SubmittedProps)
 
           {/* Front card: Apple Music, with real thumbnails */}
           <div
-            className="absolute w-52 rounded-xl bg-[#150808] border border-white/[0.08] p-3 text-left shadow-2xl"
+            className="absolute w-52 rounded-xl bg-[#150808] border border-white/[0.08] p-3 text-start shadow-2xl"
             style={{ transform: "translate(20px, 8px) rotate(3deg)", zIndex: 3 }}
           >
             <div className="flex items-center gap-2 mb-3">

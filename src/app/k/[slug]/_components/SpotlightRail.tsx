@@ -63,7 +63,7 @@ export default function SpotlightRail({
             type="button"
             onClick={close}
             aria-label="Close"
-            className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-black/50 text-white sm:right-6 sm:top-6"
+            className="absolute end-4 top-4 grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-black/50 text-white sm:end-6 sm:top-6"
           >
             <X className="h-[18px] w-[18px]" strokeWidth={2.4} />
           </button>

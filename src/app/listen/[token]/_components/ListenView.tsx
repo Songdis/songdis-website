@@ -621,7 +621,7 @@ export default function ListenView({
           way every music app does it. From sm up it becomes the sleeve-beside-details row
           that reads better when there is width to spare.
         */}
-        <header className="flex flex-col sm:flex-row gap-5 sm:gap-6 items-center sm:items-start text-center sm:text-left">
+        <header className="flex flex-col sm:flex-row gap-5 sm:gap-6 items-center sm:items-start text-center sm:text-start">
           <Artwork
             url={release.artwork_url}
             title={release.title}
@@ -676,7 +676,7 @@ export default function ListenView({
                 </button>
 
                 {isAlbum && (
-                  <span className="font-body text-white/25 text-xs w-5 text-right shrink-0">
+                  <span className="font-body text-white/25 text-xs w-5 text-end shrink-0">
                     {track.number}
                   </span>
                 )}
@@ -693,14 +693,14 @@ export default function ListenView({
                       <span className="text-white/40"> ({track.mix_version})</span>
                     ) : null}
                     {track.explicit && (
-                      <span className="ml-2 align-middle text-[9px] font-heading tracking-wider px-1.5 py-0.5 rounded bg-white/10 text-white/50">
+                      <span className="ms-2 align-middle text-[9px] font-heading tracking-wider px-1.5 py-0.5 rounded bg-white/10 text-white/50">
                         E
                       </span>
                     )}
                   </p>
 
                   <p className="font-body text-white/30 text-[11px] mt-0.5">
-                    <span className="text-white/20 mr-1">ISRC</span>
+                    <span className="text-white/20 me-1">ISRC</span>
                     {track.isrc ? (
                       <span className="font-mono select-all">{track.isrc}</span>
                     ) : (
@@ -774,7 +774,7 @@ export default function ListenView({
               </div>
 
               {rating_open && (
-                <div className="ml-0 sm:ml-14 flex flex-wrap items-center gap-2 rounded-lg bg-[#160D0D] border border-white/[0.05] px-3 py-2.5">
+                <div className="ms-0 sm:ms-14 flex flex-wrap items-center gap-2 rounded-lg bg-[#160D0D] border border-white/[0.05] px-3 py-2.5">
                   <span className="flex items-center gap-0.5">
                     {[1, 2, 3, 4, 5].map((star) => (
                       <button
@@ -803,7 +803,7 @@ export default function ListenView({
               {/* Only when asked for. The page is for listening; feedback already left should
                   not push the next track off the screen. */}
               {open && (
-                <div className="ml-0 sm:ml-14 flex flex-col gap-2 pb-1">
+                <div className="ms-0 sm:ms-14 flex flex-col gap-2 pb-1">
                   {(expanded === track.id ? mine : mine.slice(0, 2)).map((comment) => (
                     <div key={comment.id} className="rounded-lg bg-[#160D0D] border border-white/[0.05] px-3 py-2.5">
                       <p className="font-body text-white/80 text-[12px]">
@@ -816,7 +816,7 @@ export default function ListenView({
                               const el = audioRef.current;
                               if (el && track.id === activeId) el.currentTime = comment.at_seconds ?? 0;
                             }}
-                            className="ml-2 text-[#C30100] hover:underline"
+                            className="ms-2 text-[#C30100] hover:underline"
                           >
                             at {formatDuration(comment.at_seconds)}
                           </button>
@@ -829,7 +829,7 @@ export default function ListenView({
                       {/* The artist answered. Shown to whoever left the comment, so feedback
                           feels heard rather than posted into a void. */}
                       {comment.reply_body && (
-                        <div className="mt-2.5 pl-3 border-l-2 border-[#C30100]/40">
+                        <div className="mt-2.5 ps-3 border-s-2 border-[#C30100]/40">
                           <p className="font-body text-[11px] text-[#C30100]">
                             {release.artist ?? "The artist"} replied
                           </p>
@@ -946,7 +946,7 @@ export default function ListenView({
             Pinned to the bottom of the screen on a phone, where a floating card inset by 16px
             just loses width the seek bar needs. On a wider screen it stays a card.
           */
-          <div className="fixed sm:sticky bottom-0 sm:bottom-4 left-0 right-0 sm:left-auto sm:right-auto z-20 border-t sm:border border-white/10 bg-[#1A0D0D]/95 backdrop-blur px-4 py-3 sm:p-4 sm:rounded-2xl flex items-center gap-3 sm:gap-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:pb-4">
+          <div className="fixed sm:sticky bottom-0 sm:bottom-4 start-0 end-0 sm:start-auto sm:end-auto z-20 border-t sm:border border-white/10 bg-[#1A0D0D]/95 backdrop-blur px-4 py-3 sm:p-4 sm:rounded-2xl flex items-center gap-3 sm:gap-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:pb-4">
             {/* Previous only earns its space on a release with more than one track. */}
             {isAlbum && (
               <button
@@ -994,7 +994,7 @@ export default function ListenView({
                   className="flex-1 h-1 accent-[#C30100] cursor-pointer"
                 />
 
-                <span className="font-body text-white/40 text-[10px] tabular-nums w-9 text-right">
+                <span className="font-body text-white/40 text-[10px] tabular-nums w-9 text-end">
                   {formatDuration(Math.floor(length))}
                 </span>
               </div>
@@ -1030,7 +1030,7 @@ export default function ListenView({
                 <RepeatIcon />
                 {/* The 1 is how every player distinguishes repeat-one from repeat-all. */}
                 {repeat === "one" && (
-                  <span className="absolute -top-0.5 -right-0.5 text-[8px] font-heading bg-[#C30100] text-white rounded-full w-3.5 h-3.5 flex items-center justify-center">
+                  <span className="absolute -top-0.5 -end-0.5 text-[8px] font-heading bg-[#C30100] text-white rounded-full w-3.5 h-3.5 flex items-center justify-center">
                     1
                   </span>
                 )}
@@ -1095,7 +1095,7 @@ export default function ListenView({
           account has no profile behind it rather than left as an empty heading.
         */}
         {(page.artist?.bio || page.artist?.socials?.length || page.artist?.press_kit_url) && (
-          <section className="rounded-2xl border border-white/[0.06] bg-[#120B0B] p-4 sm:p-5 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-3 sm:gap-4">
+          <section className="rounded-2xl border border-white/[0.06] bg-[#120B0B] p-4 sm:p-5 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-start gap-3 sm:gap-4">
             {page.artist.image_url && (
               <div className="relative w-16 h-16 rounded-full overflow-hidden bg-white/[0.04] shrink-0">
                 <Image
@@ -1272,7 +1272,7 @@ function Fact({
       className={[
         // The background paints the cell inside the grid's 1px gaps, which is what draws the
         // dividing lines on a phone. Above sm the card dissolves back into plain text.
-        "bg-[#120B0B] px-3 py-2.5 text-left sm:bg-transparent sm:p-0",
+        "bg-[#120B0B] px-3 py-2.5 text-start sm:bg-transparent sm:p-0",
         wide ? "col-span-2 sm:col-span-1" : "",
       ].join(" ")}
     >

@@ -130,7 +130,7 @@ function CoSignCardBody({
         </label>
         <div className="mb-3 flex items-center rounded-2xl border border-[var(--pk-line)] bg-black/35 px-4 focus-within:border-[var(--pk-accent)] sm:px-5">
           <span
-            className="mr-2 text-[26px] font-extrabold text-[var(--pk-text)]"
+            className="me-2 text-[26px] font-extrabold text-[var(--pk-text)]"
             style={{ fontFamily: "var(--pk-headline)" }}
             aria-hidden
           >
@@ -500,7 +500,7 @@ function Row({
       <dt className="shrink-0 text-[11px] uppercase tracking-[0.12em] text-[var(--pk-muted-2)]">
         {label}
       </dt>
-      <dd className="ml-auto flex min-w-0 items-center gap-3 text-right">
+      <dd className="ms-auto flex min-w-0 items-center gap-3 text-end">
         <span className="truncate text-[14px] font-semibold text-[var(--pk-text)]">{value}</span>
         {action}
       </dd>

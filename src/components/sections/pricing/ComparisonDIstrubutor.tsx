@@ -184,24 +184,24 @@ const CompareDistributors: React.FC = () => {
                     }}
                   >
                     {/* Feature name */}
-                    <div className="flex items-center px-4 sm:px-6 py-6 border-r border-white/[0.06]">
+                    <div className="flex items-center px-4 sm:px-6 py-6 border-e border-white/[0.06]">
                       <span className="font-body text-white/70 text-sm leading-relaxed">
                         {row.feature}
                       </span>
                     </div>
 
                     {/* Songdis */}
-                    <div className="flex items-center justify-center px-3 py-6 border-r border-white/[0.06]">
+                    <div className="flex items-center justify-center px-3 py-6 border-e border-white/[0.06]">
                       <CellValue value={row.songdis} isSongdis />
                     </div>
 
                     {/* Distrokid */}
-                    <div className="flex items-center justify-center px-3 py-6 border-r border-white/[0.06]">
+                    <div className="flex items-center justify-center px-3 py-6 border-e border-white/[0.06]">
                       <CellValue value={row.distrokid} />
                     </div>
 
                     {/* Tunecore */}
-                    <div className="flex items-center justify-center px-3 py-6 border-r border-white/[0.06]">
+                    <div className="flex items-center justify-center px-3 py-6 border-e border-white/[0.06]">
                       <CellValue value={row.tunecore} />
                     </div>
 

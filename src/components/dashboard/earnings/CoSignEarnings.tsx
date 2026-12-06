@@ -97,7 +97,7 @@ export default function CoSignEarnings({ destination }: { destination: PayoutAcc
             <p className="font-body text-xs text-white/45">{t("subtitle")}</p>
           </div>
         </div>
-        <div className="text-right">
+        <div className="text-end">
           <p className="font-body text-[11px] text-white/45">{t("ready")}</p>
           <p className="font-heading text-xl font-bold tabular-nums text-white">{formatNaira(data.available_kobo)}</p>
         </div>
@@ -146,7 +146,7 @@ export default function CoSignEarnings({ destination }: { destination: PayoutAcc
               </div>
 
               {latest && (
-                <ul className="mt-2.5 space-y-1 pl-[52px]">
+                <ul className="mt-2.5 space-y-1 ps-[52px]">
                   {a.payouts.slice(0, 3).map((p) => (
                     <li key={p.id} className="flex flex-wrap items-baseline justify-between gap-x-3 font-body text-xs">
                       <span className="text-white/70 tabular-nums">

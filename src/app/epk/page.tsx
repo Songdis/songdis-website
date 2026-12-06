@@ -40,7 +40,7 @@ const Tick = () => (
 );
 
 const Squiggle = ({ color }: { color: string }) => (
-  <svg aria-hidden="true" viewBox="0 0 300 30" preserveAspectRatio="none" className="absolute -bottom-3 left-0 h-[0.28em] w-full">
+  <svg aria-hidden="true" viewBox="0 0 300 30" preserveAspectRatio="none" className="absolute -bottom-3 start-0 h-[0.28em] w-full">
     <path d="M4 20 C 60 4, 110 28, 160 14 S 250 6, 296 16" fill="none" stroke={color} strokeWidth="6" strokeLinecap="round" />
   </svg>
 );
@@ -119,9 +119,9 @@ export default function EpkLanding() {
 
         {/* Three real kits, stacked like flyers */}
         <div className="relative mx-auto h-[440px] w-full max-w-[520px] sm:h-[560px]">
-          <div aria-hidden className="absolute left-[8%] top-[6%] h-[70%] w-[46%] -rotate-6 bg-[#FF4A2B]" />
-          <div aria-hidden className="absolute right-[4%] top-[2%] h-[64%] w-[42%] rotate-6 bg-[#0038FF]" />
-          <div aria-hidden className="absolute bottom-[4%] left-[30%] h-[40%] w-[44%] rotate-2 bg-[#FFE08A]" />
+          <div aria-hidden className="absolute start-[8%] top-[6%] h-[70%] w-[46%] -rotate-6 bg-[#FF4A2B]" />
+          <div aria-hidden className="absolute end-[4%] top-[2%] h-[64%] w-[42%] rotate-6 bg-[#0038FF]" />
+          <div aria-hidden className="absolute bottom-[4%] start-[30%] h-[40%] w-[44%] rotate-2 bg-[#FFE08A]" />
           {KITS.slice(0, 3).map((k, i) => (
             <a
               key={k.slug}
@@ -132,11 +132,11 @@ export default function EpkLanding() {
               <KitPhone kit={k} priority={i === 2} className="transition-transform duration-300 group-hover:-translate-y-2" />
             </a>
           ))}
-          <div className="absolute -left-1 bottom-[10%] z-10 rotate-[-4deg] bg-[#101010] px-4 py-3 text-white sm:left-[-4%]">
+          <div className="absolute -start-1 bottom-[10%] z-10 rotate-[-4deg] bg-[#101010] px-4 py-3 text-white sm:start-[-4%]">
             <p className="el text-[10px] text-white/60">Ready in</p>
             <p className="ed text-[40px]">0:42</p>
           </div>
-          <div className="absolute right-0 bottom-[2%] z-10 rotate-[3deg] bg-[#FF77CD] px-4 py-3 sm:right-[-2%]">
+          <div className="absolute end-0 bottom-[2%] z-10 rotate-[3deg] bg-[#FF77CD] px-4 py-3 sm:end-[-2%]">
             <p className="text-[14px] font-bold">New release added</p>
             <p className="text-[12px]">automatically, overnight</p>
           </div>
@@ -252,9 +252,9 @@ export default function EpkLanding() {
         <h2 className="ed mt-3 text-[64px] sm:text-[92px]">
           What&apos;s on <span className="text-[#FF4A2B]">the page.</span>
         </h2>
-        <div className="mt-12 grid border-l-2 border-t-2 border-[#101010] sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid border-s-2 border-t-2 border-[#101010] sm:grid-cols-2 lg:grid-cols-3">
           {INSIDE.map(([title, body], i) => (
-            <div key={title} className="border-b-2 border-r-2 border-[#101010] p-6">
+            <div key={title} className="border-b-2 border-e-2 border-[#101010] p-6">
               <p className="ed text-[40px] text-[#0038FF]">{String(i + 1).padStart(2, "0")}</p>
               <h3 className="ed mt-3 text-[32px]">{title}</h3>
               <p className="mt-2 text-[15.5px] leading-relaxed text-[#3A3A3A]">{body}</p>
@@ -282,7 +282,7 @@ export default function EpkLanding() {
             </ul>
           </div>
           <div className="relative mx-auto w-full max-w-[420px]">
-            <div aria-hidden className="absolute -right-4 -top-4 h-full w-full bg-[#FF77CD]" />
+            <div aria-hidden className="absolute -end-4 -top-4 h-full w-full bg-[#FF77CD]" />
             <div className="relative bg-[#F4F4F4] p-6 text-[#101010]">
               <div className="flex items-center gap-3">
                 <span className="relative h-11 w-11 overflow-hidden rounded-full"><Image src="/epk/kdiv-coco.jpg" alt="Kdiv Coco's profile photo on the co-sign card" fill sizes="44px" className="object-cover" /></span>
@@ -346,7 +346,7 @@ export default function EpkLanding() {
             </div>
           </div>
           <div className="relative mx-auto aspect-[4/5] w-full max-w-[380px]">
-            <div aria-hidden className="absolute -left-4 -top-4 h-full w-full bg-[#0038FF]" />
+            <div aria-hidden className="absolute -start-4 -top-4 h-full w-full bg-[#0038FF]" />
             <Image src="/epk/mollythevibe.jpg" alt="Mollythevibe, Afro R&B artist from Lagos, in a black-and-white portrait" fill sizes="380px" className="relative object-cover" />
           </div>
         </div>

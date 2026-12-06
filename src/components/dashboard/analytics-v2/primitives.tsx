@@ -367,7 +367,7 @@ export function ErrorPanel({
       </p>
 
       {fields.length > 0 && (
-        <ul className="flex flex-col gap-1.5 pl-6">
+        <ul className="flex flex-col gap-1.5 ps-6">
           {fields.map(([field, messages]) => (
             <li key={field} className="font-body text-white/60 text-[11px]">
               <span className="text-white/40 capitalize">{field.replace(/_/g, " ")}: </span>
@@ -463,7 +463,7 @@ export function TableView<T>({
                     scope="col"
                     className={[
                       "font-body text-white/35 text-[10px] uppercase tracking-wider font-normal pb-2 border-b border-white/[0.06] whitespace-nowrap",
-                      col.align === "right" ? "text-right pl-3" : "text-left pr-3",
+                      col.align === "right" ? "text-end ps-3" : "text-start pe-3",
                     ].join(" ")}
                   >
                     {col.header}
@@ -480,8 +480,8 @@ export function TableView<T>({
                       className={[
                         "font-body text-white/70 text-[11px] py-2 whitespace-nowrap",
                         col.align === "right"
-                          ? "text-right pl-3 tabular-nums"
-                          : "text-left pr-3",
+                          ? "text-end ps-3 tabular-nums"
+                          : "text-start pe-3",
                       ].join(" ")}
                     >
                       {col.render(row)}
@@ -557,7 +557,7 @@ export function SegmentedControl<T extends string>({
                 : "text-white/45 hover:text-white/80 border border-transparent hover:border-white/10",
             ].join(" ")}
           >
-            {active && <Check size={10} className="inline mr-1 -mt-px" aria-hidden />}
+            {active && <Check size={10} className="inline me-1 -mt-px" aria-hidden />}
             {opt.label}
           </button>
         );

@@ -50,7 +50,7 @@ export default function AuthLayout({ children, heroImage = "singer" }: AuthLayou
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute -top-20 -left-20 w-72 h-72 rounded-full opacity-20"
+          className="pointer-events-none absolute -top-20 -start-20 w-72 h-72 rounded-full opacity-20"
           style={{ background: "radial-gradient(circle, rgba(195,1,0,0.5) 0%, transparent 70%)", filter: "blur(60px)" }}
         />
 
@@ -79,7 +79,7 @@ export default function AuthLayout({ children, heroImage = "singer" }: AuthLayou
           />
 
           {/* Testimonial overlay */}
-          <div className="absolute bottom-0 left-0 right-0 z-10 px-8 py-8">
+          <div className="absolute bottom-0 start-0 end-0 z-10 px-8 py-8">
             <svg className="mb-3 opacity-60" width="20" height="16" viewBox="0 0 20 16" fill="none">
               <path d="M0 16V10.24C0 8.777 0.29 7.394 0.87 6.09 1.467 4.77 2.267 3.613 3.27 2.62 4.29 1.61 5.453 0.793 6.76 0.17L8.32 2.15C7.28 2.62 6.37 3.277 5.6 4.12 4.847 4.963 4.363 5.943 4.15 7.06H8.32V16H0ZM11.68 16V10.24C11.68 8.777 11.97 7.394 12.55 6.09 13.147 4.77 13.947 3.613 14.95 2.62 15.97 1.61 17.133 0.793 18.44 0.17L20 2.15C18.96 2.62 18.05 3.277 17.28 4.12 16.527 4.963 16.043 5.943 15.83 7.06H20V16H11.68Z" fill="white" />
             </svg>

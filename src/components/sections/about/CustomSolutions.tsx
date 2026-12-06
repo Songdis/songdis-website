@@ -49,7 +49,7 @@ const CARDS = [
 ───────────────────────────────────────────────────────── */
 const ComingSoonBubble: React.FC = () => (
   <div
-    className="absolute -top-5 right-8 z-20"
+    className="absolute -top-5 end-8 z-20"
     style={{ transform: "rotate(3deg)" }}
   >
     <div className="relative px-4 py-2 rounded-2xl border border-[#C30100] bg-[#1A0808]">
@@ -58,7 +58,7 @@ const ComingSoonBubble: React.FC = () => (
       </span>
       <div
         aria-hidden="true"
-        className="absolute -bottom-[7px] left-5 w-3 h-3 bg-[#1A0808] border-r border-b border-[#C30100]"
+        className="absolute -bottom-[7px] start-5 w-3 h-3 bg-[#1A0808] border-e border-b border-[#C30100]"
         style={{ transform: "rotate(45deg)" }}
       />
     </div>
@@ -141,7 +141,7 @@ const CustomSolutions: React.FC = () => {
       {/* ── Bottom-left red glow ── */}
       <div
         aria-hidden="true"
-        className="absolute bottom-0 left-0 w-[600px] h-[600px] pointer-events-none"
+        className="absolute bottom-0 start-0 w-[600px] h-[600px] pointer-events-none"
         style={{
           background: "radial-gradient(ellipse at bottom left, rgba(195,1,0,0.3) 0%, transparent 65%)",
           filter: "blur(80px)",

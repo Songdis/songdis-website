@@ -166,7 +166,7 @@ export default function PayPage() {
             </div>
 
             {view.note && (
-              <div className="relative mt-6 rounded-2xl rounded-tl-sm border border-white/10 bg-white/[0.04] px-4 py-3">
+              <div className="relative mt-6 rounded-2xl rounded-ss-sm border border-white/10 bg-white/[0.04] px-4 py-3">
                 <p className="font-body text-sm leading-relaxed text-white/85">&ldquo;{view.note}&rdquo;</p>
                 <p className="mt-1.5 font-body text-[11px] text-white/40">— {first}</p>
               </div>

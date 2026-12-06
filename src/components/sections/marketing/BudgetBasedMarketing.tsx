@@ -137,7 +137,7 @@ const BudgetBasedMarketing: React.FC = () => {
           ── */}
 
           {/* Mobile tabs — full width switcher */}
-          <div className="lg:hidden flex gap-3 mb-0 absolute top-0 left-0 right-0 z-10 justify-center">
+          <div className="lg:hidden flex gap-3 mb-0 absolute top-0 start-0 end-0 z-10 justify-center">
             <PillTab
               label="What's Included"
               active={activeTab === "included"}
@@ -151,7 +151,7 @@ const BudgetBasedMarketing: React.FC = () => {
           </div>
 
           {/* Desktop tabs — two columns, each centered above its column */}
-          <div className="hidden lg:grid grid-cols-2 absolute top-0 left-0 right-0 z-10">
+          <div className="hidden lg:grid grid-cols-2 absolute top-0 start-0 end-0 z-10">
             <div className="flex items-center justify-center">
               <PillTab label="What's Included" />
             </div>

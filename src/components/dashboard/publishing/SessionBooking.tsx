@@ -87,7 +87,7 @@ export default function SessionBooking({
         onClick={step === "confirm" ? () => setStep("pick") : onBack}
         className="font-body text-xs text-white/40 transition-colors hover:text-white"
       >
-        ← {tp("back")}
+        <span className="inline-block rtl:-scale-x-100">←</span> {tp("back")}
       </button>
 
       <div className="mt-4 flex gap-1.5" aria-hidden>
@@ -228,7 +228,7 @@ function Row({
     <div className="flex items-center justify-between gap-3 py-1.5">
       <dt className="font-body text-xs text-white/45">{label}</dt>
       <dd
-        className={`flex items-center gap-1.5 text-right font-body text-sm ${
+        className={`flex items-center gap-1.5 text-end font-body text-sm ${
           accent ? "font-semibold text-[#ff6b68]" : "font-medium text-white"
         }`}
       >

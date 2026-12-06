@@ -186,7 +186,7 @@ export default function WithdrawModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center px-4 py-6">
       <div aria-hidden className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
       <div className="relative z-10 w-full max-w-[620px] rounded-2xl bg-[#1A0808] border border-white/[0.07] max-h-[90vh] overflow-y-auto">
-        <button onClick={onClose} className="absolute top-4 right-4 text-white/40 hover:text-white transition-colors z-10">
+        <button onClick={onClose} className="absolute top-4 end-4 text-white/40 hover:text-white transition-colors z-10">
           <CloseIcon />
         </button>
 
@@ -266,14 +266,14 @@ export default function WithdrawModal({
                 {/* Every currency can be picked (for demos), but payouts still go out in NGN:
                     the request always sends `currency`, never this display choice. */}
                 <div className="relative">
-                  <select value={shownCurrency} onChange={(e) => setShownCurrency(e.target.value)} className={`${inputCls} appearance-none pr-10 cursor-pointer`} aria-label={t("withdraw.targetCurrency")}>
+                  <select value={shownCurrency} onChange={(e) => setShownCurrency(e.target.value)} className={`${inputCls} appearance-none pe-10 cursor-pointer`} aria-label={t("withdraw.targetCurrency")}>
                     {PAYOUT_CURRENCIES.map((c) => (
                       <option key={c.code} value={c.code} className="bg-[#0E0808]">
                         {currencyName(locale, c.code, c.name)} ({c.code})
                       </option>
                     ))}
                   </select>
-                  <svg className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-white/40" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden><polyline points="6 9 12 15 18 9" /></svg>
+                  <svg className="pointer-events-none absolute end-4 top-1/2 -translate-y-1/2 text-white/40" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden><polyline points="6 9 12 15 18 9" /></svg>
                 </div>
               </Field>
 
@@ -386,7 +386,7 @@ export default function WithdrawModal({
 
                     return rows.map(({ label, value, muted }) => (
                       <div key={label} className="flex items-center justify-between">
-                        <p className={muted ? "font-body text-white/35 text-[11px] pl-3" : "font-body text-white/50 text-xs"}>
+                        <p className={muted ? "font-body text-white/35 text-[11px] ps-3" : "font-body text-white/50 text-xs"}>
                           {label}
                         </p>
                         <p className={muted ? "font-body text-white/60 text-[11px]" : "font-body text-white text-xs font-medium"}>

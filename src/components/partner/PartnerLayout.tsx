@@ -61,11 +61,11 @@ export default function PartnerLayout({ children, pageTitle, partnerName }: Part
 
       <div
         className={[
-          "fixed inset-y-0 left-0 z-50 lg:static lg:z-auto lg:flex transition-transform duration-300",
-          sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0",
+          "fixed inset-y-0 start-0 z-50 lg:static lg:z-auto lg:flex transition-transform duration-300",
+          sidebarOpen ? "translate-x-0" : "-translate-x-full rtl:translate-x-full lg:translate-x-0 lg:rtl:translate-x-0",
         ].join(" ")}
       >
-        <aside className="w-[240px] h-full bg-[#140C0C] border-r border-white/[0.06] flex flex-col">
+        <aside className="w-[240px] h-full bg-[#140C0C] border-e border-white/[0.06] flex flex-col">
           <div className="px-5 py-6 flex items-center justify-between">
             <Image
               src="/images/logo.svg"
@@ -119,7 +119,7 @@ export default function PartnerLayout({ children, pageTitle, partnerName }: Part
           <div className="p-3">
             <button
               onClick={signOut}
-              className="w-full text-left font-body text-[13px] text-white/50 hover:text-white px-2.5 py-2 rounded-lg hover:bg-white/[0.04] transition-all duration-200"
+              className="w-full text-start font-body text-[13px] text-white/50 hover:text-white px-2.5 py-2 rounded-lg hover:bg-white/[0.04] transition-all duration-200"
             >
               Sign out
             </button>

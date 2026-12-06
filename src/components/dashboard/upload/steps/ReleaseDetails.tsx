@@ -29,7 +29,7 @@ function ArtworkGenerator({
         className="relative w-full max-w-[860px] rounded-2xl bg-[#1A0808] border border-white/[0.07] p-5 sm:p-8 overflow-y-auto max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
-        <button onClick={onClose} className="absolute top-5 right-5 text-white/40 hover:text-white transition-colors">
+        <button onClick={onClose} className="absolute top-5 end-5 text-white/40 hover:text-white transition-colors">
           <CloseIcon />
         </button>
 
@@ -76,7 +76,7 @@ function DashSelect({ value, onChange, options }: { value: string; onChange: (v:
   return (
     <div className="relative">
       <select value={value} onChange={(e) => onChange(e.target.value)}
-        className="w-full appearance-none bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm outline-none focus:border-[#C30100] transition-colors pr-8">
+        className="w-full appearance-none bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm outline-none focus:border-[#C30100] transition-colors pe-8">
         {normalised.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
       </select>
       <ChevronIcon />
@@ -407,7 +407,7 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
               <select
                 value={state.primaryArtist}
                 onChange={(e) => handlePrimaryArtistChange(e.target.value)}
-                className="w-full appearance-none bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm outline-none focus:border-[#C30100] transition-colors pr-8"
+                className="w-full appearance-none bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm outline-none focus:border-[#C30100] transition-colors pe-8"
               >
                 {profiles.length === 0 && (
                   <option value="">{t("noProfiles")}</option>
@@ -494,13 +494,13 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
                 className={`w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-sm outline-none focus:border-[#C30100] transition-colors ${
                   canEditLabel
                     ? "text-white placeholder:text-white/25"
-                    : "text-white/50 cursor-not-allowed pr-32"
+                    : "text-white/50 cursor-not-allowed pe-32"
                 }`}
               />
               {!canEditLabel && (
                 <Link
                   href="/dashboard/settings?tab=subscription"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-amber-400 hover:text-amber-300 hover:underline whitespace-nowrap"
+                  className="absolute end-3 top-1/2 -translate-y-1/2 text-xs text-amber-400 hover:text-amber-300 hover:underline whitespace-nowrap"
                 >
                   {t("upgradeGrowth")}
                 </Link>
@@ -647,7 +647,7 @@ function ArtistNameInput({ profiles, value, onChange }: { profiles: ArtistProfil
         className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-2.5 font-body text-white text-xs placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors"
       />
       {open && filtered.length > 0 && (
-        <div className="absolute z-50 top-full left-0 right-0 mt-1 bg-[#1A0808] border border-white/[0.07] rounded-lg shadow-xl max-h-40 overflow-y-auto">
+        <div className="absolute z-50 top-full start-0 end-0 mt-1 bg-[#1A0808] border border-white/[0.07] rounded-lg shadow-xl max-h-40 overflow-y-auto">
           {filtered.map((p) => {
             const name = p.stageName || p.fullName;
             return (
@@ -655,10 +655,10 @@ function ArtistNameInput({ profiles, value, onChange }: { profiles: ArtistProfil
                 key={p.id}
                 type="button"
                 onMouseDown={(e) => { e.preventDefault(); onChange(name, p.id); setSearch(name); setOpen(false); }}
-                className="w-full text-left px-4 py-2 font-body text-white text-xs hover:bg-white/[0.05] transition-colors"
+                className="w-full text-start px-4 py-2 font-body text-white text-xs hover:bg-white/[0.05] transition-colors"
               >
                 {name}
-                {p.fullName && p.stageName ? <span className="text-white/30 ml-1">({p.fullName})</span> : null}
+                {p.fullName && p.stageName ? <span className="text-white/30 ms-1">({p.fullName})</span> : null}
               </button>
             );
           })}
@@ -670,6 +670,6 @@ function ArtistNameInput({ profiles, value, onChange }: { profiles: ArtistProfil
 
 function UploadIcon() { return <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C30100" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>; }
 function AyoIcon() { return <svg width="14" height="14" viewBox="0 0 24 24" fill="#C30100"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>; }
-function ChevronIcon() { return <svg className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-white/30" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="6 9 12 15 18 9"/></svg>; }
+function ChevronIcon() { return <svg className="absolute end-3 top-1/2 -translate-y-1/2 pointer-events-none text-white/30" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="6 9 12 15 18 9"/></svg>; }
 function CloseIcon() { return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>; }
 function SparkleIcon() { return <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg>; }

@@ -139,7 +139,7 @@ const WhatYouCanExpect: React.FC = () => {
       {/* ── Bottom-right red glow ── */}
       <div
         aria-hidden="true"
-        className="absolute bottom-0 right-0 w-[600px] h-[600px] pointer-events-none"
+        className="absolute bottom-0 end-0 w-[600px] h-[600px] pointer-events-none"
         style={{
           background:
             "radial-gradient(ellipse at bottom right, rgba(195,1,0,0.25) 0%, transparent 65%)",

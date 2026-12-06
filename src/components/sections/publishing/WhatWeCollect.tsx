@@ -122,7 +122,7 @@ const WhatWeCollect: React.FC = () => {
       {/* ── Top red glow ── */}
       <div
         aria-hidden="true"
-        className="absolute top-0 right-0 w-[600px] h-[600px] pointer-events-none opacity-20"
+        className="absolute top-0 end-0 w-[600px] h-[600px] pointer-events-none opacity-20"
         style={{
           background: "radial-gradient(ellipse at top right, rgba(195,1,0,0.6) 0%, transparent 65%)",
           filter: "blur(80px)",

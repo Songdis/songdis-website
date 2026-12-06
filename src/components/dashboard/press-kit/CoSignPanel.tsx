@@ -463,7 +463,7 @@ function RecentPayouts({ items }: { items: CoSignPayoutRecord[] }) {
                 </span>
               </span>
               {p.failure_reason && (
-                <span className="font-body text-white/35 text-[11px] max-w-[45%] text-right">
+                <span className="font-body text-white/35 text-[11px] max-w-[45%] text-end">
                   {p.failure_reason}
                 </span>
               )}

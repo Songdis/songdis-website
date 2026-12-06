@@ -384,7 +384,7 @@ export default function ShareReleaseSheet({ release, onClose }: { release: Share
         </div>
 
         {/* Link + copy */}
-        <div className="mt-5 flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.02] pl-4 pr-1.5 py-1.5">
+        <div className="mt-5 flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.02] ps-4 pe-1.5 py-1.5">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="text-white/40 shrink-0">
             <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
             <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />

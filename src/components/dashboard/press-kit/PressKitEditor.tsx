@@ -195,7 +195,7 @@ function ArtistPicker({ scope }: { scope: EditorScope }) {
               <button
                 type="button"
                 onClick={() => scope.select(profile.id)}
-                className="w-full flex items-center gap-3 rounded-xl border border-white/[0.07] hover:border-white/25 bg-black/20 px-3.5 py-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#E5342F]"
+                className="w-full flex items-center gap-3 rounded-xl border border-white/[0.07] hover:border-white/25 bg-black/20 px-3.5 py-3 text-start transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#E5342F]"
               >
                 <span className="w-9 h-9 rounded-lg overflow-hidden bg-[#0E0808] border border-white/[0.08] grid place-items-center shrink-0">
                   {profile.image_url ? (
@@ -446,7 +446,7 @@ function EditorForProfile({
 
           <div className="flex items-center gap-3 border-t border-white/[0.05] pt-4">
             <ModeToggle mode={mode} onChange={setMode} />
-            <p className="font-body text-white/35 text-[11px] ml-auto text-right">
+            <p className="font-body text-white/35 text-[11px] ms-auto text-end">
               {mode === "preview"
                 ? t("updatesLive")
                 : t("previewHint")}
@@ -569,7 +569,7 @@ function SaveBar({ kit, onSave }: { kit: UsePressKit; onSave: () => void }) {
   }
 
   return (
-    <div className="fixed left-0 right-0 bottom-0 z-[70] px-3 pb-3 pt-6 pointer-events-none bg-gradient-to-t from-[#0E0808] via-[#0E0808]/90 to-transparent">
+    <div className="fixed start-0 end-0 bottom-0 z-[70] px-3 pb-3 pt-6 pointer-events-none bg-gradient-to-t from-[#0E0808] via-[#0E0808]/90 to-transparent">
       <div className="pointer-events-auto max-w-3xl mx-auto flex flex-col gap-2">
         {kit.saveFailure && (
           <FailureNotice

@@ -140,8 +140,8 @@ export default function DashboardLayout({ children, customCta, showWelcome = fal
 
       {/* Sidebar */}
       <div className={[
-        "fixed inset-y-0 left-0 z-50 lg:static lg:z-auto lg:flex transition-transform duration-300",
-        sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0",
+        "fixed inset-y-0 start-0 z-50 lg:static lg:z-auto lg:flex transition-transform duration-300",
+        sidebarOpen ? "translate-x-0" : "-translate-x-full rtl:translate-x-full lg:translate-x-0 lg:rtl:translate-x-0",
       ].join(" ")}>
         <Sidebar user={user} isMobile={sidebarOpen} onClose={() => setSidebarOpen(false)} isLocked={isLocked} />
       </div>
@@ -214,7 +214,7 @@ export default function DashboardLayout({ children, customCta, showWelcome = fal
             >
               <BellIcon />
               {unreadCount > 0 && (
-                <span className="absolute -top-1 -right-1 min-w-[16px] h-4 flex items-center justify-center rounded-full bg-[#C30100] text-white text-[9px] font-bold px-1">
+                <span className="absolute -top-1 -end-1 min-w-[16px] h-4 flex items-center justify-center rounded-full bg-[#C30100] text-white text-[9px] font-bold px-1">
                   {unreadCount > 99 ? "99+" : unreadCount}
                 </span>
               )}

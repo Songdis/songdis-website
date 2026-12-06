@@ -90,7 +90,7 @@ function AcceptInner() {
                 className="mt-5 inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#C30100] px-4 py-2.5 font-body text-sm font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40 xs:w-auto"
               >
                 View your analytics
-                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+                <ArrowRight className="h-4 w-4 shrink-0 rtl:-scale-x-100" aria-hidden />
               </button>
             </>
           )}

@@ -116,7 +116,7 @@ function TrackRow({
 
         {track.isrc && (
           <p className="font-mono text-white/40 text-[11px] mt-1 select-all break-all">
-            <span className="font-body text-white/25 mr-1">ISRC</span>
+            <span className="font-body text-white/25 me-1">ISRC</span>
             {track.isrc}
           </p>
         )}
@@ -385,7 +385,7 @@ export function ReleaseDetailModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center px-4 py-6">
       <div aria-hidden className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
       <div className="relative z-10 w-full max-w-[780px] rounded-2xl bg-[#1A0808] border border-white/[0.07] max-h-[90vh] overflow-y-auto">
-        <button onClick={onClose} className="absolute top-5 right-5 z-10 text-white/40 hover:text-white transition-colors">
+        <button onClick={onClose} className="absolute top-5 end-5 z-10 text-white/40 hover:text-white transition-colors">
           <CloseIcon />
         </button>
 
@@ -531,7 +531,7 @@ export function ReleaseDetailModal({
                     <p className="font-body text-white/50 text-xs shrink-0">{label}</p>
                     <p
                       className={[
-                        "text-xs text-right break-all",
+                        "text-xs text-end break-all",
                         isIdentifier ? "font-mono text-white select-all" : "font-body text-white",
                       ].join(" ")}
                     >

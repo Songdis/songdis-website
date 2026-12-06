@@ -97,19 +97,19 @@ function LinkCard({
         <div className="flex flex-wrap items-center gap-4 sm:gap-6 shrink-0">
           {link.isSmartLink && (
             <>
-              <div className="text-right">
+              <div className="text-end">
                 <p className="font-body text-white text-sm font-medium">
                   {formatCount(link.views)}
                 </p>
                 <p className="font-body text-white/30 text-[10px]">{t("card.views")}</p>
               </div>
-              <div className="text-right">
+              <div className="text-end">
                 <p className="font-body text-white text-sm font-medium">
                   {formatCount(link.clicks)}
                 </p>
                 <p className="font-body text-white/30 text-[10px]">{t("card.clicks")}</p>
               </div>
-              <div className="text-right">
+              <div className="text-end">
                 <p className="font-body text-white text-sm font-medium">
                   {link.conversionRate > 0
                     ? `${link.conversionRate.toFixed(1)}%`
@@ -117,7 +117,7 @@ function LinkCard({
                 </p>
                 <p className="font-body text-white/30 text-[10px]">{t("card.tapThrough")}</p>
               </div>
-              <div className="text-right">
+              <div className="text-end">
                 <p className="font-body text-white text-sm font-medium">
                   {link.platforms}
                 </p>
@@ -125,7 +125,7 @@ function LinkCard({
               </div>
             </>
           )}
-          <div className="text-right">
+          <div className="text-end">
             <p className="font-body text-white text-sm font-medium">
               {created && !isNaN(created.getTime())
                 ? format.dateTime(created, { month: "short", day: "numeric", year: "numeric" })
@@ -312,7 +312,7 @@ export default function ReleaseLinksPage() {
             </p>
             <div
               aria-hidden
-              className="absolute bottom-0 right-0 w-24 h-24 pointer-events-none"
+              className="absolute bottom-0 end-0 w-24 h-24 pointer-events-none"
               style={{
                 background:
                   "radial-gradient(circle at bottom right, rgba(195,1,0,0.4) 0%, transparent 70%)",

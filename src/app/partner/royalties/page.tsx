@@ -150,14 +150,14 @@ export default function PartnerRoyaltiesPage() {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[420px]">
                   <thead>
-                    <tr className="text-left">
+                    <tr className="text-start">
                       <th className="font-heading text-white/30 uppercase text-[10px] tracking-[0.2em] pb-3">
                         Platform
                       </th>
-                      <th className="font-heading text-white/30 uppercase text-[10px] tracking-[0.2em] pb-3 text-right">
+                      <th className="font-heading text-white/30 uppercase text-[10px] tracking-[0.2em] pb-3 text-end">
                         Streams
                       </th>
-                      <th className="font-heading text-white/30 uppercase text-[10px] tracking-[0.2em] pb-3 text-right">
+                      <th className="font-heading text-white/30 uppercase text-[10px] tracking-[0.2em] pb-3 text-end">
                         Earnings
                       </th>
                     </tr>
@@ -168,10 +168,10 @@ export default function PartnerRoyaltiesPage() {
                         <td className="font-body text-white text-sm py-3">
                           {row.platform || "Unknown"}
                         </td>
-                        <td className="font-body text-white/60 text-sm py-3 text-right">
+                        <td className="font-body text-white/60 text-sm py-3 text-end">
                           {row.streams.toLocaleString()}
                         </td>
-                        <td className="font-body text-white text-sm py-3 text-right whitespace-nowrap">
+                        <td className="font-body text-white text-sm py-3 text-end whitespace-nowrap">
                           {money(row.amount, row.currency)}
                         </td>
                       </tr>

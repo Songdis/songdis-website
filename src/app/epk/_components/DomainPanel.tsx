@@ -120,11 +120,11 @@ export function DomainPanel({ artistId }: { artistId: number }) {
                       <span className="text-white/40">Type</span>
                       <span>{state.record.type}</span>
                       <span className="text-white/40">Name</span>
-                      <button type="button" onClick={() => copy(state.record.name)} className="flex items-center gap-1.5 text-left">
+                      <button type="button" onClick={() => copy(state.record.name)} className="flex items-center gap-1.5 text-start">
                         {state.record.name} {copied === state.record.name ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5 text-white/40" />}
                       </button>
                       <span className="text-white/40">Value</span>
-                      <button type="button" onClick={() => copy(state.record.target)} className="flex items-center gap-1.5 text-left">
+                      <button type="button" onClick={() => copy(state.record.target)} className="flex items-center gap-1.5 text-start">
                         {state.record.target} {copied === state.record.target ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5 text-white/40" />}
                       </button>
                     </div>

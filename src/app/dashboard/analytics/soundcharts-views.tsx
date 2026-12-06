@@ -222,7 +222,7 @@ export function ChartsView({ data }: { data: AnalyticsPageData | null }) {
         </div>
       </div>
 
-      <div className="flex flex-col gap-2 max-h-[500px] overflow-y-auto pr-1" style={{ scrollbarWidth: "thin" }}>
+      <div className="flex flex-col gap-2 max-h-[500px] overflow-y-auto pe-1" style={{ scrollbarWidth: "thin" }}>
         {entries.map((c, i) => {
           const up = c.rankDiff != null && c.rankDiff < 0;
           const down = c.rankDiff != null && c.rankDiff > 0;
@@ -295,7 +295,7 @@ export function PlaylistsView({ data }: { data: AnalyticsPageData | null }) {
         </div>
       </div>
 
-      <div className="flex flex-col gap-2 max-h-[500px] overflow-y-auto pr-1" style={{ scrollbarWidth: "thin" }}>
+      <div className="flex flex-col gap-2 max-h-[500px] overflow-y-auto pe-1" style={{ scrollbarWidth: "thin" }}>
         {playlists.map((p, i) => (
           <div key={i}
             className="flex items-center gap-4 p-4 rounded-xl bg-white/[0.02] border border-white/[0.04] hover:border-white/[0.08] hover:bg-white/[0.04] transition-all">
@@ -318,7 +318,7 @@ export function PlaylistsView({ data }: { data: AnalyticsPageData | null }) {
               <p className="font-body text-white/40 text-xs mt-0.5">
                 <span className="capitalize">{p.platform}</span>
                 {p.playlist?.followersCount != null && (
-                  <span className="ml-1 text-white/25">· {t("followers", { value: fmt(p.playlist.followersCount) })}</span>
+                  <span className="ms-1 text-white/25">· {t("followers", { value: fmt(p.playlist.followersCount) })}</span>
                 )}
               </p>
             </div>
@@ -366,7 +366,7 @@ export function RadioView({ data }: { data: AnalyticsPageData | null }) {
         </div>
       </div>
 
-      <div className="flex flex-col gap-2 max-h-[500px] overflow-y-auto pr-1" style={{ scrollbarWidth: "thin" }}>
+      <div className="flex flex-col gap-2 max-h-[500px] overflow-y-auto pe-1" style={{ scrollbarWidth: "thin" }}>
         {spins.map((r, i) => (
           <div key={i}
             className="flex items-center gap-4 p-4 rounded-xl bg-white/[0.02] border border-white/[0.04] hover:border-white/[0.08] hover:bg-white/[0.04] transition-all">
@@ -387,7 +387,7 @@ export function RadioView({ data }: { data: AnalyticsPageData | null }) {
                     <img
                       src={`${FLAG_BASE}/${r.country.toLowerCase()}.svg`}
                       alt={r.country}
-                      className="w-3 h-2 rounded inline-block mr-1"
+                      className="w-3 h-2 rounded inline-block me-1"
                       onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
                     />
                     {r.country}

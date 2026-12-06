@@ -133,7 +133,7 @@ const AboutValues: React.FC = () => {
       {/* ── Red glow — top left ── */}
       <div
         aria-hidden="true"
-        className="absolute top-0 left-0 w-[600px] h-[600px] pointer-events-none"
+        className="absolute top-0 start-0 w-[600px] h-[600px] pointer-events-none"
         style={{
           background:
             "radial-gradient(ellipse at top left, rgba(195,1,0,0.35) 0%, transparent 65%)",

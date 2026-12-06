@@ -88,7 +88,7 @@ export function AddressSheet({
 
         <div
           className={[
-            "flex items-center rounded-xl border bg-black/25 pl-3 pr-1.5 py-1 gap-1",
+            "flex items-center rounded-xl border bg-black/25 ps-3 pe-1.5 py-1 gap-1",
             slug.problem ? "border-[#d03b3b]/60" : "border-white/[0.08] focus-within:border-white/25",
           ].join(" ")}
         >

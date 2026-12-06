@@ -98,7 +98,7 @@ const Navbar: React.FC = () => {
       <header
         role="banner"
         className={[
-          "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+          "fixed top-0 start-0 end-0 z-50 transition-all duration-300",
           isScrolled
             ? "bg-[#140C0C]/90 backdrop-blur-md border-b border-white/5 shadow-lg shadow-black/40"
             : "bg-transparent",
@@ -137,7 +137,7 @@ const Navbar: React.FC = () => {
                     relative px-3 py-2 font-body text-sm text-white/75
                     transition-colors duration-200 hover:text-white rounded
                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C30100]
-                    after:absolute after:bottom-0 after:left-3 after:right-3
+                    after:absolute after:bottom-0 after:start-3 after:right-3
                     after:h-px after:bg-[#C30100] after:scale-x-0 after:origin-left
                     after:transition-transform after:duration-200
                     hover:after:scale-x-100
@@ -226,10 +226,10 @@ const Navbar: React.FC = () => {
         {/* Slide-in drawer */}
         <div
           className={[
-            "absolute top-0 right-0 h-full w-72 bg-[#170F0F]",
-            "border-l border-white/10 flex flex-col pt-24 pb-10 px-6 gap-1",
+            "absolute top-0 end-0 h-full w-72 bg-[#170F0F]",
+            "border-s border-white/10 flex flex-col pt-24 pb-10 px-6 gap-1",
             "transform transition-transform duration-300 ease-out",
-            mobileOpen ? "translate-x-0" : "translate-x-full",
+            mobileOpen ? "translate-x-0" : "translate-x-full rtl:-translate-x-full",
           ].join(" ")}
         >
           {/* Nav links */}
@@ -242,7 +242,7 @@ const Navbar: React.FC = () => {
               className="
                 font-body text-sm text-white/75 py-3
                 border-b border-white/[0.06] last:border-0
-                hover:text-white hover:pl-2 transition-all duration-200
+                hover:text-white hover:ps-2 transition-all duration-200
                 focus-visible:outline-none focus-visible:ring-2
                 focus-visible:ring-[#C30100] rounded
               "

@@ -32,16 +32,16 @@ export function Building({ name, image }: { name: string; image: string | null }
   return (
     <div className="mx-auto max-w-[520px] py-8" aria-live="polite">
       <div className="relative pt-10">
-        <div aria-hidden className="absolute left-[12%] right-[12%] top-0 h-16 bg-[#FF4A2B]" />
-        <div aria-hidden className="absolute left-[6%] right-[6%] top-3.5 h-16 bg-[#0038FF]" />
-        <div aria-hidden className="absolute left-[2%] right-[2%] top-7 h-16 bg-[#FF77CD]" />
+        <div aria-hidden className="absolute start-[12%] end-[12%] top-0 h-16 bg-[#FF4A2B]" />
+        <div aria-hidden className="absolute start-[6%] end-[6%] top-3.5 h-16 bg-[#0038FF]" />
+        <div aria-hidden className="absolute start-[2%] end-[2%] top-7 h-16 bg-[#FF77CD]" />
         <div className="relative bg-[#FFE08A] p-2">
           <div className="relative h-[190px] overflow-hidden bg-[#101010]">
             {image && (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={image} alt="" className="h-full w-full object-cover object-[center_25%]" />
             )}
-            <p className="ed absolute bottom-3 left-4 text-[40px] text-white drop-shadow">{name}</p>
+            <p className="ed absolute bottom-3 start-4 text-[40px] text-white drop-shadow">{name}</p>
           </div>
         </div>
       </div>
@@ -95,7 +95,7 @@ export function Live({ created, image, onEdit }: { created: Created; image: stri
             <img src={image} alt="" className="h-full w-full object-cover object-[center_25%]" />
           )}
           <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,rgba(16,16,16,.85))]" />
-          <p className="ed absolute bottom-3 left-4 text-[44px] text-white">{created.stage_name}</p>
+          <p className="ed absolute bottom-3 start-4 text-[44px] text-white">{created.stage_name}</p>
         </div>
         {url && (
           <div className="flex items-center gap-2 bg-[#101010] px-3 py-3 text-[15px] text-[#F4F4F4]">

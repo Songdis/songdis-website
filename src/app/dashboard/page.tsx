@@ -54,7 +54,7 @@ export default function DashboardPage() {
                 <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
                 <p className="font-body text-white/40 text-xs">{t("onAllPlatforms")}</p>
               </div>
-              <div aria-hidden className="absolute bottom-0 right-0 w-32 h-32 rounded-full opacity-20 pointer-events-none"
+              <div aria-hidden className="absolute bottom-0 end-0 w-32 h-32 rounded-full opacity-20 pointer-events-none"
                 style={{ background: "radial-gradient(circle, rgba(195,1,0,0.8) 0%, transparent 70%)", filter: "blur(20px)" }} />
             </div>
 
@@ -87,7 +87,7 @@ export default function DashboardPage() {
             <div className="flex items-center justify-between mb-4">
               <p className="font-body text-white text-sm font-medium">{t("recentReleases")}</p>
               <Link href="/dashboard/music" className="font-body text-white/50 text-xs hover:text-white transition-colors flex items-center gap-1">
-                {t("viewAll")} <span>→</span>
+                {t("viewAll")} <span className="inline-block rtl:-scale-x-100">→</span>
               </Link>
             </div>
 
@@ -102,7 +102,7 @@ export default function DashboardPage() {
                       setActiveReleaseMeta({ cover: release.cover, title: release.title, artist: release.artist });
                       setActiveReleaseId(Number(release.id));
                     }}
-                    className="relative rounded-xl overflow-hidden group cursor-pointer shrink-0 text-left"
+                    className="relative rounded-xl overflow-hidden group cursor-pointer shrink-0 text-start"
                     style={{ width: "calc(50% - 6px)", minWidth: 120, maxWidth: 160, aspectRatio: "3/4" }}
                   >
                     {release.cover ? (
@@ -125,7 +125,7 @@ export default function DashboardPage() {
                         <span className="font-body text-white text-[10px]">{t("live")}</span>
                       </div>
                     )}
-                    <div className="absolute bottom-0 left-0 right-0 p-3">
+                    <div className="absolute bottom-0 start-0 end-0 p-3">
                       <p className="font-heading text-white uppercase text-xs tracking-wide truncate">{release.title}</p>
                       <p className="font-body text-white/50 text-[11px] truncate mt-0.5">{release.artist}</p>
                     </div>
@@ -151,11 +151,11 @@ export default function DashboardPage() {
               <div className="flex items-center justify-between mb-4 shrink-0">
                 <p className="font-body text-white text-sm font-medium">{t("earnings")}</p>
                 <Link href="/dashboard/earnings" className="font-body text-white/50 text-xs hover:text-white transition-colors flex items-center gap-1">
-                  {t("manage")} <span>→</span>
+                  {t("manage")} <span className="inline-block rtl:-scale-x-100">→</span>
                 </Link>
               </div>
               <div className="flex-1 rounded-xl bg-[#0E0808] border border-white/[0.06] p-5 relative overflow-hidden flex flex-col justify-between">
-                <div aria-hidden className="pointer-events-none absolute bottom-0 right-0 w-64 h-64 opacity-60"
+                <div aria-hidden className="pointer-events-none absolute bottom-0 end-0 w-64 h-64 opacity-60"
                   style={{ background: "radial-gradient(circle at bottom right, rgba(195,1,0,0.55) 0%, transparent 65%)", filter: "blur(20px)" }} />
                 <div className="relative z-10">
                   <p className="font-body text-white/60 text-sm mb-2">{t("totalEarnings")}</p>
@@ -194,7 +194,7 @@ export default function DashboardPage() {
               <p className="font-body text-white/40 text-xs">{t("ayoSubtitle")}</p>
             </div>
             <Link href="/dashboard/ayo" className="font-body text-white/40 text-xs hover:text-white transition-colors">
-              {t("openFullChat")} →
+              {t("openFullChat")} <span className="inline-block rtl:-scale-x-100">→</span>
             </Link>
           </div>
 
@@ -353,7 +353,7 @@ function SpotlightCard() {
       </div>
 
       {spotlights.length > 1 && (
-        <div className="absolute bottom-3 right-4 flex items-center gap-1.5">
+        <div className="absolute bottom-3 end-4 flex items-center gap-1.5">
           {spotlights.map((s, i) => (
             <button
               key={s.id}
@@ -411,7 +411,7 @@ function FirstArtistCard({ locked }: { locked: boolean }) {
       </div>
 
       {locked && (
-        <p className="font-body text-white/30 text-[11px] mt-3 sm:pl-16">
+        <p className="font-body text-white/30 text-[11px] mt-3 sm:ps-16">
           {t("firstArtist.planNote")}
         </p>
       )}

@@ -34,7 +34,7 @@ export default function IpiGuide({
         onClick={onBack}
         className="font-body text-xs text-white/40 transition-colors hover:text-white"
       >
-        ← {tp("back")}
+        <span className="inline-block rtl:-scale-x-100">←</span> {tp("back")}
       </button>
 
       <h2 className="mt-5 font-heading text-xl uppercase leading-[1.2] tracking-wide text-white sm:text-2xl">
@@ -52,7 +52,7 @@ export default function IpiGuide({
             {i < STEPS.length - 1 && (
               <span
                 aria-hidden
-                className="absolute left-[13px] top-7 h-[calc(100%-1.75rem)] w-px bg-white/10"
+                className="absolute start-[13px] top-7 h-[calc(100%-1.75rem)] w-px bg-white/10"
               />
             )}
 
@@ -80,7 +80,7 @@ export default function IpiGuide({
           className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-full border border-white/20 px-5 text-center font-heading text-xs uppercase leading-tight tracking-widest text-white transition-colors hover:border-white/40"
         >
           {t("doItForMe")}
-          <ArrowRight size={13} className="shrink-0" aria-hidden />
+          <ArrowRight size={13} className="shrink-0 rtl:-scale-x-100" aria-hidden />
         </button>
       </div>
 

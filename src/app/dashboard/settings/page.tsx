@@ -60,10 +60,10 @@ function Input({
         onChange={(e) => onChange?.(e.target.value)}
         placeholder={placeholder}
         className="w-full min-h-[48px] bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-montserrat text-white text-sm placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors"
-        style={icon ? { paddingRight: "2.5rem" } : {}}
+        style={icon ? { paddingInlineEnd: "2.5rem" } : {}}
       />
       {icon && (
-        <div className="absolute right-3 top-1/2 -translate-y-1/2 text-white/30">
+        <div className="absolute end-3 top-1/2 -translate-y-1/2 text-white/30">
           {icon}
         </div>
       )}
@@ -88,8 +88,8 @@ function Toggle({
     >
       <span
         className={[
-          "absolute top-[2px] left-[2px] w-4 h-4 rounded-full bg-white shadow transition-transform duration-200",
-          checked ? "translate-x-[20px]" : "translate-x-0",
+          "absolute top-[2px] start-[2px] w-4 h-4 rounded-full bg-white shadow transition-transform duration-200",
+          checked ? "translate-x-[20px] rtl:-translate-x-[20px]" : "translate-x-0",
         ].join(" ")}
       />
     </button>
@@ -201,7 +201,7 @@ function ArtistProfileTab() {
                   {artists && artists.limit === null && ` · ${t("unlimited")}`}
                 </span>
                 {isAtLimit && (
-                  <span className="text-[#C30100] ml-2">
+                  <span className="text-[#C30100] ms-2">
                     {t("limitReached")}
                   </span>
                 )}
@@ -725,7 +725,7 @@ function SubscriptionTab() {
             </div>
 
             {status?.artists && (
-              <div className="text-right shrink-0">
+              <div className="text-end shrink-0">
                 <p className="font-nulshock text-white text-lg">
                   {status.artists.used}
                   <span className="text-white/30 text-sm">

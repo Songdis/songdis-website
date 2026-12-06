@@ -84,12 +84,12 @@ function DashSelect({ value, onChange, options, placeholder }: { value: string; 
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full appearance-none bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm outline-none focus:border-[#C30100] transition-colors pr-8"
+        className="w-full appearance-none bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm outline-none focus:border-[#C30100] transition-colors pe-8"
       >
         {placeholder && <option value="">{placeholder}</option>}
         {options.map((o) => <option key={o} value={o}>{o && t.has(o) ? t(o) : o}</option>)}
       </select>
-      <svg className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-white/30" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="6 9 12 15 18 9"/></svg>
+      <svg className="absolute end-3 top-1/2 -translate-y-1/2 pointer-events-none text-white/30" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="6 9 12 15 18 9"/></svg>
     </div>
   );
 }
@@ -113,11 +113,11 @@ function SearchableRoleSelect({ value, onChange, options, placeholder }: { value
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="w-full text-left bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-sm outline-none focus:border-[#C30100] transition-colors pr-8 truncate"
+        className="w-full text-start bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-sm outline-none focus:border-[#C30100] transition-colors pe-8 truncate"
       >
         {value || <span className="text-white/25">{placeholder}</span>}
       </button>
-      <svg className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-white/30" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="6 9 12 15 18 9"/></svg>
+      <svg className="absolute end-3 top-1/2 -translate-y-1/2 pointer-events-none text-white/30" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="6 9 12 15 18 9"/></svg>
       {open && (
         <div className="absolute z-50 mt-1 w-full max-h-48 overflow-y-auto rounded-lg bg-[#1A0808] border border-white/10 shadow-xl">
           <div className="sticky top-0 p-2 bg-[#1A0808]">
@@ -134,7 +134,7 @@ function SearchableRoleSelect({ value, onChange, options, placeholder }: { value
               key={o}
               type="button"
               onClick={() => { onChange(o); setOpen(false); setSearch(""); }}
-              className="w-full text-left px-4 py-2 font-body text-white/70 text-xs hover:bg-white/5 hover:text-white transition-colors"
+              className="w-full text-start px-4 py-2 font-body text-white/70 text-xs hover:bg-white/5 hover:text-white transition-colors"
             >
               {o}
             </button>
@@ -262,7 +262,7 @@ function ArtistNameInput({ profiles, value, onChange }: { profiles: ArtistProfil
         className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-2.5 font-body text-white text-xs placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors"
       />
       {open && filtered.length > 0 && (
-        <div className="absolute z-50 top-full left-0 right-0 mt-1 bg-[#1A0808] border border-white/[0.07] rounded-lg shadow-xl max-h-40 overflow-y-auto">
+        <div className="absolute z-50 top-full start-0 end-0 mt-1 bg-[#1A0808] border border-white/[0.07] rounded-lg shadow-xl max-h-40 overflow-y-auto">
           {filtered.map((p) => {
             const name = p.stageName || p.fullName;
             return (
@@ -270,10 +270,10 @@ function ArtistNameInput({ profiles, value, onChange }: { profiles: ArtistProfil
                 key={p.id}
                 type="button"
                 onMouseDown={(e) => { e.preventDefault(); onChange(name, p.id); setSearch(name); setOpen(false); }}
-                className="w-full text-left px-4 py-2 font-body text-white text-xs hover:bg-white/[0.05] transition-colors"
+                className="w-full text-start px-4 py-2 font-body text-white text-xs hover:bg-white/[0.05] transition-colors"
               >
                 {name}
-                {p.fullName && p.stageName ? <span className="text-white/30 ml-1">({p.fullName})</span> : null}
+                {p.fullName && p.stageName ? <span className="text-white/30 ms-1">({p.fullName})</span> : null}
               </button>
             );
           })}
@@ -503,7 +503,7 @@ function TrackEditModal({ track, profiles, onSave, onClose }: {
           </button>
         </div>
 
-        <div className="flex flex-col gap-5 max-h-[70vh] overflow-y-auto pr-2">
+        <div className="flex flex-col gap-5 max-h-[70vh] overflow-y-auto pe-2">
           {/* Track Title */}
           <Field label={t("trackTitle")}>
             <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t("trackTitlePlaceholder")}

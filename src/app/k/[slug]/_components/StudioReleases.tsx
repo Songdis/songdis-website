@@ -62,12 +62,12 @@ export default function StudioReleases({ slug, releases }: { slug: string | null
                 <img src={r.cover} alt={r.title} loading="lazy" referrerPolicy="no-referrer" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]" />
               )}
               {r.isFeatured && (
-                <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[12px] font-semibold text-[#151515] backdrop-blur">
+                <span className="absolute start-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[12px] font-semibold text-[#151515] backdrop-blur">
                   {badge(r)}
                 </span>
               )}
-              <span className="absolute bottom-3 right-3 grid h-11 w-11 place-items-center rounded-full bg-white text-[#151515] opacity-0 shadow transition group-hover:opacity-100 group-focus-visible:opacity-100">
-                <Play className="ml-0.5 h-4 w-4 fill-current" strokeWidth={0} />
+              <span className="absolute bottom-3 end-3 grid h-11 w-11 place-items-center rounded-full bg-white text-[#151515] opacity-0 shadow transition group-hover:opacity-100 group-focus-visible:opacity-100">
+                <Play className="ms-0.5 h-4 w-4 fill-current" strokeWidth={0} />
               </span>
             </span>
             <span className={`mt-3 block truncate font-bold text-[var(--pk-text)] ${r.isFeatured ? "text-[22px]" : "text-[15px]"}`} style={display}>

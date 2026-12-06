@@ -262,7 +262,7 @@ export default async function ReleaseDetailPage({ params }: Params) {
             />
           </div>
 
-          <p className="mt-6 text-center text-[12.5px] text-[var(--pk-muted-2)] lg:text-left">
+          <p className="mt-6 text-center text-[12.5px] text-[var(--pk-muted-2)] lg:text-start">
             From the{" "}
             <Link
               href={`/k/${artist.slug}`}

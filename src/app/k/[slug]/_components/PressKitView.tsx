@@ -154,7 +154,7 @@ export default function PressKitView({ kit }: { kit: PublicPressKit }) {
               </div>
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white sm:h-14 sm:w-14">
                 <Play
-                  className="ml-0.5 h-[18px] w-[18px] fill-[#120A0C] text-[#120A0C]"
+                  className="ms-0.5 h-[18px] w-[18px] fill-[#120A0C] text-[#120A0C]"
                   strokeWidth={0}
                 />
               </span>
@@ -450,7 +450,7 @@ function SectionLabel({
       <h2 className="font-heading text-[10.5px] uppercase leading-none tracking-[0.24em] text-[var(--pk-muted)] sm:text-[11.5px]">
         {children}
       </h2>
-      {action ? <div className="ml-auto">{action}</div> : null}
+      {action ? <div className="ms-auto">{action}</div> : null}
     </div>
   );
 }
@@ -495,7 +495,7 @@ function ContactRow({
           {email}
         </span>
       </span>
-      <ChevronRight className="ml-auto h-4 w-4 shrink-0 text-[var(--pk-muted-2)]" />
+      <ChevronRight className="ms-auto h-4 w-4 shrink-0 text-[var(--pk-muted-2)]" />
     </a>
   );
 }

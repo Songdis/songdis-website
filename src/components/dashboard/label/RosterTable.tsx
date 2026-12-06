@@ -44,7 +44,7 @@ function Header({
     <th
       scope="col"
       className={`whitespace-nowrap px-3 py-3 text-[10px] font-semibold uppercase tracking-wider ${
-        right ? "text-right" : "text-left"
+        right ? "text-end" : "text-start"
       } ${className}`}
       style={{ color: INK.muted }}
       aria-sort={k && sort === k ? (asc ? "ascending" : "descending") : undefined}
@@ -302,7 +302,7 @@ export function RosterTable({
               <Header
                 label={t("table.col.artist")}
                 k="name"
-                className="pl-4 sm:pl-5"
+                className="ps-4 sm:ps-5"
                 sort={sort}
                 asc={asc}
                 onSort={toggle}
@@ -335,7 +335,7 @@ export function RosterTable({
                     } as React.CSSProperties
                   }
                 >
-                  <td className="px-3 py-3 pl-4 sm:pl-5">
+                  <td className="px-3 py-3 ps-4 sm:ps-5">
                     <div className="flex items-center gap-3">
                       <ArtistAvatar artist={a} />
                       <div className="min-w-0 max-w-[200px] lg:max-w-[300px]">
@@ -350,7 +350,7 @@ export function RosterTable({
                   </td>
 
                   <td
-                    className="whitespace-nowrap px-3 py-3 text-right font-body text-sm tabular-nums"
+                    className="whitespace-nowrap px-3 py-3 text-end font-body text-sm tabular-nums"
                     style={{ color: INK.primary }}
                     title={formatFull(a.streams)}
                   >
@@ -358,7 +358,7 @@ export function RosterTable({
                   </td>
 
                   <td
-                    className="whitespace-nowrap px-3 py-3 text-right font-body text-sm tabular-nums"
+                    className="whitespace-nowrap px-3 py-3 text-end font-body text-sm tabular-nums"
                     style={{ color: INK.secondary }}
                   >
                     {shareLabel(a.share)}

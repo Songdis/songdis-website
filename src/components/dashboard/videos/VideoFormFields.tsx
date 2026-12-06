@@ -32,7 +32,7 @@ export function Field({
     <div>
       <label className="font-body text-white/50 text-xs block mb-1.5">
         {label}
-        {required && <span className="text-[#C30100] ml-0.5">*</span>}
+        {required && <span className="text-[#C30100] ms-0.5">*</span>}
       </label>
       {children}
       {hint && <p className="font-body text-white/25 text-[11px] mt-1 leading-relaxed">{hint}</p>}
@@ -109,7 +109,7 @@ export function TextAreaField({
       <div className="flex items-baseline justify-between mb-1.5">
         <label className="font-body text-white/50 text-xs">
           {label}
-          {required && <span className="text-[#C30100] ml-0.5">*</span>}
+          {required && <span className="text-[#C30100] ms-0.5">*</span>}
         </label>
         {counter && (
           <span className={["font-body text-[10px]", over ? "text-red-400" : "text-white/25"].join(" ")}>
@@ -226,7 +226,7 @@ export function CheckRow({
       type="button"
       onClick={disabled ? undefined : onChange}
       disabled={disabled}
-      className="flex items-start gap-3 text-left w-full disabled:opacity-40"
+      className="flex items-start gap-3 text-start w-full disabled:opacity-40"
     >
       <div
         className={[
@@ -277,7 +277,7 @@ export function PillGroup({
               type="button"
               onClick={() => onToggle(o.id)}
               className={[
-                "flex items-start gap-2.5 py-2.5 px-3 rounded-lg border text-left transition-all",
+                "flex items-start gap-2.5 py-2.5 px-3 rounded-lg border text-start transition-all",
                 on
                   ? "border-[#C30100] bg-[#C30100]/10"
                   : "border-white/10 hover:border-white/25",

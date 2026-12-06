@@ -377,7 +377,7 @@ export default function StudioKit({
 
           {/* The photo as a print, with the latest release pinned to it */}
           <div className="relative order-1 mx-auto w-full min-w-0 max-w-[440px] md:order-2">
-            <div aria-hidden className="absolute -right-3 -top-3 h-full w-full rotate-[4deg] rounded-[34px] bg-[var(--pk-tint)]" />
+            <div aria-hidden className="absolute -end-3 -top-3 h-full w-full rotate-[4deg] rounded-[34px] bg-[var(--pk-tint)]" />
             <div className="relative -rotate-[2deg] overflow-hidden rounded-[34px] bg-[#151515] shadow-[0_30px_60px_-30px_rgba(0,0,0,.55)]">
               <div className="relative aspect-[4/5]">
                 {cover && (
@@ -386,11 +386,11 @@ export default function StudioKit({
                 )}
               </div>
             </div>
-            <span className="absolute -left-2 top-6 rotate-[-8deg] rounded-full bg-[var(--pk-accent)] px-4 py-2 text-[13px] font-bold text-white shadow" style={display}>
+            <span className="absolute -start-2 top-6 rotate-[-8deg] rounded-full bg-[var(--pk-accent)] px-4 py-2 text-[13px] font-bold text-white shadow" style={display}>
               press kit
             </span>
             {artist.verified && (
-              <span className="absolute -right-2 top-5 flex rotate-[6deg] items-center gap-1.5 rounded-full bg-white py-1.5 pl-1.5 pr-3.5 text-[13px] font-bold text-[#151515] shadow-[0_8px_20px_-8px_rgba(0,0,0,.45)]" title="Verified by SongDis">
+              <span className="absolute -end-2 top-5 flex rotate-[6deg] items-center gap-1.5 rounded-full bg-white py-1.5 ps-1.5 pe-3.5 text-[13px] font-bold text-[#151515] shadow-[0_8px_20px_-8px_rgba(0,0,0,.45)]" title="Verified by SongDis">
                 <VerifiedTick />
                 Verified
               </span>
@@ -400,7 +400,7 @@ export default function StudioKit({
                 slug={artist.slug}
                 id={featured.id}
                 url={featured.spotify_url}
-                className="absolute -bottom-5 left-3 right-10 flex items-center gap-3 rounded-[20px] bg-white p-2.5 pr-4 shadow-[0_16px_36px_-18px_rgba(0,0,0,.5)] transition hover:-translate-y-0.5 sm:left-6"
+                className="absolute -bottom-5 start-3 end-10 flex items-center gap-3 rounded-[20px] bg-white p-2.5 pe-4 shadow-[0_16px_36px_-18px_rgba(0,0,0,.5)] transition hover:-translate-y-0.5 sm:start-6"
               >
                 <span className="h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-[var(--pk-tint)]">
                   {featured.cover && (
@@ -413,7 +413,7 @@ export default function StudioKit({
                   <span className="block truncate text-[15px] font-bold text-[var(--pk-text)]" style={display}>{featured.title}</span>
                 </span>
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--pk-accent)] text-white">
-                  <Play className="ml-0.5 h-3.5 w-3.5 fill-current" strokeWidth={0} />
+                  <Play className="ms-0.5 h-3.5 w-3.5 fill-current" strokeWidth={0} />
                 </span>
               </ReleaseLink>
             )}

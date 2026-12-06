@@ -204,7 +204,7 @@ const PricingCard: React.FC<{
           <span className="font-heading text-white leading-none text-[30px]">
             {price}
           </span>
-          <span className="font-body text-white/50 text-sm ml-1">
+          <span className="font-body text-white/50 text-sm ms-1">
             {period}
           </span>
         </div>

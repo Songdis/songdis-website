@@ -85,13 +85,13 @@ function ChartTooltip({
               aria-hidden
             />
             <span className="font-body text-white/60 text-[11px]">{entry.name}</span>
-            <span className="font-body text-white text-[11px] ml-auto tabular-nums">
+            <span className="font-body text-white text-[11px] ms-auto tabular-nums">
               {entry.value === null || entry.value === undefined
                 ? t("hidden")
                 : valueFormat(entry.value)}
             </span>
             {provisional && i === 0 && (
-              <span className="font-body text-[9px] text-[#fab219] ml-1">{t("provShort")}</span>
+              <span className="font-body text-[9px] text-[#fab219] ms-1">{t("provShort")}</span>
             )}
           </div>
         );
@@ -310,7 +310,7 @@ export function BreakdownBars({
                 ) : (
                   <>
                     {valueFormat(row.value)}
-                    <span className="text-white/25 ml-1.5">{share}</span>
+                    <span className="text-white/25 ms-1.5">{share}</span>
                   </>
                 )}
               </span>

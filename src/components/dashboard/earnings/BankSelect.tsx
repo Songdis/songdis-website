@@ -112,10 +112,10 @@ export default function BankSelect({
         onFocus={() => { setOpen(true); setHighlighted(0); }}
         onChange={(e) => { setQuery(e.target.value); setOpen(true); setHighlighted(0); }}
         onKeyDown={onKeyDown}
-        className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 pr-9 font-body text-white text-sm placeholder:text-white/20 outline-none focus:border-[#C30100] transition-colors disabled:opacity-50"
+        className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 pe-9 font-body text-white text-sm placeholder:text-white/20 outline-none focus:border-[#C30100] transition-colors disabled:opacity-50"
       />
 
-      <span className="pointer-events-none absolute right-3 top-[34px] text-white/30">
+      <span className="pointer-events-none absolute end-3 top-[34px] text-white/30">
         <svg width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true">
           <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" strokeWidth="1.6"
             strokeLinecap="round" strokeLinejoin="round" />

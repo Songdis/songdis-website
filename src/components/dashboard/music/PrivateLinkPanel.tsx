@@ -216,7 +216,7 @@ export default function PrivateLinkPanel({
               key={v}
               onClick={() => { setVisibility(v); setError(null); }}
               className={[
-                "flex-1 rounded-lg border px-3 py-2.5 text-left transition-colors",
+                "flex-1 rounded-lg border px-3 py-2.5 text-start transition-colors",
                 visibility === v ? "border-[#C30100] bg-[#C30100]/10" : "border-white/10 hover:border-white/25",
               ].join(" ")}
             >

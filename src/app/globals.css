@@ -351,11 +351,11 @@ input[type="date"] {
   -webkit-appearance: none;
   appearance: none;
   min-height: 48px;
-  text-align: left;
+  text-align: start;
 }
 
 input[type="date"]::-webkit-date-and-time-value {
-  text-align: left;
+  text-align: start;
   margin: 0;
 }
 

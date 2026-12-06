@@ -76,7 +76,7 @@ export function UpgradeSheet({
       <div className="av2-module relative z-[1] my-auto w-full max-w-md overflow-hidden rounded-2xl border border-white/[0.08] bg-[#140C0C]">
         <div
           aria-hidden
-          className="pointer-events-none absolute -left-20 -top-20 h-60 w-60"
+          className="pointer-events-none absolute -start-20 -top-20 h-60 w-60"
           style={{ background: "radial-gradient(circle, #C3010038 0%, transparent 70%)", filter: "blur(40px)" }}
         />
 
@@ -165,7 +165,7 @@ export function UpgradeSheet({
               className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#C30100] px-4 py-2.5 font-body text-sm font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40 disabled:cursor-not-allowed disabled:opacity-40 xs:w-auto"
             >
               {t("continue")}
-              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+              <ArrowRight className="h-4 w-4 shrink-0 rtl:-scale-x-100" aria-hidden />
             </button>
             <button
               type="button"
@@ -207,7 +207,7 @@ function Row({
         {label}
       </span>
       <span
-        className={`ml-auto shrink-0 font-body ${strong ? "text-sm font-semibold" : "text-xs"}`}
+        className={`ms-auto shrink-0 font-body ${strong ? "text-sm font-semibold" : "text-xs"}`}
         style={{ color: tone ?? INK.primary }}
       >
         {children}

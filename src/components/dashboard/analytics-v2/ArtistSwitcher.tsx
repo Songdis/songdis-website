@@ -117,7 +117,7 @@ export function ArtistSwitcher() {
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-label={t("switchAriaCurrent", { name })}
-        className="group flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#180F0F] hover:border-[#C30100]/45 hover:bg-[#1C1010] pl-1.5 pr-2.5 py-1.5 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C30100] max-w-[190px] sm:max-w-[240px]"
+        className="group flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#180F0F] hover:border-[#C30100]/45 hover:bg-[#1C1010] ps-1.5 pe-2.5 py-1.5 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C30100] max-w-[190px] sm:max-w-[240px]"
       >
         {isPooled ? (
           <PooledAvatar size={26} rounded="rounded-full" />
@@ -209,7 +209,7 @@ function SwitcherOverlay({ onClose }: { onClose: () => void }) {
         {/* Brand glow, top-left, soft */}
         <div
           aria-hidden
-          className="pointer-events-none absolute -top-24 -left-24 w-72 h-72"
+          className="pointer-events-none absolute -top-24 -start-24 w-72 h-72"
           style={{
             background: `radial-gradient(circle, ${BRAND}38 0%, transparent 70%)`,
             filter: "blur(40px)",
@@ -241,7 +241,7 @@ function SwitcherOverlay({ onClose }: { onClose: () => void }) {
               <Search
                 size={14}
                 aria-hidden
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30"
+                className="absolute start-3 top-1/2 -translate-y-1/2 text-white/30"
               />
               <input
                 ref={searchRef}
@@ -249,12 +249,12 @@ function SwitcherOverlay({ onClose }: { onClose: () => void }) {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t("search", { count: profiles.length })}
-                className="w-full bg-[#0E0808] border border-white/[0.08] rounded-xl pl-9 pr-3 py-2.5 font-body text-white text-sm placeholder:text-white/25 outline-none focus:border-[#C30100]/50 transition-colors"
+                className="w-full bg-[#0E0808] border border-white/[0.08] rounded-xl ps-9 pe-3 py-2.5 font-body text-white text-sm placeholder:text-white/25 outline-none focus:border-[#C30100]/50 transition-colors"
               />
             </div>
           )}
 
-          <div className="flex flex-col gap-2 max-h-[52vh] overflow-y-auto pr-0.5">
+          <div className="flex flex-col gap-2 max-h-[52vh] overflow-y-auto pe-0.5">
             {/* Pooled option — only meaningful with more than one profile */}
             {!query && (
               <ProfileRow

@@ -15,7 +15,7 @@ const AboutVision: React.FC = () => {
         <div className="relative rounded-2xl bg-[#180F0F] border border-white/10 px-8 sm:px-16 lg:px-28 xl:px-40 py-14 sm:py-16 lg:py-20 overflow-hidden">
 
           {/* ── Founder — top right, absolutely positioned ── */}
-          <div className="absolute top-8 right-8 sm:top-10 sm:right-10 flex flex-col items-end z-10">
+          <div className="absolute top-8 end-8 sm:top-10 sm:end-10 flex flex-col items-end z-10">
             <div className="relative">
               {/* Circle avatar */}
               <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-white/10">
@@ -29,7 +29,7 @@ const AboutVision: React.FC = () => {
               </div>
               {/* "Founder" pill label — overlaps bottom right of avatar */}
               <div
-                className="absolute -bottom-3 -right-2 rounded-full px-3 py-1 border border-[#C30100]"
+                className="absolute -bottom-3 -end-2 rounded-full px-3 py-1 border border-[#C30100]"
                 style={{ background: "#1A0808" }}
               >
                 <span className="font-body text-white text-xs whitespace-nowrap">
@@ -37,11 +37,11 @@ const AboutVision: React.FC = () => {
                 </span>
               </div>
             </div>
-            <p className="font-body text-white text-xs sm:text-sm mt-5 text-right">Melody Nehemiah</p>
+            <p className="font-body text-white text-xs sm:text-sm mt-5 text-end">Melody Nehemiah</p>
           </div>
 
           {/* ── Co-Founder — bottom left, absolutely positioned ── */}
-          <div className="absolute bottom-8 left-8 sm:bottom-10 sm:left-10 z-10">
+          <div className="absolute bottom-8 start-8 sm:bottom-10 sm:start-10 z-10">
             <div className="relative">
               {/* Circle avatar */}
               <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-white/10">
@@ -55,7 +55,7 @@ const AboutVision: React.FC = () => {
               </div>
               {/* "Co-Founder" pill label — overlaps bottom right of avatar */}
               <div
-                className="absolute -bottom-3 -right-4 rounded-full px-3 py-1 border border-[#C30100]"
+                className="absolute -bottom-3 -end-4 rounded-full px-3 py-1 border border-[#C30100]"
                 style={{ background: "#1A0808" }}
               >
                 <span className="font-body text-white text-xs whitespace-nowrap">

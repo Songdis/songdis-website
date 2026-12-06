@@ -95,7 +95,7 @@ function BreakdownsContent() {
                 <p className="font-body text-white/35 text-[10px] uppercase tracking-wider">
                   {t(`bd.${group.label}`)}
                   {group.note && (
-                    <span className="normal-case tracking-normal text-white/25 ml-2">
+                    <span className="normal-case tracking-normal text-white/25 ms-2">
                       {t(`bd.${group.note}`)}
                     </span>
                   )}

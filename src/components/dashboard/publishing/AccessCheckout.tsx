@@ -51,7 +51,7 @@ export default function AccessCheckout({
         onClick={onBack}
         className="font-body text-xs text-white/40 transition-colors hover:text-white"
       >
-        ← {tp("back")}
+        <span className="inline-block rtl:-scale-x-100">←</span> {tp("back")}
       </button>
 
       <div className="mt-4 flex gap-1.5" aria-hidden>
@@ -70,19 +70,19 @@ export default function AccessCheckout({
       <dl className="mt-5 rounded-xl border border-dashed border-white/15 p-4">
         <div className="flex items-center justify-between gap-3 py-1.5">
           <dt className="font-body text-xs text-white/45">{tp("service")}</dt>
-          <dd className="text-right font-body text-sm font-medium text-white">
+          <dd className="text-end font-body text-sm font-medium text-white">
             {t("serviceValue")}
           </dd>
         </div>
         <div className="flex items-center justify-between gap-3 py-1.5">
           <dt className="font-body text-xs text-white/45">{t("artist")}</dt>
-          <dd className="min-w-0 truncate text-right font-body text-sm font-medium text-white">
+          <dd className="min-w-0 truncate text-end font-body text-sm font-medium text-white">
             {artist}
           </dd>
         </div>
         <div className="flex items-center justify-between gap-3 py-1.5">
           <dt className="font-body text-xs text-white/45">{t("covers")}</dt>
-          <dd className="text-right font-body text-sm font-medium text-white">
+          <dd className="text-end font-body text-sm font-medium text-white">
             {t("unlimited")}
           </dd>
         </div>

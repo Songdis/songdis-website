@@ -247,7 +247,7 @@ function SplitForm({
         onClick={onCancel}
         className="font-body text-xs text-white/40 transition-colors hover:text-white"
       >
-        ← {tp("back")}
+        <span className="inline-block rtl:-scale-x-100">←</span> {tp("back")}
       </button>
 
       <h2 className="mt-3 font-heading text-lg uppercase tracking-wide text-white">{t("newSplit")}</h2>
@@ -316,9 +316,9 @@ function SplitForm({
                         onChange={(e) => set(i, { share: e.target.value })}
                         placeholder="0"
                         inputMode="decimal"
-                        className={`${inputCls} pr-7 text-right`}
+                        className={`${inputCls} pe-7 text-end`}
                       />
-                      <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 font-body text-sm text-white/35">
+                      <span className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 font-body text-sm text-white/35">
                         %
                       </span>
                     </div>

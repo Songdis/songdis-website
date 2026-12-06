@@ -54,7 +54,7 @@ export default function PartnerReleaseDetailPage() {
         href="/partner/releases"
         className="inline-block font-body text-white/40 hover:text-white text-xs mb-4 transition-colors"
       >
-        ← Back to releases
+        <span className="inline-block rtl:-scale-x-100">←</span> Back to releases
       </Link>
 
       {loading && (

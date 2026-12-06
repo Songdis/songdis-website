@@ -37,7 +37,7 @@ const SubPoint: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 );
 
 const BulletList: React.FC<{ items: string[] }> = ({ items }) => (
-  <ul className="flex flex-col gap-1 pl-2">
+  <ul className="flex flex-col gap-1 ps-2">
     {items.map((item) => (
       <li key={item} className="flex items-start gap-2 font-body text-white text-sm leading-relaxed">
         <span className="shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-white/60 inline-block" />

@@ -60,10 +60,10 @@ export default function ReleaseCard({ release, onView, onEdit, onTakedown, priva
             onClick={(e) => { e.stopPropagation(); setNoteOpen(true); }}
             title={t("card.teamMessage")}
             aria-label={t("card.readTeamMessage")}
-            className="absolute top-2.5 left-2.5 w-8 h-8 rounded-full flex items-center justify-center bg-yellow-400 text-black hover:bg-yellow-300 transition-colors shadow-lg"
+            className="absolute top-2.5 start-2.5 w-8 h-8 rounded-full flex items-center justify-center bg-yellow-400 text-black hover:bg-yellow-300 transition-colors shadow-lg"
           >
             <MessageIcon />
-            <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#C30100] border-2 border-[#180F0F]" />
+            <span className="absolute -top-0.5 -end-0.5 w-2.5 h-2.5 rounded-full bg-[#C30100] border-2 border-[#180F0F]" />
           </button>
         )}
         {/* No listening link while the release needs documentation: it can't go out yet. */}
@@ -75,7 +75,7 @@ export default function ReleaseCard({ release, onView, onEdit, onTakedown, priva
             onClick={(e) => e.stopPropagation()}
             title={t("card.openPrivateLink")}
             aria-label={t("card.openPrivateLink")}
-            className="absolute top-2.5 left-2.5 w-8 h-8 rounded-full flex items-center justify-center bg-black/55 text-white/80 hover:text-white hover:bg-[#C30100] transition-colors"
+            className="absolute top-2.5 start-2.5 w-8 h-8 rounded-full flex items-center justify-center bg-black/55 text-white/80 hover:text-white hover:bg-[#C30100] transition-colors"
             style={{ backdropFilter: "blur(8px)" }}
           >
             <HeadphoneIcon />
@@ -83,7 +83,7 @@ export default function ReleaseCard({ release, onView, onEdit, onTakedown, priva
         )}
 
         <div
-          className="absolute top-2.5 right-2.5 flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-body font-medium"
+          className="absolute top-2.5 end-2.5 flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-body font-medium"
           style={{ color: status.color, backgroundColor: status.bg, backdropFilter: "blur(8px)" }}
         >
           {rawStatus === "live" && (
@@ -249,7 +249,7 @@ export function DraftCard({
           </div>
         )}
         <div
-          className="absolute top-2.5 right-2.5 font-body text-[10px] rounded-full px-2.5 py-1"
+          className="absolute top-2.5 end-2.5 font-body text-[10px] rounded-full px-2.5 py-1"
           style={{ color: "#fff", backgroundColor: "rgba(255,255,255,0.15)", backdropFilter: "blur(8px)" }}
         >
           {t("status.draft")}

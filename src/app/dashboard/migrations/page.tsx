@@ -519,7 +519,7 @@ function MigrationWizard({ onBack, onSuccess }: { onBack: () => void; onSuccess:
               <p className="font-heading text-white/30 uppercase text-[10px] tracking-[0.25em]">{tw("selectArtist")}</p>
               {artists.map((a, i) => (
                 <button key={`${a.spotify_id}-${i}`} onClick={() => pickArtist(a)}
-                  className="w-full flex items-center gap-3 p-3 rounded-xl border border-white/[0.06] hover:border-[#C30100]/40 hover:bg-[#C30100]/5 transition-all text-left group">
+                  className="w-full flex items-center gap-3 p-3 rounded-xl border border-white/[0.06] hover:border-[#C30100]/40 hover:bg-[#C30100]/5 transition-all text-start group">
                   {a.image_url ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={a.image_url} alt="" className="w-12 h-12 rounded-full object-cover shrink-0" />
@@ -601,13 +601,13 @@ function MigrationWizard({ onBack, onSuccess }: { onBack: () => void; onSuccess:
                   ? releases.filter((r) => r.name.toLowerCase().includes(releaseSearch.toLowerCase()))
                   : releases;
                 return (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[480px] overflow-y-auto pr-1">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[480px] overflow-y-auto pe-1">
                     {filtered.map((r, i) => {
                       const sel = selectedIds.has(r.id);
                       return (
                         <button key={`${r.id}-${i}`} onClick={() => toggleRelease(r.id)}
                           className={[
-                            "flex items-center gap-3 p-3 rounded-xl border text-left transition-all",
+                            "flex items-center gap-3 p-3 rounded-xl border text-start transition-all",
                             sel ? "border-[#C30100] bg-[#C30100]/5" : "border-white/[0.06] hover:border-white/20",
                           ].join(" ")}>
                           {r.image_url ? (

@@ -103,7 +103,7 @@ const FAQItem: React.FC<{
         {/* Question pill */}
         <button
           onClick={() => setOpen((o) => !o)}
-          className="flex-1 flex items-center text-left rounded-xl px-5 py-4 transition-colors duration-200 hover:bg-white/[0.04]"
+          className="flex-1 flex items-center text-start rounded-xl px-5 py-4 transition-colors duration-200 hover:bg-white/[0.04]"
           style={{
             backgroundColor: "#1E1212",
             border: "1px solid rgba(255,255,255,0.06)",
@@ -143,7 +143,7 @@ const FAQItem: React.FC<{
           opacity: open ? 1 : 0,
         }}
       >
-        <div className="ml-[56px] sm:ml-[60px] pr-14 pt-4 pb-2">
+        <div className="ms-[56px] sm:ms-[60px] pe-14 pt-4 pb-2">
           <p className="font-body text-white/60 text-sm sm:text-base leading-relaxed">
             {answer}
           </p>

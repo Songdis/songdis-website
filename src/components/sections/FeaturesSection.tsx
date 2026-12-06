@@ -67,35 +67,35 @@ const FLOAT_ICONS = [
   {
     src: "/images/apple-music.svg",
     alt: "Apple Music",
-    pos: "top-[4%] right-[18%]",
+    pos: "top-[4%] end-[18%]",
     delay: "0s",
     size: "w-16 h-16 sm:w-20 sm:h-20",
   },
   {
     src: "/images/meta.svg",
     alt: "Meta",
-    pos: "top-[22%] right-[48%]",
+    pos: "top-[22%] end-[48%]",
     delay: "0.6s",
     size: "w-14 h-14 sm:w-16 sm:h-16",
   },
   {
     src: "/images/musicmatch.svg",
     alt: "Musixmatch",
-    pos: "top-[52%] right-[46%]",
+    pos: "top-[52%] end-[46%]",
     delay: "1.1s",
     size: "w-14 h-14 sm:w-16 sm:h-16",
   },
   {
     src: "/images/apple-music.svg",
     alt: "Apple Music 2",
-    pos: "bottom-[8%] right-[30%]",
+    pos: "bottom-[8%] end-[30%]",
     delay: "0.3s",
     size: "w-16 h-16 sm:w-20 sm:h-20",
   },
   {
     src: "/images/youtube.svg",
     alt: "YouTube",
-    pos: "top-[30%] right-[4%]",
+    pos: "top-[30%] end-[4%]",
     delay: "0.9s",
     size: "w-14 h-14 sm:w-16 sm:h-16",
   },
@@ -292,7 +292,7 @@ const FeaturesSection: React.FC = () => {
         <FeatureCard delay={0}>
           <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-0 min-h-[360px]">
             {/* Left — text block */}
-            <div className="flex-1 p-6 sm:p-10 lg:p-14 flex flex-col items-start text-center lg:text-left max-w-[520px] mx-auto lg:mx-0">
+            <div className="flex-1 p-6 sm:p-10 lg:p-14 flex flex-col items-start text-center lg:text-start max-w-[520px] mx-auto lg:mx-0">
               <h3 className="font-heading text-white uppercase text-2xl sm:text-3xl lg:text-4xl tracking-wide mb-4">
                 {t("global.title")}
               </h3>

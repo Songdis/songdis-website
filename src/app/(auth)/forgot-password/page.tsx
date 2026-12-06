@@ -58,14 +58,14 @@ export default function ForgotPasswordPage() {
         <div className="flex flex-col gap-3">
           <button
             onClick={() => setSent(false)}
-            className="font-body text-[#C30100] text-sm hover:text-red-400 transition-colors self-start min-h-[44px] px-3 -ml-3"
+            className="font-body text-[#C30100] text-sm hover:text-red-400 transition-colors self-start min-h-[44px] px-3 -ms-3"
           >
             {t("forgot.differentEmail")}
           </button>
 
           <Link
             href="/sign-in"
-            className="inline-flex items-center gap-2 font-body text-white/60 text-sm hover:text-white transition-colors self-start min-h-[44px] px-3 -ml-3"
+            className="inline-flex items-center gap-2 font-body text-white/60 text-sm hover:text-white transition-colors self-start min-h-[44px] px-3 -ms-3"
           >
             <ArrowLeftIcon />
             {t("backToSignIn")}

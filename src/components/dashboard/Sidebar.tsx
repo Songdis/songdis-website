@@ -220,9 +220,9 @@ function NavItem({
         </Link>
       )}
       {collapsed && (
-        <div className="pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-3 z-50 opacity-0 group-hover/item:opacity-100 transition-opacity duration-150">
+        <div className="pointer-events-none absolute start-full top-1/2 -translate-y-1/2 ms-3 z-50 opacity-0 group-hover/item:opacity-100 transition-opacity duration-150">
           <div className="relative">
-            <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-0 h-0"
+            <div className="absolute start-0 top-1/2 -translate-y-1/2 -translate-x-1.5 rtl:translate-x-1.5 rtl:rotate-180 w-0 h-0"
               style={{ borderTop: "5px solid transparent", borderBottom: "5px solid transparent", borderRight: "6px solid #1A0808" }} />
             <span className="block whitespace-nowrap bg-[#1A0808] border border-white/[0.08] text-white font-body text-xs rounded-lg px-3 py-2 shadow-xl">
               {t(item.label)}
@@ -341,7 +341,7 @@ function NavDropdown({
       <button
         onClick={() => setOpen((o) => !o)}
         className={[
-          "flex items-center gap-2 px-2.5 py-2 rounded-lg transition-all duration-200 w-full text-left",
+          "flex items-center gap-2 px-2.5 py-2 rounded-lg transition-all duration-200 w-full text-start",
           collapsed ? "justify-center" : "",
           isActive
             ? "bg-white/[0.08] text-white"
@@ -363,9 +363,9 @@ function NavDropdown({
 
       {/* Collapsed tooltip */}
       {collapsed && (
-        <div className="pointer-events-none absolute left-full top-0 ml-3 z-50 opacity-0 group-hover/item:opacity-100 transition-opacity duration-150">
+        <div className="pointer-events-none absolute start-full top-0 ms-3 z-50 opacity-0 group-hover/item:opacity-100 transition-opacity duration-150">
           <div className="relative pt-2">
-            <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-0 h-0"
+            <div className="absolute start-0 top-1/2 -translate-y-1/2 -translate-x-1.5 rtl:translate-x-1.5 rtl:rotate-180 w-0 h-0"
               style={{ borderTop: "5px solid transparent", borderBottom: "5px solid transparent", borderRight: "6px solid #1A0808" }} />
             <div className="bg-[#1A0808] border border-white/[0.08] rounded-lg px-3 py-2 shadow-xl whitespace-nowrap">
               <p className="font-heading text-white text-[10px] uppercase tracking-widest mb-1.5">{t(label)}</p>
@@ -390,7 +390,7 @@ function NavDropdown({
 
       {/* Children (expanded only) */}
       {open && !collapsed && (
-        <ul className="flex flex-col gap-px ml-4 mt-px">
+        <ul className="flex flex-col gap-px ms-4 mt-px">
           {items.map((child) => (
             <li key={child.href} className="relative group/child">
               <Link
@@ -562,7 +562,7 @@ export default function Sidebar({ onClose, isMobile, user, isLocked = false }: S
   return (
     <aside
       className={[
-        "flex flex-col h-full bg-[#140C0C] border-r border-white/[0.06] shrink-0 transition-all duration-300",
+        "flex flex-col h-full bg-[#140C0C] border-e border-white/[0.06] shrink-0 transition-all duration-300",
         collapsed ? "w-[64px]" : "w-[220px] lg:w-[185px]",
       ].join(" ")}
     >
@@ -641,7 +641,7 @@ export default function Sidebar({ onClose, isMobile, user, isLocked = false }: S
               {!collapsed && <span className="font-body text-[13px]">{t("support")}</span>}
             </button>
             {collapsed && (
-              <div className="pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-3 z-50 opacity-0 group-hover/support:opacity-100 transition-opacity duration-150">
+              <div className="pointer-events-none absolute start-full top-1/2 -translate-y-1/2 ms-3 z-50 opacity-0 group-hover/support:opacity-100 transition-opacity duration-150">
                 <span className="block whitespace-nowrap bg-[#1A0808] border border-white/[0.08] text-white font-body text-xs rounded-lg px-3 py-2 shadow-xl">
                   {t("support")}
                 </span>
@@ -664,7 +664,7 @@ export default function Sidebar({ onClose, isMobile, user, isLocked = false }: S
             {!collapsed && <span className="font-body text-[13px]">{t("logOut")}</span>}
           </button>
           {collapsed && (
-            <div className="pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-3 z-50 opacity-0 group-hover/logout:opacity-100 transition-opacity duration-150">
+            <div className="pointer-events-none absolute start-full top-1/2 -translate-y-1/2 ms-3 z-50 opacity-0 group-hover/logout:opacity-100 transition-opacity duration-150">
               <span className="block whitespace-nowrap bg-[#1A0808] border border-white/[0.08] text-white font-body text-xs rounded-lg px-3 py-2 shadow-xl">
                 {t("logOut")}
               </span>
@@ -677,7 +677,7 @@ export default function Sidebar({ onClose, isMobile, user, isLocked = false }: S
             <div className="relative w-8 h-8 rounded-full overflow-hidden border border-white/10 cursor-pointer">
               <Image src={avatar} alt={displayName} fill className="object-cover" unoptimized />
             </div>
-            <div className="pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-3 z-50 opacity-0 group-hover/user:opacity-100 transition-opacity duration-150">
+            <div className="pointer-events-none absolute start-full top-1/2 -translate-y-1/2 ms-3 z-50 opacity-0 group-hover/user:opacity-100 transition-opacity duration-150">
               <div className="bg-[#1A0808] border border-white/[0.08] rounded-lg px-3 py-2 shadow-xl">
                 <p className="font-heading text-white text-xs uppercase tracking-wide whitespace-nowrap">{displayName}</p>
                 <p className="font-body text-white/40 text-[10px] whitespace-nowrap">{plan}{expiryLabel ? ` \u00b7 ${expiryLabel}` : ""}</p>

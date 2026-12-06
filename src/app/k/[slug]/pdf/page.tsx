@@ -182,7 +182,7 @@ export default async function PressKitPdfPage({ params }: Params) {
     pages.push(
       <Page key="press" title="Press &amp; Accolades">
         {cfg.quotes.map((q, i) => (
-          <blockquote key={i} className="pk-keep mb-8 border-l-[3px] pl-6" style={{ borderColor: RED }}>
+          <blockquote key={i} className="pk-keep mb-8 border-s-[3px] ps-6" style={{ borderColor: RED }}>
             <p className="text-[17px] font-semibold italic leading-[1.5] text-white">“{q.quote}”</p>
             {(q.source || q.year) && (
               <cite className="mt-2.5 block text-[11px] not-italic text-white/45">

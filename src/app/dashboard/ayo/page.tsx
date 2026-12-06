@@ -171,7 +171,7 @@ function AyoMessage({ message, onChipClick }: { message: Message; onChipClick?: 
         <Image src="/images/ayo.svg" alt="Ayo" width={18} height={18} unoptimized />
       </div>
       <div className="flex flex-col gap-2">
-        <div className="rounded-2xl rounded-tl-none bg-[#1A0808] border border-white/[0.07] px-5 py-4">
+        <div className="rounded-2xl rounded-ss-none bg-[#1A0808] border border-white/[0.07] px-5 py-4">
           <p className="font-body text-white/80 text-sm leading-relaxed whitespace-pre-line">{message.content}</p>
         </div>
         {message.chips && message.chips.length > 0 && (
@@ -192,7 +192,7 @@ function AyoMessage({ message, onChipClick }: { message: Message; onChipClick?: 
 function UserMessage({ message }: { message: Message }) {
   return (
     <div className="flex items-start gap-3 justify-end">
-      <div className="rounded-2xl rounded-tr-none bg-[#C30100]/15 border border-[#C30100]/20 px-4 sm:px-5 py-3 sm:py-4 max-w-[90%] sm:max-w-[75%]">
+      <div className="rounded-2xl rounded-se-none bg-[#C30100]/15 border border-[#C30100]/20 px-4 sm:px-5 py-3 sm:py-4 max-w-[90%] sm:max-w-[75%]">
         <p className="font-body text-white/80 text-sm leading-relaxed">{message.content}</p>
       </div>
     </div>
@@ -205,7 +205,7 @@ function TypingIndicator() {
       <div className="w-9 h-9 rounded-full bg-yellow-500/20 flex items-center justify-center shrink-0">
         <Image src="/images/ayo.svg" alt="Ayo" width={18} height={18} unoptimized />
       </div>
-      <div className="rounded-2xl rounded-tl-none bg-[#1A0808] border border-white/[0.07] px-5 py-4">
+      <div className="rounded-2xl rounded-ss-none bg-[#1A0808] border border-white/[0.07] px-5 py-4">
         <div className="flex items-center gap-1.5">
           {[0, 1, 2].map((i) => (
             <div key={i} className="w-1.5 h-1.5 rounded-full bg-white/40 animate-bounce"
@@ -367,7 +367,7 @@ function ChatTab({ initialMessage }: { initialMessage?: string }) {
   return (
     <div className="flex flex-col h-full min-h-0">
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto flex flex-col gap-5 pr-2 pb-4">
+      <div className="flex-1 overflow-y-auto flex flex-col gap-5 pe-2 pb-4">
         {messages.map((m) =>
           m.role === "ayo"
             ? <AyoMessage key={m.id} message={m} onChipClick={(chip) => sendMessage(chip)} />

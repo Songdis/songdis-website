@@ -20,7 +20,7 @@ function AyoBubble({ message, onChipClick }: { message: Message; onChipClick?: (
         <Image src="/images/ayo.svg" alt="Ayo" width={14} height={14} unoptimized />
       </div>
       <div className="flex flex-col gap-1.5">
-        <div className="rounded-2xl rounded-tl-none bg-[#1A0808] border border-white/[0.07] px-4 py-3">
+        <div className="rounded-2xl rounded-ss-none bg-[#1A0808] border border-white/[0.07] px-4 py-3">
           <p className="font-body text-white/80 text-[13px] leading-relaxed whitespace-pre-line">{message.content}</p>
         </div>
         {message.chips && message.chips.length > 0 && (
@@ -41,7 +41,7 @@ function AyoBubble({ message, onChipClick }: { message: Message; onChipClick?: (
 function UserBubble({ message }: { message: Message }) {
   return (
     <div className="flex justify-end">
-      <div className="rounded-2xl rounded-tr-none bg-[#C30100]/15 border border-[#C30100]/20 px-4 py-3 max-w-[80%]">
+      <div className="rounded-2xl rounded-se-none bg-[#C30100]/15 border border-[#C30100]/20 px-4 py-3 max-w-[80%]">
         <p className="font-body text-white/80 text-[13px] leading-relaxed">{message.content}</p>
       </div>
     </div>
@@ -54,7 +54,7 @@ function TypingIndicator() {
       <div className="w-7 h-7 rounded-full bg-yellow-500/20 flex items-center justify-center shrink-0">
         <Image src="/images/ayo.svg" alt="Ayo" width={14} height={14} unoptimized />
       </div>
-      <div className="rounded-2xl rounded-tl-none bg-[#1A0808] border border-white/[0.07] px-4 py-3">
+      <div className="rounded-2xl rounded-ss-none bg-[#1A0808] border border-white/[0.07] px-4 py-3">
         <div className="flex items-center gap-1">
           {[0, 1, 2].map((i) => (
             <div key={i} className="w-1.5 h-1.5 rounded-full bg-white/40 animate-bounce"
@@ -204,7 +204,7 @@ export default function AyoChatWidget() {
       {isMounted && (
         <div
           className={[
-            "fixed bottom-24 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[400px] max-w-[400px]",
+            "fixed bottom-24 end-4 sm:end-6 z-50 w-[calc(100vw-2rem)] sm:w-[400px] max-w-[400px]",
             "origin-bottom-right will-change-[opacity,transform]",
             "transition-[opacity,transform]",
             isVisible
@@ -283,7 +283,7 @@ export default function AyoChatWidget() {
         data-floating-fab
         onClick={() => setIsOpen(!isOpen)}
         className={[
-          "fixed bottom-6 right-4 sm:right-6 z-50 w-14 h-14 rounded-full flex items-center justify-center shadow-lg",
+          "fixed bottom-6 end-4 sm:end-6 z-50 w-14 h-14 rounded-full flex items-center justify-center shadow-lg",
           "transition-[background-color,transform,border-color] duration-300 ease-out active:scale-95",
           isOpen
             ? "bg-[#1A0808] border border-white/[0.15]"

@@ -66,7 +66,7 @@ function StatCard({ label, value, sub, icon, highlight, badge }: {
       </div>
       {sub && <p className="font-body text-white/30 text-[11px]">{sub}</p>}
       {highlight && (
-        <div aria-hidden className="absolute bottom-0 right-0 w-24 h-24 pointer-events-none"
+        <div aria-hidden className="absolute bottom-0 end-0 w-24 h-24 pointer-events-none"
           style={{ background: "radial-gradient(circle at bottom right, rgba(195,1,0,0.4) 0%, transparent 70%)", filter: "blur(12px)" }} />
       )}
     </div>
@@ -210,7 +210,7 @@ function OverviewView({ data }: { data: AnalyticsPageData | null }) {
         <div className="rounded-2xl border border-dashed border-[#C30100]/25 bg-[#180F0F] p-5">
           <div className="flex items-center justify-between mb-1">
             <p className="font-body text-white text-sm font-medium">{t("overview.topSongs")}</p>
-            <button className="font-body text-white/50 text-xs flex items-center gap-1 hover:text-white transition-colors">{t("overview.viewAll")} <span>→</span></button>
+            <button className="font-body text-white/50 text-xs flex items-center gap-1 hover:text-white transition-colors">{t("overview.viewAll")} <span className="inline-block rtl:-scale-x-100">→</span></button>
           </div>
           <div className="flex flex-col gap-2">
             {topSongs.length === 0 ? (
@@ -245,7 +245,7 @@ function OverviewView({ data }: { data: AnalyticsPageData | null }) {
         <div className="rounded-2xl border border-dashed border-[#C30100]/25 bg-[#180F0F] p-5">
           <div className="flex items-center justify-between mb-4">
             <p className="font-body text-white text-sm font-medium">{t("overview.platformBreakdown")}</p>
-            <button className="font-body text-white/50 text-xs flex items-center gap-1 hover:text-white transition-colors">{t("overview.allPlatforms")} <span>→</span></button>
+            <button className="font-body text-white/50 text-xs flex items-center gap-1 hover:text-white transition-colors">{t("overview.allPlatforms")} <span className="inline-block rtl:-scale-x-100">→</span></button>
           </div>
           {barData.length === 0 ? (
             <p className="font-body text-white/30 text-sm text-center py-10">{t("noData")}</p>
@@ -317,7 +317,7 @@ function PlatformsView({ data }: { data: AnalyticsPageData | null }) {
             <div className="flex-1 h-2 rounded-full bg-white/[0.06] overflow-hidden">
               <div className="h-full rounded-full transition-all" style={{ width: `${total > 0 ? (p.streams / total) * 100 : 0}%`, backgroundColor: p.color }} />
             </div>
-            <p className="font-body text-white/50 text-xs w-16 text-right shrink-0">
+            <p className="font-body text-white/50 text-xs w-16 text-end shrink-0">
               {p.streams >= 1000 ? `${(p.streams / 1000).toFixed(1)}K` : p.streams}
             </p>
           </div>
@@ -380,7 +380,7 @@ function ViewDropdown({ value, onChange }: { value: AnalyticsView; onChange: (v:
       {open && (
         <>
           <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 top-full mt-1 z-20 bg-[#1A0808] border border-white/[0.08] rounded-xl overflow-hidden shadow-xl min-w-[160px]">
+          <div className="absolute end-0 top-full mt-1 z-20 bg-[#1A0808] border border-white/[0.08] rounded-xl overflow-hidden shadow-xl min-w-[160px]">
             {VIEW_OPTIONS.map((opt) => (
               <button key={opt.value}
                 onClick={() => { onChange(opt.value); setOpen(false); }}
@@ -450,7 +450,7 @@ export default function AnalyticsPage() {
               ))}
             </div>
             {/* ViewDropdown outside the overflow wrapper so the menu isn't clipped */}
-            <div className="shrink-0 ml-2">
+            <div className="shrink-0 ms-2">
               <ViewDropdown value={view} onChange={setView} />
             </div>
           </div>

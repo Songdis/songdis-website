@@ -87,7 +87,7 @@ function TracksContent() {
               <Search
                 size={14}
                 aria-hidden
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30"
+                className="absolute start-3 top-1/2 -translate-y-1/2 text-white/30"
               />
               <input
                 type="text"
@@ -95,13 +95,13 @@ function TracksContent() {
                 onChange={(e) => setRawSearch(e.target.value)}
                 placeholder={tv("tracks.search")}
                 aria-label={tv("tracks.searchAria")}
-                className="w-full bg-[#140C0C] border border-white/[0.08] rounded-xl pl-9 pr-8 py-2 font-body text-white text-xs placeholder:text-white/25 outline-none focus:border-[#C30100]/50 transition-colors"
+                className="w-full bg-[#140C0C] border border-white/[0.08] rounded-xl ps-9 pe-8 py-2 font-body text-white text-xs placeholder:text-white/25 outline-none focus:border-[#C30100]/50 transition-colors"
               />
               {rawSearch && (
                 <button
                   onClick={() => setRawSearch("")}
                   aria-label={tv("tracks.clearSearch")}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-white/30 hover:text-white transition-colors"
+                  className="absolute end-2.5 top-1/2 -translate-y-1/2 text-white/30 hover:text-white transition-colors"
                 >
                   <X size={13} />
                 </button>
@@ -161,7 +161,7 @@ function TracksContent() {
                           scope="col"
                           className={[
                             "font-body text-white/35 text-[10px] uppercase tracking-wider font-normal pb-2 border-b border-white/[0.06] whitespace-nowrap",
-                            col.align === "right" ? "text-right pl-3" : "text-left pr-3",
+                            col.align === "right" ? "text-end ps-3" : "text-start pe-3",
                           ].join(" ")}
                         >
                           {col.label}
@@ -184,7 +184,7 @@ function TracksContent() {
                         }}
                         className="border-b border-white/[0.03] last:border-0 cursor-pointer hover:bg-white/[0.02] transition-colors focus-visible:outline-none focus-visible:bg-white/[0.04]"
                       >
-                        <td className="py-2.5 pr-3">
+                        <td className="py-2.5 pe-3">
                           <div className="flex items-center gap-2.5 min-w-0">
                             <span className="w-7 h-7 rounded-lg bg-[#0E0808] border border-white/[0.06] shrink-0 flex items-center justify-center">
                               <Music4 size={12} className="text-white/25" aria-hidden />
@@ -201,16 +201,16 @@ function TracksContent() {
                             </span>
                           </div>
                         </td>
-                        <td className="py-2.5 pl-3 text-right font-body text-white/75 text-xs tabular-nums">
+                        <td className="py-2.5 ps-3 text-end font-body text-white/75 text-xs tabular-nums">
                           {formatFull(track.streams)}
                         </td>
-                        <td className="py-2.5 pl-3 text-right font-body text-white/50 text-xs tabular-nums">
+                        <td className="py-2.5 ps-3 text-end font-body text-white/50 text-xs tabular-nums">
                           {formatFull(track.tracks_streamed)}
                         </td>
-                        <td className="py-2.5 pl-3 text-right font-body text-white/50 text-xs tabular-nums">
+                        <td className="py-2.5 ps-3 text-end font-body text-white/50 text-xs tabular-nums">
                           {formatRate(track.completed_rate)}
                         </td>
-                        <td className="py-2.5 pl-3">
+                        <td className="py-2.5 ps-3">
                           <span className="flex items-center gap-1 justify-end">
                             {track.platforms.map((p) => (
                               <span

@@ -176,7 +176,7 @@ export default function EditRequestsList({ onChanged, onStats }: EditRequestsLis
               ].join(" ")}
             >
               {f.label}
-              {count > 0 && <span className="text-white/30 ml-1.5">{count}</span>}
+              {count > 0 && <span className="text-white/30 ms-1.5">{count}</span>}
             </button>
           );
         })}
@@ -304,7 +304,7 @@ export default function EditRequestsList({ onChanged, onStats }: EditRequestsLis
                           <DiffValue value={entry.from} />
                         </div>
                         <div className="font-body text-xs text-white mt-0.5 break-words">
-                          <span className="text-[#C30100] mr-1">→</span>
+                          <span className="inline-block text-[#C30100] me-1 rtl:-scale-x-100">→</span>
                           <DiffValue value={entry.to} />
                         </div>
                       </div>

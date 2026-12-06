@@ -84,7 +84,7 @@ export default function ProfileSetupNotice() {
                   ...a.optional.map((i) => i.label.toLowerCase()),
                 ].join(", ")}
               </span>
-              <span className="text-[#C30100]">{t("finish")} →</span>
+              <span className="text-[#C30100]">{t("finish")} <span className="inline-block rtl:-scale-x-100">→</span></span>
             </Link>
           </li>
         ))}

@@ -243,7 +243,7 @@ export default function VideoFormSteps({
                         update({ linkedSong: r, ...prefillFromRelease(r, form) })
                       }
                       className={[
-                        "flex items-center gap-3 p-2.5 rounded-lg border text-left transition-all",
+                        "flex items-center gap-3 p-2.5 rounded-lg border text-start transition-all",
                         on ? "border-[#C30100] bg-[#C30100]/10" : "border-white/[0.07] hover:border-white/20",
                       ].join(" ")}
                     >
@@ -301,7 +301,7 @@ export default function VideoFormSteps({
                 type="button"
                 onClick={() => update({ video_type: vt.id })}
                 className={[
-                  "p-3 rounded-lg border text-left transition-all",
+                  "p-3 rounded-lg border text-start transition-all",
                   form.video_type === vt.id
                     ? "border-[#C30100] bg-[#C30100]/10"
                     : "border-white/10 hover:border-white/25",

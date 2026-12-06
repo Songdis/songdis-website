@@ -185,7 +185,7 @@ export default function NotificationPanel({ isOpen, onClose, onCountChange }: No
   return (
     <div
       ref={panelRef}
-      className="absolute top-full right-0 mt-2 w-[380px] max-h-[480px] rounded-xl bg-[#1A0808] border border-white/[0.07] shadow-2xl overflow-hidden z-50 flex flex-col"
+      className="absolute top-full end-0 mt-2 w-[380px] max-h-[480px] rounded-xl bg-[#1A0808] border border-white/[0.07] shadow-2xl overflow-hidden z-50 flex flex-col"
     >
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.07]">
@@ -233,7 +233,7 @@ export default function NotificationPanel({ isOpen, onClose, onCountChange }: No
                 key={n.id}
                 onClick={() => handleMarkRead(n)}
                 className={[
-                  "w-full flex items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-white/[0.03]",
+                  "w-full flex items-start gap-3 px-4 py-3 text-start transition-colors hover:bg-white/[0.03]",
                   !n.read_at ? "bg-[#C30100]/[0.04]" : "",
                 ].join(" ")}
               >

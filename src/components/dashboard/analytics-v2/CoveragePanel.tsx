@@ -164,7 +164,7 @@ export function CoverageMatrix({ coverage }: { coverage: Coverage | null | undef
           <tr>
             <th
               scope="col"
-              className="font-body text-white/35 text-[10px] uppercase tracking-wider font-normal text-left pb-2 pr-3 border-b border-white/[0.06]"
+              className="font-body text-white/35 text-[10px] uppercase tracking-wider font-normal text-start pb-2 pe-3 border-b border-white/[0.06]"
             >
               Dimension
             </th>
@@ -184,7 +184,7 @@ export function CoverageMatrix({ coverage }: { coverage: Coverage | null | undef
             <tr key={dim.key} className="border-b border-white/[0.03] last:border-0">
               <th
                 scope="row"
-                className="font-body text-white/70 text-[11px] font-normal text-left py-2 pr-3 whitespace-nowrap"
+                className="font-body text-white/70 text-[11px] font-normal text-start py-2 pe-3 whitespace-nowrap"
               >
                 {dim.label || dimensionLabel(dim.key)}
               </th>

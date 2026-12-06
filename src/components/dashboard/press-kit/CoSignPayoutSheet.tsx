@@ -126,7 +126,7 @@ export function CoSignPayoutSheet({
                 touched && problem ? "border-solid border-[#d03b3b]" : "border-white/20",
               ].join(" ")}
             >
-              <span className="font-heading text-white/70 text-lg mr-1.5" aria-hidden>
+              <span className="font-heading text-white/70 text-lg me-1.5" aria-hidden>
                 ₦
               </span>
               <input

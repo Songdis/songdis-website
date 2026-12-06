@@ -68,10 +68,10 @@ function Input({
         placeholder={placeholder}
         disabled={disabled}
         className="w-full min-h-[48px] bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-montserrat text-white text-sm placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
-        style={icon ? { paddingRight: "2.5rem" } : {}}
+        style={icon ? { paddingInlineEnd: "2.5rem" } : {}}
       />
       {icon && (
-        <div className="absolute right-3 top-1/2 -translate-y-1/2 text-white/30">
+        <div className="absolute end-3 top-1/2 -translate-y-1/2 text-white/30">
           {icon}
         </div>
       )}
@@ -377,7 +377,7 @@ function ArtistProfileEditor({
       <div className="relative z-10 w-full max-w-[660px] rounded-2xl bg-[#140C0C] border border-white/[0.07] max-h-[90vh] overflow-y-auto mx-2 sm:mx-0">
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 text-white/40 hover:text-white transition-colors z-10"
+          className="absolute top-5 end-5 text-white/40 hover:text-white transition-colors z-10"
         >
           <CloseIcon />
         </button>
@@ -480,7 +480,7 @@ function ArtistProfileEditor({
                                 <button
                                   type="button"
                                   onClick={() => handleSelectArtist(artist)}
-                                  className="w-full px-4 py-3 hover:bg-white/[0.04] text-left flex items-center gap-3 transition-colors"
+                                  className="w-full px-4 py-3 hover:bg-white/[0.04] text-start flex items-center gap-3 transition-colors"
                                 >
                                   {artist.image_url ? (
                                     <img

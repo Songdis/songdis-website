@@ -45,7 +45,7 @@ function StatCard({ label, value, icon, highlight }: {
       </div>
       <p className="font-heading text-white text-3xl font-bold">{value}</p>
       {highlight && (
-        <div aria-hidden className="absolute bottom-0 right-0 w-24 h-24 pointer-events-none"
+        <div aria-hidden className="absolute bottom-0 end-0 w-24 h-24 pointer-events-none"
           style={{ background: "radial-gradient(circle at bottom right, rgba(195,1,0,0.4) 0%, transparent 70%)", filter: "blur(12px)" }} />
       )}
     </div>
@@ -67,10 +67,10 @@ function FilterDropdown({ value, options, onChange }: {
       {open && (
         <>
           <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 top-full mt-1 z-20 bg-[#1A0808] border border-white/[0.08] rounded-xl overflow-hidden shadow-xl min-w-[160px]">
+          <div className="absolute end-0 top-full mt-1 z-20 bg-[#1A0808] border border-white/[0.08] rounded-xl overflow-hidden shadow-xl min-w-[160px]">
             {options.map((opt) => (
               <button key={opt.value} onClick={() => { onChange(opt.value); setOpen(false); }}
-                className={["w-full text-left px-4 py-2.5 font-body text-sm transition-colors hover:bg-white/[0.05]",
+                className={["w-full text-start px-4 py-2.5 font-body text-sm transition-colors hover:bg-white/[0.05]",
                   opt.value === value ? "text-white" : "text-white/60"].join(" ")}>
                 {opt.label}
               </button>

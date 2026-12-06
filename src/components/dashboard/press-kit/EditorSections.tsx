@@ -518,7 +518,7 @@ function ListenBody({ kit }: { kit: UsePressKit }) {
                     onClick={() => void kit.removeRelease(release.id)}
                     disabled={removing}
                     aria-label={t("removeItem", { name: release.title })}
-                    className="absolute top-1 right-1 w-6 h-6 rounded-full bg-black/70 border border-white/15 flex items-center justify-center text-white/70 opacity-0 group-hover/rel:opacity-100 focus-visible:opacity-100 hover:text-white hover:border-white/30 transition-opacity disabled:cursor-not-allowed"
+                    className="absolute top-1 end-1 w-6 h-6 rounded-full bg-black/70 border border-white/15 flex items-center justify-center text-white/70 opacity-0 group-hover/rel:opacity-100 focus-visible:opacity-100 hover:text-white hover:border-white/30 transition-opacity disabled:cursor-not-allowed"
                   >
                     {removing ? (
                       <Loader2 size={11} className="animate-spin" aria-hidden />
@@ -551,7 +551,7 @@ function ListenBody({ kit }: { kit: UsePressKit }) {
             <Link2
               size={13}
               aria-hidden
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30"
+              className="absolute start-3 top-1/2 -translate-y-1/2 text-white/30"
             />
             <input
               type="url"
@@ -566,7 +566,7 @@ function ListenBody({ kit }: { kit: UsePressKit }) {
               }}
               disabled={kit.releases.adding}
               placeholder={t("spotifyPlaceholder")}
-              className="w-full bg-white/[0.04] border border-white/[0.08] rounded-lg pl-8 pr-3 py-2 font-body text-[13px] text-white placeholder:text-white/25 focus:outline-none focus:border-white/25 disabled:opacity-50"
+              className="w-full bg-white/[0.04] border border-white/[0.08] rounded-lg ps-8 pe-3 py-2 font-body text-[13px] text-white placeholder:text-white/25 focus:outline-none focus:border-white/25 disabled:opacity-50"
             />
           </div>
 
@@ -785,7 +785,7 @@ function PressBody({ kit }: { kit: UsePressKit }) {
                 <Trash2 size={14} aria-hidden />
               </IconButton>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:pl-7">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:ps-7">
               <InlineField
                 label={t("source")}
                 value={quote.source}
@@ -825,7 +825,7 @@ function PressBody({ kit }: { kit: UsePressKit }) {
             {placements.map((placement, i) => (
               <span
                 key={`${placement.label}-${i}`}
-                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] pl-3.5 pr-1.5 py-1.5"
+                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] ps-3.5 pe-1.5 py-1.5"
               >
                 <span className="font-body text-white/80 text-[12px]">
                   {placement.label}
@@ -1039,7 +1039,7 @@ function SpotlightTile({
           aria-label={t("removeItem", { name: item.title ?? t("spotlight") })}
           onClick={onRemove}
           disabled={removing || item.id <= 0}
-          className="absolute -top-1 -right-1 w-6 h-6 rounded-full grid place-items-center bg-[#0E0808] border border-white/15 text-white/60 hover:text-white disabled:opacity-30 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#E5342F]"
+          className="absolute -top-1 -end-1 w-6 h-6 rounded-full grid place-items-center bg-[#0E0808] border border-white/15 text-white/60 hover:text-white disabled:opacity-30 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#E5342F]"
         >
           <Trash2 size={11} aria-hidden />
         </button>
@@ -1126,7 +1126,7 @@ function MediaGrid({
               aria-label={t("removePhoto")}
               onClick={() => onRemove(item.id)}
               disabled={busy || item.id <= 0}
-              className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full grid place-items-center bg-black/65 backdrop-blur-sm text-white/80 hover:text-white border border-white/15 disabled:opacity-30 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#E5342F]"
+              className="absolute top-1.5 end-1.5 w-7 h-7 rounded-full grid place-items-center bg-black/65 backdrop-blur-sm text-white/80 hover:text-white border border-white/15 disabled:opacity-30 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#E5342F]"
             >
               <Trash2 size={12} aria-hidden />
             </button>
