@@ -13,7 +13,7 @@ import type { UploadProgress } from "@/lib/api/music";
 import ArtistProfileModal from "@/components/dashboard/settings/ArtistProfileModal";
 import type { ArtistProfile } from "@/components/dashboard/settings/ArtistProfileModal";
 import ArtistSearchInput from "../ArtistSearchInput";
-import TitleArtistHint from "../TitleArtistHint";
+import TitleArtistHint, { useTitleRule } from "../TitleArtistHint";
 
 /** P line / C line years: next year back to 1950, so older catalogue can be dated correctly. */
 const RIGHTS_YEARS = Array.from({ length: new Date().getFullYear() + 1 - 1950 + 1 }, (_, i) => String(new Date().getFullYear() + 1 - i));
@@ -102,6 +102,7 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
   // Growth is identified by playlist_pitching, the same marker the pitch portal uses.
   const canCustomiseRights = can("playlist_pitching");
   const t = useTranslations("dashboard.upload.details");
+  const titleRule = useTitleRule();
   const [artworkGen, setArtworkGen] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const [profiles, setProfiles] = useState<ArtistProfile[]>([]);
@@ -393,7 +394,7 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
             <input value={state.releaseTitle} onChange={(e) => { update({ releaseTitle: e.target.value }); clearFieldError?.("releaseTitle"); }}
               placeholder={t("releaseTitlePlaceholder")}
               className={`w-full bg-[#0E0808] border rounded-lg px-4 py-3 font-body text-white text-sm placeholder:text-white/25 outline-none transition-colors ${
-                fieldErrors.releaseTitle ? "border-[#C30100]" : "border-white/10 focus:border-[#C30100]"
+                fieldErrors.releaseTitle || titleRule(state.releaseTitle, [state.primaryArtist, ...state.additionalArtists.map((a) => a.name)]) ? "border-[#C30100]" : "border-white/10 focus:border-[#C30100]"
               }`} />
             {fieldErrors.releaseTitle
               ? <p className="font-body text-[#C30100] text-xs mt-1">{fieldErrors.releaseTitle}</p>

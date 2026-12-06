@@ -10,7 +10,7 @@ import { getProfile } from "@/lib/api/auth";
 import type { UploadProgress } from "@/lib/api/music";
 import type { ArtistProfile } from "@/components/dashboard/settings/ArtistProfileModal";
 import ArtistSearchInput from "../ArtistSearchInput";
-import TitleArtistHint from "../TitleArtistHint";
+import TitleArtistHint, { useTitleRule } from "../TitleArtistHint";
 import { stripArtistFromTitle } from "@/lib/upload/titleArtist";
 import { RECORDING_COUNTRY_OPTIONS, countryCodeFromOption, optionFromCountryCode } from "../countries";
 
@@ -405,6 +405,7 @@ function TrackEditModal({ track, profiles, primaryArtist, onSave, onClose }: {
 }) {
   const [title, setTitle] = useState(track.trackTitle);
   const t = useTranslations("dashboard.upload.track");
+  const titleRule = useTitleRule();
   const [lyrics, setLyrics] = useState(track.lyrics);
   const [isrc, setIsrc] = useState(track.isrc);
   const [genre, setGenre] = useState(track.genre);
@@ -422,7 +423,10 @@ function TrackEditModal({ track, profiles, primaryArtist, onSave, onClose }: {
     setContributors((prev) => ({ ...prev, [type]: list }));
   };
 
+  const titleIssue = titleRule(title, [primaryArtist, ...additionalArtists.map((a) => a.name)]);
+
   const handleSave = () => {
+    if (titleIssue) return;
     onSave({
       trackTitle: title,
       lyrics,
@@ -453,8 +457,8 @@ function TrackEditModal({ track, profiles, primaryArtist, onSave, onClose }: {
         <div className="flex flex-col gap-5 max-h-[70vh] overflow-y-auto pe-2">
           {/* Track Title */}
           <Field label={t("trackTitle")}>
-            <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t("trackTitlePlaceholder")}
-              className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors" />
+            <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t("trackTitlePlaceholder")} aria-invalid={!!titleIssue}
+              className={`w-full bg-[#0E0808] border rounded-lg px-4 py-3 font-body text-white text-sm placeholder:text-white/25 outline-none transition-colors ${titleIssue ? "border-[#C30100]" : "border-white/10 focus:border-[#C30100]"}`} />
             <TitleArtistHint title={title} names={[primaryArtist, ...additionalArtists.map((a) => a.name)]} />
           </Field>
 
@@ -574,8 +578,8 @@ function TrackEditModal({ track, profiles, primaryArtist, onSave, onClose }: {
             className="flex-1 font-heading text-white uppercase text-xs tracking-widest rounded-full border border-white/20 py-3.5 hover:border-white/40 transition-colors">
             Cancel
           </button>
-          <button onClick={handleSave}
-            className="flex-1 font-heading text-white uppercase text-xs tracking-widest rounded-full border border-[#C30100] bg-transparent hover:bg-[#C30100] py-3.5 transition-all">
+          <button onClick={handleSave} disabled={!!titleIssue}
+            className="flex-1 font-heading text-white uppercase text-xs tracking-widest rounded-full border border-[#C30100] bg-transparent hover:bg-[#C30100] py-3.5 transition-all disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent">
             Save Changes
           </button>
         </div>
@@ -614,6 +618,8 @@ export default function UploadTrack({ state, update, updateTrack, removeTrack, r
   const isSingle = singleTrackOnly || state.releaseType === "single";
   const isMixtape = state.releaseType === "mixtape";
   const t = useTranslations("dashboard.upload.track");
+  const titleRule = useTitleRule();
+  const singleTitleIssue = titleRule(state.trackTitle, [state.primaryArtist, ...state.additionalArtists.map((a) => a.name)]);
   const releaseLabel = isSingle ? t("releaseLabels.single") : isMixtape ? t("releaseLabels.mixtape") : t("releaseLabels.album");
 
   /* -- Local state for single mode audio preview ---------------- */
@@ -1078,7 +1084,8 @@ export default function UploadTrack({ state, update, updateTrack, removeTrack, r
               {singleTrackOnly && state.releaseType !== "single" ? (
                 <Field label={t("trackTitle")}>
                   <input value={state.trackTitle} onChange={(e) => { update({ trackTitle: e.target.value }); clearFieldError?.("trackTitle"); }}
-                    className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors" />
+                    aria-invalid={!!(fieldErrors.trackTitle || singleTitleIssue)}
+                    className={`w-full bg-[#0E0808] border rounded-lg px-4 py-3 font-body text-white text-sm placeholder:text-white/25 outline-none transition-colors ${fieldErrors.trackTitle || singleTitleIssue ? "border-[#C30100]" : "border-white/10 focus:border-[#C30100]"}`} />
                   {fieldErrors.trackTitle
                     ? <p className="font-body text-[#C30100] text-xs mt-1">{fieldErrors.trackTitle}</p>
                     : <TitleArtistHint title={state.trackTitle} names={[state.primaryArtist, ...state.additionalArtists.map((a) => a.name)]} />}

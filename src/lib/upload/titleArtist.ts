@@ -8,6 +8,10 @@ function escape(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+function namePattern(name: string): string {
+  return name.split(" ").map(escape).join("\\s+");
+}
+
 function clean(s: string): string {
   return s.normalize("NFC").replace(/\s+/g, " ").trim();
 }
@@ -22,16 +26,7 @@ export function titleArtistProblem(title: string, names: (string | null | undefi
   if (new RegExp(`${L}(feat|ft|featuring)${R}\\.?`, "iu").test(t)) return "featuring";
 
   for (const name of usableNames(names)) {
-    if (t.toLowerCase() === name.toLowerCase()) continue;
-    const n = `${L}${escape(name)}${R}`;
-    const credit = [
-      `^${n}\\s*${SEP}`,
-      `${SEP}\\s*${n}$`,
-      `[(\\[{][^)\\]}]*${n}[^)\\]}]*[)\\]}]`,
-      `${L}(by|prod\\.?|produced by|with|vs\\.?|x|&)\\s+${n}`,
-      `${n}\\s+(x|&|vs\\.?)\\s+`,
-    ];
-    if (credit.some((p) => new RegExp(p, "iu").test(t))) return "artist";
+    if (new RegExp(`${L}${namePattern(name)}${R}`, "iu").test(t)) return "artist";
   }
   return null;
 }
