@@ -1292,6 +1292,21 @@
         "single": "Single",
         "albumEp": "Album / EP",
         "startNew": "Start a new upload"
+      },
+      "titleRule": {
+        "featuring": "Featured artists go in the Additional artists section, not in the title.",
+        "artist": "Leave the artist name out of the title — stores show it from the artist fields.",
+        "track": "Track {n}: {message}"
+      },
+      "artistSearch": {
+        "yourArtists": "Your artists",
+        "onSpotify": "On Spotify",
+        "searching": "Searching Spotify…",
+        "followers": "{count, plural, one {{formatted} follower} other {{formatted} followers}}",
+        "notOnSpotify": "No match on Spotify. That’s fine — keep the name as typed.",
+        "notListed": "Not listed? Keep typing the name as it should appear.",
+        "unavailable": "Spotify search isn’t responding. You can still type the name.",
+        "linked": "Linked to their Spotify profile"
       }
     },
     "earnings": {

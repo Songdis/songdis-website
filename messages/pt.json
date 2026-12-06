@@ -1292,6 +1292,21 @@
         "single": "Single",
         "albumEp": "Álbum / EP",
         "startNew": "Começar um novo envio"
+      },
+      "titleRule": {
+        "featuring": "Artistas convidados vão na seção Artistas adicionais, não no título.",
+        "artist": "Tire o nome do artista do título — as lojas mostram o nome a partir dos campos de artista.",
+        "track": "Faixa {n}: {message}"
+      },
+      "artistSearch": {
+        "yourArtists": "Seus artistas",
+        "onSpotify": "No Spotify",
+        "searching": "Buscando no Spotify…",
+        "followers": "{count, plural, one {{formatted} seguidor} other {{formatted} seguidores}}",
+        "notOnSpotify": "Nenhum resultado no Spotify. Tudo bem — mantenha o nome como digitado.",
+        "notListed": "Não está na lista? Continue digitando o nome como deve aparecer.",
+        "unavailable": "A busca do Spotify não está respondendo. Você ainda pode digitar o nome.",
+        "linked": "Vinculado ao perfil dele no Spotify"
       }
     },
     "earnings": {

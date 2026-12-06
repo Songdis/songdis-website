@@ -1292,6 +1292,21 @@
         "single": "Single",
         "albumEp": "Album / EP",
         "startNew": "Commencer un nouvel upload"
+      },
+      "titleRule": {
+        "featuring": "Les artistes invités se mettent dans la section Artistes supplémentaires, pas dans le titre.",
+        "artist": "Retirez le nom de l’artiste du titre — les plateformes l’affichent à partir des champs artiste.",
+        "track": "Titre {n} : {message}"
+      },
+      "artistSearch": {
+        "yourArtists": "Vos artistes",
+        "onSpotify": "Sur Spotify",
+        "searching": "Recherche sur Spotify…",
+        "followers": "{count, plural, one {{formatted} abonné} other {{formatted} abonnés}}",
+        "notOnSpotify": "Aucun résultat sur Spotify. Pas de souci — gardez le nom tel que saisi.",
+        "notListed": "Pas dans la liste ? Continuez à taper le nom tel qu’il doit apparaître.",
+        "unavailable": "La recherche Spotify ne répond pas. Vous pouvez quand même taper le nom.",
+        "linked": "Lié à son profil Spotify"
       }
     },
     "earnings": {

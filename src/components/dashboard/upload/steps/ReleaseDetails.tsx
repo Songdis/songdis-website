@@ -12,6 +12,8 @@ import { getLabelPermission, uploadArtwork, fitArtworkToSpec } from "@/lib/api/m
 import type { UploadProgress } from "@/lib/api/music";
 import ArtistProfileModal from "@/components/dashboard/settings/ArtistProfileModal";
 import type { ArtistProfile } from "@/components/dashboard/settings/ArtistProfileModal";
+import ArtistSearchInput from "../ArtistSearchInput";
+import TitleArtistHint from "../TitleArtistHint";
 
 /** P line / C line years: next year back to 1950, so older catalogue can be dated correctly. */
 const RIGHTS_YEARS = Array.from({ length: new Date().getFullYear() + 1 - 1950 + 1 }, (_, i) => String(new Date().getFullYear() + 1 - i));
@@ -393,7 +395,9 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
               className={`w-full bg-[#0E0808] border rounded-lg px-4 py-3 font-body text-white text-sm placeholder:text-white/25 outline-none transition-colors ${
                 fieldErrors.releaseTitle ? "border-[#C30100]" : "border-white/10 focus:border-[#C30100]"
               }`} />
-            {fieldErrors.releaseTitle && <p className="font-body text-[#C30100] text-xs mt-1">{fieldErrors.releaseTitle}</p>}
+            {fieldErrors.releaseTitle
+              ? <p className="font-body text-[#C30100] text-xs mt-1">{fieldErrors.releaseTitle}</p>
+              : <TitleArtistHint title={state.releaseTitle} names={[state.primaryArtist, ...state.additionalArtists.map((a) => a.name)]} />}
           </Field>
 
           <Field label={t("releaseVersion")} hint={t("releaseVersionHint")}>
@@ -446,13 +450,15 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
                 {state.additionalArtists.map((artist) => (
                   <div key={artist.id} className="flex flex-col sm:flex-row gap-2">
                     <div className="relative flex-1 min-w-0">
-                      <ArtistNameInput
+                      <ArtistSearchInput
                         profiles={profiles}
                         value={artist.name}
-                        onChange={(name, artistId) => {
+                        spotifyId={artist.spotifyId}
+                        placeholder={t("artistSearchPlaceholder")}
+                        onChange={(name, artistId, spotifyId) => {
                           update({
                             additionalArtists: state.additionalArtists.map((a) =>
-                              a.id === artist.id ? { ...a, name, artistId: artistId || a.artistId } : a
+                              a.id === artist.id ? { ...a, name, artistId: artistId ?? "", spotifyId: spotifyId ?? "" } : a
                             ),
                           });
                         }}
@@ -609,62 +615,6 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
         />
       )}
     </>
-  );
-}
-
-function ArtistNameInput({ profiles, value, onChange }: { profiles: ArtistProfile[]; value: string; onChange: (name: string, artistId?: string) => void }) {
-  const [open, setOpen] = useState(false);
-  // A resumed draft can carry null here (the API stores "" as null); null.toLowerCase()
-  // crashed the whole page.
-  const [search, setSearch] = useState(value ?? "");
-  const t = useTranslations("dashboard.upload.details");
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => { setSearch(value ?? ""); }, [value]);
-
-  useEffect(() => {
-    if (!open) return;
-    const handleClick = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener("mousedown", handleClick);
-    return () => document.removeEventListener("mousedown", handleClick);
-  }, [open]);
-
-  const filtered = profiles.filter((p) => {
-    const name = p.stageName || p.fullName;
-    return (name ?? "").toLowerCase().includes((search ?? "").toLowerCase());
-  });
-
-  return (
-    <div ref={ref} className="relative">
-      <input
-        type="text"
-        value={search}
-        onChange={(e) => { setSearch(e.target.value); onChange(e.target.value); }}
-        onFocus={() => setOpen(true)}
-        placeholder={t("artistSearchPlaceholder")}
-        className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-2.5 font-body text-white text-xs placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors"
-      />
-      {open && filtered.length > 0 && (
-        <div className="absolute z-50 top-full start-0 end-0 mt-1 bg-[#1A0808] border border-white/[0.07] rounded-lg shadow-xl max-h-40 overflow-y-auto">
-          {filtered.map((p) => {
-            const name = p.stageName || p.fullName;
-            return (
-              <button
-                key={p.id}
-                type="button"
-                onMouseDown={(e) => { e.preventDefault(); onChange(name, p.id); setSearch(name); setOpen(false); }}
-                className="w-full text-start px-4 py-2 font-body text-white text-xs hover:bg-white/[0.05] transition-colors"
-              >
-                {name}
-                {p.fullName && p.stageName ? <span className="text-white/30 ms-1">({p.fullName})</span> : null}
-              </button>
-            );
-          })}
-        </div>
-      )}
-    </div>
   );
 }
 

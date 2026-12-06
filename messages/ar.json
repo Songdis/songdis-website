@@ -1292,6 +1292,21 @@
         "single": "أغنية منفردة",
         "albumEp": "ألبوم / EP",
         "startNew": "بدء رفع جديد"
+      },
+      "titleRule": {
+        "featuring": "ضع الفنانين المشاركين في قسم الفنانين الإضافيين، وليس في العنوان.",
+        "artist": "احذف اسم الفنان من العنوان — تعرض المتاجر الاسم من حقول الفنان.",
+        "track": "المسار {n}: {message}"
+      },
+      "artistSearch": {
+        "yourArtists": "فنانوك",
+        "onSpotify": "على Spotify",
+        "searching": "جارٍ البحث في Spotify…",
+        "followers": "{count, plural, zero {{formatted} متابع} one {متابع واحد} two {متابعان} few {{formatted} متابعين} many {{formatted} متابعًا} other {{formatted} متابع}}",
+        "notOnSpotify": "لا توجد نتيجة على Spotify. لا بأس — أبقِ الاسم كما كتبته.",
+        "notListed": "غير موجود في القائمة؟ تابع كتابة الاسم كما يجب أن يظهر.",
+        "unavailable": "بحث Spotify لا يستجيب. ما زال بإمكانك كتابة الاسم.",
+        "linked": "مرتبط بملفه على Spotify"
       }
     },
     "earnings": {

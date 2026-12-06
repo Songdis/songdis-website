@@ -1292,6 +1292,21 @@
         "single": "Single",
         "albumEp": "Albamu / EP",
         "startNew": "Anza upakiaji mpya"
+      },
+      "titleRule": {
+        "featuring": "Wasanii walioshirikishwa wawekwe kwenye sehemu ya Wasanii wa ziada, si kwenye jina la wimbo.",
+        "artist": "Ondoa jina la msanii kwenye kichwa — maduka huonyesha jina kutoka sehemu za msanii.",
+        "track": "Wimbo {n}: {message}"
+      },
+      "artistSearch": {
+        "yourArtists": "Wasanii wako",
+        "onSpotify": "Kwenye Spotify",
+        "searching": "Inatafuta Spotify…",
+        "followers": "{count, plural, one {mfuasi {formatted}} other {wafuasi {formatted}}}",
+        "notOnSpotify": "Hakuna anayelingana Spotify. Si tatizo — acha jina kama ulivyoandika.",
+        "notListed": "Hayupo kwenye orodha? Endelea kuandika jina jinsi linavyopaswa kuonekana.",
+        "unavailable": "Utafutaji wa Spotify haujibu. Bado unaweza kuandika jina.",
+        "linked": "Imeunganishwa na wasifu wake wa Spotify"
       }
     },
     "earnings": {

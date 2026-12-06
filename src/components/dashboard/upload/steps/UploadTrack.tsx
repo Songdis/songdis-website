@@ -9,6 +9,9 @@ import { uploadAudio } from "@/lib/api/music";
 import { getProfile } from "@/lib/api/auth";
 import type { UploadProgress } from "@/lib/api/music";
 import type { ArtistProfile } from "@/components/dashboard/settings/ArtistProfileModal";
+import ArtistSearchInput from "../ArtistSearchInput";
+import TitleArtistHint from "../TitleArtistHint";
+import { stripArtistFromTitle } from "@/lib/upload/titleArtist";
 import { RECORDING_COUNTRY_OPTIONS, countryCodeFromOption, optionFromCountryCode } from "../countries";
 
 /** Recorded year: next year back to 1950, so older catalogue can be dated correctly. */
@@ -226,63 +229,6 @@ function ContributorSection({ label, type, contributors, roleOptions, updateCont
   );
 }
 
-/* --- Artist Name Input (type or select from profiles) ------- */
-function ArtistNameInput({ profiles, value, onChange }: { profiles: ArtistProfile[]; value: string; onChange: (name: string, artistId?: string) => void }) {
-  const [open, setOpen] = useState(false);
-  // A resumed draft can carry null here (the API stores "" as null); null.toLowerCase()
-  // crashed the whole page.
-  const [search, setSearch] = useState(value ?? "");
-  const ref = useRef<HTMLDivElement>(null);
-  const t = useTranslations("dashboard.upload.track");
-
-  useEffect(() => { setSearch(value ?? ""); }, [value]);
-
-  useEffect(() => {
-    if (!open) return;
-    const handleClick = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener("mousedown", handleClick);
-    return () => document.removeEventListener("mousedown", handleClick);
-  }, [open]);
-
-  const filtered = profiles.filter((p) => {
-    const name = p.stageName || p.fullName;
-    return (name ?? "").toLowerCase().includes((search ?? "").toLowerCase());
-  });
-
-  return (
-    <div ref={ref} className="relative">
-      <input
-        type="text"
-        value={search}
-        onChange={(e) => { setSearch(e.target.value); onChange(e.target.value); }}
-        onFocus={() => setOpen(true)}
-        placeholder={t("artistSearchPlaceholder")}
-        className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-2.5 font-body text-white text-xs placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors"
-      />
-      {open && filtered.length > 0 && (
-        <div className="absolute z-50 top-full start-0 end-0 mt-1 bg-[#1A0808] border border-white/[0.07] rounded-lg shadow-xl max-h-40 overflow-y-auto">
-          {filtered.map((p) => {
-            const name = p.stageName || p.fullName;
-            return (
-              <button
-                key={p.id}
-                type="button"
-                onMouseDown={(e) => { e.preventDefault(); onChange(name, p.id); setSearch(name); setOpen(false); }}
-                className="w-full text-start px-4 py-2 font-body text-white text-xs hover:bg-white/[0.05] transition-colors"
-              >
-                {name}
-                {p.fullName && p.stageName ? <span className="text-white/30 ms-1">({p.fullName})</span> : null}
-              </button>
-            );
-          })}
-        </div>
-      )}
-    </div>
-  );
-}
-
 /* --- Shared UI primitives ------------------------------------ */
 
 function SectionBox({ label, actionLabel, onAction, noAction, rightLabel, children }: {
@@ -450,9 +396,10 @@ function TrackEntry({ track, index, totalTracks, onEdit, onRemove, onMoveUp, onM
 }
 
 /* -- Track Edit Modal ------------------------------------------- */
-function TrackEditModal({ track, profiles, onSave, onClose }: {
+function TrackEditModal({ track, profiles, primaryArtist, onSave, onClose }: {
   track: UploadState["tracks"][number];
   profiles: ArtistProfile[];
+  primaryArtist: string;
   onSave: (patch: Partial<UploadState["tracks"][number]>) => void;
   onClose: () => void;
 }) {
@@ -508,6 +455,7 @@ function TrackEditModal({ track, profiles, onSave, onClose }: {
           <Field label={t("trackTitle")}>
             <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t("trackTitlePlaceholder")}
               className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors" />
+            <TitleArtistHint title={title} names={[primaryArtist, ...additionalArtists.map((a) => a.name)]} />
           </Field>
 
           {/* Mixed Version */}
@@ -568,12 +516,14 @@ function TrackEditModal({ track, profiles, onSave, onClose }: {
                 {additionalArtists.map((artist) => (
                   <div key={artist.id} className="flex flex-col sm:flex-row gap-2">
                     <div className="relative flex-1 min-w-0">
-                      <ArtistNameInput
+                      <ArtistSearchInput
                         profiles={profiles}
                         value={artist.name}
-                        onChange={(name, artistId) => {
+                        spotifyId={artist.spotifyId}
+                        placeholder={t("artistSearchPlaceholder")}
+                        onChange={(name, artistId, spotifyId) => {
                           setAdditionalArtists((prev) =>
-                            prev.map((a) => a.id === artist.id ? { ...a, name, artistId: artistId || a.artistId } : a)
+                            prev.map((a) => a.id === artist.id ? { ...a, name, artistId: artistId ?? "", spotifyId: spotifyId ?? "" } : a)
                           );
                         }}
                       />
@@ -859,7 +809,7 @@ export default function UploadTrack({ state, update, updateTrack, removeTrack, r
         const newTrack: UploadState["tracks"][number] = {
           id: trackId,
           isCoverSong: "",
-          trackTitle: file.name.replace(/\.[^/.]+$/, ""),
+          trackTitle: stripArtistFromTitle(file.name.replace(/\.[^/.]+$/, "").replace(/_/g, " "), [state.primaryArtist]),
           audioUrl: result.file_url,
           audioKey: result.s3_key,
           audioBucket: result.s3_bucket,
@@ -1127,8 +1077,11 @@ export default function UploadTrack({ state, update, updateTrack, removeTrack, r
                   step). An album track being edited on its own has a title of its own. */}
               {singleTrackOnly && state.releaseType !== "single" ? (
                 <Field label={t("trackTitle")}>
-                  <input value={state.trackTitle} onChange={(e) => update({ trackTitle: e.target.value })}
+                  <input value={state.trackTitle} onChange={(e) => { update({ trackTitle: e.target.value }); clearFieldError?.("trackTitle"); }}
                     className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors" />
+                  {fieldErrors.trackTitle
+                    ? <p className="font-body text-[#C30100] text-xs mt-1">{fieldErrors.trackTitle}</p>
+                    : <TitleArtistHint title={state.trackTitle} names={[state.primaryArtist, ...state.additionalArtists.map((a) => a.name)]} />}
                 </Field>
               ) : (
                 <Field label={t("trackTitle")}>
@@ -1166,13 +1119,15 @@ export default function UploadTrack({ state, update, updateTrack, removeTrack, r
                   {state.additionalArtists.map((artist) => (
                     <div key={artist.id} className="flex flex-col sm:flex-row gap-2">
                       <div className="relative flex-1 min-w-0">
-                        <ArtistNameInput
+                        <ArtistSearchInput
                           profiles={profiles}
                           value={artist.name}
-                          onChange={(name, artistId) => {
+                          spotifyId={artist.spotifyId}
+                          placeholder={t("artistSearchPlaceholder")}
+                          onChange={(name, artistId, spotifyId) => {
                             update({
                               additionalArtists: state.additionalArtists.map((a) =>
-                                a.id === artist.id ? { ...a, name, artistId: artistId || a.artistId } : a
+                                a.id === artist.id ? { ...a, name, artistId: artistId ?? "", spotifyId: spotifyId ?? "" } : a
                               ),
                             });
                           }}
@@ -1365,6 +1320,7 @@ export default function UploadTrack({ state, update, updateTrack, removeTrack, r
         <TrackEditModal
           track={editingTrack}
           profiles={profiles}
+          primaryArtist={state.primaryArtist}
           onSave={(patch) => updateTrack(editingTrack.id, patch)}
           onClose={() => setEditingTrackId(null)}
         />

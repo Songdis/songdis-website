@@ -1292,6 +1292,21 @@
         "single": "Single",
         "albumEp": "Album / EP",
         "startNew": "Malite mbugo ọhụrụ"
+      },
+      "titleRule": {
+        "featuring": "Ndị na-abụ abụ a kpọrọ òkù na-aga na ngalaba Ndị na-abụ abụ ndị ọzọ, ọ bụghị n’aha egwu.",
+        "artist": "Wepụ aha onye na-abụ abụ n’aha egwu — ụlọ ahịa na-egosi aha site na mpaghara onye na-abụ abụ.",
+        "track": "Egwu {n}: {message}"
+      },
+      "artistSearch": {
+        "yourArtists": "Ndị na-abụ abụ gị",
+        "onSpotify": "Na Spotify",
+        "searching": "Na-achọ na Spotify…",
+        "followers": "{count, plural, other {ndị na-eso {formatted}}}",
+        "notOnSpotify": "Ọ dịghị ihe dabara na Spotify. Ọ dị mma — hapụ aha ahụ dịka i dere ya.",
+        "notListed": "Ọ nọghị na ndepụta? Gaa n’ihu dee aha ahụ dịka o kwesịrị ịpụta.",
+        "unavailable": "Ọchụchọ Spotify anaghị aza. Ị ka nwere ike ide aha ahụ.",
+        "linked": "E jikọtara ya na profaịlụ Spotify ya"
       }
     },
     "earnings": {

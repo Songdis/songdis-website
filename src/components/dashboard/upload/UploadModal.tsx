@@ -10,6 +10,7 @@ import UploadTrack from "./steps/UploadTrack";
 import ReleaseAvailability from "./steps/ReleaseAvailability";
 import SubmittedModal from "./steps/SubmittedModal";
 import QuickDropModal from "./steps/QuickDropModal";
+import { useTitleRule } from "./TitleArtistHint";
 import { uploadMusic, saveDraft, getDraft, getDrafts } from "@/lib/api/music";
 import { DRAFTS_CHANGED_EVENT } from "@/lib/hooks/useMusic";
 import { useToast } from "@/components/ui/Toast";
@@ -28,6 +29,7 @@ export interface AdditionalArtist {
   id: string;
   name: string;
   artistId: string;
+  spotifyId?: string;
   role: "primary" | "featuring" | "remixer";
 }
 
@@ -285,6 +287,8 @@ export default function UploadModal({
 }: UploadModalProps) {
   const [state, setState] = useState<UploadState>(INITIAL_STATE);
   const tr = useTranslations("dashboard.upload.modal");
+  const tt = useTranslations("dashboard.upload.titleRule");
+  const titleRule = useTitleRule();
   const [quickDropOpen, setQuickDropOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isLoadingDraft, setIsLoadingDraft] = useState(false);
@@ -323,9 +327,12 @@ export default function UploadModal({
     if (missing.length === 0) return;
 
     // One name reads better than a list of one, and the tracks error already explains itself.
+    const ruleMessage = [errors.releaseTitle, errors.trackTitle].find((m) => m && m !== tr("errors.releaseTitle"));
     const text = errors.tracks
       ? String(errors.tracks)
-      : missing.length === 1
+      : ruleMessage && missing.length === 1
+        ? ruleMessage
+        : missing.length === 1
         ? tr("addBeforeContinuing", { field: missing[0] })
         : tr("stillNeeded", { fields: missing.join(", ") });
 
@@ -456,6 +463,7 @@ export default function UploadModal({
             id: String(a.id ?? `existing-${i}`),
             name: String(a.name ?? ""),
             artistId: String(a.artistId ?? a.artist_id ?? ""),
+            spotifyId: String(a.spotifyId ?? a.spotify_id ?? ""),
             role: (a.role as "primary" | "featuring" | "remixer") ?? "featuring",
           };
         }),
@@ -695,6 +703,10 @@ export default function UploadModal({
   const handleStep1Continue = useCallback(() => {
     const errors: StepFieldErrors = {};
     if (!state.releaseTitle.trim()) errors.releaseTitle = tr("errors.releaseTitle");
+    else {
+      const issue = titleRule(state.releaseTitle, [state.primaryArtist, ...state.additionalArtists.map((a) => a.name)]);
+      if (issue) errors.releaseTitle = issue;
+    }
     if (!state.artworkUrl) errors.artwork = tr("errors.artwork");
     if (Object.keys(errors).length > 0) { setFieldErrors(errors); announceMissing(errors); return; }
     setFieldErrors({});
@@ -718,7 +730,7 @@ export default function UploadModal({
       }
     }
     goNext();
-  }, [state.releaseTitle, state.artworkUrl, state.releaseType, state.primaryArtist, state.contributors, isEditing, update, goNext, announceMissing]);
+  }, [state.releaseTitle, state.artworkUrl, state.releaseType, state.primaryArtist, state.additionalArtists, state.contributors, isEditing, update, goNext, announceMissing, titleRule]);
 
   const handleStep2Continue = useCallback(() => {
     const errors: StepFieldErrors = {};
@@ -741,9 +753,19 @@ export default function UploadModal({
         if (incompleteTracks.length > 0) {
           const details = incompleteTracks.map((t) => tr("trackMissing", { n: t.index, fields: t.missing.join(", ") })).join(" · ");
           errors.tracks = tr("errors.tracksIncomplete", { details });
+        } else {
+          const titleIssues = state.tracks.flatMap((track, i) => {
+            const issue = titleRule(track.trackTitle, [state.primaryArtist, ...state.additionalArtists.map((a) => a.name), ...(track.additionalArtists ?? []).map((a) => a.name)]);
+            return issue ? [tt("track", { n: i + 1, message: issue })] : [];
+          });
+          if (titleIssues.length > 0) errors.tracks = titleIssues.join(" · ");
         }
       }
     } else {
+      if (editsOneTrack && state.releaseType !== "single") {
+        const issue = titleRule(state.trackTitle, [state.primaryArtist, ...state.additionalArtists.map((a) => a.name)]);
+        if (issue) errors.trackTitle = issue;
+      }
       if (!state.audioUrl) errors.audio = tr("errors.audio");
       if (!state.genre) errors.genre = tr("errors.genre");
       if (!state.subGenre) errors.subGenre = tr("errors.subGenre");
@@ -755,7 +777,7 @@ export default function UploadModal({
     if (Object.keys(errors).length > 0) { setFieldErrors(errors); announceMissing(errors); return; }
     setFieldErrors({});
     goNext();
-  }, [state.audioUrl, state.genre, state.subGenre, state.explicitContent, state.contributors, state.releaseType, state.tracks, editsOneTrack, goNext, announceMissing]);
+  }, [state.audioUrl, state.genre, state.subGenre, state.explicitContent, state.contributors, state.releaseType, state.tracks, state.trackTitle, state.primaryArtist, state.additionalArtists, editsOneTrack, goNext, announceMissing, titleRule, tt]);
 
   const formatContributorsForBackend = useCallback((contributors: { writers: Contributor[]; producers: Contributor[]; performers: Contributor[] }) => {
     const all: { name: string; role: string; type: string }[] = [];
@@ -772,7 +794,7 @@ export default function UploadModal({
   const formatAdditionalArtistsForBackend = useCallback((artists: AdditionalArtist[]) => {
     return artists
       .filter((a) => a.name && a.role)
-      .map((a) => ({ name: a.name, artist_id: a.artistId || "", role: a.role }));
+      .map((a) => ({ name: a.name, artist_id: a.artistId || "", ...(a.spotifyId ? { spotify_id: a.spotifyId } : {}), role: a.role }));
   }, []);
 
 

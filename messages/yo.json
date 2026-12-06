@@ -1292,6 +1292,21 @@
         "single": "Single",
         "albumEp": "Album / EP",
         "startNew": "Bẹ̀rẹ̀ ìgbéjáde tuntun"
+      },
+      "titleRule": {
+        "featuring": "Àwọn olórin tí a pè wá máa ń lọ sí abala Àwọn olórin míì, kì í ṣe inú àkọlé.",
+        "artist": "Yọ orúkọ olórin kúrò nínú àkọlé — àwọn ilé ìtajà máa ń fi orúkọ hàn láti inú àwọn àpótí olórin.",
+        "track": "Orin {n}: {message}"
+      },
+      "artistSearch": {
+        "yourArtists": "Àwọn olórin rẹ",
+        "onSpotify": "Lórí Spotify",
+        "searching": "Ó ń wá a lórí Spotify…",
+        "followers": "{count, plural, other {ọmọlẹ́yìn {formatted}}}",
+        "notOnSpotify": "Kò sí èyí tó bá a mu lórí Spotify. Kò burú — fi orúkọ náà sílẹ̀ bí o ṣe tẹ̀ ẹ́.",
+        "notListed": "Kò sí nínú àkójọ? Máa tẹ orúkọ náà bí ó ṣe yẹ kí ó hàn.",
+        "unavailable": "Ìwádìí Spotify kò dáhùn. O ṣì lè tẹ orúkọ náà.",
+        "linked": "Ó ti so mọ́ profaili Spotify rẹ̀"
       }
     },
     "earnings": {
