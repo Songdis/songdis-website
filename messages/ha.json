@@ -2327,6 +2327,415 @@
       "copy": "Kwafi",
       "close": "Rufe",
       "sending": "Ana aikawa…"
+    },
+    "publishing": {
+      "back": "Koma",
+      "paymentFailed": "Ba a iya fara biyan kuɗi ba.",
+      "confirmAndPay": "Tabbatar ka biya",
+      "service": "Sabis",
+      "oneTime": "Sau ɗaya",
+      "redirecting": "Ana kai ka wajen biya…",
+      "pay": "Biya {amount}",
+      "page": {
+        "pageTitle": "Wallafa waƙa",
+        "artistFallback": "Mawaƙi {id}",
+        "tabWriters": "Marubutan waƙa",
+        "tabSplits": "Rabo",
+        "upgradeBody": "Yi rajistar marubutan waƙarka a wurin mawallafinmu don a tattara rabonka na marubuci duk inda ake kunna waƙarka. Akwai shi a tsarin Growth da sama.",
+        "seePlans": "Duba tsare-tsare",
+        "status": {
+          "pending": "Ana rajista…",
+          "registered": "An yi rajista",
+          "failed": "Yana buƙatar kulawa"
+        },
+        "writersIntro": "Marubuci ɗaya ga kowane mawaƙi. Muna yi musu rajista a wurin mawallafinmu don a tattara rabonsu na marubuci.",
+        "notConfigured": "Ba a kunna wallafa waƙa a wannan yanayi ba tukuna. Za ka iya dubawa, amma rajista ba za ta wuce ba.",
+        "noProfiles": "Ba ka da bayanan mawaƙi tukuna.",
+        "noWriter": "Babu marubucin da aka yi wa rajista",
+        "tryAgain": "Sake gwadawa",
+        "registerWriter": "Yi rajistar marubuci",
+        "ask": {
+          "title": "Shin {artist} ya yi rajista da PRO?",
+          "body": "PRO — ƙungiyar haƙƙin wasan kwaikwayo kamar PRS, ASCAP, BMI, ko ƙungiyar ƙasa a nan Najeriya — tana tattara kuɗin haƙƙin marubuta. Idan ka shiga ɗaya, za su ba ka <b>lambar IPI</b>. Muna buƙatar wannan lambar don yi maka rajista a matsayin marubucin waƙa.",
+          "yes": "Eh — ina da IPI ɗina",
+          "no": "Tukuna — taimake ni in samu"
+        },
+        "form": {
+          "submitted": "An aika. Muna yi wa wannan marubuci rajista — yawanci yana ɗaukar minti ɗaya.",
+          "title": "Marubucin waƙa na {artist}",
+          "legalNote": "Yi amfani da <b>sunan doka</b> na marubucin, daidai yadda PRO ɗinsa ke da shi — ba sunan mawaƙi ba. Ba za a iya danganta sunan mawaƙi da ainihin mutum ba kuma za a ƙi rajistar.",
+          "firstName": "Sunan farko (na doka)",
+          "lastName": "Sunan iyali (na doka)",
+          "email": "Imel",
+          "whichPro": "Wace PRO ce ta ba da IPI?",
+          "chooseOne": "Zaɓi ɗaya…",
+          "proHint": "Dole ne ta zama PRO da ta ba ka lambar da ke ƙasa. Rashin daidaito zai gaza daga baya, bayan mun gaya maka ya yi aiki.",
+          "ipi": "Lambar IPI",
+          "ipiPlaceholder": "misali 7806814",
+          "ipiHint": "Lambobi kawai — PRO ɗinka tana nuna ta a bayanan membobinka. Yawanci lambobi 7 zuwa 11 ce.",
+          "submitting": "Ana aikawa…",
+          "register": "Yi rajistar marubuci",
+          "proHints": {
+            "ASCAP": "Amurka",
+            "BMI": "Amurka",
+            "SESAC": "Amurka",
+            "PRS": "Birtaniya",
+            "SACEM": "Faransa",
+            "GEMA": "Jamus",
+            "SOCAN": "Kanada",
+            "APRA": "Ostiraliya / New Zealand",
+            "SAMRO": "Afirka ta Kudu",
+            "COSON": "Najeriya",
+            "MCSN": "Najeriya",
+            "GHAMRO": "Ghana",
+            "OTHER": "Wani wuri"
+          }
+        },
+        "help": {
+          "submitted": "Mun gode — ƙungiyarmu za ta tuntuɓe ka game da shiga PRO.",
+          "title": "Mu sa {artist} ya shiga PRO",
+          "body1": "Ba za a iya yi maka rajista a matsayin marubucin waƙa ba tare da IPI ba, kuma PRO ce kaɗai za ta iya ba da ita. Shiga abu ne da ake yi sau ɗaya, kuma shi ne ke sa a iya tattara kuɗin haƙƙin marubucinka.",
+          "body2": "Yawancin mawaƙan da muke aiki da su suna shiga <b>ASCAP</b> ko <b>BMI</b>, waɗanda ke karɓar marubuta na ƙasashen waje, ko <b>COSON</b> / <b>MCSN</b> a Najeriya. Bar bayananka kuma za mu jagorance ka.",
+          "fullName": "Cikakken suna (na zaɓi)",
+          "phone": "Waya ko WhatsApp (na zaɓi)",
+          "country": "Ƙasa (na zaɓi)",
+          "note": "Akwai abin da ya kamata mu sani? (na zaɓi)",
+          "sending": "Ana aikawa…",
+          "ask": "Nemi taimako"
+        }
+      },
+      "intro": {
+        "badge": "Don marubutan waƙa",
+        "headline": "Akwai kuɗi da sunanka da ba ka taɓa karɓa ba",
+        "alreadyEarned": "An riga an samu",
+        "claimBack": "Nema har zuwa<br></br>shekaru 3 baya",
+        "today": "Yau",
+        "oldSongs": "Tsoffin waƙoƙinka suna samar da kuɗin haƙƙin marubuci duk wannan lokaci.",
+        "twoCheques": "Kowane kunnawa yana kawo kuɗi biyu.",
+        "recording": "Rikodin",
+        "paid": "An biya",
+        "recordingBody": "Kana samun wannan tuni.",
+        "song": "Waƙar",
+        "sittingThere": "Yana nan zaune",
+        "songBody": "Babu wanda ya nema.",
+        "youWroteIt": "Kai ka rubuta. Naka ne.",
+        "weGetIt": "Mu za mu je mu karɓo.",
+        "statWays": "hanyoyin samun kuɗi",
+        "statTerritories": "yankuna",
+        "statYearsValue": "Shekaru 3",
+        "statBackClaim": "na nema baya",
+        "earnings": {
+          "radio": {
+            "title": "Rediyo da TV",
+            "body": "Kowane kunnawa, ko'ina."
+          },
+          "venues": {
+            "title": "Kulob, mashaya, shaguna, wasanni",
+            "body": "Idan an kunna, yana biya."
+          },
+          "streaming": {
+            "title": "Streaming",
+            "body": "Rabon marubuci — kuɗi na biyu."
+          },
+          "sync": {
+            "title": "Fim, talla, wasanni",
+            "body": "Kuɗin sync idan aka yi amfani da waƙarka."
+          },
+          "splits": {
+            "title": "Rabonka, a kulle",
+            "body": "Babu wanda zai iya neman abin da yake naka."
+          }
+        },
+        "oneTime": "Sau ɗaya. Waƙoƙi marasa iyaka.",
+        "notPerRelease": "Ba don kowace fitarwa ba. Duk abin da ka rubuta, da duk abin da ke tafe.",
+        "commission": "Songdis tana riƙe <b>{pct}%</b> na kuɗin haƙƙin marubuci da muka tattara maka. Ba a cire komai har sai an biya ka.",
+        "start": "Fara tattarawa",
+        "fiveMinutes": "Minti 5. Babu PRO tukuna? Za mu shirya."
+      },
+      "checkout": {
+        "serviceValue": "Rajistar marubucin waƙa",
+        "artist": "Mawaƙi",
+        "covers": "Ya ƙunshi",
+        "unlimited": "Waƙoƙi marasa iyaka",
+        "note": "Wannan yana yi wa <b>{artist}</b> rajista a matsayin marubucin waƙa kuma ya ƙunshi duk waƙar da suka rubuta da duk abin da ke tafe. Ana yi wa kowane mawaƙi rajista daban."
+      },
+      "guide": {
+        "title": "Samun IPI ɗinka da kanka",
+        "intro": "Matakai huɗu. Yawancin mawaƙa suna kammala takardu a rana ɗaya kuma su jira 'yan makonni don lambar.",
+        "steps": {
+          "pick": {
+            "title": "Zaɓi PRO ɗinka",
+            "body": "Zaɓi ta ƙasar da kake zaune kuma kake wasa. Idan kana Najeriya, ita ce ƙungiyar ƙasa a nan."
+          },
+          "gather": {
+            "title": "Tattara takardunka",
+            "body": "Katin shaida mai inganci, shaidar adireshi, bayanan banki, da jerin waƙoƙin da ka rubuta."
+          },
+          "apply": {
+            "title": "Nema kuma ka biya kuɗinsu",
+            "body": "PRO tana karɓar nata kuɗin zama memba, daban da Songdis."
+          },
+          "wait": {
+            "title": "Jira IPI ɗinka",
+            "body": "Tana bayyana a bayanan membobinka da zarar an amince da kai."
+          }
+        },
+        "haveIpi": "Yanzu ina da IPI ɗina",
+        "doItForMe": "Wannan ya yi yawa, ku yi min",
+        "feesNote": "Kuɗaɗe da lokuta suna canzawa. Tabbatar da na yanzu tare da PRO kafin ka nema."
+      },
+      "booked": {
+        "title": "An tsara maka lokaci",
+        "sessionOn": "Taro a <b>{when}</b>. Hanyar tana cikin imel ɗinka da sanarwar Songdis ɗinka.",
+        "joinCall": "Shiga kiran",
+        "profile": "Bayanan wallafa",
+        "pendingIpi": "IPI tana jira",
+        "releases": "Fitarwarka",
+        "stillGoing": "Har yanzu suna fita",
+        "reopen": "Za mu sake buɗe rajistarka da zarar an ba da lambarka — kuma mu cike maka.",
+        "backToPublishing": "Koma wallafa waƙa"
+      },
+      "booking": {
+        "slotsFailed": "Ba a iya loda lokutan da ake da su ba.",
+        "title": "Tsara taron IPI ɗinka",
+        "intro": "Minti 30 tare da ƙungiyar wallafa ta Songdis, a Google Meet. Zo da katin shaidarka da jerin waƙoƙinka. Lokutan na Yammacin Afirka ne.",
+        "noSlots": "Babu lokacin da ke buɗe yanzu. Sake gwadawa nan ba da daɗewa ba, ko yi amfani da fom ɗin taimako kuma za mu tuntuɓe ka.",
+        "continue": "Ci gaba zuwa biya",
+        "pickTime": "Zaɓi lokaci",
+        "serviceValue": "Taron rajistar IPI",
+        "when": "Yaushe",
+        "where": "Ina",
+        "feeNote": "Wannan ya ƙunshi Songdis tana kula da buƙatarka daga farko zuwa ƙarshe. <b>Kuɗin zama memba na PRO ɗinka daban ne</b> kuma ana biyan su kai tsaye."
+      },
+      "splits": {
+        "title": "Rabo",
+        "intro": "Wane ne ya rubuta kowace waƙa, da rabon da kowane marubuci yake da shi.",
+        "newSplit": "Sabon rabo",
+        "empty": "Babu rabo tukuna.",
+        "resuming": "Ana ci gaba daga inda ya tsaya.",
+        "writersCount": "{count, plural, one {Marubuci #} other {Marubuta #}}",
+        "isrcCount": "{count, plural, one {ISRC #} other {ISRC #}}",
+        "status": {
+          "draft": "A layi",
+          "creating": "Ana ƙirƙira…",
+          "created": "An ƙirƙira",
+          "assigning": "Ana haɗa ISRC…",
+          "assigned": "An haɗa ISRC",
+          "registering": "Ana rajista…",
+          "registered": "An yi rajista",
+          "failed": "Yana buƙatar kulawa"
+        },
+        "working": "Ana aiki…",
+        "continue": "Ci gaba",
+        "takesAMinute": "Wannan yana ɗaukar kusan minti ɗaya. Za ka iya barin wannan shafi.",
+        "submitted": "An aika. Muna yi wa wannan rabo rajista — zai iya ɗaukar minti ɗaya.",
+        "sharesNote": "Rabon na marubuta ne kawai — Songdis tana karɓar nata kaso daga kuɗin haƙƙin idan ya iso, ba daga wannan rabo ba.",
+        "songTitle": "Taken waƙa",
+        "isrcs": "ISRC (na zaɓi)",
+        "isrcsHint": "Raba su da waƙafi. Bar shi babu komai idan waƙar ba ta fito ba tukuna — za ka iya ƙara su daga baya.",
+        "writers": "Marubuta",
+        "total": "{value}% cikin 100%",
+        "writerName": "Sunan marubuci",
+        "remove": "Cire",
+        "addWriter": "Ƙara marubuci",
+        "tooMuch": "Ya wuce da {value}%.",
+        "stillToAssign": "Sauran {value}% da za a raba.",
+        "exact100": "Mawallafin yana ƙin duk abin da ba daidai 100% ba.",
+        "submitting": "Ana aikawa…",
+        "submit": "Aika rabo"
+      }
+    },
+    "splitr": {
+      "cancel": "Soke",
+      "tryAgain": "Sake gwadawa",
+      "untitled": "Babu take",
+      "release": "Fitarwa",
+      "newSplitCta": "+ Sabon rabo",
+      "collaborators": "Abokan aiki",
+      "role": "Matsayi",
+      "splitPct": "Rabo %",
+      "you": "(Kai)",
+      "roleCollaborator": "Abokin aiki",
+      "form": {
+        "defaultName": "Yarjejeniyar rabo",
+        "newTitle": "Sabuwar yarjejeniyar rabo",
+        "editTitle": "Gyara yarjejeniyar rabo",
+        "track": "Waƙa",
+        "noReleases": "Ba a sami fitarwa ba",
+        "singles": "Waƙa ɗaya",
+        "trackHint": "Rabo yana aiki ga wannan waƙa kawai. Ƙara rabo daban ga kowace waƙa da ke da abokan aiki daban.",
+        "splitName": "Sunan rabo (na zaɓi)",
+        "splitNamePlaceholder": "misali Rabon furodusa na Gratitude",
+        "yourShare": "Rabonka",
+        "youOwner": "Kai (mai shi)",
+        "fullName": "Cikakken suna *",
+        "fullNamePlaceholder": "misali Musa Abdullahi",
+        "email": "Imel na abokin aiki *",
+        "emailPlaceholder": "misali musaabdullahi@gmail.com",
+        "percentage": "Kashi na rabo (%)",
+        "percentagePlaceholder": "misali 50",
+        "addCollaborator": "Ƙara abokin aiki",
+        "noteLabel": "LURA:",
+        "note": "Duk ɓangarorin suna samun imel don amincewa da rabo. Ana raba kuɗi da kansa a kowane zagayen biya.",
+        "saving": "Ana adanawa...",
+        "create": "Ƙirƙiri yarjejeniyar rabo",
+        "update": "Adana canje-canje"
+      },
+      "delete": {
+        "title": "Share yarjejeniyar rabo",
+        "body": "Ka tabbata kana son share wannan yarjejeniya? Ba za a iya mayar da wannan ba",
+        "deleting": "Ana sharewa...",
+        "confirm": "Share"
+      },
+      "card": {
+        "pending": "{count, plural, one {Ɓangare # yana jiran amincewa} other {Ɓangarori # suna jiran amincewa}}",
+        "locked": "A kulle",
+        "edit": "Gyara",
+        "delete": "Share"
+      },
+      "stats": {
+        "active": "Yarjejeniyoyi masu aiki",
+        "pending": "Suna jiran amincewa"
+      },
+      "ayo": {
+        "label": "Ayo AI · Shawarar rabo",
+        "none": "Ba ka da yarjejeniyar rabo tukuna. Ƙirƙiri ɗaya don raba kuɗin haƙƙi da abokan aikinka da kansa a kowane zagayen biya.",
+        "some": "{count, plural, one {Kana da yarjejeniyar rabo # mai aiki. Ana raba rabo da kansa a kowane zagayen biya.} other {Kana da yarjejeniyoyin rabo # masu aiki. Ana raba rabo da kansa a kowane zagayen biya.}}",
+        "create": "Ƙirƙiri yarjejeniyar rabo"
+      },
+      "shared": {
+        "title": "An raba da kai",
+        "intro": "Rabon kuɗin haƙƙi da wasu mawaƙa suka ba ka.",
+        "failed": "Ba mu iya loda rabon da aka raba da kai ba.",
+        "empty": "Babu komai tukuna. Idan wani mawaƙi ya ba ka rabon fitarwa, zai bayyana a nan — idan ka shiga da imel ɗin da aka aika gayyatar zuwa gare shi."
+      },
+      "active": {
+        "title": "Rabo masu aiki",
+        "loading": "Ana loda rabo...",
+        "empty": "Babu yarjejeniyar rabo tukuna."
+      },
+      "viz": {
+        "title": "Hoton rabo",
+        "yourShare": "Naka {value}%",
+        "split": "Rabo",
+        "tracks": "Waƙoƙi",
+        "collabCount": "{count, plural, one {Abokin aiki #} other {Abokan aiki #}}"
+      },
+      "success": {
+        "title": "An ƙirƙiri yarjejeniyar rabo",
+        "body": "An ƙirƙiri yarjejeniyar rabonka kuma an sanar da abokan aiki ta imel.",
+        "done": "An gama"
+      },
+      "received": {
+        "accepted": "An amince",
+        "declined": "An ƙi",
+        "awaiting": "Yana jiranka",
+        "takenDown": "an cire fitarwar",
+        "decline": "Ƙi",
+        "accept": "Amince"
+      }
+    },
+    "migrations": {
+      "title": "Ƙaura",
+      "subtitle": "Kawo fitarwarka daga wani mai rarrabawa — ISRC ɗinka za su ci gaba da kasancewa",
+      "start": "Fara ƙaura",
+      "howItWorks": "Yadda yake aiki",
+      "how": {
+        "search": "Nemi mawaƙinka a Spotify",
+        "select": "Zaɓi fitarwar da za a ƙaura",
+        "fill": "Cika bayanai ka loda sauti",
+        "distribute": "Muna rarrabawa zuwa duk dandamali"
+      },
+      "emptyTitle": "Babu ƙaura tukuna",
+      "emptyBody": "Kawo fitarwarka daga DistroKid, TuneCore, ko wani mai rarrabawa.",
+      "startFirst": "Fara ƙaurarka ta farko",
+      "untitled": "Babu take",
+      "status": {
+        "submitted": "An aika",
+        "draft": "Daftari"
+      },
+      "wizard": {
+        "toastTitle": "An aika ƙaura!",
+        "toastBody": "Ana sarrafa ƙaurarka yanzu.",
+        "submitFailed": "Aikawa ta gaza. Da fatan za a sake gwadawa.",
+        "backToList": "Koma Ƙaura",
+        "subtitle": "Nemi mawaƙinka a Spotify, zaɓi fitarwarka, mu kuma za mu kula da sauran",
+        "steps": {
+          "search": "Nemi mawaƙi",
+          "releases": "Zaɓi fitarwa",
+          "details": "Cika bayanai",
+          "confirm": "Aika"
+        },
+        "searchTitle": "Nemi mawaƙinka a Spotify",
+        "searchHint": "Nema da sunan mawaƙi. Za mu nuna duk fitarwarsa don ka zaɓi abin da za a ƙaura.",
+        "searchPlaceholder": "misali Burna Boy, Wizkid, Tems...",
+        "searching": "Ana nema...",
+        "search": "Nema",
+        "selectArtist": "Zaɓi mawaƙinka",
+        "differentArtist": "Nemi wani mawaƙi",
+        "releasesTitle": "Zaɓi fitarwar da za a ƙaura",
+        "releasesHint": "Zaɓi ɗaya ko fiye. Za ka iya loda sauti yanzu ko ka adana a matsayin daftari.",
+        "total": "{count} gaba ɗaya",
+        "filter": "Tace fitarwa...",
+        "noReleases": "Ba a sami fitarwa ga wannan mawaƙi ba.",
+        "tracks": "{count, plural, one {Waƙa #} other {Waƙoƙi #}}",
+        "selected": "{count, plural, one {An zaɓi fitarwa #} other {An zaɓi fitarwa #}}",
+        "loading": "Ana lodawa...",
+        "continue": "Ci gaba",
+        "back": "Koma",
+        "review": "Duba ka aika",
+        "reviewTitle": "Duba kafin ka aika",
+        "audioReady": "Sauti ya shirya",
+        "noAudio": "Babu sauti",
+        "summary": {
+          "label": "Lakabi",
+          "genre": "Nau'in waƙa",
+          "platforms": "Dandamali",
+          "allPlatforms": "Duk dandamali",
+          "territory": "Yanki",
+          "worldwide": "Duniya baki ɗaya",
+          "cLine": "Layin C",
+          "language": "Harshe"
+        },
+        "reminder": "<b>Tunatarwa:</b> Cire waƙarka daga mai rarrabawarka na baya da wuri zai iya sa ka rasa adadin sauraro da sanyawa a jerin waƙoƙi. Bar ta a kan yanar gizo aƙalla makonni 4-6 kafin ka cire ta.",
+        "submitting": "Ana aikawa...",
+        "submit": "Aika ƙaura"
+      },
+      "details": {
+        "releaseInfo": "Bayanan fitarwa",
+        "label": "Lakabi *",
+        "labelPlaceholder": "Sunan lakabinka",
+        "primaryGenre": "Babban nau'in waƙa *",
+        "selectGenre": "Zaɓi nau'i...",
+        "secondaryGenre": "Nau'in waƙa na biyu",
+        "selectSubGenre": "Zaɓi ƙaramin nau'i...",
+        "primaryFirst": "Fara zaɓar babban nau'i",
+        "cLine": "Layin C *",
+        "pLine": "Layin P *",
+        "linePlaceholder": "2024 Lakabinka",
+        "coverAi": "Amfani da AI a hoton murfi",
+        "ai": {
+          "none": "Babu",
+          "all": "Duka",
+          "some": "Wasu"
+        },
+        "audioFile": "Fayil ɗin sauti",
+        "uploading": "Ana lodawa... {value}%",
+        "uploaded": "An loda sauti",
+        "clickToUpload": "Danna don loda sauti",
+        "collaborators": "Abokan aiki",
+        "add": "Ƙara",
+        "noCollaborators": "Ba a ƙara abokin aiki ba tukuna",
+        "name": "Suna",
+        "types": {
+          "writer": "Marubuci",
+          "producer": "Furodusa",
+          "performer": "Mai wasa"
+        },
+        "role": "Matsayi",
+        "tracks": "Waƙoƙi",
+        "uploadTrack": "Loda sautin wannan waƙa"
+      }
     }
   }
 }

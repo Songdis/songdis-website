@@ -10,6 +10,7 @@
 
 import { useState } from "react";
 import { Loader2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { formatNaira, startAccessCheckout } from "@/lib/api/publishing";
 
 const ACCESS_PRICE = 70000;
@@ -23,6 +24,8 @@ export default function AccessCheckout({
   artistProfileId: number;
   onBack: () => void;
 }) {
+  const t = useTranslations("dashboard.publishing.checkout");
+  const tp = useTranslations("dashboard.publishing");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -34,7 +37,7 @@ export default function AccessCheckout({
 
     if (res.error || !res.data?.checkout_url) {
       setBusy(false);
-      setError(res.error ?? "Could not start payment.");
+      setError(res.error ?? tp("paymentFailed"));
       return;
     }
 
@@ -48,7 +51,7 @@ export default function AccessCheckout({
         onClick={onBack}
         className="font-body text-xs text-white/40 transition-colors hover:text-white"
       >
-        ← Back
+        ← {tp("back")}
       </button>
 
       <div className="mt-4 flex gap-1.5" aria-hidden>
@@ -61,32 +64,32 @@ export default function AccessCheckout({
       </div>
 
       <h2 className="mt-5 font-heading text-xl uppercase leading-[1.2] tracking-wide text-white sm:text-2xl">
-        Confirm and pay
+        {tp("confirmAndPay")}
       </h2>
 
       <dl className="mt-5 rounded-xl border border-dashed border-white/15 p-4">
         <div className="flex items-center justify-between gap-3 py-1.5">
-          <dt className="font-body text-xs text-white/45">Service</dt>
+          <dt className="font-body text-xs text-white/45">{tp("service")}</dt>
           <dd className="text-right font-body text-sm font-medium text-white">
-            Songwriter registration
+            {t("serviceValue")}
           </dd>
         </div>
         <div className="flex items-center justify-between gap-3 py-1.5">
-          <dt className="font-body text-xs text-white/45">Artist</dt>
+          <dt className="font-body text-xs text-white/45">{t("artist")}</dt>
           <dd className="min-w-0 truncate text-right font-body text-sm font-medium text-white">
             {artist}
           </dd>
         </div>
         <div className="flex items-center justify-between gap-3 py-1.5">
-          <dt className="font-body text-xs text-white/45">Covers</dt>
+          <dt className="font-body text-xs text-white/45">{t("covers")}</dt>
           <dd className="text-right font-body text-sm font-medium text-white">
-            Unlimited songs
+            {t("unlimited")}
           </dd>
         </div>
 
         <div className="mt-3 border-t border-white/[0.08] pt-3">
           <div className="flex items-center justify-between gap-3">
-            <dt className="font-body text-xs text-white/45">One-time</dt>
+            <dt className="font-body text-xs text-white/45">{tp("oneTime")}</dt>
             <dd className="font-body text-sm font-semibold text-[#ff6b68]">
               {formatNaira(ACCESS_PRICE)}
             </dd>
@@ -97,9 +100,7 @@ export default function AccessCheckout({
       {/* Per artist, said before paying rather than discovered afterwards by a label
           wondering why their second artist is asking for money again. */}
       <p className="mt-4 font-body text-xs leading-relaxed text-white/50">
-        This registers <span className="font-semibold text-white/85">{artist}</span> as a
-        songwriter and covers every song they have written and everything next. Each artist
-        is registered separately.
+        {t.rich("note", { artist, b: (c) => <span className="font-semibold text-white/85">{c}</span> })}
       </p>
 
       {error && (
@@ -114,7 +115,7 @@ export default function AccessCheckout({
         className="mt-5 flex min-h-[56px] w-full items-center justify-center gap-2 rounded-full bg-[#C30100] px-5 font-heading text-xs uppercase tracking-widest text-white transition-colors hover:bg-[#a80000] disabled:opacity-50"
       >
         {busy && <Loader2 size={14} className="animate-spin" aria-hidden />}
-        {busy ? "Taking you to payment…" : `Pay ${formatNaira(ACCESS_PRICE)}`}
+        {busy ? tp("redirecting") : tp("pay", { amount: formatNaira(ACCESS_PRICE) })}
       </button>
     </div>
   );

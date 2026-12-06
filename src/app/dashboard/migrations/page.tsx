@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
+import { useTranslations } from "next-intl";
 import { useToast } from "@/components/ui/Toast";
 import {
   fetchMigrations,
@@ -78,11 +79,11 @@ interface ExtendedTrack extends SpotifyTrack {
 }
 
 
-const STEPS: { key: Step; label: string }[] = [
-  { key: "search", label: "Find Artist" },
-  { key: "releases", label: "Pick Releases" },
-  { key: "details", label: "Fill Details" },
-  { key: "confirm", label: "Submit" },
+const STEPS: { key: Step }[] = [
+  { key: "search" },
+  { key: "releases" },
+  { key: "details" },
+  { key: "confirm" },
 ];
 
 const GENRES = [
@@ -138,6 +139,7 @@ export default function MigrationsPage() {
 
 
 function MigrationList({ onStartNew }: { onStartNew: () => void }) {
+  const t = useTranslations("dashboard.migrations");
   const [migrations, setMigrations] = useState<Migration[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -158,25 +160,25 @@ function MigrationList({ onStartNew }: { onStartNew: () => void }) {
     <div className="flex flex-col gap-5">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="font-heading text-white uppercase text-xl tracking-wide">Migrations</h1>
-          <p className="font-body text-white/50 text-sm mt-1">Transfer releases from another distributor — your ISRCs stay intact</p>
+          <h1 className="font-heading text-white uppercase text-xl tracking-wide">{t("title")}</h1>
+          <p className="font-body text-white/50 text-sm mt-1">{t("subtitle")}</p>
         </div>
         <button onClick={onStartNew}
           className="font-heading text-white uppercase text-xs tracking-widest bg-[#C30100] hover:bg-[#C30100]/80 rounded-full px-5 py-3 transition-colors flex items-center justify-center gap-2">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          Start a Migration
+          {t("start")}
         </button>
       </div>
 
       {/* How it works */}
       <div className="bg-gradient-to-r from-[#1A0808] to-[#0E0808] rounded-2xl p-5 border border-white/[0.06]">
-        <p className="font-heading text-white/40 uppercase text-[10px] tracking-[0.25em] mb-3">How it works</p>
+        <p className="font-heading text-white/40 uppercase text-[10px] tracking-[0.25em] mb-3">{t("howItWorks")}</p>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
-            { num: "1", text: "Search your artist on Spotify" },
-            { num: "2", text: "Select releases to migrate" },
-            { num: "3", text: "Fill details & upload audio" },
-            { num: "4", text: "We distribute to all platforms" },
+            { num: "1", text: t("how.search") },
+            { num: "2", text: t("how.select") },
+            { num: "3", text: t("how.fill") },
+            { num: "4", text: t("how.distribute") },
           ].map((item) => (
             <div key={item.num} className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-full bg-[#C30100]/20 flex items-center justify-center shrink-0">
@@ -202,13 +204,13 @@ function MigrationList({ onStartNew }: { onStartNew: () => void }) {
               <path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9m-9 9a9 9 0 019-9" />
             </svg>
           </div>
-          <h3 className="font-heading text-white uppercase text-sm tracking-widest mb-2">No migrations yet</h3>
+          <h3 className="font-heading text-white uppercase text-sm tracking-widest mb-2">{t("emptyTitle")}</h3>
           <p className="font-body text-white/40 text-sm max-w-sm mx-auto mb-6">
-            Bring your releases from DistroKid, TuneCore, or any other distributor.
+            {t("emptyBody")}
           </p>
           <button onClick={onStartNew}
             className="font-heading text-white uppercase text-xs tracking-widest bg-[#C30100] hover:bg-[#C30100]/80 rounded-full px-6 py-3 transition-colors">
-            Start your first migration
+            {t("startFirst")}
           </button>
         </div>
       ) : (
@@ -227,7 +229,7 @@ function MigrationList({ onStartNew }: { onStartNew: () => void }) {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="font-body text-white text-sm font-medium truncate">
-                  {m.music_upload?.release_title ?? (m.draft?.form_data as Record<string, unknown>)?.releaseTitle as string ?? "Untitled"}
+                  {m.music_upload?.release_title ?? (m.draft?.form_data as Record<string, unknown>)?.releaseTitle as string ?? t("untitled")}
                 </p>
                 <p className="font-body text-white/40 text-xs truncate">
                   {m.music_upload?.primary_artist ?? (m.draft?.form_data as Record<string, unknown>)?.primaryArtist as string ?? "—"}
@@ -239,7 +241,7 @@ function MigrationList({ onStartNew }: { onStartNew: () => void }) {
                   ? "bg-blue-500/20 text-blue-400"
                   : "bg-amber-500/20 text-amber-400",
               ].join(" ")}>
-                {m.status === "submitted" ? "Submitted" : "Draft"}
+                {m.status === "submitted" ? t("status.submitted") : t("status.draft")}
               </span>
             </div>
           ))}
@@ -251,6 +253,8 @@ function MigrationList({ onStartNew }: { onStartNew: () => void }) {
 
 
 function MigrationWizard({ onBack, onSuccess }: { onBack: () => void; onSuccess: () => void }) {
+  const t = useTranslations("dashboard.migrations");
+  const tw = useTranslations("dashboard.migrations.wizard");
   const { success: toastSuccess } = useToast();
   const [step, setStep] = useState<Step>("search");
   const [query, setQuery] = useState("");
@@ -439,11 +443,11 @@ function MigrationWizard({ onBack, onSuccess }: { onBack: () => void; onSuccess:
       if (res.error) {
         setSubmitError(res.error);
       } else {
-        toastSuccess("Migration submitted!", "Your migration is now being processed.");
+        toastSuccess(tw("toastTitle"), tw("toastBody"));
         onSuccess();
       }
     } catch (e: unknown) {
-      setSubmitError(e instanceof Error ? e.message : "Submission failed. Please try again.");
+      setSubmitError(e instanceof Error ? e.message : tw("submitFailed"));
     } finally {
       setSubmitting(false);
     }
@@ -453,16 +457,16 @@ function MigrationWizard({ onBack, onSuccess }: { onBack: () => void; onSuccess:
     <div className="max-w-3xl mx-auto flex flex-col gap-6">
       <button onClick={onBack} className="font-body text-white/40 hover:text-white text-sm flex items-center gap-1 transition-colors">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-        Back to Migrations
+        {tw("backToList")}
       </button>
       <div>
-        <h1 className="font-heading text-white uppercase text-xl tracking-wide">Start a Migration</h1>
-        <p className="font-body text-white/50 text-sm mt-1">Find your artist on Spotify, pick your releases, and we handle the rest</p>
+        <h1 className="font-heading text-white uppercase text-xl tracking-wide">{t("start")}</h1>
+        <p className="font-body text-white/50 text-sm mt-1">{tw("subtitle")}</p>
       </div>
 
       {/* Stepper */}
       <div className="flex items-center gap-0">
-        {STEPS.map(({ label }, i) => (
+        {STEPS.map(({ key }, i) => (
           <div key={i} className="flex items-center gap-0 flex-1">
             <div className="flex flex-col items-center gap-1">
               <div className={[
@@ -474,7 +478,7 @@ function MigrationWizard({ onBack, onSuccess }: { onBack: () => void; onSuccess:
                 ) : i + 1}
               </div>
               <span className={["text-[10px] font-heading tracking-wider hidden sm:block", i === stepIndex ? "text-[#C30100]" : "text-white/30"].join(" ")}>
-                {label}
+                {tw(`steps.${key}`)}
               </span>
             </div>
             {i < STEPS.length - 1 && (
@@ -488,8 +492,8 @@ function MigrationWizard({ onBack, onSuccess }: { onBack: () => void; onSuccess:
       {step === "search" && (
         <div className="bg-[#1A0808] border border-white/[0.07] rounded-2xl p-6 flex flex-col gap-5">
           <div>
-            <h2 className="font-heading text-white uppercase text-sm tracking-widest mb-1">Find your artist on Spotify</h2>
-            <p className="font-body text-white/40 text-xs">Search by artist name. We will show all their releases so you can pick what to migrate.</p>
+            <h2 className="font-heading text-white uppercase text-sm tracking-widest mb-1">{tw("searchTitle")}</h2>
+            <p className="font-body text-white/40 text-xs">{tw("searchHint")}</p>
           </div>
           <div className="flex flex-col sm:flex-row gap-2">
             <input
@@ -497,7 +501,7 @@ function MigrationWizard({ onBack, onSuccess }: { onBack: () => void; onSuccess:
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && searchArtists()}
-              placeholder="e.g. Burna Boy, Wizkid, Tems..."
+              placeholder={tw("searchPlaceholder")}
               className="flex-1 min-h-[48px] bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors"
             />
             <button onClick={searchArtists} disabled={searching || !query.trim()}
@@ -507,12 +511,12 @@ function MigrationWizard({ onBack, onSuccess }: { onBack: () => void; onSuccess:
               ) : (
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
               )}
-              <span className="hidden sm:inline">{searching ? "Searching..." : "Search"}</span>
+              <span className="hidden sm:inline">{searching ? tw("searching") : tw("search")}</span>
             </button>
           </div>
           {artists.length > 0 && (
             <div className="flex flex-col gap-2">
-              <p className="font-heading text-white/30 uppercase text-[10px] tracking-[0.25em]">Select your artist</p>
+              <p className="font-heading text-white/30 uppercase text-[10px] tracking-[0.25em]">{tw("selectArtist")}</p>
               {artists.map((a, i) => (
                 <button key={`${a.spotify_id}-${i}`} onClick={() => pickArtist(a)}
                   className="w-full flex items-center gap-3 p-3 rounded-xl border border-white/[0.06] hover:border-[#C30100]/40 hover:bg-[#C30100]/5 transition-all text-left group">
@@ -556,7 +560,7 @@ function MigrationWizard({ onBack, onSuccess }: { onBack: () => void; onSuccess:
                 <p className="font-body text-white text-sm font-medium">{selectedArtist.name}</p>
                 <button onClick={() => { setStep("search"); setSelectedArtist(null); setReleases([]); setSelectedIds(new Set()); }}
                   className="font-body text-[#C30100] text-xs hover:underline">
-                  Search a different artist
+                  {tw("differentArtist")}
                 </button>
               </div>
             </div>
@@ -565,11 +569,11 @@ function MigrationWizard({ onBack, onSuccess }: { onBack: () => void; onSuccess:
           <div className="bg-[#1A0808] border border-white/[0.07] rounded-2xl p-6 flex flex-col gap-4">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="font-heading text-white uppercase text-sm tracking-widest mb-1">Select releases to migrate</h2>
-                <p className="font-body text-white/40 text-xs">Pick one or more. You can upload audio now or save as draft.</p>
+                <h2 className="font-heading text-white uppercase text-sm tracking-widest mb-1">{tw("releasesTitle")}</h2>
+                <p className="font-body text-white/40 text-xs">{tw("releasesHint")}</p>
               </div>
               {releases.length > 0 && (
-                <span className="font-body text-white/30 text-xs shrink-0">{releases.length} total</span>
+                <span className="font-body text-white/30 text-xs shrink-0">{tw("total", { count: releases.length })}</span>
               )}
             </div>
 
@@ -578,7 +582,7 @@ function MigrationWizard({ onBack, onSuccess }: { onBack: () => void; onSuccess:
                 type="text"
                 value={releaseSearch}
                 onChange={(e) => setReleaseSearch(e.target.value)}
-                placeholder="Filter releases..."
+                placeholder={tw("filter")}
                 className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-2.5 font-body text-white text-sm placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors"
               />
             )}
@@ -590,7 +594,7 @@ function MigrationWizard({ onBack, onSuccess }: { onBack: () => void; onSuccess:
                 </svg>
               </div>
             ) : releases.length === 0 ? (
-              <p className="font-body text-white/30 text-sm text-center py-8">No releases found for this artist.</p>
+              <p className="font-body text-white/30 text-sm text-center py-8">{tw("noReleases")}</p>
             ) : (
               (() => {
                 const filtered = releaseSearch.trim()
@@ -619,7 +623,7 @@ function MigrationWizard({ onBack, onSuccess }: { onBack: () => void; onSuccess:
                           <div className="flex-1 min-w-0">
                             <p className="font-body text-white text-sm font-medium truncate">{r.name}</p>
                             <p className="font-body text-white/30 text-xs capitalize">
-                              {r.type} · {r.total_tracks} track{r.total_tracks !== 1 ? "s" : ""} · {r.release_date?.substring(0, 4)}
+                              {r.type} · {tw("tracks", { count: r.total_tracks })} · {r.release_date?.substring(0, 4)}
                             </p>
                           </div>
                           <div className={[
@@ -640,11 +644,11 @@ function MigrationWizard({ onBack, onSuccess }: { onBack: () => void; onSuccess:
 
             {selectedIds.size > 0 && (
               <div className="flex items-center justify-between pt-3 border-t border-white/[0.06]">
-                <p className="font-body text-white/60 text-sm">{selectedIds.size} release{selectedIds.size > 1 ? "s" : ""} selected</p>
+                <p className="font-body text-white/60 text-sm">{tw("selected", { count: selectedIds.size })}</p>
                 <button onClick={proceedToDetails} disabled={loadingPreviews}
                   className="font-heading text-white uppercase text-xs tracking-widest bg-[#C30100] hover:bg-[#C30100]/80 rounded-full px-5 py-2.5 transition-colors disabled:opacity-40 flex items-center gap-2">
                   {loadingPreviews && <svg className="animate-spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg>}
-                  {loadingPreviews ? "Loading..." : "Continue"}
+                  {loadingPreviews ? tw("loading") : tw("continue")}
                 </button>
               </div>
             )}
@@ -672,11 +676,11 @@ function MigrationWizard({ onBack, onSuccess }: { onBack: () => void; onSuccess:
           <div className="flex flex-col sm:flex-row gap-3">
             <button onClick={() => setStep("releases")}
               className="flex-1 font-heading text-white uppercase text-xs tracking-widest rounded-full border border-white/20 py-3 hover:border-white/40 transition-colors">
-              Back
+              {tw("back")}
             </button>
             <button onClick={() => setStep("confirm")} disabled={!allFormsValid()}
               className="flex-1 font-heading text-white uppercase text-xs tracking-widest rounded-full bg-[#C30100] hover:bg-[#C30100]/80 py-3 transition-colors disabled:opacity-40">
-              Review & Submit
+              {tw("review")}
             </button>
           </div>
         </div>
@@ -686,7 +690,7 @@ function MigrationWizard({ onBack, onSuccess }: { onBack: () => void; onSuccess:
       {step === "confirm" && (
         <div className="flex flex-col gap-4">
           <div className="bg-[#1A0808] border border-white/[0.07] rounded-2xl p-6 flex flex-col gap-4">
-            <h2 className="font-heading text-white uppercase text-sm tracking-widest">Review before submitting</h2>
+            <h2 className="font-heading text-white uppercase text-sm tracking-widest">{tw("reviewTitle")}</h2>
             {Array.from(selectedIds).map((id) => {
               const f = forms[id];
               if (!f) return null;
@@ -710,17 +714,17 @@ function MigrationWizard({ onBack, onSuccess }: { onBack: () => void; onSuccess:
                       "text-xs font-heading tracking-wider px-2.5 py-1 rounded-full shrink-0 uppercase",
                       hasAudio ? "bg-green-500/20 text-green-400" : "bg-amber-500/20 text-amber-400",
                     ].join(" ")}>
-                      {hasAudio ? "Audio ready" : "No audio"}
+                      {hasAudio ? tw("audioReady") : tw("noAudio")}
                     </span>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                     {[
-                      ["Label", f.label],
-                      ["Genre", f.primary_genre],
-                      ["Platforms", "All platforms"],
-                      ["Territory", "Worldwide"],
-                      ["C Line", f.c_line],
-                      ["Language", f.metadata_language],
+                      [tw("summary.label"), f.label],
+                      [tw("summary.genre"), f.primary_genre],
+                      [tw("summary.platforms"), tw("summary.allPlatforms")],
+                      [tw("summary.territory"), tw("summary.worldwide")],
+                      [tw("summary.cLine"), f.c_line],
+                      [tw("summary.language"), f.metadata_language],
                     ].map(([k, v]) => (
                       <div key={k} className="bg-white/[0.03] rounded-lg p-2">
                         <p className="font-body text-white/30 text-[10px] uppercase tracking-wider mb-0.5">{k}</p>
@@ -736,7 +740,7 @@ function MigrationWizard({ onBack, onSuccess }: { onBack: () => void; onSuccess:
                 <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
               </svg>
               <p className="font-body text-amber-400/80 text-xs leading-relaxed">
-                <strong>Reminder:</strong> Removing your song from your previous distributor too soon can cause you to lose your stream counts and playlist placements. Leave it live for at least 4-6 weeks before taking it down.
+                {tw.rich("reminder", { b: (c) => <strong>{c}</strong> })}
               </p>
             </div>
             {submitError && (
@@ -746,12 +750,12 @@ function MigrationWizard({ onBack, onSuccess }: { onBack: () => void; onSuccess:
           <div className="flex flex-col sm:flex-row gap-3">
             <button onClick={() => setStep("details")}
               className="flex-1 font-heading text-white uppercase text-xs tracking-widest rounded-full border border-white/20 py-3 hover:border-white/40 transition-colors">
-              Back
+              {tw("back")}
             </button>
             <button onClick={submit} disabled={submitting}
               className="flex-1 font-heading text-white uppercase text-xs tracking-widest rounded-full bg-[#C30100] hover:bg-[#C30100]/80 py-3 transition-colors disabled:opacity-40 flex items-center justify-center gap-2">
               {submitting && <svg className="animate-spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg>}
-              {submitting ? "Submitting..." : "Submit Migration"}
+              {submitting ? tw("submitting") : tw("submit")}
             </button>
           </div>
         </div>
@@ -774,6 +778,7 @@ function ReleaseDetailsForm({
   onUploadSingleAudio: (file: File) => void;
   onUploadTrackAudio: (ti: number, file: File) => void;
 }) {
+  const t = useTranslations("dashboard.migrations.details");
   const audioRef = useRef<HTMLInputElement>(null);
   const subGenres = SUB_GENRES[form.primary_genre] ?? [];
 
@@ -808,39 +813,39 @@ function ReleaseDetailsForm({
       <div className="p-5 flex flex-col gap-6">
         {/* Release info */}
         <div>
-          <p className="font-heading text-white/30 uppercase text-[10px] tracking-[0.25em] mb-3">Release Info</p>
+          <p className="font-heading text-white/30 uppercase text-[10px] tracking-[0.25em] mb-3">{t("releaseInfo")}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <Field label="Label *">
-              <input type="text" value={form.label} onChange={(e) => onChange({ label: e.target.value })} placeholder="Your label name"
+            <Field label={t("label")}>
+              <input type="text" value={form.label} onChange={(e) => onChange({ label: e.target.value })} placeholder={t("labelPlaceholder")}
                 className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors" />
             </Field>
-            <Field label="Primary genre *">
+            <Field label={t("primaryGenre")}>
               <select value={form.primary_genre} onChange={(e) => onChange({ primary_genre: e.target.value, secondary_genre: "" })}
                 className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm outline-none focus:border-[#C30100] transition-colors appearance-none">
-                <option value="">Select genre...</option>
+                <option value="">{t("selectGenre")}</option>
                 {GENRES.map((g) => <option key={g} value={g}>{g}</option>)}
               </select>
             </Field>
-            <Field label="Secondary genre">
+            <Field label={t("secondaryGenre")}>
               <select value={form.secondary_genre} onChange={(e) => onChange({ secondary_genre: e.target.value })}
                 disabled={!form.primary_genre || subGenres.length === 0}
                 className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm outline-none focus:border-[#C30100] transition-colors appearance-none disabled:opacity-40">
-                <option value="">{form.primary_genre ? "Select sub-genre..." : "Select primary genre first"}</option>
+                <option value="">{form.primary_genre ? t("selectSubGenre") : t("primaryFirst")}</option>
                 {subGenres.map((g) => <option key={g} value={g}>{g}</option>)}
               </select>
             </Field>
-            <Field label="&#169; C Line *">
-              <input type="text" value={form.c_line} onChange={(e) => onChange({ c_line: e.target.value })} placeholder="2024 Your Label"
+            <Field label={`© ${t("cLine")}`}>
+              <input type="text" value={form.c_line} onChange={(e) => onChange({ c_line: e.target.value })} placeholder={t("linePlaceholder")}
                 className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors" />
             </Field>
-            <Field label="&#8471; P Line *">
-              <input type="text" value={form.p_line} onChange={(e) => onChange({ p_line: e.target.value })} placeholder="2024 Your Label"
+            <Field label={`℗ ${t("pLine")}`}>
+              <input type="text" value={form.p_line} onChange={(e) => onChange({ p_line: e.target.value })} placeholder={t("linePlaceholder")}
                 className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors" />
             </Field>
-            <Field label="Cover art AI use">
+            <Field label={t("coverAi")}>
               <select value={form.cover_art_ai_use} onChange={(e) => onChange({ cover_art_ai_use: e.target.value as "None" | "All" | "Some" })}
                 className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm outline-none focus:border-[#C30100] transition-colors appearance-none">
-                <option>None</option><option>All</option><option>Some</option>
+                <option value="None">{t("ai.none")}</option><option value="All">{t("ai.all")}</option><option value="Some">{t("ai.some")}</option>
               </select>
             </Field>
           </div>
@@ -849,7 +854,7 @@ function ReleaseDetailsForm({
         {/* Single: audio upload */}
         {form.upload_type === "Single" && (
           <div>
-            <p className="font-heading text-white/30 uppercase text-[10px] tracking-[0.25em] mb-2">Audio File</p>
+            <p className="font-heading text-white/30 uppercase text-[10px] tracking-[0.25em] mb-2">{t("audioFile")}</p>
             <input ref={audioRef} type="file" accept={AUDIO_ACCEPT} className="hidden"
               onChange={(e) => { const f = e.target.files?.[0]; if (f) onUploadSingleAudio(f); }} />
             <button onClick={() => audioRef.current?.click()}
@@ -860,7 +865,7 @@ function ReleaseDetailsForm({
               {form.uploading ? (
                 <>
                   <svg className="animate-spin" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C30100" strokeWidth="2"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg>
-                  <p className="font-body text-white/50 text-sm">Uploading... {form.uploadProgress ?? 0}%</p>
+                  <p className="font-body text-white/50 text-sm">{t("uploading", { value: form.uploadProgress ?? 0 })}</p>
                   <div className="w-48 h-1.5 bg-white/10 rounded-full overflow-hidden">
                     <div className="h-full bg-[#C30100] rounded-full transition-all" style={{ width: `${form.uploadProgress ?? 0}%` }} />
                   </div>
@@ -868,14 +873,14 @@ function ReleaseDetailsForm({
               ) : form.uploaded ? (
                 <>
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22C55E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                  <p className="font-body text-green-400 text-sm">Audio uploaded</p>
+                  <p className="font-body text-green-400 text-sm">{t("uploaded")}</p>
                 </>
               ) : (
                 <>
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-white/30">
                     <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
                   </svg>
-                  <p className="font-body text-white/50 text-sm">Click to upload audio</p>
+                  <p className="font-body text-white/50 text-sm">{t("clickToUpload")}</p>
                   <p className="font-body text-white/25 text-xs">WAV, MP3, FLAC</p>
                 </>
               )}
@@ -886,33 +891,33 @@ function ReleaseDetailsForm({
         {/* Collaborators */}
         <div>
           <div className="flex items-center justify-between mb-2">
-            <p className="font-heading text-white/30 uppercase text-[10px] tracking-[0.25em]">Collaborators</p>
+            <p className="font-heading text-white/30 uppercase text-[10px] tracking-[0.25em]">{t("collaborators")}</p>
             <button onClick={addCollaborator} className="font-body text-[#C30100] text-xs hover:underline flex items-center gap-1">
               <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-              Add
+              {t("add")}
             </button>
           </div>
           {(form.collaborators ?? []).length === 0 ? (
-            <p className="font-body text-white/20 text-xs">No collaborators added yet</p>
+            <p className="font-body text-white/20 text-xs">{t("noCollaborators")}</p>
           ) : (
             <div className="flex flex-col gap-2">
               {(form.collaborators ?? []).map((c) => (
                 <div key={c.id} className="flex flex-col sm:flex-row gap-2">
-                  <input type="text" value={c.name} placeholder="Name"
+                  <input type="text" value={c.name} placeholder={t("name")}
                     onChange={(e) => updateCollaborator(c.id, { name: e.target.value })}
                     className="flex-1 bg-[#0E0808] border border-white/10 rounded-lg px-3 py-2 font-body text-white text-xs placeholder:text-white/25 outline-none focus:border-[#C30100] transition-colors" />
                   <div className="flex gap-2">
                     <select value={c.type}
                       onChange={(e) => updateCollaborator(c.id, { type: e.target.value, role: "" })}
                       className="flex-1 sm:flex-none bg-[#0E0808] border border-white/10 rounded-lg px-3 py-2 font-body text-white text-xs outline-none focus:border-[#C30100] transition-colors appearance-none">
-                      <option value="writer">Writer</option>
-                      <option value="producer">Producer</option>
-                      <option value="performer">Performer</option>
+                      <option value="writer">{t("types.writer")}</option>
+                      <option value="producer">{t("types.producer")}</option>
+                      <option value="performer">{t("types.performer")}</option>
                     </select>
                     <select value={c.role}
                       onChange={(e) => updateCollaborator(c.id, { role: e.target.value })}
                       className="flex-1 sm:flex-none bg-[#0E0808] border border-white/10 rounded-lg px-3 py-2 font-body text-white text-xs outline-none focus:border-[#C30100] transition-colors appearance-none">
-                      <option value="">Role</option>
+                      <option value="">{t("role")}</option>
                       {(COLLAB_TYPE_ROLES[c.type] ?? []).map((r) => <option key={r} value={r}>{r}</option>)}
                     </select>
                     <button onClick={() => removeCollaborator(c.id)} className="text-white/20 hover:text-[#C30100] transition-colors px-1 shrink-0">
@@ -928,7 +933,7 @@ function ReleaseDetailsForm({
         {/* Album tracks */}
         {form.upload_type === "Album/EP" && (form.tracks ?? []).length > 0 && (
           <div>
-            <p className="font-heading text-white/30 uppercase text-[10px] tracking-[0.25em] mb-3">Tracks</p>
+            <p className="font-heading text-white/30 uppercase text-[10px] tracking-[0.25em] mb-3">{t("tracks")}</p>
             <div className="flex flex-col gap-3">
               {(form.tracks ?? []).map((track, i) => (
                 <AlbumTrackRow
@@ -956,6 +961,7 @@ function AlbumTrackRow({
   index: number;
   onUpload: (file: File) => void;
 }) {
+  const t = useTranslations("dashboard.migrations.details");
   const audioRef = useRef<HTMLInputElement>(null);
 
   return (
@@ -977,17 +983,17 @@ function AlbumTrackRow({
         {track.uploading ? (
           <>
             <svg className="animate-spin" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg>
-            Uploading... {track.uploadProgress ?? 0}%
+            {t("uploading", { value: track.uploadProgress ?? 0 })}
           </>
         ) : track.uploaded ? (
           <>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            Audio uploaded
+            {t("uploaded")}
           </>
         ) : (
           <>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            Upload audio for this track
+            {t("uploadTrack")}
           </>
         )}
       </button>

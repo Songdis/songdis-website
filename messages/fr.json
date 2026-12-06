@@ -2327,6 +2327,415 @@
       "copy": "Copier",
       "close": "Fermer",
       "sending": "Envoi…"
+    },
+    "publishing": {
+      "back": "Retour",
+      "paymentFailed": "Impossible de lancer le paiement.",
+      "confirmAndPay": "Confirmer et payer",
+      "service": "Service",
+      "oneTime": "Paiement unique",
+      "redirecting": "Redirection vers le paiement…",
+      "pay": "Payer {amount}",
+      "page": {
+        "pageTitle": "Édition musicale",
+        "artistFallback": "Artiste {id}",
+        "tabWriters": "Auteurs-compositeurs",
+        "tabSplits": "Répartitions",
+        "upgradeBody": "Inscrivez vos auteurs-compositeurs auprès de notre éditeur pour que votre part d’auteur soit collectée partout où votre musique est diffusée. Disponible à partir du forfait Growth.",
+        "seePlans": "Voir les forfaits",
+        "status": {
+          "pending": "Inscription…",
+          "registered": "Inscrit",
+          "failed": "À vérifier"
+        },
+        "writersIntro": "Un auteur-compositeur par artiste. Nous l’inscrivons auprès de notre éditeur pour que sa part d’auteur soit collectée.",
+        "notConfigured": "L’édition musicale n’est pas encore activée dans cet environnement. Vous pouvez regarder, mais les inscriptions n’aboutiront pas.",
+        "noProfiles": "Vous n’avez pas encore de profil d’artiste.",
+        "noWriter": "Aucun auteur-compositeur inscrit",
+        "tryAgain": "Réessayer",
+        "registerWriter": "Inscrire un auteur-compositeur",
+        "ask": {
+          "title": "{artist} est-il inscrit auprès d’une PRO ?",
+          "body": "Une PRO — une société de gestion des droits d’exécution comme la PRS, l’ASCAP, la BMI ou la société nationale au Nigeria — collecte les droits d’auteur. Quand vous y adhérez, elle vous attribue un <b>numéro IPI</b>. Il nous faut ce numéro pour vous inscrire comme auteur-compositeur.",
+          "yes": "Oui — j’ai mon IPI",
+          "no": "Pas encore — aidez-moi à l’obtenir"
+        },
+        "form": {
+          "submitted": "Envoyé. Nous inscrivons cet auteur-compositeur — cela prend généralement une minute.",
+          "title": "Auteur-compositeur pour {artist}",
+          "legalNote": "Utilisez le <b>nom légal</b> de l’auteur, exactement comme sa PRO l’enregistre — pas un nom de scène. Un nom de scène ne peut pas être rattaché à une vraie personne et l’inscription est refusée.",
+          "firstName": "Prénom (légal)",
+          "lastName": "Nom (légal)",
+          "email": "E-mail",
+          "whichPro": "Quelle PRO a attribué l’IPI ?",
+          "chooseOne": "Choisissez…",
+          "proHint": "Ce doit être la PRO qui vous a donné le numéro ci-dessous. Une incohérence échoue plus tard, après que nous vous ayons confirmé que c’était bon.",
+          "ipi": "Numéro IPI",
+          "ipiPlaceholder": "ex. 7806814",
+          "ipiHint": "Chiffres uniquement — votre PRO l’affiche sur votre profil de membre. Il compte généralement 7 à 11 chiffres.",
+          "submitting": "Envoi…",
+          "register": "Inscrire l’auteur-compositeur",
+          "proHints": {
+            "ASCAP": "États-Unis",
+            "BMI": "États-Unis",
+            "SESAC": "États-Unis",
+            "PRS": "Royaume-Uni",
+            "SACEM": "France",
+            "GEMA": "Allemagne",
+            "SOCAN": "Canada",
+            "APRA": "Australie / Nouvelle-Zélande",
+            "SAMRO": "Afrique du Sud",
+            "COSON": "Nigeria",
+            "MCSN": "Nigeria",
+            "GHAMRO": "Ghana",
+            "OTHER": "Ailleurs"
+          }
+        },
+        "help": {
+          "submitted": "Merci — notre équipe vous contactera pour vous aider à adhérer.",
+          "title": "Faisons adhérer {artist}",
+          "body1": "Impossible d’être inscrit comme auteur-compositeur sans IPI, et seule une PRO peut en attribuer un. On adhère une seule fois, et c’est ce qui rend vos droits d’auteur collectables.",
+          "body2": "La plupart des artistes avec qui nous travaillons adhèrent à l’<b>ASCAP</b> ou à la <b>BMI</b>, qui acceptent les auteurs étrangers, ou à la <b>COSON</b> / <b>MCSN</b> au Nigeria. Laissez vos coordonnées et nous vous guiderons.",
+          "fullName": "Nom complet (facultatif)",
+          "phone": "Téléphone ou WhatsApp (facultatif)",
+          "country": "Pays (facultatif)",
+          "note": "Quelque chose à nous dire ? (facultatif)",
+          "sending": "Envoi…",
+          "ask": "Demander de l’aide"
+        }
+      },
+      "intro": {
+        "badge": "Pour les auteurs-compositeurs",
+        "headline": "Il y a de l’argent à votre nom que vous n’avez jamais touché",
+        "alreadyEarned": "Déjà gagné",
+        "claimBack": "Réclamez jusqu’à<br></br>3 ans en arrière",
+        "today": "Aujourd’hui",
+        "oldSongs": "Vos anciens titres génèrent des droits d’auteur depuis tout ce temps.",
+        "twoCheques": "Chaque écoute rapporte deux chèques.",
+        "recording": "L’enregistrement",
+        "paid": "Payé",
+        "recordingBody": "Vous touchez déjà celui-ci.",
+        "song": "La chanson",
+        "sittingThere": "En attente",
+        "songBody": "Personne ne l’a réclamé.",
+        "youWroteIt": "Vous l’avez écrite. Elle vous appartient.",
+        "weGetIt": "Nous allons la chercher.",
+        "statWays": "sources de revenus",
+        "statTerritories": "territoires",
+        "statYearsValue": "3 ans",
+        "statBackClaim": "de rattrapage",
+        "earnings": {
+          "radio": {
+            "title": "Radio et TV",
+            "body": "Chaque diffusion, partout."
+          },
+          "venues": {
+            "title": "Clubs, bars, boutiques, concerts",
+            "body": "Si ça passe, ça paie."
+          },
+          "streaming": {
+            "title": "Streaming",
+            "body": "La part d’auteur — un second chèque."
+          },
+          "sync": {
+            "title": "Films, pubs, jeux",
+            "body": "Des droits de synchro quand votre titre est placé."
+          },
+          "splits": {
+            "title": "Vos répartitions, verrouillées",
+            "body": "Personne ne peut réclamer ce qui est à vous."
+          }
+        },
+        "oneTime": "Paiement unique. Titres illimités.",
+        "notPerRelease": "Pas par sortie. Tout ce que vous avez écrit, et tout ce qui suivra.",
+        "commission": "Songdis garde <b>{pct} %</b> des droits d’auteur que nous collectons pour vous. Rien n’est prélevé avant que vous soyez payé.",
+        "start": "Commencer à collecter",
+        "fiveMinutes": "5 minutes. Pas encore de PRO ? On s’en occupe."
+      },
+      "checkout": {
+        "serviceValue": "Inscription d’auteur-compositeur",
+        "artist": "Artiste",
+        "covers": "Couvre",
+        "unlimited": "Titres illimités",
+        "note": "Ceci inscrit <b>{artist}</b> comme auteur-compositeur et couvre tous les titres qu’il a écrits et tous ceux à venir. Chaque artiste est inscrit séparément."
+      },
+      "guide": {
+        "title": "Obtenir votre IPI vous-même",
+        "intro": "Quatre étapes. La plupart des artistes remplissent le dossier en une journée et attendent quelques semaines pour le numéro.",
+        "steps": {
+          "pick": {
+            "title": "Choisissez votre PRO",
+            "body": "Prenez celle du pays où vous vivez et vous produisez. Au Nigeria, c’est la société nationale."
+          },
+          "gather": {
+            "title": "Rassemblez vos documents",
+            "body": "Pièce d’identité valide, justificatif de domicile, coordonnées bancaires et liste des titres que vous avez écrits."
+          },
+          "apply": {
+            "title": "Postulez et payez leurs frais",
+            "body": "La PRO facture ses propres frais d’adhésion, distincts de Songdis."
+          },
+          "wait": {
+            "title": "Attendez votre IPI",
+            "body": "Il apparaît sur votre profil de membre une fois votre adhésion approuvée."
+          }
+        },
+        "haveIpi": "J’ai mon IPI maintenant",
+        "doItForMe": "C’est trop, faites-le pour moi",
+        "feesNote": "Les frais et délais changent. Vérifiez-les auprès de la PRO avant de postuler."
+      },
+      "booked": {
+        "title": "C’est réservé",
+        "sessionOn": "Séance le <b>{when}</b>. Le lien se trouve dans vos e-mails et vos notifications Songdis.",
+        "joinCall": "Rejoindre l’appel",
+        "profile": "Profil d’édition",
+        "pendingIpi": "IPI en attente",
+        "releases": "Vos sorties",
+        "stillGoing": "Continuent de sortir",
+        "reopen": "Nous rouvrirons votre inscription dès que votre numéro sera attribué — et la remplirons pour vous.",
+        "backToPublishing": "Retour à l’édition"
+      },
+      "booking": {
+        "slotsFailed": "Impossible de charger les créneaux disponibles.",
+        "title": "Réservez votre séance IPI",
+        "intro": "30 minutes avec l’équipe édition de Songdis, sur Google Meet. Apportez votre pièce d’identité et votre liste de titres. Heures en heure d’Afrique de l’Ouest.",
+        "noSlots": "Aucun créneau n’est disponible pour le moment. Réessayez bientôt, ou utilisez le formulaire d’aide et nous vous contacterons.",
+        "continue": "Continuer vers le paiement",
+        "pickTime": "Choisissez un créneau",
+        "serviceValue": "Séance d’inscription IPI",
+        "when": "Quand",
+        "where": "Où",
+        "feeNote": "Ceci couvre la prise en charge complète de votre dossier par Songdis. <b>Les frais d’adhésion de votre PRO sont à part</b> et se règlent directement auprès d’elle."
+      },
+      "splits": {
+        "title": "Répartitions",
+        "intro": "Qui a écrit chaque titre, et quelle part détient chaque auteur.",
+        "newSplit": "Nouvelle répartition",
+        "empty": "Aucune répartition pour l’instant.",
+        "resuming": "Reprise là où ça s’était arrêté.",
+        "writersCount": "{count, plural, one {# auteur} other {# auteurs}}",
+        "isrcCount": "{count, plural, one {# ISRC} other {# ISRC}}",
+        "status": {
+          "draft": "En file",
+          "creating": "Création…",
+          "created": "Créée",
+          "assigning": "Ajout des ISRC…",
+          "assigned": "ISRC ajoutés",
+          "registering": "Inscription…",
+          "registered": "Inscrite",
+          "failed": "À vérifier"
+        },
+        "working": "En cours…",
+        "continue": "Continuer",
+        "takesAMinute": "Cela prend environ une minute. Vous pouvez quitter cette page.",
+        "submitted": "Envoyée. Nous inscrivons cette répartition — cela peut prendre une minute.",
+        "sharesNote": "Les parts reviennent uniquement aux auteurs — Songdis prélève sa commission sur les droits à leur arrivée, pas sur cette répartition.",
+        "songTitle": "Titre de la chanson",
+        "isrcs": "ISRC (facultatif)",
+        "isrcsHint": "Séparez-les par des virgules. Laissez vide si le titre n’est pas encore sorti — vous pourrez les ajouter plus tard.",
+        "writers": "Auteurs",
+        "total": "{value} % sur 100 %",
+        "writerName": "Nom de l’auteur",
+        "remove": "Retirer",
+        "addWriter": "Ajouter un auteur",
+        "tooMuch": "Cela fait {value} % de trop.",
+        "stillToAssign": "Il reste {value} % à attribuer.",
+        "exact100": "L’éditeur refuse tout ce qui ne fait pas exactement 100 %.",
+        "submitting": "Envoi…",
+        "submit": "Envoyer la répartition"
+      }
+    },
+    "splitr": {
+      "cancel": "Annuler",
+      "tryAgain": "Réessayer",
+      "untitled": "Sans titre",
+      "release": "Sortie",
+      "newSplitCta": "+ Nouvelle répartition",
+      "collaborators": "Collaborateurs",
+      "role": "Rôle",
+      "splitPct": "Part %",
+      "you": "(Vous)",
+      "roleCollaborator": "Collaborateur",
+      "form": {
+        "defaultName": "Accord de répartition",
+        "newTitle": "Nouvel accord de répartition",
+        "editTitle": "Modifier l’accord de répartition",
+        "track": "Titre",
+        "noReleases": "Aucune sortie trouvée",
+        "singles": "Singles",
+        "trackHint": "Les répartitions s’appliquent à ce titre uniquement. Ajoutez une répartition distincte pour chaque chanson avec des collaborateurs différents.",
+        "splitName": "Nom de la répartition (facultatif)",
+        "splitNamePlaceholder": "ex. Part du producteur pour Gratitude",
+        "yourShare": "Votre part",
+        "youOwner": "Vous (propriétaire)",
+        "fullName": "Nom complet *",
+        "fullNamePlaceholder": "ex. Jean Dupont",
+        "email": "E-mail du collaborateur *",
+        "emailPlaceholder": "ex. jeandupont@gmail.com",
+        "percentage": "Pourcentage (%)",
+        "percentagePlaceholder": "ex. 50",
+        "addCollaborator": "Ajouter un collaborateur",
+        "noteLabel": "NOTE :",
+        "note": "Chaque partie reçoit un e-mail pour accepter la répartition. Le paiement est distribué automatiquement à chaque cycle de versement.",
+        "saving": "Enregistrement...",
+        "create": "Créer l’accord de répartition",
+        "update": "Enregistrer les modifications"
+      },
+      "delete": {
+        "title": "Supprimer l’accord de répartition",
+        "body": "Voulez-vous vraiment supprimer cet accord ? Cette action est irréversible",
+        "deleting": "Suppression...",
+        "confirm": "Supprimer"
+      },
+      "card": {
+        "pending": "{count, plural, one {# partie en attente d’acceptation} other {# parties en attente d’acceptation}}",
+        "locked": "Verrouillé",
+        "edit": "Modifier",
+        "delete": "Supprimer"
+      },
+      "stats": {
+        "active": "Accords actifs",
+        "pending": "En attente d’acceptation"
+      },
+      "ayo": {
+        "label": "Ayo IA · Conseil répartition",
+        "none": "Vous n’avez encore aucun accord de répartition. Créez-en un pour partager automatiquement les droits avec vos collaborateurs à chaque cycle de versement.",
+        "some": "{count, plural, one {Vous avez # accord de répartition actif. Les parts sont distribuées automatiquement à chaque cycle de versement.} other {Vous avez # accords de répartition actifs. Les parts sont distribuées automatiquement à chaque cycle de versement.}}",
+        "create": "Créer un accord de répartition"
+      },
+      "shared": {
+        "title": "Partagés avec vous",
+        "intro": "Les parts de droits que d’autres artistes vous ont attribuées.",
+        "failed": "Impossible de charger les répartitions partagées avec vous.",
+        "empty": "Rien pour l’instant. Quand un autre artiste vous attribue une part d’une sortie, elle apparaît ici — connecté avec l’e-mail auquel l’invitation a été envoyée."
+      },
+      "active": {
+        "title": "Répartitions actives",
+        "loading": "Chargement des répartitions...",
+        "empty": "Aucun accord de répartition pour l’instant."
+      },
+      "viz": {
+        "title": "Visualisation de la répartition",
+        "yourShare": "Vos {value} %",
+        "split": "Part",
+        "tracks": "Titres",
+        "collabCount": "{count, plural, one {# collaborateur} other {# collaborateurs}}"
+      },
+      "success": {
+        "title": "Accord de répartition créé",
+        "body": "Votre accord de répartition a bien été créé et les collaborateurs ont été prévenus par e-mail.",
+        "done": "Terminé"
+      },
+      "received": {
+        "accepted": "Acceptée",
+        "declined": "Refusée",
+        "awaiting": "En attente de vous",
+        "takenDown": "sortie retirée",
+        "decline": "Refuser",
+        "accept": "Accepter"
+      }
+    },
+    "migrations": {
+      "title": "Migrations",
+      "subtitle": "Transférez vos sorties depuis un autre distributeur — vos ISRC restent intacts",
+      "start": "Lancer une migration",
+      "howItWorks": "Comment ça marche",
+      "how": {
+        "search": "Cherchez votre artiste sur Spotify",
+        "select": "Sélectionnez les sorties à migrer",
+        "fill": "Complétez les infos et envoyez l’audio",
+        "distribute": "Nous distribuons sur toutes les plateformes"
+      },
+      "emptyTitle": "Aucune migration pour l’instant",
+      "emptyBody": "Rapatriez vos sorties depuis DistroKid, TuneCore ou tout autre distributeur.",
+      "startFirst": "Lancer votre première migration",
+      "untitled": "Sans titre",
+      "status": {
+        "submitted": "Envoyée",
+        "draft": "Brouillon"
+      },
+      "wizard": {
+        "toastTitle": "Migration envoyée !",
+        "toastBody": "Votre migration est en cours de traitement.",
+        "submitFailed": "L’envoi a échoué. Veuillez réessayer.",
+        "backToList": "Retour aux migrations",
+        "subtitle": "Trouvez votre artiste sur Spotify, choisissez vos sorties, nous nous occupons du reste",
+        "steps": {
+          "search": "Trouver l’artiste",
+          "releases": "Choisir les sorties",
+          "details": "Compléter",
+          "confirm": "Envoyer"
+        },
+        "searchTitle": "Trouvez votre artiste sur Spotify",
+        "searchHint": "Cherchez par nom d’artiste. Nous afficherons toutes ses sorties pour que vous choisissiez quoi migrer.",
+        "searchPlaceholder": "ex. Burna Boy, Wizkid, Tems...",
+        "searching": "Recherche...",
+        "search": "Rechercher",
+        "selectArtist": "Sélectionnez votre artiste",
+        "differentArtist": "Chercher un autre artiste",
+        "releasesTitle": "Sélectionnez les sorties à migrer",
+        "releasesHint": "Choisissez-en une ou plusieurs. Vous pouvez envoyer l’audio maintenant ou enregistrer un brouillon.",
+        "total": "{count} au total",
+        "filter": "Filtrer les sorties...",
+        "noReleases": "Aucune sortie trouvée pour cet artiste.",
+        "tracks": "{count, plural, one {# titre} other {# titres}}",
+        "selected": "{count, plural, one {# sortie sélectionnée} other {# sorties sélectionnées}}",
+        "loading": "Chargement...",
+        "continue": "Continuer",
+        "back": "Retour",
+        "review": "Vérifier et envoyer",
+        "reviewTitle": "Vérifiez avant d’envoyer",
+        "audioReady": "Audio prêt",
+        "noAudio": "Pas d’audio",
+        "summary": {
+          "label": "Label",
+          "genre": "Genre",
+          "platforms": "Plateformes",
+          "allPlatforms": "Toutes les plateformes",
+          "territory": "Territoire",
+          "worldwide": "Monde entier",
+          "cLine": "Ligne C",
+          "language": "Langue"
+        },
+        "reminder": "<b>Rappel :</b> retirer votre titre de votre ancien distributeur trop tôt peut vous faire perdre vos compteurs d’écoutes et vos placements en playlist. Laissez-le en ligne au moins 4 à 6 semaines avant de le retirer.",
+        "submitting": "Envoi...",
+        "submit": "Envoyer la migration"
+      },
+      "details": {
+        "releaseInfo": "Infos de la sortie",
+        "label": "Label *",
+        "labelPlaceholder": "Nom de votre label",
+        "primaryGenre": "Genre principal *",
+        "selectGenre": "Choisir un genre...",
+        "secondaryGenre": "Genre secondaire",
+        "selectSubGenre": "Choisir un sous-genre...",
+        "primaryFirst": "Choisissez d’abord le genre principal",
+        "cLine": "Ligne C *",
+        "pLine": "Ligne P *",
+        "linePlaceholder": "2024 Votre label",
+        "coverAi": "IA dans la pochette",
+        "ai": {
+          "none": "Aucune",
+          "all": "Totale",
+          "some": "Partielle"
+        },
+        "audioFile": "Fichier audio",
+        "uploading": "Envoi... {value} %",
+        "uploaded": "Audio envoyé",
+        "clickToUpload": "Cliquez pour envoyer l’audio",
+        "collaborators": "Collaborateurs",
+        "add": "Ajouter",
+        "noCollaborators": "Aucun collaborateur ajouté",
+        "name": "Nom",
+        "types": {
+          "writer": "Auteur",
+          "producer": "Producteur",
+          "performer": "Interprète"
+        },
+        "role": "Rôle",
+        "tracks": "Titres",
+        "uploadTrack": "Envoyer l’audio de ce titre"
+      }
     }
   }
 }

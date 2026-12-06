@@ -2327,6 +2327,415 @@
       "copy": "Ṣẹ̀dà",
       "close": "Pa á dé",
       "sending": "Ó ń fi ránṣẹ́…"
+    },
+    "publishing": {
+      "back": "Padà",
+      "paymentFailed": "A kò lè bẹ̀rẹ̀ ìsanwó.",
+      "confirmAndPay": "Jẹ́rìí kí o sì sanwó",
+      "service": "Iṣẹ́",
+      "oneTime": "Ẹ̀ẹ̀kan ṣoṣo",
+      "redirecting": "Ó ń gbé ọ lọ sí ìsanwó…",
+      "pay": "San {amount}",
+      "page": {
+        "pageTitle": "Ìtẹ̀jáde orin",
+        "artistFallback": "Olórin {id}",
+        "tabWriters": "Àwọn akọrin-ọ̀rọ̀",
+        "tabSplits": "Ìpín",
+        "upgradeBody": "Forúkọ àwọn akọrin-ọ̀rọ̀ rẹ sílẹ̀ lọ́dọ̀ olùtẹ̀jáde wa kí a lè gba ìpín akọrin rẹ níbikíbi tí wọ́n bá ti ń kọ orin rẹ. Ó wà lórí ètò Growth àti èyí tó ga jù.",
+        "seePlans": "Wo àwọn ètò",
+        "status": {
+          "pending": "Ó ń forúkọ sílẹ̀…",
+          "registered": "A ti forúkọ sílẹ̀",
+          "failed": "Ó nílò àfiyèsí"
+        },
+        "writersIntro": "Akọrin-ọ̀rọ̀ kan fún olórin kọ̀ọ̀kan. A máa ń forúkọ wọn sílẹ̀ lọ́dọ̀ olùtẹ̀jáde wa kí a lè gba ìpín akọrin wọn.",
+        "notConfigured": "Ìtẹ̀jáde orin kò tíì tàn ní àyíká yìí. O lè wò ó, ṣùgbọ́n ìforúkọsílẹ̀ kò ní kẹ́sẹ járí.",
+        "noProfiles": "O kò tíì ní profaili olórin kankan.",
+        "noWriter": "Kò sí akọrin-ọ̀rọ̀ tí a forúkọ rẹ̀ sílẹ̀",
+        "tryAgain": "Gbìyànjú lẹ́ẹ̀kan sí i",
+        "registerWriter": "Forúkọ akọrin-ọ̀rọ̀ sílẹ̀",
+        "ask": {
+          "title": "Ṣé {artist} ti forúkọ sílẹ̀ lọ́dọ̀ PRO?",
+          "body": "PRO — àjọ ẹ̀tọ́ ìṣeré bí PRS, ASCAP, BMI, tàbí àjọ orílẹ̀-èdè níbí ní Nàìjíríà — ló ń gba owó ẹ̀tọ́ akọrin. Nígbà tí o bá darapọ̀ mọ́ ọ̀kan, wọ́n máa fún ọ ní <b>nọ́ńbà IPI</b>. A nílò nọ́ńbà yẹn láti forúkọ rẹ sílẹ̀ gẹ́gẹ́ bí akọrin-ọ̀rọ̀.",
+          "yes": "Bẹ́ẹ̀ni — mo ní IPI mi",
+          "no": "Kò tíì — ràn mí lọ́wọ́ láti gbà á"
+        },
+        "form": {
+          "submitted": "A ti fi ránṣẹ́. A ń forúkọ akọrin-ọ̀rọ̀ yìí sílẹ̀ — ó sábà máa ń gba ìṣẹ́jú kan.",
+          "title": "Akọrin-ọ̀rọ̀ fún {artist}",
+          "legalNote": "Lo <b>orúkọ òfin</b> akọrin náà, gẹ́lẹ́ bí ó ṣe wà lọ́dọ̀ PRO wọn — kì í ṣe orúkọ ìtàgé. A kò lè so orúkọ ìtàgé mọ́ ènìyàn gidi, wọn ó sì kọ ìforúkọsílẹ̀ náà.",
+          "firstName": "Orúkọ àkọ́kọ́ (òfin)",
+          "lastName": "Orúkọ ìdílé (òfin)",
+          "email": "Ímeèlì",
+          "whichPro": "PRO wo ló fún ọ ní IPI?",
+          "chooseOne": "Yan ọ̀kan…",
+          "proHint": "Ó gbọ́dọ̀ jẹ́ PRO tó fún ọ ní nọ́ńbà ìsàlẹ̀ yìí. Tí kò bá bára mu, yóò kùnà lẹ́yìn náà, lẹ́yìn tí a ti sọ fún ọ pé ó ṣiṣẹ́.",
+          "ipi": "Nọ́ńbà IPI",
+          "ipiPlaceholder": "fún àpẹẹrẹ 7806814",
+          "ipiHint": "Nọ́ńbà nìkan — PRO rẹ ń fi hàn lórí profaili ọmọ ẹgbẹ́ rẹ. Ó sábà máa ń jẹ́ nọ́ńbà 7 sí 11.",
+          "submitting": "Ó ń fi ránṣẹ́…",
+          "register": "Forúkọ akọrin-ọ̀rọ̀ sílẹ̀",
+          "proHints": {
+            "ASCAP": "Amẹ́ríkà",
+            "BMI": "Amẹ́ríkà",
+            "SESAC": "Amẹ́ríkà",
+            "PRS": "Ilẹ̀ Gẹ̀ẹ́sì",
+            "SACEM": "Faransé",
+            "GEMA": "Jámánì",
+            "SOCAN": "Kánádà",
+            "APRA": "Ọsirélíà / New Zealand",
+            "SAMRO": "Gúúsù Áfíríkà",
+            "COSON": "Nàìjíríà",
+            "MCSN": "Nàìjíríà",
+            "GHAMRO": "Gánà",
+            "OTHER": "Ibòmíràn"
+          }
+        },
+        "help": {
+          "submitted": "A dúpẹ́ — ẹgbẹ́ wa yóò kàn sí ọ nípa bí o ṣe máa darapọ̀ mọ́ PRO.",
+          "title": "Jẹ́ ká mú {artist} darapọ̀ mọ́ PRO",
+          "body1": "O kò lè forúkọ sílẹ̀ gẹ́gẹ́ bí akọrin-ọ̀rọ̀ láìsí IPI, PRO nìkan ló sì lè fúnni ní ọ̀kan. Ẹ̀ẹ̀kan ṣoṣo ni a máa ń darapọ̀, òun ló sì ń jẹ́ kí a lè gba owó ẹ̀tọ́ akọrin rẹ rárá.",
+          "body2": "Ọ̀pọ̀ àwọn olórin tí a ń bá ṣiṣẹ́ máa ń darapọ̀ mọ́ <b>ASCAP</b> tàbí <b>BMI</b>, tí wọ́n ń gba àwọn akọrin láti òkèèrè, tàbí <b>COSON</b> / <b>MCSN</b> ní Nàìjíríà. Fi àlàyé rẹ sílẹ̀, a ó sì tọ́ ọ sọ́nà.",
+          "fullName": "Orúkọ kíkún (àṣàyàn)",
+          "phone": "Fóònù tàbí WhatsApp (àṣàyàn)",
+          "country": "Orílẹ̀-èdè (àṣàyàn)",
+          "note": "Ṣé nǹkan kan wà tó yẹ ká mọ̀? (àṣàyàn)",
+          "sending": "Ó ń fi ránṣẹ́…",
+          "ask": "Béèrè ìrànlọ́wọ́"
+        }
+      },
+      "intro": {
+        "badge": "Fún àwọn akọrin-ọ̀rọ̀",
+        "headline": "Owó wà ní orúkọ rẹ tí o kò gbà rí",
+        "alreadyEarned": "O ti rí i tẹ́lẹ̀",
+        "claimBack": "Béèrè títí dé<br></br>ọdún 3 sẹ́yìn",
+        "today": "Lónìí",
+        "oldSongs": "Àwọn orin àtijọ́ rẹ ti ń mú owó ẹ̀tọ́ akọrin wá ní gbogbo àkókò yìí.",
+        "twoCheques": "Gbogbo ìgbà tí wọ́n bá kọ orin ló ń mú owó méjì wá.",
+        "recording": "Gbígbàsílẹ̀",
+        "paid": "A ti san án",
+        "recordingBody": "O ti ń gba èyí tẹ́lẹ̀.",
+        "song": "Orin náà",
+        "sittingThere": "Ó wà níbẹ̀ láìgbà",
+        "songBody": "Kò sí ẹni tó béèrè rẹ̀.",
+        "youWroteIt": "Ìwọ lo kọ ọ́. Tìrẹ ni.",
+        "weGetIt": "Àwa máa lọ gbà á.",
+        "statWays": "ọ̀nà tí ó fi ń wọlé",
+        "statTerritories": "agbègbè",
+        "statYearsValue": "Ọdún 3",
+        "statBackClaim": "tí a lè béèrè sẹ́yìn",
+        "earnings": {
+          "radio": {
+            "title": "Rédíò àti TV",
+            "body": "Gbogbo ìgbà tí wọ́n bá kọ ọ́, níbikíbi."
+          },
+          "venues": {
+            "title": "Ilé ijó, ilé ọtí, ṣọ́ọ̀bù, eré",
+            "body": "Bí wọ́n bá ti kọ ọ́, ó ń sanwó."
+          },
+          "streaming": {
+            "title": "Streaming",
+            "body": "Ìpín akọrin — owó kejì."
+          },
+          "sync": {
+            "title": "Fíìmù, ìpolówó, eré àṣedárayá",
+            "body": "Owó sync nígbà tí wọ́n bá lo orin rẹ."
+          },
+          "splits": {
+            "title": "Ìpín rẹ, ó ti tì",
+            "body": "Kò sí ẹni tó lè béèrè ohun tí ó jẹ́ tìrẹ."
+          }
+        },
+        "oneTime": "Ẹ̀ẹ̀kan ṣoṣo. Orin láìlópin.",
+        "notPerRelease": "Kì í ṣe fún ìtújáde kọ̀ọ̀kan. Gbogbo ohun tí o ti kọ, àti gbogbo èyí tó ń bọ̀.",
+        "commission": "Songdis máa ń mú <b>{pct}%</b> nínú owó ẹ̀tọ́ akọrin tí a bá gbà fún ọ. A kò ní yọ nǹkankan títí wọn ó fi san owó fún ọ.",
+        "start": "Bẹ̀rẹ̀ sí í gbà á",
+        "fiveMinutes": "Ìṣẹ́jú 5. Kò sí PRO síbẹ̀? A máa ṣètò rẹ̀."
+      },
+      "checkout": {
+        "serviceValue": "Ìforúkọsílẹ̀ akọrin-ọ̀rọ̀",
+        "artist": "Olórin",
+        "covers": "Ó bo",
+        "unlimited": "Orin láìlópin",
+        "note": "Èyí máa forúkọ <b>{artist}</b> sílẹ̀ gẹ́gẹ́ bí akọrin-ọ̀rọ̀, ó sì bo gbogbo orin tí wọ́n ti kọ àti gbogbo èyí tó ń bọ̀. A máa ń forúkọ olórin kọ̀ọ̀kan sílẹ̀ lọ́tọ̀ọ̀tọ̀."
+      },
+      "guide": {
+        "title": "Gbígba IPI rẹ fúnra rẹ",
+        "intro": "Ìgbésẹ̀ mẹ́rin. Ọ̀pọ̀ àwọn olórin máa ń parí ìwé náà ní ọjọ́ kan, wọ́n sì máa ń dúró fún ọ̀sẹ̀ díẹ̀ fún nọ́ńbà náà.",
+        "steps": {
+          "pick": {
+            "title": "Yan PRO rẹ",
+            "body": "Yan ti orílẹ̀-èdè tí o ń gbé tí o sì ń ṣeré. Bí o bá wà ní Nàìjíríà, ó jẹ́ àjọ orílẹ̀-èdè níbí."
+          },
+          "gather": {
+            "title": "Kó àwọn ìwé rẹ jọ",
+            "body": "Káàdì ìdánimọ̀ tó wúlò, ẹ̀rí àdírẹ́sì, àlàyé ilé ìfowópamọ́, àti àkójọ àwọn orin tí o ti kọ."
+          },
+          "apply": {
+            "title": "Béèrè kí o sì san owó wọn",
+            "body": "PRO ń gba owó ọmọ ẹgbẹ́ tirẹ̀, tó yàtọ̀ sí Songdis."
+          },
+          "wait": {
+            "title": "Dúró de IPI rẹ",
+            "body": "Yóò fara hàn lórí profaili ọmọ ẹgbẹ́ rẹ nígbà tí wọ́n bá fọwọ́ sí i."
+          }
+        },
+        "haveIpi": "Mo ní IPI mi báyìí",
+        "doItForMe": "Èyí pọ̀ jù, ẹ bá mi ṣe é",
+        "feesNote": "Owó àti àkókò máa ń yí padà. Jẹ́rìí àwọn tí ó wà báyìí pẹ̀lú PRO kí o tó béèrè."
+      },
+      "booked": {
+        "title": "O ti ṣe ìpinnu àkókò",
+        "sessionOn": "Ìpàdé ní <b>{when}</b>. Ìjápọ̀ wà nínú ímeèlì rẹ àti ìfitónilétí Songdis rẹ.",
+        "joinCall": "Darapọ̀ mọ́ ìpè",
+        "profile": "Profaili ìtẹ̀jáde",
+        "pendingIpi": "IPI ń dúró",
+        "releases": "Àwọn ìtújáde rẹ",
+        "stillGoing": "Wọ́n ṣì ń jáde",
+        "reopen": "A ó tún ìforúkọsílẹ̀ rẹ ṣí ní kété tí wọ́n bá fún ọ ní nọ́ńbà rẹ — a ó sì kún un fún ọ.",
+        "backToPublishing": "Padà sí ìtẹ̀jáde"
+      },
+      "booking": {
+        "slotsFailed": "A kò lè gbé àwọn àkókò tó wà wá.",
+        "title": "Ṣètò ìpàdé IPI rẹ",
+        "intro": "Ìṣẹ́jú 30 pẹ̀lú ẹgbẹ́ ìtẹ̀jáde Songdis, lórí Google Meet. Mú káàdì ìdánimọ̀ rẹ àti àkójọ orin rẹ wá. Àkókò wà ní àkókò Ìwọ̀-oòrùn Áfíríkà.",
+        "noSlots": "Kò sí àkókò tó ṣí sílẹ̀ báyìí. Gbìyànjú láìpẹ́, tàbí lo fọ́ọ̀mù ìrànlọ́wọ́, a ó sì kàn sí ọ.",
+        "continue": "Tẹ̀síwájú sí ìsanwó",
+        "pickTime": "Yan àkókò",
+        "serviceValue": "Ìpàdé ìforúkọsílẹ̀ IPI",
+        "when": "Ìgbà wo",
+        "where": "Ibo",
+        "feeNote": "Èyí bo Songdis láti bójú tó ìbéèrè rẹ láti ìbẹ̀rẹ̀ dé òpin. <b>Owó ọmọ ẹgbẹ́ PRO rẹ yàtọ̀</b>, o sì máa san án fún wọn tààrà."
+      },
+      "splits": {
+        "title": "Ìpín",
+        "intro": "Ta ló kọ orin kọ̀ọ̀kan, àti ìpín tí akọrin kọ̀ọ̀kan ní.",
+        "newSplit": "Ìpín tuntun",
+        "empty": "Kò sí ìpín síbẹ̀.",
+        "resuming": "Ó ń bá a lọ láti ibi tó dúró sí.",
+        "writersCount": "{count, plural, other {Akọrin #}}",
+        "isrcCount": "{count, plural, other {ISRC #}}",
+        "status": {
+          "draft": "Ó wà nínú ìlà",
+          "creating": "Ó ń ṣẹ̀dá…",
+          "created": "A ti ṣẹ̀dá",
+          "assigning": "Ó ń so ISRC mọ́…",
+          "assigned": "A ti so ISRC mọ́",
+          "registering": "Ó ń forúkọ sílẹ̀…",
+          "registered": "A ti forúkọ sílẹ̀",
+          "failed": "Ó nílò àfiyèsí"
+        },
+        "working": "Ó ń ṣiṣẹ́…",
+        "continue": "Tẹ̀síwájú",
+        "takesAMinute": "Èyí máa ń gba nǹkan bí ìṣẹ́jú kan. O lè kúrò ní ojú-ìwé yìí.",
+        "submitted": "A ti fi ránṣẹ́. A ń forúkọ ìpín yìí sílẹ̀ — ó lè gba ìṣẹ́jú kan.",
+        "sharesNote": "Ìpín jẹ́ ti àwọn akọrin nìkan — Songdis máa ń gba ìpín tirẹ̀ láti inú owó ẹ̀tọ́ nígbà tí ó bá dé, kì í ṣe láti inú ìpín yìí.",
+        "songTitle": "Àkọlé orin",
+        "isrcs": "ISRC (àṣàyàn)",
+        "isrcsHint": "Fi kọ́mà yà wọ́n sọ́tọ̀. Fi sílẹ̀ ní òfìfo bí orin kò bá tíì jáde — o lè fi wọ́n kún un nígbà mìíràn.",
+        "writers": "Àwọn akọrin",
+        "total": "{value}% nínú 100%",
+        "writerName": "Orúkọ akọrin",
+        "remove": "Yọ ọ́ kúrò",
+        "addWriter": "Fi akọrin kún un",
+        "tooMuch": "Ó pọ̀ jù ní {value}%.",
+        "stillToAssign": "{value}% ṣì kù láti pín.",
+        "exact100": "Olùtẹ̀jáde máa kọ ohunkóhun tí kì í bá ṣe 100% gẹ́lẹ́.",
+        "submitting": "Ó ń fi ránṣẹ́…",
+        "submit": "Fi ìpín ránṣẹ́"
+      }
+    },
+    "splitr": {
+      "cancel": "Fagilé",
+      "tryAgain": "Gbìyànjú lẹ́ẹ̀kan sí i",
+      "untitled": "Kò ní àkọlé",
+      "release": "Ìtújáde",
+      "newSplitCta": "+ Ìpín tuntun",
+      "collaborators": "Àwọn alábàáṣiṣẹ́",
+      "role": "Ipa",
+      "splitPct": "Ìpín %",
+      "you": "(Ìwọ)",
+      "roleCollaborator": "Alábàáṣiṣẹ́",
+      "form": {
+        "defaultName": "Àdéhùn ìpín",
+        "newTitle": "Àdéhùn ìpín tuntun",
+        "editTitle": "Ṣàtúnṣe àdéhùn ìpín",
+        "track": "Orin",
+        "noReleases": "A kò rí ìtújáde kankan",
+        "singles": "Orin ẹyọ",
+        "trackHint": "Ìpín wà fún orin yìí nìkan. Fi ìpín ọ̀tọ̀ kún un fún orin kọ̀ọ̀kan tó ní àwọn alábàáṣiṣẹ́ tó yàtọ̀.",
+        "splitName": "Orúkọ ìpín (àṣàyàn)",
+        "splitNamePlaceholder": "fún àpẹẹrẹ Ìpín olùgbéjáde fún Gratitude",
+        "yourShare": "Ìpín rẹ",
+        "youOwner": "Ìwọ (oníǹkan)",
+        "fullName": "Orúkọ kíkún *",
+        "fullNamePlaceholder": "fún àpẹẹrẹ Tunde Bakare",
+        "email": "Ímeèlì alábàáṣiṣẹ́ *",
+        "emailPlaceholder": "fún àpẹẹrẹ tundebakare@gmail.com",
+        "percentage": "Ìdá ìpín (%)",
+        "percentagePlaceholder": "fún àpẹẹrẹ 50",
+        "addCollaborator": "Fi alábàáṣiṣẹ́ kún un",
+        "noteLabel": "ÀKÍYÈSÍ:",
+        "note": "Gbogbo ẹni tọ́rọ̀ kàn máa gba ímeèlì láti gba ìpín náà. A máa ń pín owó fúnra rẹ̀ ní gbogbo ìgbà ìsanwó.",
+        "saving": "Ó ń fi pamọ́...",
+        "create": "Ṣẹ̀dá àdéhùn ìpín",
+        "update": "Fi àwọn àyípadà pamọ́"
+      },
+      "delete": {
+        "title": "Pa àdéhùn ìpín rẹ́",
+        "body": "Ṣé o dájú pé o fẹ́ pa àdéhùn yìí rẹ́? A kò lè dá a padà",
+        "deleting": "Ó ń pa á rẹ́...",
+        "confirm": "Pa á rẹ́"
+      },
+      "card": {
+        "pending": "{count, plural, other {Ẹni # ń dúró láti gbà á}}",
+        "locked": "Ó ti tì",
+        "edit": "Ṣàtúnṣe",
+        "delete": "Pa á rẹ́"
+      },
+      "stats": {
+        "active": "Àwọn àdéhùn tó ń ṣiṣẹ́",
+        "pending": "Ń dúró láti gbà"
+      },
+      "ayo": {
+        "label": "Ayo AI · Ìmọ̀ràn ìpín",
+        "none": "O kò tíì ní àdéhùn ìpín kankan. Ṣẹ̀dá ọ̀kan láti máa pín owó ẹ̀tọ́ pẹ̀lú àwọn alábàáṣiṣẹ́ rẹ fúnra rẹ̀ ní gbogbo ìgbà ìsanwó.",
+        "some": "{count, plural, other {O ní àdéhùn ìpín # tó ń ṣiṣẹ́. A máa ń pín ìpín fúnra rẹ̀ ní gbogbo ìgbà ìsanwó.}}",
+        "create": "Ṣẹ̀dá àdéhùn ìpín"
+      },
+      "shared": {
+        "title": "Tí a pín pẹ̀lú rẹ",
+        "intro": "Ìpín owó ẹ̀tọ́ tí àwọn olórin mìíràn ti fún ọ.",
+        "failed": "A kò lè gbé àwọn ìpín tí a pín pẹ̀lú rẹ wá.",
+        "empty": "Kò sí nǹkan síbẹ̀. Nígbà tí olórin mìíràn bá fún ọ ní ìpín ìtújáde kan, yóò fara hàn níbí — tí o bá wọlé pẹ̀lú ímeèlì tí a fi ìpè ránṣẹ́ sí."
+      },
+      "active": {
+        "title": "Àwọn ìpín tó ń ṣiṣẹ́",
+        "loading": "Ó ń gbé àwọn ìpín wá...",
+        "empty": "Kò sí àdéhùn ìpín síbẹ̀."
+      },
+      "viz": {
+        "title": "Àwòrán ìpín",
+        "yourShare": "Tìrẹ {value}%",
+        "split": "Ìpín",
+        "tracks": "Àwọn orin",
+        "collabCount": "{count, plural, other {Alábàáṣiṣẹ́ #}}"
+      },
+      "success": {
+        "title": "A ti ṣẹ̀dá àdéhùn ìpín",
+        "body": "A ti ṣẹ̀dá àdéhùn ìpín rẹ, a sì ti fi ímeèlì sọ fún àwọn alábàáṣiṣẹ́.",
+        "done": "Ó ti parí"
+      },
+      "received": {
+        "accepted": "A ti gbà á",
+        "declined": "A ti kọ̀ ọ́",
+        "awaiting": "Ó ń dúró dè ọ́",
+        "takenDown": "a ti yọ ìtújáde kúrò",
+        "decline": "Kọ̀ ọ́",
+        "accept": "Gbà á"
+      }
+    },
+    "migrations": {
+      "title": "Ìṣípòpadà",
+      "subtitle": "Gbé àwọn ìtújáde rẹ wá láti ọ̀dọ̀ olùpínkiri mìíràn — àwọn ISRC rẹ máa wà bí wọ́n ṣe wà",
+      "start": "Bẹ̀rẹ̀ ìṣípòpadà",
+      "howItWorks": "Bí ó ṣe ń ṣiṣẹ́",
+      "how": {
+        "search": "Wá olórin rẹ lórí Spotify",
+        "select": "Yan àwọn ìtújáde láti ṣí",
+        "fill": "Kún àlàyé kí o sì gbé ohùn sókè",
+        "distribute": "A máa pín in sí gbogbo pèpéle"
+      },
+      "emptyTitle": "Kò sí ìṣípòpadà síbẹ̀",
+      "emptyBody": "Mú àwọn ìtújáde rẹ wá láti DistroKid, TuneCore, tàbí olùpínkiri mìíràn.",
+      "startFirst": "Bẹ̀rẹ̀ ìṣípòpadà àkọ́kọ́ rẹ",
+      "untitled": "Kò ní àkọlé",
+      "status": {
+        "submitted": "A ti fi ránṣẹ́",
+        "draft": "Àkọ́pamọ́"
+      },
+      "wizard": {
+        "toastTitle": "A ti fi ìṣípòpadà ránṣẹ́!",
+        "toastBody": "A ń ṣiṣẹ́ lórí ìṣípòpadà rẹ báyìí.",
+        "submitFailed": "Fífi ránṣẹ́ kùnà. Jọ̀wọ́ gbìyànjú lẹ́ẹ̀kan sí i.",
+        "backToList": "Padà sí Ìṣípòpadà",
+        "subtitle": "Wá olórin rẹ lórí Spotify, yan àwọn ìtújáde rẹ, a ó sì bójú tó ìyókù",
+        "steps": {
+          "search": "Wá olórin",
+          "releases": "Yan ìtújáde",
+          "details": "Kún àlàyé",
+          "confirm": "Fi ránṣẹ́"
+        },
+        "searchTitle": "Wá olórin rẹ lórí Spotify",
+        "searchHint": "Wá pẹ̀lú orúkọ olórin. A máa fi gbogbo ìtújáde wọn hàn kí o lè yan èyí tí o fẹ́ ṣí.",
+        "searchPlaceholder": "fún àpẹẹrẹ Burna Boy, Wizkid, Tems...",
+        "searching": "Ó ń wá...",
+        "search": "Wá",
+        "selectArtist": "Yan olórin rẹ",
+        "differentArtist": "Wá olórin mìíràn",
+        "releasesTitle": "Yan àwọn ìtújáde láti ṣí",
+        "releasesHint": "Yan ọ̀kan tàbí jù bẹ́ẹ̀ lọ. O lè gbé ohùn sókè báyìí tàbí fi pamọ́ bí àkọ́pamọ́.",
+        "total": "{count} lápapọ̀",
+        "filter": "Ṣàyẹ̀wò àwọn ìtújáde...",
+        "noReleases": "A kò rí ìtújáde kankan fún olórin yìí.",
+        "tracks": "{count, plural, other {Orin #}}",
+        "selected": "{count, plural, other {A ti yan ìtújáde #}}",
+        "loading": "Ó ń gbé e wá...",
+        "continue": "Tẹ̀síwájú",
+        "back": "Padà",
+        "review": "Ṣàyẹ̀wò kí o sì fi ránṣẹ́",
+        "reviewTitle": "Ṣàyẹ̀wò kí o tó fi ránṣẹ́",
+        "audioReady": "Ohùn ti ṣetán",
+        "noAudio": "Kò sí ohùn",
+        "summary": {
+          "label": "Ilé-iṣẹ́ orin",
+          "genre": "Irú orin",
+          "platforms": "Àwọn pèpéle",
+          "allPlatforms": "Gbogbo pèpéle",
+          "territory": "Agbègbè",
+          "worldwide": "Gbogbo àgbáyé",
+          "cLine": "Ìlà C",
+          "language": "Èdè"
+        },
+        "reminder": "<b>Ìrántí:</b> Yíyọ orin rẹ kúrò lọ́dọ̀ olùpínkiri rẹ àtijọ́ ní kùtùkùtù lè mú kí o pàdánù iye ìgbà tí wọ́n ti gbọ́ ọ àti ìfisínú àkójọ orin. Fi sílẹ̀ lórí ayélujára fún ó kéré tán ọ̀sẹ̀ 4-6 kí o tó yọ ọ́.",
+        "submitting": "Ó ń fi ránṣẹ́...",
+        "submit": "Fi ìṣípòpadà ránṣẹ́"
+      },
+      "details": {
+        "releaseInfo": "Àlàyé ìtújáde",
+        "label": "Ilé-iṣẹ́ orin *",
+        "labelPlaceholder": "Orúkọ ilé-iṣẹ́ orin rẹ",
+        "primaryGenre": "Irú orin àkọ́kọ́ *",
+        "selectGenre": "Yan irú orin...",
+        "secondaryGenre": "Irú orin kejì",
+        "selectSubGenre": "Yan irú orin kékeré...",
+        "primaryFirst": "Kọ́kọ́ yan irú orin àkọ́kọ́",
+        "cLine": "Ìlà C *",
+        "pLine": "Ìlà P *",
+        "linePlaceholder": "2024 Ilé-iṣẹ́ orin rẹ",
+        "coverAi": "Lílo AI nínú àwòrán ìbòrí",
+        "ai": {
+          "none": "Kò sí",
+          "all": "Gbogbo rẹ̀",
+          "some": "Díẹ̀"
+        },
+        "audioFile": "Fáìlì ohùn",
+        "uploading": "Ó ń gbé e sókè... {value}%",
+        "uploaded": "A ti gbé ohùn sókè",
+        "clickToUpload": "Tẹ̀ láti gbé ohùn sókè",
+        "collaborators": "Àwọn alábàáṣiṣẹ́",
+        "add": "Fi kún un",
+        "noCollaborators": "A kò tíì fi alábàáṣiṣẹ́ kankan kún un",
+        "name": "Orúkọ",
+        "types": {
+          "writer": "Akọrin-ọ̀rọ̀",
+          "producer": "Olùgbéjáde",
+          "performer": "Akọrin"
+        },
+        "role": "Ipa",
+        "tracks": "Àwọn orin",
+        "uploadTrack": "Gbé ohùn orin yìí sókè"
+      }
     }
   }
 }

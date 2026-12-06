@@ -2327,6 +2327,415 @@
       "copy": "复制",
       "close": "关闭",
       "sending": "发送中…"
+    },
+    "publishing": {
+      "back": "返回",
+      "paymentFailed": "无法发起付款。",
+      "confirmAndPay": "确认并付款",
+      "service": "服务",
+      "oneTime": "一次性",
+      "redirecting": "正在跳转到付款页…",
+      "pay": "支付 {amount}",
+      "page": {
+        "pageTitle": "版权代理",
+        "artistFallback": "艺人 {id}",
+        "tabWriters": "词曲作者",
+        "tabSplits": "分成",
+        "upgradeBody": "在我们的版权公司登记你的词曲作者，无论你的音乐在哪里播放，都能收取你的词曲版税。Growth 及以上套餐可用。",
+        "seePlans": "查看套餐",
+        "status": {
+          "pending": "登记中…",
+          "registered": "已登记",
+          "failed": "需要处理"
+        },
+        "writersIntro": "每位艺人一位词曲作者。我们在版权公司为其登记，以收取其词曲版税。",
+        "notConfigured": "此环境尚未开通版权代理。你可以浏览，但登记不会生效。",
+        "noProfiles": "你还没有艺人资料。",
+        "noWriter": "尚未登记词曲作者",
+        "tryAgain": "重试",
+        "registerWriter": "登记词曲作者",
+        "ask": {
+          "title": "{artist} 是否已加入 PRO？",
+          "body": "PRO（表演权组织），如 PRS、ASCAP、BMI 或尼日利亚的国家机构，负责收取词曲版税。加入后会获得一个 <b>IPI 号码</b>。我们需要这个号码才能将你登记为词曲作者。",
+          "yes": "是 — 我有 IPI",
+          "no": "还没有 — 帮我办理"
+        },
+        "form": {
+          "submitted": "已提交。我们正在登记这位词曲作者——通常需要一分钟。",
+          "title": "{artist} 的词曲作者",
+          "legalNote": "请使用作者的<b>法定姓名</b>，与其 PRO 记录完全一致——不要用艺名。艺名无法对应到真实的人，登记会被拒绝。",
+          "firstName": "名（法定）",
+          "lastName": "姓（法定）",
+          "email": "邮箱",
+          "whichPro": "IPI 由哪个 PRO 签发？",
+          "chooseOne": "请选择…",
+          "proHint": "必须是给你下方号码的那个 PRO。不匹配的话会在我们告诉你成功之后才失败。",
+          "ipi": "IPI 号码",
+          "ipiPlaceholder": "例如 7806814",
+          "ipiHint": "仅限数字——你的 PRO 会在会员资料中显示。通常为 7 到 11 位。",
+          "submitting": "提交中…",
+          "register": "登记词曲作者",
+          "proHints": {
+            "ASCAP": "美国",
+            "BMI": "美国",
+            "SESAC": "美国",
+            "PRS": "英国",
+            "SACEM": "法国",
+            "GEMA": "德国",
+            "SOCAN": "加拿大",
+            "APRA": "澳大利亚 / 新西兰",
+            "SAMRO": "南非",
+            "COSON": "尼日利亚",
+            "MCSN": "尼日利亚",
+            "GHAMRO": "加纳",
+            "OTHER": "其他地区"
+          }
+        },
+        "help": {
+          "submitted": "谢谢——我们的团队会联系你，协助你加入 PRO。",
+          "title": "帮 {artist} 加入 PRO",
+          "body1": "没有 IPI 就无法登记为词曲作者，而只有 PRO 能签发 IPI。加入只需一次，这样你的词曲版税才能被收取。",
+          "body2": "与我们合作的大多数艺人加入 <b>ASCAP</b> 或 <b>BMI</b>（接受国际作者），或尼日利亚的 <b>COSON</b> / <b>MCSN</b>。留下你的信息，我们会一步步带你完成。",
+          "fullName": "全名（可选）",
+          "phone": "电话或 WhatsApp（可选）",
+          "country": "国家（可选）",
+          "note": "有什么需要我们知道的吗？（可选）",
+          "sending": "发送中…",
+          "ask": "寻求帮助"
+        }
+      },
+      "intro": {
+        "badge": "写给词曲作者",
+        "headline": "有一笔属于你的钱，你从未领取",
+        "alreadyEarned": "早已赚到",
+        "claimBack": "最多可追溯<br></br>3 年",
+        "today": "今天",
+        "oldSongs": "你的旧歌一直在产生词曲版税。",
+        "twoCheques": "每次播放都有两份收入。",
+        "recording": "录音",
+        "paid": "已支付",
+        "recordingBody": "这一份你已经在拿。",
+        "song": "词曲",
+        "sittingThere": "无人领取",
+        "songBody": "还没人认领。",
+        "youWroteIt": "歌是你写的，归你所有。",
+        "weGetIt": "我们去帮你拿回来。",
+        "statWays": "种收入来源",
+        "statTerritories": "个地区",
+        "statYearsValue": "3 年",
+        "statBackClaim": "追溯期",
+        "earnings": {
+          "radio": {
+            "title": "电台和电视",
+            "body": "每次播放，无论在哪。"
+          },
+          "venues": {
+            "title": "夜店、酒吧、商店、演出",
+            "body": "只要播放，就有收入。"
+          },
+          "streaming": {
+            "title": "流媒体",
+            "body": "词曲份额——第二份收入。"
+          },
+          "sync": {
+            "title": "影视、广告、游戏",
+            "body": "歌曲被使用时的同步授权费。"
+          },
+          "splits": {
+            "title": "你的分成，已锁定",
+            "body": "没人能拿走属于你的。"
+          }
+        },
+        "oneTime": "一次付费，歌曲不限。",
+        "notPerRelease": "不按作品收费。你写过的一切，以及以后的作品。",
+        "commission": "Songdis 从我们为你收取的词曲版税中保留 <b>{pct}%</b>。在你收到钱之前不扣任何费用。",
+        "start": "开始收取",
+        "fiveMinutes": "5 分钟。还没有 PRO？我们来搞定。"
+      },
+      "checkout": {
+        "serviceValue": "词曲作者登记",
+        "artist": "艺人",
+        "covers": "涵盖",
+        "unlimited": "歌曲不限",
+        "note": "这将把 <b>{artist}</b> 登记为词曲作者，涵盖其已写和将来所写的所有歌曲。每位艺人需单独登记。"
+      },
+      "guide": {
+        "title": "自己办理 IPI",
+        "intro": "四个步骤。大多数艺人一天内完成材料，再等几周拿到号码。",
+        "steps": {
+          "pick": {
+            "title": "选择你的 PRO",
+            "body": "选你居住和演出所在国家的机构。在尼日利亚就是这里的国家机构。"
+          },
+          "gather": {
+            "title": "准备材料",
+            "body": "有效身份证件、地址证明、银行信息，以及你写过的歌曲清单。"
+          },
+          "apply": {
+            "title": "申请并缴纳会费",
+            "body": "PRO 会收取自己的会员费，与 Songdis 无关。"
+          },
+          "wait": {
+            "title": "等待 IPI",
+            "body": "获批后会显示在你的会员资料中。"
+          }
+        },
+        "haveIpi": "我现在有 IPI 了",
+        "doItForMe": "太麻烦了，帮我办",
+        "feesNote": "费用和时间会变化。申请前请向 PRO 确认最新信息。"
+      },
+      "booked": {
+        "title": "预约成功",
+        "sessionOn": "会议时间：<b>{when}</b>。链接已发到你的邮箱和 Songdis 通知中。",
+        "joinCall": "加入通话",
+        "profile": "版权资料",
+        "pendingIpi": "等待 IPI",
+        "releases": "你的作品",
+        "stillGoing": "照常发行",
+        "reopen": "你的号码一签发，我们就重新开放登记——并替你填好。",
+        "backToPublishing": "返回版权代理"
+      },
+      "booking": {
+        "slotsFailed": "无法加载可预约时间。",
+        "title": "预约 IPI 办理会议",
+        "intro": "与 Songdis 版权团队在 Google Meet 上进行 30 分钟会议。请准备好身份证件和歌曲清单。时间为西非时间。",
+        "noSlots": "目前没有可预约的时间。请稍后再试，或使用帮助表单，我们会联系你。",
+        "continue": "继续付款",
+        "pickTime": "选择时间",
+        "serviceValue": "IPI 登记会议",
+        "when": "时间",
+        "where": "地点",
+        "feeNote": "此费用涵盖 Songdis 全程处理你的申请。<b>PRO 的会员费另计</b>，直接付给 PRO。"
+      },
+      "splits": {
+        "title": "分成",
+        "intro": "每首歌由谁创作、每位作者占多少份额。",
+        "newSplit": "新建分成",
+        "empty": "还没有分成。",
+        "resuming": "从中断处继续。",
+        "writersCount": "{count, plural, other {# 位作者}}",
+        "isrcCount": "{count, plural, other {# 个 ISRC}}",
+        "status": {
+          "draft": "排队中",
+          "creating": "创建中…",
+          "created": "已创建",
+          "assigning": "正在关联 ISRC…",
+          "assigned": "已关联 ISRC",
+          "registering": "登记中…",
+          "registered": "已登记",
+          "failed": "需要处理"
+        },
+        "working": "处理中…",
+        "continue": "继续",
+        "takesAMinute": "大约需要一分钟。你可以离开此页面。",
+        "submitted": "已提交。我们正在登记这份分成——可能需要一分钟。",
+        "sharesNote": "份额只属于作者——Songdis 在版税到账时抽取佣金，而不是从这份分成中扣。",
+        "songTitle": "歌曲名",
+        "isrcs": "ISRC（可选）",
+        "isrcsHint": "用逗号分隔。如果歌曲尚未发行可留空——以后再添加。",
+        "writers": "作者",
+        "total": "{value}% / 100%",
+        "writerName": "作者姓名",
+        "remove": "移除",
+        "addWriter": "添加作者",
+        "tooMuch": "多了 {value}%。",
+        "stillToAssign": "还剩 {value}% 未分配。",
+        "exact100": "版权公司会拒绝任何总和不是正好 100% 的分成。",
+        "submitting": "提交中…",
+        "submit": "提交分成"
+      }
+    },
+    "splitr": {
+      "cancel": "取消",
+      "tryAgain": "重试",
+      "untitled": "无标题",
+      "release": "作品",
+      "newSplitCta": "+ 新建分成",
+      "collaborators": "合作者",
+      "role": "角色",
+      "splitPct": "分成 %",
+      "you": "（你）",
+      "roleCollaborator": "合作者",
+      "form": {
+        "defaultName": "分成协议",
+        "newTitle": "新建分成协议",
+        "editTitle": "编辑分成协议",
+        "track": "曲目",
+        "noReleases": "未找到作品",
+        "singles": "单曲",
+        "trackHint": "分成仅适用于此曲目。合作者不同的每首歌请分别添加分成。",
+        "splitName": "分成名称（可选）",
+        "splitNamePlaceholder": "例如 Gratitude 制作人分成",
+        "yourShare": "你的份额",
+        "youOwner": "你（所有者）",
+        "fullName": "全名 *",
+        "fullNamePlaceholder": "例如 张三",
+        "email": "合作者邮箱 *",
+        "emailPlaceholder": "例如 zhangsan@gmail.com",
+        "percentage": "分成比例（%）",
+        "percentagePlaceholder": "例如 50",
+        "addCollaborator": "添加合作者",
+        "noteLabel": "注意：",
+        "note": "所有参与方都会收到邮件以接受分成。每个结算周期会自动分配款项。",
+        "saving": "保存中...",
+        "create": "创建分成协议",
+        "update": "保存更改"
+      },
+      "delete": {
+        "title": "删除分成协议",
+        "body": "确定要删除此协议吗？此操作无法撤销",
+        "deleting": "删除中...",
+        "confirm": "删除"
+      },
+      "card": {
+        "pending": "{count, plural, other {# 方待接受}}",
+        "locked": "已锁定",
+        "edit": "编辑",
+        "delete": "删除"
+      },
+      "stats": {
+        "active": "生效中的协议",
+        "pending": "待接受"
+      },
+      "ayo": {
+        "label": "Ayo AI · 分成建议",
+        "none": "你还没有分成协议。创建一个，即可在每个结算周期自动与合作者分享版税。",
+        "some": "{count, plural, other {你有 # 份生效中的分成协议。每个结算周期会自动分配。}}",
+        "create": "创建分成协议"
+      },
+      "shared": {
+        "title": "与你共享",
+        "intro": "其他艺人分给你的版税份额。",
+        "failed": "无法加载与你共享的分成。",
+        "empty": "还没有。当其他艺人把某个作品的份额分给你时，会显示在这里——需使用收到邀请的邮箱登录。"
+      },
+      "active": {
+        "title": "生效中的分成",
+        "loading": "正在加载分成...",
+        "empty": "还没有分成协议。"
+      },
+      "viz": {
+        "title": "分成图示",
+        "yourShare": "你的 {value}%",
+        "split": "分成",
+        "tracks": "曲目",
+        "collabCount": "{count, plural, other {# 位合作者}}"
+      },
+      "success": {
+        "title": "分成协议已创建",
+        "body": "你的分成协议已成功创建，已通过邮件通知合作者。",
+        "done": "完成"
+      },
+      "received": {
+        "accepted": "已接受",
+        "declined": "已拒绝",
+        "awaiting": "等待你处理",
+        "takenDown": "作品已下架",
+        "decline": "拒绝",
+        "accept": "接受"
+      }
+    },
+    "migrations": {
+      "title": "迁移",
+      "subtitle": "从其他发行商转移作品——你的 ISRC 保持不变",
+      "start": "开始迁移",
+      "howItWorks": "如何操作",
+      "how": {
+        "search": "在 Spotify 上搜索你的艺人",
+        "select": "选择要迁移的作品",
+        "fill": "填写信息并上传音频",
+        "distribute": "我们发行到所有平台"
+      },
+      "emptyTitle": "还没有迁移",
+      "emptyBody": "从 DistroKid、TuneCore 或任何其他发行商迁入你的作品。",
+      "startFirst": "开始你的第一次迁移",
+      "untitled": "无标题",
+      "status": {
+        "submitted": "已提交",
+        "draft": "草稿"
+      },
+      "wizard": {
+        "toastTitle": "迁移已提交！",
+        "toastBody": "你的迁移正在处理中。",
+        "submitFailed": "提交失败，请重试。",
+        "backToList": "返回迁移列表",
+        "subtitle": "在 Spotify 上找到你的艺人，选择作品，剩下的交给我们",
+        "steps": {
+          "search": "查找艺人",
+          "releases": "选择作品",
+          "details": "填写信息",
+          "confirm": "提交"
+        },
+        "searchTitle": "在 Spotify 上找到你的艺人",
+        "searchHint": "按艺人名搜索。我们会列出其所有作品，供你选择要迁移的内容。",
+        "searchPlaceholder": "例如 Burna Boy、Wizkid、Tems...",
+        "searching": "搜索中...",
+        "search": "搜索",
+        "selectArtist": "选择你的艺人",
+        "differentArtist": "搜索其他艺人",
+        "releasesTitle": "选择要迁移的作品",
+        "releasesHint": "可选一个或多个。你可以现在上传音频，或先保存为草稿。",
+        "total": "共 {count} 个",
+        "filter": "筛选作品...",
+        "noReleases": "未找到该艺人的作品。",
+        "tracks": "{count, plural, other {# 首曲目}}",
+        "selected": "{count, plural, other {已选 # 个作品}}",
+        "loading": "加载中...",
+        "continue": "继续",
+        "back": "返回",
+        "review": "检查并提交",
+        "reviewTitle": "提交前检查",
+        "audioReady": "音频已就绪",
+        "noAudio": "无音频",
+        "summary": {
+          "label": "厂牌",
+          "genre": "风格",
+          "platforms": "平台",
+          "allPlatforms": "所有平台",
+          "territory": "地区",
+          "worldwide": "全球",
+          "cLine": "C 版权行",
+          "language": "语言"
+        },
+        "reminder": "<b>提醒：</b>过早从之前的发行商下架歌曲，可能会丢失播放量和歌单收录。下架前请至少保留 4-6 周。",
+        "submitting": "提交中...",
+        "submit": "提交迁移"
+      },
+      "details": {
+        "releaseInfo": "作品信息",
+        "label": "厂牌 *",
+        "labelPlaceholder": "你的厂牌名称",
+        "primaryGenre": "主风格 *",
+        "selectGenre": "选择风格...",
+        "secondaryGenre": "次风格",
+        "selectSubGenre": "选择子风格...",
+        "primaryFirst": "请先选择主风格",
+        "cLine": "C 版权行 *",
+        "pLine": "P 版权行 *",
+        "linePlaceholder": "2024 你的厂牌",
+        "coverAi": "封面 AI 使用情况",
+        "ai": {
+          "none": "无",
+          "all": "全部",
+          "some": "部分"
+        },
+        "audioFile": "音频文件",
+        "uploading": "上传中... {value}%",
+        "uploaded": "音频已上传",
+        "clickToUpload": "点击上传音频",
+        "collaborators": "合作者",
+        "add": "添加",
+        "noCollaborators": "尚未添加合作者",
+        "name": "姓名",
+        "types": {
+          "writer": "词曲作者",
+          "producer": "制作人",
+          "performer": "表演者"
+        },
+        "role": "角色",
+        "tracks": "曲目",
+        "uploadTrack": "上传此曲目的音频"
+      }
     }
   }
 }

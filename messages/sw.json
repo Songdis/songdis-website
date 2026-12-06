@@ -2327,6 +2327,415 @@
       "copy": "Nakili",
       "close": "Funga",
       "sending": "Inatuma…"
+    },
+    "publishing": {
+      "back": "Rudi",
+      "paymentFailed": "Imeshindwa kuanza malipo.",
+      "confirmAndPay": "Thibitisha na ulipe",
+      "service": "Huduma",
+      "oneTime": "Mara moja",
+      "redirecting": "Inakupeleka kwenye malipo…",
+      "pay": "Lipa {amount}",
+      "page": {
+        "pageTitle": "Uchapishaji",
+        "artistFallback": "Msanii {id}",
+        "tabWriters": "Watunzi",
+        "tabSplits": "Mgawanyo",
+        "upgradeBody": "Sajili watunzi wako kwa mchapishaji wetu ili sehemu yako ya utunzi ikusanywe popote muziki wako unapopigwa. Inapatikana kwenye mpango wa Growth na zaidi.",
+        "seePlans": "Tazama mipango",
+        "status": {
+          "pending": "Inasajili…",
+          "registered": "Imesajiliwa",
+          "failed": "Inahitaji kushughulikiwa"
+        },
+        "writersIntro": "Mtunzi mmoja kwa kila msanii. Tunamsajili kwa mchapishaji wetu ili sehemu yake ya utunzi ikusanywe.",
+        "notConfigured": "Uchapishaji bado haujawashwa kwenye mazingira haya. Unaweza kutazama, lakini usajili hautakamilika.",
+        "noProfiles": "Bado huna wasifu wa wasanii.",
+        "noWriter": "Hakuna mtunzi aliyesajiliwa",
+        "tryAgain": "Jaribu tena",
+        "registerWriter": "Sajili mtunzi",
+        "ask": {
+          "title": "Je, {artist} amesajiliwa na PRO?",
+          "body": "PRO — shirika la haki za uimbaji kama PRS, ASCAP, BMI, au shirika la kitaifa hapa Nigeria — hukusanya mirabaha ya utunzi. Ukijiunga, wanakupa <b>namba ya IPI</b>. Tunahitaji namba hiyo ili kukusajili kama mtunzi.",
+          "yes": "Ndiyo — nina IPI yangu",
+          "no": "Bado — nisaidie kuipata"
+        },
+        "form": {
+          "submitted": "Imetumwa. Tunamsajili mtunzi huyu — kwa kawaida huchukua dakika moja.",
+          "title": "Mtunzi wa {artist}",
+          "legalNote": "Tumia <b>jina halali</b> la mtunzi, sawasawa na lilivyo kwenye PRO yake — si jina la kisanii. Jina la kisanii haliwezi kuhusishwa na mtu halisi na usajili unakataliwa.",
+          "firstName": "Jina la kwanza (halali)",
+          "lastName": "Jina la mwisho (halali)",
+          "email": "Barua pepe",
+          "whichPro": "PRO ipi ilitoa IPI?",
+          "chooseOne": "Chagua moja…",
+          "proHint": "Lazima iwe PRO iliyokupa namba hapa chini. Kutolingana kunashindwa baadaye, baada ya kukuambia imefanikiwa.",
+          "ipi": "Namba ya IPI",
+          "ipiPlaceholder": "k.m. 7806814",
+          "ipiHint": "Tarakimu tu — PRO yako inaionyesha kwenye wasifu wako wa uanachama. Kwa kawaida ni tarakimu 7 hadi 11.",
+          "submitting": "Inatuma…",
+          "register": "Sajili mtunzi",
+          "proHints": {
+            "ASCAP": "Marekani",
+            "BMI": "Marekani",
+            "SESAC": "Marekani",
+            "PRS": "Uingereza",
+            "SACEM": "Ufaransa",
+            "GEMA": "Ujerumani",
+            "SOCAN": "Kanada",
+            "APRA": "Australia / New Zealand",
+            "SAMRO": "Afrika Kusini",
+            "COSON": "Nigeria",
+            "MCSN": "Nigeria",
+            "GHAMRO": "Ghana",
+            "OTHER": "Mahali pengine"
+          }
+        },
+        "help": {
+          "submitted": "Asante — timu yetu itawasiliana nawe kuhusu kujiunga na PRO.",
+          "title": "Tumuunganishe {artist} na PRO",
+          "body1": "Huwezi kusajiliwa kama mtunzi bila IPI, na ni PRO pekee inayoweza kuitoa. Kujiunga ni jambo la mara moja, na ndilo linalofanya mirabaha yako ya utunzi iweze kukusanywa.",
+          "body2": "Wasanii wengi tunaofanya nao kazi hujiunga na <b>ASCAP</b> au <b>BMI</b>, zinazokubali watunzi wa kimataifa, au <b>COSON</b> / <b>MCSN</b> nchini Nigeria. Acha maelezo yako na tutakuongoza.",
+          "fullName": "Jina kamili (hiari)",
+          "phone": "Simu au WhatsApp (hiari)",
+          "country": "Nchi (hiari)",
+          "note": "Kuna chochote tunachopaswa kujua? (hiari)",
+          "sending": "Inatuma…",
+          "ask": "Omba msaada"
+        }
+      },
+      "intro": {
+        "badge": "Kwa watunzi",
+        "headline": "Kuna pesa kwa jina lako ambayo hujawahi kukusanya",
+        "alreadyEarned": "Tayari imepatikana",
+        "claimBack": "Dai hadi<br></br>miaka 3 nyuma",
+        "today": "Leo",
+        "oldSongs": "Nyimbo zako za zamani zimekuwa zikizalisha mirabaha ya utunzi muda wote huu.",
+        "twoCheques": "Kila uchezaji unaleta malipo mawili.",
+        "recording": "Rekodi",
+        "paid": "Imelipwa",
+        "recordingBody": "Hii tayari unaipata.",
+        "song": "Wimbo",
+        "sittingThere": "Imekaa tu",
+        "songBody": "Hakuna aliyeidai.",
+        "youWroteIt": "Uliuandika. Ni wako.",
+        "weGetIt": "Sisi tunaenda kuuchukua.",
+        "statWays": "njia za kupata",
+        "statTerritories": "maeneo",
+        "statYearsValue": "Miaka 3",
+        "statBackClaim": "ya kudai nyuma",
+        "earnings": {
+          "radio": {
+            "title": "Redio na TV",
+            "body": "Kila uchezaji, popote."
+          },
+          "venues": {
+            "title": "Klabu, baa, maduka, maonyesho",
+            "body": "Ukipigwa, unalipa."
+          },
+          "streaming": {
+            "title": "Streaming",
+            "body": "Sehemu ya mtunzi — malipo ya pili."
+          },
+          "sync": {
+            "title": "Filamu, matangazo, michezo",
+            "body": "Ada za sync wimbo wako ukitumika."
+          },
+          "splits": {
+            "title": "Mgawanyo wako, umefungwa",
+            "body": "Hakuna anayeweza kudai kilicho chako."
+          }
+        },
+        "oneTime": "Mara moja. Nyimbo bila kikomo.",
+        "notPerRelease": "Si kwa kila toleo. Kila ulichoandika, na kila kinachofuata.",
+        "commission": "Songdis inabaki na <b>{pct}%</b> ya mirabaha ya utunzi tunayokukusanyia. Hakuna kinachokatwa hadi ulipwe.",
+        "start": "Anza kukusanya",
+        "fiveMinutes": "Dakika 5. Bado huna PRO? Tunashughulikia."
+      },
+      "checkout": {
+        "serviceValue": "Usajili wa mtunzi",
+        "artist": "Msanii",
+        "covers": "Inajumuisha",
+        "unlimited": "Nyimbo bila kikomo",
+        "note": "Hii inamsajili <b>{artist}</b> kama mtunzi na inajumuisha kila wimbo aliouandika na kila unaofuata. Kila msanii husajiliwa kando."
+      },
+      "guide": {
+        "title": "Kupata IPI yako mwenyewe",
+        "intro": "Hatua nne. Wasanii wengi humaliza makaratasi kwa siku moja na kusubiri wiki chache kupata namba.",
+        "steps": {
+          "pick": {
+            "title": "Chagua PRO yako",
+            "body": "Chagua ya nchi unayoishi na kutumbuiza. Ukiwa Nigeria, ni shirika la kitaifa hapa."
+          },
+          "gather": {
+            "title": "Kusanya nyaraka zako",
+            "body": "Kitambulisho halali, uthibitisho wa anwani, maelezo ya benki, na orodha ya nyimbo ulizoandika."
+          },
+          "apply": {
+            "title": "Omba na ulipe ada yao",
+            "body": "PRO hutoza ada yake ya uanachama, tofauti na Songdis."
+          },
+          "wait": {
+            "title": "Subiri IPI yako",
+            "body": "Inaonekana kwenye wasifu wako wa uanachama ukishaidhinishwa."
+          }
+        },
+        "haveIpi": "Sasa nina IPI yangu",
+        "doItForMe": "Hii ni nyingi, nifanyieni",
+        "feesNote": "Ada na muda hubadilika. Thibitisha za sasa na PRO kabla ya kuomba."
+      },
+      "booked": {
+        "title": "Umehifadhiwa",
+        "sessionOn": "Kikao tarehe <b>{when}</b>. Kiungo kiko kwenye barua pepe yako na arifa zako za Songdis.",
+        "joinCall": "Jiunge na simu",
+        "profile": "Wasifu wa uchapishaji",
+        "pendingIpi": "IPI inasubiriwa",
+        "releases": "Matoleo yako",
+        "stillGoing": "Bado yanatoka",
+        "reopen": "Tutafungua usajili wako tena mara namba yako itakapotolewa — na tutaujaza kwa niaba yako.",
+        "backToPublishing": "Rudi kwenye uchapishaji"
+      },
+      "booking": {
+        "slotsFailed": "Imeshindwa kupakia nyakati zilizopo.",
+        "title": "Hifadhi kikao chako cha IPI",
+        "intro": "Dakika 30 na timu ya uchapishaji ya Songdis, kwenye Google Meet. Leta kitambulisho chako na orodha ya nyimbo. Nyakati ni za Afrika Magharibi.",
+        "noSlots": "Hakuna nyakati zilizo wazi sasa. Jaribu tena baadaye, au tumia fomu ya msaada na tutawasiliana nawe.",
+        "continue": "Endelea kwenye malipo",
+        "pickTime": "Chagua muda",
+        "serviceValue": "Kikao cha usajili wa IPI",
+        "when": "Lini",
+        "where": "Wapi",
+        "feeNote": "Hii inajumuisha Songdis kushughulikia ombi lako mwanzo hadi mwisho. <b>Ada ya uanachama ya PRO yako ni tofauti</b> na hulipwa moja kwa moja kwao."
+      },
+      "splits": {
+        "title": "Mgawanyo",
+        "intro": "Nani aliandika kila wimbo, na kila mtunzi ana sehemu gani.",
+        "newSplit": "Mgawanyo mpya",
+        "empty": "Bado hakuna mgawanyo.",
+        "resuming": "Inaendelea pale ilipoishia.",
+        "writersCount": "{count, plural, one {Mtunzi #} other {Watunzi #}}",
+        "isrcCount": "{count, plural, one {ISRC #} other {ISRC #}}",
+        "status": {
+          "draft": "Kwenye foleni",
+          "creating": "Inaunda…",
+          "created": "Imeundwa",
+          "assigning": "Inaambatisha ISRC…",
+          "assigned": "ISRC zimeambatishwa",
+          "registering": "Inasajili…",
+          "registered": "Imesajiliwa",
+          "failed": "Inahitaji kushughulikiwa"
+        },
+        "working": "Inafanya kazi…",
+        "continue": "Endelea",
+        "takesAMinute": "Inachukua karibu dakika moja. Unaweza kuondoka kwenye ukurasa huu.",
+        "submitted": "Imetumwa. Tunasajili mgawanyo huu — inaweza kuchukua dakika moja.",
+        "sharesNote": "Sehemu ni za watunzi tu — Songdis huchukua kamisheni yake kutoka kwenye mrabaha unapofika, si kutoka kwenye mgawanyo huu.",
+        "songTitle": "Jina la wimbo",
+        "isrcs": "ISRC (hiari)",
+        "isrcsHint": "Tenganisha kwa koma. Acha tupu kama wimbo bado haujatoka — unaweza kuziongeza baadaye.",
+        "writers": "Watunzi",
+        "total": "{value}% kati ya 100%",
+        "writerName": "Jina la mtunzi",
+        "remove": "Ondoa",
+        "addWriter": "Ongeza mtunzi",
+        "tooMuch": "Imezidi kwa {value}%.",
+        "stillToAssign": "{value}% bado haijagawanywa.",
+        "exact100": "Mchapishaji anakataa chochote kisicho 100% kamili.",
+        "submitting": "Inatuma…",
+        "submit": "Tuma mgawanyo"
+      }
+    },
+    "splitr": {
+      "cancel": "Ghairi",
+      "tryAgain": "Jaribu tena",
+      "untitled": "Bila jina",
+      "release": "Toleo",
+      "newSplitCta": "+ Mgawanyo mpya",
+      "collaborators": "Washirika",
+      "role": "Jukumu",
+      "splitPct": "Mgawanyo %",
+      "you": "(Wewe)",
+      "roleCollaborator": "Mshirika",
+      "form": {
+        "defaultName": "Makubaliano ya mgawanyo",
+        "newTitle": "Makubaliano mapya ya mgawanyo",
+        "editTitle": "Hariri makubaliano ya mgawanyo",
+        "track": "Wimbo",
+        "noReleases": "Hakuna matoleo yaliyopatikana",
+        "singles": "Single",
+        "trackHint": "Mgawanyo unahusu wimbo huu pekee. Ongeza mgawanyo tofauti kwa kila wimbo wenye washirika tofauti.",
+        "splitName": "Jina la mgawanyo (hiari)",
+        "splitNamePlaceholder": "k.m. Mgawanyo wa prodyusa wa Gratitude",
+        "yourShare": "Sehemu yako",
+        "youOwner": "Wewe (mmiliki)",
+        "fullName": "Jina kamili *",
+        "fullNamePlaceholder": "k.m. Juma Ali",
+        "email": "Barua pepe ya mshirika *",
+        "emailPlaceholder": "k.m. jumaali@gmail.com",
+        "percentage": "Asilimia ya mgawanyo (%)",
+        "percentagePlaceholder": "k.m. 50",
+        "addCollaborator": "Ongeza mshirika",
+        "noteLabel": "KUMBUKA:",
+        "note": "Pande zote hupata barua pepe ya kukubali mgawanyo. Malipo hugawanywa yenyewe katika kila mzunguko wa malipo.",
+        "saving": "Inahifadhi...",
+        "create": "Unda makubaliano ya mgawanyo",
+        "update": "Hifadhi mabadiliko"
+      },
+      "delete": {
+        "title": "Futa makubaliano ya mgawanyo",
+        "body": "Una uhakika unataka kufuta makubaliano haya? Hatua hii haiwezi kutenduliwa",
+        "deleting": "Inafuta...",
+        "confirm": "Futa"
+      },
+      "card": {
+        "pending": "{count, plural, one {Upande # unasubiri kukubali} other {Pande # zinasubiri kukubali}}",
+        "locked": "Imefungwa",
+        "edit": "Hariri",
+        "delete": "Futa"
+      },
+      "stats": {
+        "active": "Makubaliano hai",
+        "pending": "Yanasubiri kukubaliwa"
+      },
+      "ayo": {
+        "label": "Ayo AI · Ushauri wa mgawanyo",
+        "none": "Bado huna makubaliano ya mgawanyo. Unda moja ili kugawana mirabaha na washirika wako yenyewe katika kila mzunguko wa malipo.",
+        "some": "{count, plural, one {Una makubaliano # hai ya mgawanyo. Mgawanyo hugawanywa wenyewe katika kila mzunguko wa malipo.} other {Una makubaliano # hai ya mgawanyo. Mgawanyo hugawanywa wenyewe katika kila mzunguko wa malipo.}}",
+        "create": "Unda makubaliano ya mgawanyo"
+      },
+      "shared": {
+        "title": "Zilizoshirikiwa nawe",
+        "intro": "Sehemu za mirabaha ambazo wasanii wengine wamekupa.",
+        "failed": "Hatukuweza kupakia mgawanyo ulioshirikiwa nawe.",
+        "empty": "Bado hakuna kitu. Msanii mwingine akikupa sehemu ya toleo, itaonekana hapa — ukiwa umeingia kwa barua pepe ambayo mwaliko ulitumwa."
+      },
+      "active": {
+        "title": "Mgawanyo hai",
+        "loading": "Inapakia mgawanyo...",
+        "empty": "Bado hakuna makubaliano ya mgawanyo."
+      },
+      "viz": {
+        "title": "Mchoro wa mgawanyo",
+        "yourShare": "Yako {value}%",
+        "split": "Mgawanyo",
+        "tracks": "Nyimbo",
+        "collabCount": "{count, plural, one {Mshirika #} other {Washirika #}}"
+      },
+      "success": {
+        "title": "Makubaliano ya mgawanyo yameundwa",
+        "body": "Makubaliano yako ya mgawanyo yameundwa na washirika wamearifiwa kwa barua pepe.",
+        "done": "Imekamilika"
+      },
+      "received": {
+        "accepted": "Imekubaliwa",
+        "declined": "Imekataliwa",
+        "awaiting": "Inakusubiri",
+        "takenDown": "toleo limeondolewa",
+        "decline": "Kataa",
+        "accept": "Kubali"
+      }
+    },
+    "migrations": {
+      "title": "Uhamisho",
+      "subtitle": "Hamisha matoleo kutoka kwa msambazaji mwingine — ISRC zako zinabaki vile vile",
+      "start": "Anza uhamisho",
+      "howItWorks": "Jinsi inavyofanya kazi",
+      "how": {
+        "search": "Tafuta msanii wako kwenye Spotify",
+        "select": "Chagua matoleo ya kuhamisha",
+        "fill": "Jaza maelezo na upakie sauti",
+        "distribute": "Tunasambaza kwenye majukwaa yote"
+      },
+      "emptyTitle": "Bado hakuna uhamisho",
+      "emptyBody": "Leta matoleo yako kutoka DistroKid, TuneCore, au msambazaji mwingine yeyote.",
+      "startFirst": "Anza uhamisho wako wa kwanza",
+      "untitled": "Bila jina",
+      "status": {
+        "submitted": "Imetumwa",
+        "draft": "Rasimu"
+      },
+      "wizard": {
+        "toastTitle": "Uhamisho umetumwa!",
+        "toastBody": "Uhamisho wako unashughulikiwa sasa.",
+        "submitFailed": "Kutuma kumeshindwa. Tafadhali jaribu tena.",
+        "backToList": "Rudi kwenye uhamisho",
+        "subtitle": "Tafuta msanii wako kwenye Spotify, chagua matoleo yako, na sisi tutashughulikia mengine",
+        "steps": {
+          "search": "Tafuta msanii",
+          "releases": "Chagua matoleo",
+          "details": "Jaza maelezo",
+          "confirm": "Tuma"
+        },
+        "searchTitle": "Tafuta msanii wako kwenye Spotify",
+        "searchHint": "Tafuta kwa jina la msanii. Tutaonyesha matoleo yake yote ili uchague ya kuhamisha.",
+        "searchPlaceholder": "k.m. Burna Boy, Wizkid, Tems...",
+        "searching": "Inatafuta...",
+        "search": "Tafuta",
+        "selectArtist": "Chagua msanii wako",
+        "differentArtist": "Tafuta msanii mwingine",
+        "releasesTitle": "Chagua matoleo ya kuhamisha",
+        "releasesHint": "Chagua moja au zaidi. Unaweza kupakia sauti sasa au kuhifadhi kama rasimu.",
+        "total": "{count} jumla",
+        "filter": "Chuja matoleo...",
+        "noReleases": "Hakuna matoleo yaliyopatikana kwa msanii huyu.",
+        "tracks": "{count, plural, one {Wimbo #} other {Nyimbo #}}",
+        "selected": "{count, plural, one {Toleo # limechaguliwa} other {Matoleo # yamechaguliwa}}",
+        "loading": "Inapakia...",
+        "continue": "Endelea",
+        "back": "Rudi",
+        "review": "Kagua na utume",
+        "reviewTitle": "Kagua kabla ya kutuma",
+        "audioReady": "Sauti iko tayari",
+        "noAudio": "Hakuna sauti",
+        "summary": {
+          "label": "Lebo",
+          "genre": "Aina ya muziki",
+          "platforms": "Majukwaa",
+          "allPlatforms": "Majukwaa yote",
+          "territory": "Eneo",
+          "worldwide": "Dunia nzima",
+          "cLine": "C Line",
+          "language": "Lugha"
+        },
+        "reminder": "<b>Kumbusho:</b> Kuondoa wimbo wako kwa msambazaji wako wa awali mapema mno kunaweza kukufanya upoteze idadi ya streams na nafasi kwenye playlist. Uache hewani angalau wiki 4-6 kabla ya kuuondoa.",
+        "submitting": "Inatuma...",
+        "submit": "Tuma uhamisho"
+      },
+      "details": {
+        "releaseInfo": "Maelezo ya toleo",
+        "label": "Lebo *",
+        "labelPlaceholder": "Jina la lebo yako",
+        "primaryGenre": "Aina kuu ya muziki *",
+        "selectGenre": "Chagua aina...",
+        "secondaryGenre": "Aina ya pili ya muziki",
+        "selectSubGenre": "Chagua aina ndogo...",
+        "primaryFirst": "Chagua aina kuu kwanza",
+        "cLine": "C Line *",
+        "pLine": "P Line *",
+        "linePlaceholder": "2024 Lebo yako",
+        "coverAi": "Matumizi ya AI kwenye jalada",
+        "ai": {
+          "none": "Hakuna",
+          "all": "Yote",
+          "some": "Baadhi"
+        },
+        "audioFile": "Faili ya sauti",
+        "uploading": "Inapakia... {value}%",
+        "uploaded": "Sauti imepakiwa",
+        "clickToUpload": "Bofya kupakia sauti",
+        "collaborators": "Washirika",
+        "add": "Ongeza",
+        "noCollaborators": "Bado hakuna washirika walioongezwa",
+        "name": "Jina",
+        "types": {
+          "writer": "Mtunzi",
+          "producer": "Prodyusa",
+          "performer": "Mwimbaji"
+        },
+        "role": "Jukumu",
+        "tracks": "Nyimbo",
+        "uploadTrack": "Pakia sauti ya wimbo huu"
+      }
     }
   }
 }

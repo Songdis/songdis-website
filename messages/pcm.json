@@ -2327,6 +2327,415 @@
       "copy": "Copy",
       "close": "Close",
       "sending": "E dey send…"
+    },
+    "publishing": {
+      "back": "Go back",
+      "paymentFailed": "We no fit start the payment.",
+      "confirmAndPay": "Confirm and pay",
+      "service": "Service",
+      "oneTime": "One-time",
+      "redirecting": "E dey carry you go payment…",
+      "pay": "Pay {amount}",
+      "page": {
+        "pageTitle": "Publishing",
+        "artistFallback": "Artist {id}",
+        "tabWriters": "Songwriters",
+        "tabSplits": "Splits",
+        "upgradeBody": "Register your songwriters with our publisher so dem go collect your writing share anywhere dem play your music. E dey for Growth plan and above.",
+        "seePlans": "See plans",
+        "status": {
+          "pending": "E dey register…",
+          "registered": "E don register",
+          "failed": "E need attention"
+        },
+        "writersIntro": "One songwriter for each artist. We dey register dem with our publisher so dem go collect their writing share.",
+        "notConfigured": "Publishing never on for dis environment yet. You fit look, but registration no go go through.",
+        "noProfiles": "You never get artist profile yet.",
+        "noWriter": "No songwriter don register",
+        "tryAgain": "Try again",
+        "registerWriter": "Register songwriter",
+        "ask": {
+          "title": "{artist} don register with PRO?",
+          "body": "PRO — performing rights organisation like PRS, ASCAP, BMI, or the national PRO here for Nigeria — na dem dey collect songwriting royalties. When you join one, dem go give you <b>IPI number</b>. We need dat number to register you as songwriter.",
+          "yes": "Yes — I get my IPI",
+          "no": "Not yet — help me get am"
+        },
+        "form": {
+          "submitted": "E don submit. We dey register dis songwriter — e dey usually take one minute.",
+          "title": "Songwriter for {artist}",
+          "legalNote": "Use the writer <b>legal name</b>, exactly as e dey for their PRO — no be stage name. Stage name no fit match real person and dem go reject the registration.",
+          "firstName": "First name (legal)",
+          "lastName": "Last name (legal)",
+          "email": "Email",
+          "whichPro": "Which PRO give you the IPI?",
+          "chooseOne": "Pick one…",
+          "proHint": "E must be the PRO wey give you the number for down. If e no match, e go fail later, after we don tell you say e work.",
+          "ipi": "IPI number",
+          "ipiPlaceholder": "e.g. 7806814",
+          "ipiHint": "Only numbers — your PRO dey show am for your membership profile. E dey usually be 7 to 11 digits.",
+          "submitting": "E dey submit…",
+          "register": "Register songwriter",
+          "proHints": {
+            "ASCAP": "United States",
+            "BMI": "United States",
+            "SESAC": "United States",
+            "PRS": "United Kingdom",
+            "SACEM": "France",
+            "GEMA": "Germany",
+            "SOCAN": "Canada",
+            "APRA": "Australia / New Zealand",
+            "SAMRO": "South Africa",
+            "COSON": "Nigeria",
+            "MCSN": "Nigeria",
+            "GHAMRO": "Ghana",
+            "OTHER": "Another place"
+          }
+        },
+        "help": {
+          "submitted": "Thank you — our team go reach you about how you go join PRO.",
+          "title": "Make we get {artist} affiliated",
+          "body1": "You no fit register as songwriter without IPI, and na only PRO fit give you one. Joining na one-time thing, and na wetin make dem fit collect your songwriting royalties at all.",
+          "body2": "Most artists wey we dey work with dey join <b>ASCAP</b> or <b>BMI</b>, wey dey accept international writers, or <b>COSON</b> / <b>MCSN</b> for Nigeria. Drop your details and we go show you the way.",
+          "fullName": "Full name (optional)",
+          "phone": "Phone or WhatsApp (optional)",
+          "country": "Country (optional)",
+          "note": "Anything wey we suppose know? (optional)",
+          "sending": "E dey send…",
+          "ask": "Ask for help"
+        }
+      },
+      "intro": {
+        "badge": "For songwriters",
+        "headline": "Money dey for your name wey you never collect",
+        "alreadyEarned": "You don already earn am",
+        "claimBack": "Claim reach<br></br>3 years back",
+        "today": "Today",
+        "oldSongs": "Your old songs don dey earn writer royalties all dis time.",
+        "twoCheques": "Every play dey bring two cheques.",
+        "recording": "The recording",
+        "paid": "Paid",
+        "recordingBody": "You don already dey collect dis one.",
+        "song": "The song",
+        "sittingThere": "E just dey there",
+        "songBody": "Nobody don claim am.",
+        "youWroteIt": "You write am. Na your own.",
+        "weGetIt": "We go collect am for you.",
+        "statWays": "ways e dey earn",
+        "statTerritories": "territories",
+        "statYearsValue": "3 yrs",
+        "statBackClaim": "back-claim",
+        "earnings": {
+          "radio": {
+            "title": "Radio and TV",
+            "body": "Every spin, anywhere."
+          },
+          "venues": {
+            "title": "Clubs, bars, shops, shows",
+            "body": "If dem play am, e go pay."
+          },
+          "streaming": {
+            "title": "Streaming",
+            "body": "The writer share — second cheque."
+          },
+          "sync": {
+            "title": "Film, ads, games",
+            "body": "Sync fees when dem use your song."
+          },
+          "splits": {
+            "title": "Your splits, locked",
+            "body": "Nobody fit claim wetin be your own."
+          }
+        },
+        "oneTime": "One time. Unlimited songs.",
+        "notPerRelease": "No be per release. Everything wey you don write, and everything wey dey come.",
+        "commission": "Songdis go keep <b>{pct}%</b> of the writer royalties wey we collect for you. Nothing go comot until dem pay you.",
+        "start": "Start to collect",
+        "fiveMinutes": "5 minutes. No PRO yet? We go sort am."
+      },
+      "checkout": {
+        "serviceValue": "Songwriter registration",
+        "artist": "Artist",
+        "covers": "E cover",
+        "unlimited": "Unlimited songs",
+        "note": "Dis one go register <b>{artist}</b> as songwriter and e cover every song wey dem don write and everything wey dey come. Each artist dey register separately."
+      },
+      "guide": {
+        "title": "How to get your IPI by yourself",
+        "intro": "Four steps. Most artists dey finish the paperwork for one day and wait few weeks for the number.",
+        "steps": {
+          "pick": {
+            "title": "Pick your PRO",
+            "body": "Go with the country wey you dey live and perform. If you dey Nigeria, na the national PRO here."
+          },
+          "gather": {
+            "title": "Gather your documents",
+            "body": "Valid ID, proof of address, bank details, and list of songs wey you don write."
+          },
+          "apply": {
+            "title": "Apply and pay their fee",
+            "body": "The PRO dey charge their own membership fee, separate from Songdis."
+          },
+          "wait": {
+            "title": "Wait for your IPI",
+            "body": "E go show for your membership profile once dem approve you."
+          }
+        },
+        "haveIpi": "I don get my IPI now",
+        "doItForMe": "Dis one too much, do am for me",
+        "feesNote": "Fees and timelines dey change. Confirm the current ones with the PRO before you apply."
+      },
+      "booked": {
+        "title": "You don book",
+        "sessionOn": "Session na <b>{when}</b>. The link dey your email and your Songdis notifications.",
+        "joinCall": "Join the call",
+        "profile": "Publishing profile",
+        "pendingIpi": "IPI still dey come",
+        "releases": "Your releases",
+        "stillGoing": "Dem still dey go out",
+        "reopen": "We go open your registration back the moment dem issue your number — and we go fill am for you.",
+        "backToPublishing": "Go back to publishing"
+      },
+      "booking": {
+        "slotsFailed": "We no fit load the times wey dey available.",
+        "title": "Book your IPI session",
+        "intro": "30 minutes with Songdis publishing team, for Google Meet. Bring your ID and your song list. Times na West Africa Time.",
+        "noSlots": "No time dey open right now. Try again small time, or use the help form and we go reach you.",
+        "continue": "Continue go payment",
+        "pickTime": "Pick one time",
+        "serviceValue": "IPI registration session",
+        "when": "When",
+        "where": "Where",
+        "feeNote": "Dis one cover Songdis handling your application from start to finish. <b>Your PRO own membership fee na separate</b> and you go pay am to dem directly."
+      },
+      "splits": {
+        "title": "Splits",
+        "intro": "Who write each song, and wetin each writer get.",
+        "newSplit": "New split",
+        "empty": "No splits yet.",
+        "resuming": "E dey continue from where e stop.",
+        "writersCount": "{count, plural, one {# writer} other {# writers}}",
+        "isrcCount": "{count, plural, one {# ISRC} other {# ISRCs}}",
+        "status": {
+          "draft": "E dey queue",
+          "creating": "E dey create…",
+          "created": "E don create",
+          "assigning": "E dey attach ISRCs…",
+          "assigned": "ISRCs don attach",
+          "registering": "E dey register…",
+          "registered": "E don register",
+          "failed": "E need attention"
+        },
+        "working": "E dey work…",
+        "continue": "Continue",
+        "takesAMinute": "E go take about one minute. You fit leave dis page.",
+        "submitted": "E don submit. We dey register dis split — e fit take one minute.",
+        "sharesNote": "The shares na for the writers only — Songdis dey take im cut from the royalty when e land, no be from dis split.",
+        "songTitle": "Song title",
+        "isrcs": "ISRCs (optional)",
+        "isrcsHint": "Separate dem with comma. Leave am empty if the song never drop — you fit add dem later.",
+        "writers": "Writers",
+        "total": "{value}% of 100%",
+        "writerName": "Writer name",
+        "remove": "Remove",
+        "addWriter": "Add writer",
+        "tooMuch": "E pass by {value}%.",
+        "stillToAssign": "{value}% still remain to share.",
+        "exact100": "The publisher go reject anything wey no be exactly 100%.",
+        "submitting": "E dey submit…",
+        "submit": "Submit split"
+      }
+    },
+    "splitr": {
+      "cancel": "Cancel",
+      "tryAgain": "Try again",
+      "untitled": "No title",
+      "release": "Release",
+      "newSplitCta": "+ New Split",
+      "collaborators": "Collaborators",
+      "role": "Role",
+      "splitPct": "Split %",
+      "you": "(You)",
+      "roleCollaborator": "Collaborator",
+      "form": {
+        "defaultName": "Split Agreement",
+        "newTitle": "New Split Agreement",
+        "editTitle": "Edit Split Agreement",
+        "track": "Track",
+        "noReleases": "No release dey",
+        "singles": "Singles",
+        "trackHint": "Splits dey apply to dis track alone. Add separate split for every song wey get different collaborators.",
+        "splitName": "Split Name (Optional)",
+        "splitNamePlaceholder": "e.g. Producer Split for Gratitude",
+        "yourShare": "Your Share",
+        "youOwner": "You (Owner)",
+        "fullName": "Full Name *",
+        "fullNamePlaceholder": "e.g Chidi Okafor",
+        "email": "Collaborator Email *",
+        "emailPlaceholder": "e.g chidiokafor@gmail.com",
+        "percentage": "Split Percentage (%)",
+        "percentagePlaceholder": "e.g 50",
+        "addCollaborator": "Add Collaborator",
+        "noteLabel": "NOTE:",
+        "note": "Everybody go get email to accept the split. Payment go share by imself every payout cycle.",
+        "saving": "E dey save...",
+        "create": "Create Split Agreement",
+        "update": "Save Changes"
+      },
+      "delete": {
+        "title": "Delete Split Agreement",
+        "body": "You sure say you wan delete dis agreement? You no fit undo am",
+        "deleting": "E dey delete...",
+        "confirm": "Delete"
+      },
+      "card": {
+        "pending": "{count, plural, one {# person never accept} other {# people never accept}}",
+        "locked": "Locked",
+        "edit": "Edit",
+        "delete": "Delete"
+      },
+      "stats": {
+        "active": "Active Agreements",
+        "pending": "Never Accept"
+      },
+      "ayo": {
+        "label": "Ayo AI · Split Advice",
+        "none": "You never get split agreement yet. Create one make royalties dey share with your collaborators by imself every payout cycle.",
+        "some": "{count, plural, one {You get # active split agreement. Splits dey share by imself every payout cycle.} other {You get # active split agreements. Splits dey share by imself every payout cycle.}}",
+        "create": "Create split agreement"
+      },
+      "shared": {
+        "title": "Shared with you",
+        "intro": "Royalty shares wey other artists don give you.",
+        "failed": "We no fit load the splits wey dem share with you.",
+        "empty": "Nothing yet. When another artist give you share of release, e go show here — if you log in with the email wey dem send the invitation to."
+      },
+      "active": {
+        "title": "Active Splits",
+        "loading": "E dey load splits...",
+        "empty": "No split agreement yet."
+      },
+      "viz": {
+        "title": "Split Visualization",
+        "yourShare": "Your {value}%",
+        "split": "Split",
+        "tracks": "Tracks",
+        "collabCount": "{count, plural, one {# collaborator} other {# collaborators}}"
+      },
+      "success": {
+        "title": "Split Agreement Don Create",
+        "body": "Your split agreement don create and we don tell the collaborators by email.",
+        "done": "Done"
+      },
+      "received": {
+        "accepted": "Accepted",
+        "declined": "Declined",
+        "awaiting": "E dey wait for you",
+        "takenDown": "dem don remove the release",
+        "decline": "Decline",
+        "accept": "Accept"
+      }
+    },
+    "migrations": {
+      "title": "Migrations",
+      "subtitle": "Move your releases from another distributor — your ISRCs go still dey intact",
+      "start": "Start Migration",
+      "howItWorks": "How e dey work",
+      "how": {
+        "search": "Search your artist for Spotify",
+        "select": "Pick the releases wey you wan move",
+        "fill": "Fill details & upload audio",
+        "distribute": "We go distribute to all platforms"
+      },
+      "emptyTitle": "No migrations yet",
+      "emptyBody": "Bring your releases from DistroKid, TuneCore, or any other distributor.",
+      "startFirst": "Start your first migration",
+      "untitled": "No title",
+      "status": {
+        "submitted": "Submitted",
+        "draft": "Draft"
+      },
+      "wizard": {
+        "toastTitle": "Migration don submit!",
+        "toastBody": "We dey process your migration now.",
+        "submitFailed": "E no submit. Abeg try again.",
+        "backToList": "Go back to Migrations",
+        "subtitle": "Find your artist for Spotify, pick your releases, and we go handle the rest",
+        "steps": {
+          "search": "Find Artist",
+          "releases": "Pick Releases",
+          "details": "Fill Details",
+          "confirm": "Submit"
+        },
+        "searchTitle": "Find your artist for Spotify",
+        "searchHint": "Search with artist name. We go show all their releases so you fit pick wetin you wan move.",
+        "searchPlaceholder": "e.g. Burna Boy, Wizkid, Tems...",
+        "searching": "E dey search...",
+        "search": "Search",
+        "selectArtist": "Pick your artist",
+        "differentArtist": "Search another artist",
+        "releasesTitle": "Pick releases wey you wan move",
+        "releasesHint": "Pick one or more. You fit upload audio now or save am as draft.",
+        "total": "{count} total",
+        "filter": "Filter releases...",
+        "noReleases": "No release dey for dis artist.",
+        "tracks": "{count, plural, one {# track} other {# tracks}}",
+        "selected": "{count, plural, one {# release don select} other {# releases don select}}",
+        "loading": "E dey load...",
+        "continue": "Continue",
+        "back": "Go back",
+        "review": "Check & Submit",
+        "reviewTitle": "Check am before you submit",
+        "audioReady": "Audio don ready",
+        "noAudio": "No audio",
+        "summary": {
+          "label": "Label",
+          "genre": "Genre",
+          "platforms": "Platforms",
+          "allPlatforms": "All platforms",
+          "territory": "Territory",
+          "worldwide": "Worldwide",
+          "cLine": "C Line",
+          "language": "Language"
+        },
+        "reminder": "<b>Reminder:</b> If you comot your song from your former distributor too early, you fit lose your stream counts and playlist placements. Leave am live at least 4-6 weeks before you take am down.",
+        "submitting": "E dey submit...",
+        "submit": "Submit Migration"
+      },
+      "details": {
+        "releaseInfo": "Release Info",
+        "label": "Label *",
+        "labelPlaceholder": "Your label name",
+        "primaryGenre": "Main genre *",
+        "selectGenre": "Pick genre...",
+        "secondaryGenre": "Second genre",
+        "selectSubGenre": "Pick sub-genre...",
+        "primaryFirst": "Pick main genre first",
+        "cLine": "C Line *",
+        "pLine": "P Line *",
+        "linePlaceholder": "2024 Your Label",
+        "coverAi": "AI for cover art",
+        "ai": {
+          "none": "None",
+          "all": "All",
+          "some": "Some"
+        },
+        "audioFile": "Audio File",
+        "uploading": "E dey upload... {value}%",
+        "uploaded": "Audio don upload",
+        "clickToUpload": "Click to upload audio",
+        "collaborators": "Collaborators",
+        "add": "Add",
+        "noCollaborators": "No collaborator yet",
+        "name": "Name",
+        "types": {
+          "writer": "Writer",
+          "producer": "Producer",
+          "performer": "Performer"
+        },
+        "role": "Role",
+        "tracks": "Tracks",
+        "uploadTrack": "Upload audio for dis track"
+      }
     }
   }
 }

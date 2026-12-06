@@ -17,6 +17,7 @@
  */
 
 import { useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
   createSplit,
   retrySplit,
@@ -40,6 +41,7 @@ export default function SplitsPanel({
   writers: PublishingWriter[];
   onChanged: (message?: string) => void;
 }) {
+  const t = useTranslations("dashboard.publishing.splits");
   const [creating, setCreating] = useState(false);
 
   if (creating) {
@@ -59,9 +61,9 @@ export default function SplitsPanel({
     <div className="space-y-3">
       <div className="flex items-end justify-between gap-3 px-1">
         <div>
-          <h2 className="font-heading text-lg uppercase tracking-wide text-white">Splits</h2>
+          <h2 className="font-heading text-lg uppercase tracking-wide text-white">{t("title")}</h2>
           <p className="mt-1 font-body text-xs leading-relaxed text-white/45">
-            Who wrote each song, and what share each writer holds.
+            {t("intro")}
           </p>
         </div>
       </div>
@@ -70,12 +72,12 @@ export default function SplitsPanel({
         onClick={() => setCreating(true)}
         className="flex min-h-[48px] w-full items-center justify-center rounded-full bg-[#C30100] px-5 font-heading text-xs uppercase tracking-widest text-white transition-colors hover:bg-[#a80000]"
       >
-        New split
+        {t("newSplit")}
       </button>
 
       {splits.length === 0 && (
         <p className="rounded-xl border border-white/[0.07] bg-[#140C0C] px-4 py-8 text-center font-body text-sm text-white/45">
-          No splits yet.
+          {t("empty")}
         </p>
       )}
 
@@ -93,6 +95,7 @@ function SplitCard({
   split: PublishingSplit;
   onChanged: (message?: string) => void;
 }) {
+  const t = useTranslations("dashboard.publishing.splits");
   const [busy, setBusy] = useState(false);
   const inFlight = SPLIT_IN_FLIGHT.includes(split.status);
   const failed = split.status === "failed";
@@ -107,7 +110,7 @@ function SplitCard({
     setBusy(true);
     const res = await retrySplit(split.id);
     setBusy(false);
-    onChanged(res.error ? undefined : "Picking up where it stopped.");
+    onChanged(res.error ? undefined : t("resuming"));
   };
 
   return (
@@ -116,12 +119,12 @@ function SplitCard({
         <div className="min-w-0">
           <p className="truncate font-body text-sm font-semibold text-white">{split.title}</p>
           <p className="mt-0.5 font-body text-xs text-white/45">
-            {split.writers.length} writer{split.writers.length === 1 ? "" : "s"}
-            {split.isrcs.length > 0 && ` · ${split.isrcs.length} ISRC${split.isrcs.length === 1 ? "" : "s"}`}
+            {t("writersCount", { count: split.writers.length })}
+            {split.isrcs.length > 0 && ` · ${t("isrcCount", { count: split.isrcs.length })}`}
           </p>
         </div>
         <span className={`inline-flex shrink-0 items-center rounded-full border px-2.5 py-1 font-body text-[11px] ${tone}`}>
-          {SPLIT_LABEL[split.status]}
+          {t.has(`status.${split.status}`) ? t(`status.${split.status}`) : SPLIT_LABEL[split.status]}
         </span>
       </div>
 
@@ -150,13 +153,13 @@ function SplitCard({
         >
           {/* "Continue", not "Start again": the job resumes from the step it stopped at,
               because re-running create would leave a second split at the publisher. */}
-          {busy ? "Working…" : "Continue"}
+          {busy ? t("working") : t("continue")}
         </button>
       )}
 
       {inFlight && (
         <p className="mt-3 font-body text-[11px] text-white/35">
-          This takes about a minute. You can leave this page.
+          {t("takesAMinute")}
         </p>
       )}
     </div>
@@ -172,6 +175,8 @@ function SplitForm({
   onCancel: () => void;
   onDone: (message: string) => void;
 }) {
+  const t = useTranslations("dashboard.publishing.splits");
+  const tp = useTranslations("dashboard.publishing");
   const registered = useMemo(
     () => writers.filter((w) => w.status === "registered"),
     [writers]
@@ -233,7 +238,7 @@ function SplitForm({
       return;
     }
 
-    onDone("Submitted. We are registering this split — it can take a minute.");
+    onDone(t("submitted"));
   };
 
   return (
@@ -242,26 +247,25 @@ function SplitForm({
         onClick={onCancel}
         className="font-body text-xs text-white/40 transition-colors hover:text-white"
       >
-        ← Back
+        ← {tp("back")}
       </button>
 
-      <h2 className="mt-3 font-heading text-lg uppercase tracking-wide text-white">New split</h2>
+      <h2 className="mt-3 font-heading text-lg uppercase tracking-wide text-white">{t("newSplit")}</h2>
       <p className="mt-2 font-body text-xs leading-relaxed text-white/50">
-        Shares are the writers&rsquo; only — Songdis takes its cut from the royalty when it
-        arrives, not from this split.
+        {t("sharesNote")}
       </p>
 
       <div className="mt-5 space-y-3.5">
         <label className="block">
           <span className="mb-1.5 block font-body text-[11px] uppercase tracking-wider text-white/40">
-            Song title
+            {t("songTitle")}
           </span>
           <input value={title} onChange={(e) => setTitle(e.target.value)} className={inputCls} />
         </label>
 
         <label className="block">
           <span className="mb-1.5 block font-body text-[11px] uppercase tracking-wider text-white/40">
-            ISRCs (optional)
+            {t("isrcs")}
           </span>
           <input
             value={isrcs}
@@ -270,22 +274,21 @@ function SplitForm({
             className={inputCls}
           />
           <p className="mt-1.5 font-body text-[11px] leading-relaxed text-white/35">
-            Separate with commas. Leave blank if the song is not out yet — you can add them
-            later.
+            {t("isrcsHint")}
           </p>
         </label>
 
         <div>
           <div className="mb-2 flex items-baseline justify-between">
             <span className="font-body text-[11px] uppercase tracking-wider text-white/40">
-              Writers
+              {t("writers")}
             </span>
             <span
               className={`font-body text-xs tabular-nums ${
                 exact ? "text-green-400" : "text-amber-400"
               }`}
             >
-              {totalPct}% of 100%
+              {t("total", { value: totalPct })}
             </span>
           </div>
 
@@ -296,7 +299,7 @@ function SplitForm({
                   <input
                     value={r.name}
                     onChange={(e) => set(i, { name: e.target.value })}
-                    placeholder="Writer name"
+                    placeholder={t("writerName")}
                     className={inputCls}
                   />
                   <div className="flex gap-2.5">
@@ -327,7 +330,7 @@ function SplitForm({
                     onClick={() => setRows((prev) => prev.filter((_, idx) => idx !== i))}
                     className="mt-2 font-body text-[11px] text-white/35 transition-colors hover:text-[#ff6b68]"
                   >
-                    Remove
+                    {t("remove")}
                   </button>
                 )}
               </div>
@@ -338,15 +341,15 @@ function SplitForm({
             onClick={() => setRows((prev) => [...prev, { name: "", ipi: "", share: "" }])}
             className="mt-2.5 flex min-h-[44px] w-full items-center justify-center rounded-full border border-white/12 font-heading text-[11px] uppercase tracking-widest text-white/70 transition-colors hover:border-white/30 hover:text-white"
           >
-            Add a writer
+            {t("addWriter")}
           </button>
 
           {!exact && filled.length > 0 && (
             <p className="mt-2 font-body text-[11px] leading-relaxed text-amber-400/90">
               {totalPct > 100
-                ? `That is ${totalPct - 100}% too much.`
-                : `${(100 - totalPct).toFixed(2).replace(/\.?0+$/, "")}% still to assign.`}{" "}
-              The publisher rejects anything that is not exactly 100%.
+                ? t("tooMuch", { value: totalPct - 100 })
+                : t("stillToAssign", { value: (100 - totalPct).toFixed(2).replace(/\.?0+$/, "") })}{" "}
+              {t("exact100")}
             </p>
           )}
         </div>
@@ -362,7 +365,7 @@ function SplitForm({
           disabled={!ready}
           className="flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#C30100] px-5 font-heading text-xs uppercase tracking-widest text-white transition-colors hover:bg-[#a80000] disabled:cursor-not-allowed disabled:opacity-40"
         >
-          {busy ? "Submitting…" : "Submit split"}
+          {busy ? t("submitting") : t("submit")}
         </button>
       </div>
     </div>

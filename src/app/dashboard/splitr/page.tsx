@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import { useTranslations, useLocale } from "next-intl";
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
 import { SuccessModal } from "@/components/auth/SuccessModal";
 import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts";
@@ -32,6 +33,8 @@ interface SplitFormProps {
 }
 
 function SplitAgreementForm({ mode, split, musicUploadOptions, onClose, onSubmit, isLoading }: SplitFormProps) {
+  const t = useTranslations("dashboard.splitr.form");
+  const tc = useTranslations("dashboard.splitr");
   const [selectedUploadId, setSelectedUploadId] = useState(
     split?.musicUploadId ?? musicUploadOptions[0]?.id ?? 0
   );
@@ -54,7 +57,7 @@ function SplitAgreementForm({ mode, split, musicUploadOptions, onClose, onSubmit
   const handleSubmit = () => {
     onSubmit({
       musicUploadId: selectedUploadId,
-      splitName: (splitName || musicUploadOptions.find(m => m.id === selectedUploadId)?.title) ?? "Split Agreement",
+      splitName: (splitName || musicUploadOptions.find(m => m.id === selectedUploadId)?.title) ?? t("defaultName"),
       collaborators: collaborators.map((c) => ({
         ...c,
         percentage: parseFloat(c.percentage) || 0,
@@ -71,12 +74,12 @@ function SplitAgreementForm({ mode, split, musicUploadOptions, onClose, onSubmit
         </button>
         <div className="p-8">
           <h2 className="font-heading text-white uppercase text-xl tracking-wide text-center mb-7">
-            {mode === "new" ? "New Split Agreement" : "Edit Split Agreement"}
+            {mode === "new" ? t("newTitle") : t("editTitle")}
           </h2>
 
           <div className="flex flex-col gap-5">
             {/* Track select */}
-            <Field label="Track">
+            <Field label={t("track")}>
               <div className="relative">
                 <select
                   value={selectedUploadId}
@@ -84,7 +87,7 @@ function SplitAgreementForm({ mode, split, musicUploadOptions, onClose, onSubmit
                   className={selectCls}
                 >
                   {musicUploadOptions.length === 0 ? (
-                    <option>No releases found</option>
+                    <option>{t("noReleases")}</option>
                   ) : (
                     /*
                       Grouped by release so an album's tracks sit together and a long
@@ -93,7 +96,7 @@ function SplitAgreementForm({ mode, split, musicUploadOptions, onClose, onSubmit
                     */
                     Object.entries(
                       musicUploadOptions.reduce<Record<string, typeof musicUploadOptions>>((groups, m) => {
-                        const key = m.isAlbumTrack ? m.release : "Singles";
+                        const key = m.isAlbumTrack ? m.release : t("singles");
                         (groups[key] ??= []).push(m);
                         return groups;
                       }, {})
@@ -109,24 +112,23 @@ function SplitAgreementForm({ mode, split, musicUploadOptions, onClose, onSubmit
                 <ChevronIcon />
               </div>
               <p className="font-body text-white/30 text-[11px] mt-1.5">
-                Splits apply to this track alone. Add a separate split for each song that has
-                different collaborators.
+                {t("trackHint")}
               </p>
             </Field>
 
             {/* Split name */}
-            <Field label="Split Name (Optional)">
+            <Field label={t("splitName")}>
               <input
                 value={splitName}
                 onChange={(e) => setSplitName(e.target.value)}
-                placeholder="e.g. Producer Split for Gratitude"
+                placeholder={t("splitNamePlaceholder")}
                 className={inputCls}
               />
             </Field>
 
-            <Field label="Your Share">
+            <Field label={t("yourShare")}>
               <input
-                value="You (Owner)"
+                value={t("youOwner")}
                 disabled
                 className={`${inputCls} opacity-60 cursor-not-allowed`}
               />
@@ -137,32 +139,32 @@ function SplitAgreementForm({ mode, split, musicUploadOptions, onClose, onSubmit
               <div key={i} className="flex flex-col gap-3">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="flex flex-col gap-1.5">
-                    <label className="font-body text-white/70 text-xs">Full Name *</label>
+                    <label className="font-body text-white/70 text-xs">{t("fullName")}</label>
                     <input
                       type="text"
                       value={collab.fullName}
                       onChange={(e) => updateCollab(i, "fullName", e.target.value)}
-                      placeholder="e.g John Doe"
+                      placeholder={t("fullNamePlaceholder")}
                       className={inputCls}
                     />
                   </div>
                   <div className="flex flex-col gap-1.5">
-                    <label className="font-body text-white/70 text-xs">Collaborator Email *</label>
+                    <label className="font-body text-white/70 text-xs">{t("email")}</label>
                     <input
                       type="email"
                       value={collab.email}
                       onChange={(e) => updateCollab(i, "email", e.target.value)}
-                      placeholder="e.g johndoe@gmail.com"
+                      placeholder={t("emailPlaceholder")}
                       className={inputCls}
                     />
                   </div>
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <label className="font-body text-white/70 text-xs">Split Percentage (%)</label>
+                  <label className="font-body text-white/70 text-xs">{t("percentage")}</label>
                   <input
                     type="text"
                     inputMode="decimal"
-                    placeholder="e.g 50"
+                    placeholder={t("percentagePlaceholder")}
                     value={collab.percentage}
                     onChange={(e) => {
 
@@ -181,27 +183,27 @@ function SplitAgreementForm({ mode, split, musicUploadOptions, onClose, onSubmit
               onClick={addCollaborator}
               className="w-full font-heading text-white uppercase text-xs tracking-widest rounded-full border border-white/15 hover:border-white/30 py-3.5 flex items-center justify-center gap-2 transition-colors"
             >
-              <span className="text-lg leading-none">+</span> Add Collaborator
+              <span className="text-lg leading-none">+</span> {t("addCollaborator")}
             </button>
 
             {/* Note */}
             <div className="border border-dashed border-[#C30100]/30 rounded-xl px-4 py-3">
-              <p className="font-body text-white/60 text-xs font-semibold mb-1">NOTE:</p>
+              <p className="font-body text-white/60 text-xs font-semibold mb-1">{t("noteLabel")}</p>
               <p className="font-body text-white/40 text-xs leading-relaxed">
-                All parties get an email to accept split. Payment is distributed automatically during each payout cycle.
+                {t("note")}
               </p>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3 mt-2 pb-[env(safe-area-inset-bottom)] sm:pb-0">
               <button onClick={onClose} className="flex-1 font-heading text-white uppercase text-xs tracking-widest rounded-full border border-white/20 py-3.5 hover:border-white/40 transition-colors">
-                Cancel
+                {tc("cancel")}
               </button>
               <button
                 onClick={handleSubmit}
                 disabled={isLoading || collaborators.every(c => !c.email || !c.fullName)}
                 className="flex-1 font-heading text-white uppercase text-xs tracking-widest rounded-full border border-[#C30100] bg-[#C30100]/10 hover:bg-[#C30100] py-3.5 transition-all disabled:opacity-40"
               >
-                {isLoading ? "Saving..." : mode === "new" ? "Create Split Agreement" : "Update Changes"}
+                {isLoading ? t("saving") : mode === "new" ? t("create") : t("update")}
               </button>
             </div>
           </div>
@@ -216,6 +218,7 @@ function DeleteModal({ onClose, onDelete, isLoading }: {
   onDelete: () => void;
   isLoading?: boolean;
 }) {
+  const t = useTranslations("dashboard.splitr");
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
       <div aria-hidden className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
@@ -226,20 +229,20 @@ function DeleteModal({ onClose, onDelete, isLoading }: {
         <div className="flex justify-center mb-5">
           <TrashLargeIcon />
         </div>
-        <h2 className="font-body text-white text-xl font-bold mb-3">Delete Split Agreement</h2>
+        <h2 className="font-body text-white text-xl font-bold mb-3">{t("delete.title")}</h2>
         <p className="font-body text-white/60 text-sm leading-relaxed mb-8">
-          Are you sure you want to delete this agreement? This action cannot be undone
+          {t("delete.body")}
         </p>
         <div className="flex flex-col sm:flex-row gap-3 pb-[env(safe-area-inset-bottom)] sm:pb-0">
           <button onClick={onClose} className="flex-1 font-heading text-white uppercase text-xs tracking-widest rounded-full border border-white/20 py-3.5 hover:border-white/40 transition-colors">
-            Cancel
+            {t("cancel")}
           </button>
           <button
             onClick={onDelete}
             disabled={isLoading}
             className="flex-1 font-heading text-white uppercase text-xs tracking-widest rounded-full border border-[#C30100] bg-[#C30100]/10 hover:bg-[#C30100] py-3.5 transition-all disabled:opacity-40"
           >
-            {isLoading ? "Deleting..." : "Delete"}
+            {isLoading ? t("delete.deleting") : t("delete.confirm")}
           </button>
         </div>
       </div>
@@ -252,6 +255,7 @@ function SplitCard({ split, onEdit, onDelete }: {
   onEdit: () => void;
   onDelete: () => void;
 }) {
+  const t = useTranslations("dashboard.splitr");
   return (
     <div className="rounded-xl bg-[#0E0808] border border-white/[0.06] p-4">
       <div className="flex items-center justify-between mb-3">
@@ -263,11 +267,11 @@ function SplitCard({ split, onEdit, onDelete }: {
             <p className="font-body text-white text-sm font-medium">{split.trackTitle}</p>
             {split.pendingCount > 0 && (
               <p className="font-body text-[#C30100] text-[11px]">
-                {split.pendingCount} party Pending Acceptance
+                {t("card.pending", { count: split.pendingCount })}
               </p>
             )}
             {split.isLocked && (
-              <p className="font-body text-yellow-400 text-[11px]">Locked</p>
+              <p className="font-body text-yellow-400 text-[11px]">{t("card.locked")}</p>
             )}
           </div>
         </div>
@@ -277,30 +281,30 @@ function SplitCard({ split, onEdit, onDelete }: {
             disabled={split.isLocked}
             className="flex items-center gap-1 font-body text-white/60 text-xs border border-white/10 hover:border-white/25 rounded-full px-3 py-1.5 transition-colors hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
           >
-            <EditIcon /> Edit
+            <EditIcon /> {t("card.edit")}
           </button>
           <button
             onClick={onDelete}
             className="flex items-center gap-1 font-body text-xs rounded-full px-3 py-1.5 transition-colors"
             style={{ color: "#C30100", backgroundColor: "rgba(195,1,0,0.10)", border: "1px solid rgba(195,1,0,0.25)" }}
           >
-            <TrashIcon /> Delete
+            <TrashIcon /> {t("card.delete")}
           </button>
         </div>
       </div>
 
       <div className="border-t border-white/[0.05] pt-3">
         <div className="hidden sm:grid grid-cols-3 gap-2 mb-2">
-          <p className="font-body text-white/30 text-[10px] uppercase tracking-wider">Collaborators</p>
-          <p className="font-body text-white/30 text-[10px] uppercase tracking-wider text-right">Role</p>
-          <p className="font-body text-white/30 text-[10px] uppercase tracking-wider text-right">Split %</p>
+          <p className="font-body text-white/30 text-[10px] uppercase tracking-wider">{t("collaborators")}</p>
+          <p className="font-body text-white/30 text-[10px] uppercase tracking-wider text-right">{t("role")}</p>
+          <p className="font-body text-white/30 text-[10px] uppercase tracking-wider text-right">{t("splitPct")}</p>
         </div>
         {split.collaborators.map((c) => (
           <div key={c.email} className="flex flex-wrap sm:grid sm:grid-cols-3 gap-1 sm:gap-2 py-1.5">
             <span className="font-body text-white text-xs truncate">
-              {c.name} {c.isYou && <span className="text-white/40">(You)</span>}
+              {c.name} {c.isYou && <span className="text-white/40">{t("you")}</span>}
             </span>
-            <span className="font-body text-white/60 text-xs text-right">{c.role}</span>
+            <span className="font-body text-white/60 text-xs text-right">{c.role === "Collaborator" ? t("roleCollaborator") : c.role}</span>
             <span className="font-body text-white/60 text-xs text-right">{c.split}%</span>
           </div>
         ))}
@@ -312,6 +316,8 @@ function SplitCard({ split, onEdit, onDelete }: {
 type ModalState = "new" | "edit" | "delete" | "success" | null;
 
 export default function SplitrPage() {
+  const t = useTranslations("dashboard.splitr");
+  const locale = useLocale();
   const [modal, setModal] = useState<ModalState>(null);
   const [activeSplit, setActiveSplit] = useState<NormalisedSplit | null>(null);
   const [deleteLoading, setDeleteLoading] = useState(false);
@@ -339,14 +345,14 @@ export default function SplitrPage() {
 
           return {
             id: Number(row.id),
-            title: row.track_title || row.release_title || "Untitled",
-            release: row.release_title || row.track_title || "Release",
+            title: row.track_title || row.release_title || t("untitled"),
+            release: row.release_title || row.track_title || t("release"),
             isAlbumTrack,
           };
         })
       );
     });
-  }, []);
+  }, [t]);
 
   const musicUploadOptions = trackOptions;
   const vizSplit = splits[0] ?? null;
@@ -420,15 +426,15 @@ export default function SplitrPage() {
   };
 
   return (
-    <DashboardLayout customCta={{ label: "+ New Split", onClick: () => { setActiveSplit(null); setModal("new"); } }}>
+    <DashboardLayout customCta={{ label: t("newSplitCta"), onClick: () => { setActiveSplit(null); setModal("new"); } }}>
       <div className="flex flex-col gap-5">
 
         {/* Stat cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {[
-            { label: "Active Agreements", value: isLoading ? "..." : stats.activeAgreements, icon: "/images/money.svg", highlight: true },
-            { label: "Collaborators",      value: isLoading ? "..." : stats.collaborators,     icon: "/images/streams.svg" },
-            { label: "Pending Acceptance", value: isLoading ? "..." : stats.pendingAcceptance, icon: "/images/streams.svg" },
+            { label: t("stats.active"), value: isLoading ? "..." : stats.activeAgreements, icon: "/images/money.svg", highlight: true },
+            { label: t("collaborators"), value: isLoading ? "..." : stats.collaborators,     icon: "/images/streams.svg" },
+            { label: t("stats.pending"), value: isLoading ? "..." : stats.pendingAcceptance, icon: "/images/streams.svg" },
           ].map((s) => (
             <div key={s.label} className={["rounded-xl border p-4 flex flex-col gap-2 relative overflow-hidden",
               s.highlight ? "border-[#C30100]/40 bg-[#C30100]/10" : "border-white/[0.06] bg-[#180F0F]"].join(" ")}>
@@ -454,18 +460,18 @@ export default function SplitrPage() {
               <Image src="/images/ayo.svg" alt="Ayo" width={20} height={20} unoptimized />
             </div>
             <div>
-              <p className="font-body text-[#C30100] text-xs font-semibold mb-2">Ayo AI · Split Advice</p>
+              <p className="font-body text-[#C30100] text-xs font-semibold mb-2">{t("ayo.label")}</p>
               <p className="font-body text-white/60 text-sm leading-relaxed mb-4">
                 {splits.length === 0
-                  ? "You have no split agreements yet. Create one to automatically share royalties with collaborators on each payout cycle."
-                  : `You have ${splits.length} active split agreement${splits.length > 1 ? "s" : ""}. Splits are distributed automatically on each payout cycle.`
+                  ? t("ayo.none")
+                  : t("ayo.some", { count: splits.length })
                 }
               </p>
               <button
                 onClick={() => { setActiveSplit(null); setModal("new"); }}
                 className="font-body text-white text-xs bg-[#C30100]/20 border border-[#C30100]/40 hover:bg-[#C30100]/40 rounded-full px-4 py-2 transition-colors"
               >
-                Create split agreement
+                {t("ayo.create")}
               </button>
             </div>
           </div>
@@ -477,9 +483,9 @@ export default function SplitrPage() {
             pending one is actionable right here: the invitation email is not always still
             to hand. */}
         <div className="rounded-2xl border border-dashed border-[#C30100]/30 bg-[#180F0F] p-5">
-          <p className="font-body text-white text-sm font-medium mb-1">Shared with you</p>
+          <p className="font-body text-white text-sm font-medium mb-1">{t("shared.title")}</p>
           <p className="font-body text-white/40 text-xs mb-4">
-            Royalty shares other artists have given you.
+            {t("shared.intro")}
           </p>
 
           {/* Shown even when empty, on purpose. Someone who was told a split is waiting
@@ -488,19 +494,18 @@ export default function SplitrPage() {
           {earningsError ? (
             <div className="rounded-xl border border-[#C30100]/25 bg-[#C30100]/[0.06] px-4 py-3">
               <p className="font-body text-white/75 text-xs leading-relaxed">
-                We could not load the splits shared with you. {earningsError}
+                {t("shared.failed")} {earningsError}
               </p>
               <button
                 onClick={refreshEarnings}
                 className="mt-2 font-body text-[11px] text-white/50 underline hover:text-white"
               >
-                Try again
+                {t("tryAgain")}
               </button>
             </div>
           ) : earnings.length === 0 ? (
             <p className="font-body text-white/35 text-xs py-3">
-              Nothing yet. When another artist gives you a share of a release, it appears
-              here — signed in with the email the invitation was sent to.
+              {t("shared.empty")}
             </p>
           ) : (
             <div className="flex flex-col gap-2.5">
@@ -513,11 +518,11 @@ export default function SplitrPage() {
 
         {/* Active Splits */}
         <div className="rounded-2xl border border-dashed border-[#C30100]/30 bg-[#180F0F] p-5">
-          <p className="font-body text-white text-sm font-medium mb-4">Active Splits</p>
+          <p className="font-body text-white text-sm font-medium mb-4">{t("active.title")}</p>
           {isLoading ? (
-            <p className="font-body text-white/30 text-sm text-center py-8">Loading splits...</p>
+            <p className="font-body text-white/30 text-sm text-center py-8">{t("active.loading")}</p>
           ) : splits.length === 0 ? (
-            <p className="font-body text-white/30 text-sm text-center py-8">No split agreements yet.</p>
+            <p className="font-body text-white/30 text-sm text-center py-8">{t("active.empty")}</p>
           ) : (
             <div className="flex flex-col gap-4">
               {splits.map((split) => (
@@ -535,7 +540,7 @@ export default function SplitrPage() {
         {/* Split Visualization */}
         {vizSplit && (
           <div className="rounded-2xl border border-dashed border-[#C30100]/30 bg-[#180F0F] p-5">
-            <p className="font-body text-white text-sm font-medium mb-5">Split Visualization</p>
+            <p className="font-body text-white text-sm font-medium mb-5">{t("viz.title")}</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
               <div className="flex items-center gap-6">
                 <div className="w-36 h-36 shrink-0">
@@ -549,27 +554,27 @@ export default function SplitrPage() {
                 </div>
                 <div>
                   <p className="font-heading text-[#C30100] text-3xl font-bold">
-                    ${totalEarnings.toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                    ${totalEarnings.toLocaleString(locale, { minimumFractionDigits: 2 })}
                   </p>
-                  <p className="font-body text-white/50 text-sm mt-1">Your {myShare}%</p>
+                  <p className="font-body text-white/50 text-sm mt-1">{t("viz.yourShare", { value: myShare })}</p>
                 </div>
               </div>
 
               <div>
                 <div className="grid grid-cols-3 gap-2 mb-3">
-                  <p className="font-body text-white/30 text-[10px] uppercase tracking-wider">Collaborators</p>
-                  <p className="font-body text-white/30 text-[10px] uppercase tracking-wider text-right">Role</p>
-                  <p className="font-body text-white/30 text-[10px] uppercase tracking-wider text-right">Split</p>
+                  <p className="font-body text-white/30 text-[10px] uppercase tracking-wider">{t("collaborators")}</p>
+                  <p className="font-body text-white/30 text-[10px] uppercase tracking-wider text-right">{t("role")}</p>
+                  <p className="font-body text-white/30 text-[10px] uppercase tracking-wider text-right">{t("viz.split")}</p>
                 </div>
                 {vizCollabs.map((c) => (
                   <div key={c.email} className="grid grid-cols-3 gap-2 py-2">
                     <div className="flex items-center gap-2">
                       <div className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: c.color }} />
                       <span className="font-body text-white text-xs truncate">
-                        {c.name} {c.isYou && <span className="text-white/40">(You)</span>}
+                        {c.name} {c.isYou && <span className="text-white/40">{t("you")}</span>}
                       </span>
                     </div>
-                    <span className="font-body text-white/60 text-xs text-right">{c.role}</span>
+                    <span className="font-body text-white/60 text-xs text-right">{c.role === "Collaborator" ? t("roleCollaborator") : c.role}</span>
                     <span className="font-body text-white/60 text-xs text-right">{c.split}%</span>
                   </div>
                 ))}
@@ -578,7 +583,7 @@ export default function SplitrPage() {
 
             {/* Tracks list */}
             <div className="border-t border-white/[0.05] pt-4">
-              <p className="font-body text-white/40 text-xs uppercase tracking-wider mb-3">Tracks</p>
+              <p className="font-body text-white/40 text-xs uppercase tracking-wider mb-3">{t("viz.tracks")}</p>
               <div className="flex flex-col gap-2">
                 {splits.slice(0, 3).map((split) => (
                   <div key={split.id} className="flex items-center gap-3 py-2 border-b border-white/[0.04] last:border-0">
@@ -587,7 +592,7 @@ export default function SplitrPage() {
                     </div>
                     <div>
                       <p className="font-body text-white text-sm">{split.trackTitle}</p>
-                      <p className="font-body text-white/40 text-xs">{split.collaborators.length} collaborators</p>
+                      <p className="font-body text-white/40 text-xs">{t("viz.collabCount", { count: split.collaborators.length })}</p>
                     </div>
                   </div>
                 ))}
@@ -627,9 +632,9 @@ export default function SplitrPage() {
       <SuccessModal
         isOpen={modal === "success"}
         onClose={() => setModal(null)}
-        title="Split Agreement Created"
-        description="Your split agreement has been successfully created and collaborators have been notified via email."
-        ctaLabel="Done"
+        title={t("success.title")}
+        description={t("success.body")}
+        ctaLabel={t("success.done")}
         onCta={() => setModal(null)}
       />
     </DashboardLayout>
@@ -650,6 +655,7 @@ function TrashLargeIcon() { return <svg width="60" height="60" viewBox="0 0 24 2
 
 /** One split someone else gave you. Pending rows can be answered without the email. */
 function ReceivedSplit({ row, onChanged }: { row: SplitEarnings; onChanged: () => void }) {
+  const t = useTranslations("dashboard.splitr.received");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
@@ -673,7 +679,7 @@ function ReceivedSplit({ row, onChanged }: { row: SplitEarnings; onChanged: () =
         : "border-amber-500/30 bg-amber-500/[0.08] text-amber-300";
 
   const label =
-    row.status === "accepted" ? "Accepted" : row.status === "declined" ? "Declined" : "Awaiting you";
+    row.status === "accepted" ? t("accepted") : row.status === "declined" ? t("declined") : t("awaiting");
 
   return (
     <div className="rounded-xl border border-white/[0.06] bg-[#140C0C] p-3.5">
@@ -688,7 +694,7 @@ function ReceivedSplit({ row, onChanged }: { row: SplitEarnings; onChanged: () =
           <p className="font-body text-white/40 text-xs truncate">
             {row.primary_artist}
             {row.release_available === false && (
-              <span className="text-amber-400/80"> · release taken down</span>
+              <span className="text-amber-400/80"> · {t("takenDown")}</span>
             )}
           </p>
         </div>
@@ -712,14 +718,14 @@ function ReceivedSplit({ row, onChanged }: { row: SplitEarnings; onChanged: () =
               disabled={busy}
               className="min-h-[36px] rounded-full border border-white/12 px-3.5 font-heading text-[10px] uppercase tracking-widest text-white/60 transition-colors hover:border-white/30 hover:text-white disabled:opacity-40"
             >
-              Decline
+              {t("decline")}
             </button>
             <button
               onClick={() => respond("accept")}
               disabled={busy}
               className="min-h-[36px] rounded-full bg-[#C30100] px-4 font-heading text-[10px] uppercase tracking-widest text-white transition-colors hover:bg-[#a80000] disabled:opacity-40"
             >
-              {busy ? "…" : "Accept"}
+              {busy ? "…" : t("accept")}
             </button>
           </div>
         )}

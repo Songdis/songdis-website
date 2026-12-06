@@ -2327,6 +2327,415 @@
       "copy": "Copiar",
       "close": "Cerrar",
       "sending": "Enviando…"
+    },
+    "publishing": {
+      "back": "Volver",
+      "paymentFailed": "No se pudo iniciar el pago.",
+      "confirmAndPay": "Confirmar y pagar",
+      "service": "Servicio",
+      "oneTime": "Pago único",
+      "redirecting": "Llevándote al pago…",
+      "pay": "Pagar {amount}",
+      "page": {
+        "pageTitle": "Publishing",
+        "artistFallback": "Artista {id}",
+        "tabWriters": "Compositores",
+        "tabSplits": "Splits",
+        "upgradeBody": "Registra a tus compositores con nuestra editorial para cobrar tu parte autoral dondequiera que suene tu música. Disponible desde el plan Growth.",
+        "seePlans": "Ver planes",
+        "status": {
+          "pending": "Registrando…",
+          "registered": "Registrado",
+          "failed": "Requiere atención"
+        },
+        "writersIntro": "Un compositor por artista. Lo registramos con nuestra editorial para cobrar su parte autoral.",
+        "notConfigured": "Publishing aún no está activado en este entorno. Puedes mirar, pero los registros no se completarán.",
+        "noProfiles": "Aún no tienes perfiles de artista.",
+        "noWriter": "Ningún compositor registrado",
+        "tryAgain": "Reintentar",
+        "registerWriter": "Registrar compositor",
+        "ask": {
+          "title": "¿{artist} está registrado en una PRO?",
+          "body": "Una PRO — una sociedad de derechos de ejecución como PRS, ASCAP, BMI o la sociedad nacional de Nigeria — cobra las regalías de composición. Al afiliarte, te asignan un <b>número IPI</b>. Necesitamos ese número para registrarte como compositor.",
+          "yes": "Sí — tengo mi IPI",
+          "no": "Todavía no — ayúdame a conseguirlo"
+        },
+        "form": {
+          "submitted": "Enviado. Estamos registrando a este compositor — suele tardar un minuto.",
+          "title": "Compositor de {artist}",
+          "legalNote": "Usa el <b>nombre legal</b> del compositor, tal como lo tiene su PRO — no un nombre artístico. Un nombre artístico no se puede vincular a una persona real y el registro se rechaza.",
+          "firstName": "Nombre (legal)",
+          "lastName": "Apellido (legal)",
+          "email": "Correo",
+          "whichPro": "¿Qué PRO emitió el IPI?",
+          "chooseOne": "Elige una…",
+          "proHint": "Tiene que ser la PRO que te dio el número de abajo. Si no coinciden, falla más tarde, después de decirte que funcionó.",
+          "ipi": "Número IPI",
+          "ipiPlaceholder": "p. ej. 7806814",
+          "ipiHint": "Solo dígitos — tu PRO lo muestra en tu perfil de miembro. Suele tener de 7 a 11 dígitos.",
+          "submitting": "Enviando…",
+          "register": "Registrar compositor",
+          "proHints": {
+            "ASCAP": "Estados Unidos",
+            "BMI": "Estados Unidos",
+            "SESAC": "Estados Unidos",
+            "PRS": "Reino Unido",
+            "SACEM": "Francia",
+            "GEMA": "Alemania",
+            "SOCAN": "Canadá",
+            "APRA": "Australia / Nueva Zelanda",
+            "SAMRO": "Sudáfrica",
+            "COSON": "Nigeria",
+            "MCSN": "Nigeria",
+            "GHAMRO": "Ghana",
+            "OTHER": "En otro lugar"
+          }
+        },
+        "help": {
+          "submitted": "Gracias — nuestro equipo te contactará para ayudarte a afiliarte.",
+          "title": "Afiliemos a {artist}",
+          "body1": "No puedes registrarte como compositor sin un IPI, y solo una PRO puede emitirlo. Afiliarse se hace una sola vez, y es lo que permite cobrar tus regalías de composición.",
+          "body2": "La mayoría de los artistas con los que trabajamos se afilian a <b>ASCAP</b> o <b>BMI</b>, que aceptan compositores internacionales, o a <b>COSON</b> / <b>MCSN</b> en Nigeria. Deja tus datos y te guiaremos.",
+          "fullName": "Nombre completo (opcional)",
+          "phone": "Teléfono o WhatsApp (opcional)",
+          "country": "País (opcional)",
+          "note": "¿Algo que debamos saber? (opcional)",
+          "sending": "Enviando…",
+          "ask": "Pedir ayuda"
+        }
+      },
+      "intro": {
+        "badge": "Para compositores",
+        "headline": "Hay dinero a tu nombre que nunca cobraste",
+        "alreadyEarned": "Ya ganado",
+        "claimBack": "Reclama hasta<br></br>3 años atrás",
+        "today": "Hoy",
+        "oldSongs": "Tus canciones antiguas han generado regalías de autor todo este tiempo.",
+        "twoCheques": "Cada reproducción genera dos cheques.",
+        "recording": "La grabación",
+        "paid": "Pagado",
+        "recordingBody": "Este ya lo cobras.",
+        "song": "La canción",
+        "sittingThere": "Sin cobrar",
+        "songBody": "Nadie lo ha reclamado.",
+        "youWroteIt": "La escribiste. Es tuya.",
+        "weGetIt": "Nosotros vamos por ella.",
+        "statWays": "formas de ganar",
+        "statTerritories": "territorios",
+        "statYearsValue": "3 años",
+        "statBackClaim": "retroactivos",
+        "earnings": {
+          "radio": {
+            "title": "Radio y TV",
+            "body": "Cada emisión, en cualquier lugar."
+          },
+          "venues": {
+            "title": "Clubs, bares, tiendas, conciertos",
+            "body": "Si suena, paga."
+          },
+          "streaming": {
+            "title": "Streaming",
+            "body": "La parte autoral — un segundo cheque."
+          },
+          "sync": {
+            "title": "Cine, anuncios, videojuegos",
+            "body": "Tarifas de sincronización cuando colocan tu canción."
+          },
+          "splits": {
+            "title": "Tus splits, asegurados",
+            "body": "Nadie puede reclamar lo que es tuyo."
+          }
+        },
+        "oneTime": "Pago único. Canciones ilimitadas.",
+        "notPerRelease": "No por lanzamiento. Todo lo que has escrito y todo lo que venga.",
+        "commission": "Songdis se queda con el <b>{pct}%</b> de las regalías de autor que cobramos por ti. No se descuenta nada hasta que cobres.",
+        "start": "Empezar a cobrar",
+        "fiveMinutes": "5 minutos. ¿Aún sin PRO? Lo resolvemos."
+      },
+      "checkout": {
+        "serviceValue": "Registro de compositor",
+        "artist": "Artista",
+        "covers": "Incluye",
+        "unlimited": "Canciones ilimitadas",
+        "note": "Esto registra a <b>{artist}</b> como compositor y cubre todas las canciones que ha escrito y las que vengan. Cada artista se registra por separado."
+      },
+      "guide": {
+        "title": "Consigue tu IPI por tu cuenta",
+        "intro": "Cuatro pasos. La mayoría de los artistas termina el papeleo en un día y espera unas semanas el número.",
+        "steps": {
+          "pick": {
+            "title": "Elige tu PRO",
+            "body": "Ve con el país donde vives y actúas. Si estás en Nigeria, es la sociedad nacional."
+          },
+          "gather": {
+            "title": "Reúne tus documentos",
+            "body": "Identificación válida, comprobante de domicilio, datos bancarios y una lista de canciones que has escrito."
+          },
+          "apply": {
+            "title": "Solicita y paga su cuota",
+            "body": "La PRO cobra su propia cuota de afiliación, aparte de Songdis."
+          },
+          "wait": {
+            "title": "Espera tu IPI",
+            "body": "Aparece en tu perfil de miembro cuando te aprueban."
+          }
+        },
+        "haveIpi": "Ya tengo mi IPI",
+        "doItForMe": "Es demasiado, háganlo por mí",
+        "feesNote": "Las cuotas y los plazos cambian. Confirma los vigentes con la PRO antes de solicitar."
+      },
+      "booked": {
+        "title": "Reserva confirmada",
+        "sessionOn": "Sesión el <b>{when}</b>. El enlace está en tu correo y en tus notificaciones de Songdis.",
+        "joinCall": "Unirse a la llamada",
+        "profile": "Perfil de publishing",
+        "pendingIpi": "IPI pendiente",
+        "releases": "Tus lanzamientos",
+        "stillGoing": "Siguen saliendo",
+        "reopen": "Reabriremos tu registro en cuanto te asignen el número — y lo completaremos por ti.",
+        "backToPublishing": "Volver a publishing"
+      },
+      "booking": {
+        "slotsFailed": "No se pudieron cargar los horarios disponibles.",
+        "title": "Reserva tu sesión IPI",
+        "intro": "30 minutos con el equipo de publishing de Songdis, por Google Meet. Trae tu identificación y tu lista de canciones. Horarios en hora de África Occidental.",
+        "noSlots": "No hay horarios disponibles ahora. Inténtalo pronto o usa el formulario de ayuda y te contactaremos.",
+        "continue": "Continuar al pago",
+        "pickTime": "Elige un horario",
+        "serviceValue": "Sesión de registro IPI",
+        "when": "Cuándo",
+        "where": "Dónde",
+        "feeNote": "Esto cubre que Songdis gestione tu solicitud de principio a fin. <b>La cuota de afiliación de tu PRO es aparte</b> y se paga directamente a ella."
+      },
+      "splits": {
+        "title": "Splits",
+        "intro": "Quién escribió cada canción y qué parte tiene cada compositor.",
+        "newSplit": "Nuevo split",
+        "empty": "Aún no hay splits.",
+        "resuming": "Retomando donde se detuvo.",
+        "writersCount": "{count, plural, one {# compositor} other {# compositores}}",
+        "isrcCount": "{count, plural, one {# ISRC} other {# ISRC}}",
+        "status": {
+          "draft": "En cola",
+          "creating": "Creando…",
+          "created": "Creado",
+          "assigning": "Añadiendo ISRC…",
+          "assigned": "ISRC añadidos",
+          "registering": "Registrando…",
+          "registered": "Registrado",
+          "failed": "Requiere atención"
+        },
+        "working": "Procesando…",
+        "continue": "Continuar",
+        "takesAMinute": "Tarda alrededor de un minuto. Puedes salir de esta página.",
+        "submitted": "Enviado. Estamos registrando este split — puede tardar un minuto.",
+        "sharesNote": "Las partes son solo de los compositores — Songdis toma su comisión de la regalía cuando llega, no de este split.",
+        "songTitle": "Título de la canción",
+        "isrcs": "ISRC (opcional)",
+        "isrcsHint": "Sepáralos con comas. Déjalo vacío si la canción aún no ha salido — puedes añadirlos después.",
+        "writers": "Compositores",
+        "total": "{value}% de 100%",
+        "writerName": "Nombre del compositor",
+        "remove": "Quitar",
+        "addWriter": "Añadir compositor",
+        "tooMuch": "Sobra un {value}%.",
+        "stillToAssign": "Falta asignar {value}%.",
+        "exact100": "La editorial rechaza todo lo que no sume exactamente 100%.",
+        "submitting": "Enviando…",
+        "submit": "Enviar split"
+      }
+    },
+    "splitr": {
+      "cancel": "Cancelar",
+      "tryAgain": "Reintentar",
+      "untitled": "Sin título",
+      "release": "Lanzamiento",
+      "newSplitCta": "+ Nuevo split",
+      "collaborators": "Colaboradores",
+      "role": "Rol",
+      "splitPct": "Split %",
+      "you": "(Tú)",
+      "roleCollaborator": "Colaborador",
+      "form": {
+        "defaultName": "Acuerdo de split",
+        "newTitle": "Nuevo acuerdo de split",
+        "editTitle": "Editar acuerdo de split",
+        "track": "Canción",
+        "noReleases": "No se encontraron lanzamientos",
+        "singles": "Sencillos",
+        "trackHint": "Los splits se aplican solo a esta canción. Añade un split distinto para cada canción con colaboradores diferentes.",
+        "splitName": "Nombre del split (opcional)",
+        "splitNamePlaceholder": "p. ej. Split del productor de Gratitude",
+        "yourShare": "Tu parte",
+        "youOwner": "Tú (propietario)",
+        "fullName": "Nombre completo *",
+        "fullNamePlaceholder": "p. ej. Juan Pérez",
+        "email": "Correo del colaborador *",
+        "emailPlaceholder": "p. ej. juanperez@gmail.com",
+        "percentage": "Porcentaje (%)",
+        "percentagePlaceholder": "p. ej. 50",
+        "addCollaborator": "Añadir colaborador",
+        "noteLabel": "NOTA:",
+        "note": "Todas las partes reciben un correo para aceptar el split. El pago se reparte automáticamente en cada ciclo de pagos.",
+        "saving": "Guardando...",
+        "create": "Crear acuerdo de split",
+        "update": "Guardar cambios"
+      },
+      "delete": {
+        "title": "Eliminar acuerdo de split",
+        "body": "¿Seguro que quieres eliminar este acuerdo? Esta acción no se puede deshacer",
+        "deleting": "Eliminando...",
+        "confirm": "Eliminar"
+      },
+      "card": {
+        "pending": "{count, plural, one {# parte pendiente de aceptar} other {# partes pendientes de aceptar}}",
+        "locked": "Bloqueado",
+        "edit": "Editar",
+        "delete": "Eliminar"
+      },
+      "stats": {
+        "active": "Acuerdos activos",
+        "pending": "Pendientes de aceptar"
+      },
+      "ayo": {
+        "label": "Ayo IA · Consejo de splits",
+        "none": "Aún no tienes acuerdos de split. Crea uno para compartir regalías automáticamente con tus colaboradores en cada ciclo de pagos.",
+        "some": "{count, plural, one {Tienes # acuerdo de split activo. Los splits se reparten automáticamente en cada ciclo de pagos.} other {Tienes # acuerdos de split activos. Los splits se reparten automáticamente en cada ciclo de pagos.}}",
+        "create": "Crear acuerdo de split"
+      },
+      "shared": {
+        "title": "Compartidos contigo",
+        "intro": "Partes de regalías que otros artistas te han dado.",
+        "failed": "No pudimos cargar los splits compartidos contigo.",
+        "empty": "Nada todavía. Cuando otro artista te dé una parte de un lanzamiento, aparecerá aquí — con la sesión iniciada en el correo al que se envió la invitación."
+      },
+      "active": {
+        "title": "Splits activos",
+        "loading": "Cargando splits...",
+        "empty": "Aún no hay acuerdos de split."
+      },
+      "viz": {
+        "title": "Visualización del split",
+        "yourShare": "Tu {value}%",
+        "split": "Split",
+        "tracks": "Canciones",
+        "collabCount": "{count, plural, one {# colaborador} other {# colaboradores}}"
+      },
+      "success": {
+        "title": "Acuerdo de split creado",
+        "body": "Tu acuerdo de split se creó correctamente y los colaboradores recibieron un aviso por correo.",
+        "done": "Listo"
+      },
+      "received": {
+        "accepted": "Aceptado",
+        "declined": "Rechazado",
+        "awaiting": "Esperando tu respuesta",
+        "takenDown": "lanzamiento retirado",
+        "decline": "Rechazar",
+        "accept": "Aceptar"
+      }
+    },
+    "migrations": {
+      "title": "Migraciones",
+      "subtitle": "Transfiere lanzamientos desde otra distribuidora — tus ISRC se conservan",
+      "start": "Iniciar una migración",
+      "howItWorks": "Cómo funciona",
+      "how": {
+        "search": "Busca a tu artista en Spotify",
+        "select": "Selecciona los lanzamientos a migrar",
+        "fill": "Completa los datos y sube el audio",
+        "distribute": "Distribuimos a todas las plataformas"
+      },
+      "emptyTitle": "Aún no hay migraciones",
+      "emptyBody": "Trae tus lanzamientos desde DistroKid, TuneCore o cualquier otra distribuidora.",
+      "startFirst": "Iniciar tu primera migración",
+      "untitled": "Sin título",
+      "status": {
+        "submitted": "Enviada",
+        "draft": "Borrador"
+      },
+      "wizard": {
+        "toastTitle": "¡Migración enviada!",
+        "toastBody": "Tu migración se está procesando.",
+        "submitFailed": "El envío falló. Inténtalo de nuevo.",
+        "backToList": "Volver a migraciones",
+        "subtitle": "Encuentra a tu artista en Spotify, elige tus lanzamientos y nosotros hacemos el resto",
+        "steps": {
+          "search": "Buscar artista",
+          "releases": "Elegir lanzamientos",
+          "details": "Completar datos",
+          "confirm": "Enviar"
+        },
+        "searchTitle": "Encuentra a tu artista en Spotify",
+        "searchHint": "Busca por nombre de artista. Te mostraremos todos sus lanzamientos para que elijas qué migrar.",
+        "searchPlaceholder": "p. ej. Burna Boy, Wizkid, Tems...",
+        "searching": "Buscando...",
+        "search": "Buscar",
+        "selectArtist": "Selecciona a tu artista",
+        "differentArtist": "Buscar otro artista",
+        "releasesTitle": "Selecciona los lanzamientos a migrar",
+        "releasesHint": "Elige uno o varios. Puedes subir el audio ahora o guardarlo como borrador.",
+        "total": "{count} en total",
+        "filter": "Filtrar lanzamientos...",
+        "noReleases": "No se encontraron lanzamientos de este artista.",
+        "tracks": "{count, plural, one {# canción} other {# canciones}}",
+        "selected": "{count, plural, one {# lanzamiento seleccionado} other {# lanzamientos seleccionados}}",
+        "loading": "Cargando...",
+        "continue": "Continuar",
+        "back": "Volver",
+        "review": "Revisar y enviar",
+        "reviewTitle": "Revisa antes de enviar",
+        "audioReady": "Audio listo",
+        "noAudio": "Sin audio",
+        "summary": {
+          "label": "Sello",
+          "genre": "Género",
+          "platforms": "Plataformas",
+          "allPlatforms": "Todas las plataformas",
+          "territory": "Territorio",
+          "worldwide": "Mundial",
+          "cLine": "Línea C",
+          "language": "Idioma"
+        },
+        "reminder": "<b>Recordatorio:</b> retirar tu canción de tu distribuidora anterior demasiado pronto puede hacerte perder tus reproducciones y tus inclusiones en playlists. Déjala publicada al menos 4-6 semanas antes de retirarla.",
+        "submitting": "Enviando...",
+        "submit": "Enviar migración"
+      },
+      "details": {
+        "releaseInfo": "Datos del lanzamiento",
+        "label": "Sello *",
+        "labelPlaceholder": "Nombre de tu sello",
+        "primaryGenre": "Género principal *",
+        "selectGenre": "Elige un género...",
+        "secondaryGenre": "Género secundario",
+        "selectSubGenre": "Elige un subgénero...",
+        "primaryFirst": "Elige primero el género principal",
+        "cLine": "Línea C *",
+        "pLine": "Línea P *",
+        "linePlaceholder": "2024 Tu sello",
+        "coverAi": "Uso de IA en la portada",
+        "ai": {
+          "none": "Ninguno",
+          "all": "Total",
+          "some": "Parcial"
+        },
+        "audioFile": "Archivo de audio",
+        "uploading": "Subiendo... {value}%",
+        "uploaded": "Audio subido",
+        "clickToUpload": "Haz clic para subir el audio",
+        "collaborators": "Colaboradores",
+        "add": "Añadir",
+        "noCollaborators": "Aún no hay colaboradores",
+        "name": "Nombre",
+        "types": {
+          "writer": "Compositor",
+          "producer": "Productor",
+          "performer": "Intérprete"
+        },
+        "role": "Rol",
+        "tracks": "Canciones",
+        "uploadTrack": "Subir el audio de esta canción"
+      }
     }
   }
 }

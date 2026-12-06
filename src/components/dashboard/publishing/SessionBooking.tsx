@@ -14,6 +14,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { CalendarClock, Video, Loader2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import {
   formatNaira,
   getSessionSlots,
@@ -30,6 +31,8 @@ export default function SessionBooking({
   artistProfileId: number;
   onBack: () => void;
 }) {
+  const t = useTranslations("dashboard.publishing.booking");
+  const tp = useTranslations("dashboard.publishing");
   const [slots, setSlots] = useState<SessionSlot[]>([]);
   const [chosen, setChosen] = useState<SessionSlot | null>(null);
   const [step, setStep] = useState<"pick" | "confirm">("pick");
@@ -43,13 +46,13 @@ export default function SessionBooking({
     setLoading(false);
 
     if (res.error || !res.data) {
-      setError(res.error ?? "Could not load available times.");
+      setError(res.error ?? t("slotsFailed"));
       return;
     }
 
     setError(null);
     setSlots(res.data.slots);
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     void load();
@@ -67,7 +70,7 @@ export default function SessionBooking({
       setBusy(false);
       // A slot can go between loading the page and paying for it. Reload rather than
       // leaving a dead time selected.
-      setError(res.error ?? "Could not start payment.");
+      setError(res.error ?? tp("paymentFailed"));
       setStep("pick");
       setChosen(null);
       void load();
@@ -84,7 +87,7 @@ export default function SessionBooking({
         onClick={step === "confirm" ? () => setStep("pick") : onBack}
         className="font-body text-xs text-white/40 transition-colors hover:text-white"
       >
-        ← Back
+        ← {tp("back")}
       </button>
 
       <div className="mt-4 flex gap-1.5" aria-hidden>
@@ -101,12 +104,11 @@ export default function SessionBooking({
       {step === "pick" ? (
         <>
           <h2 className="mt-5 font-heading text-xl uppercase leading-[1.2] tracking-wide text-white sm:text-2xl">
-            Book your IPI session
+            {t("title")}
           </h2>
 
           <p className="mt-3 font-body text-sm leading-relaxed text-white/55">
-            30 minutes with the Songdis publishing team, on Google Meet. Bring your ID and
-            your song list. Times are West Africa Time.
+            {t("intro")}
           </p>
 
           {loading ? (
@@ -117,8 +119,7 @@ export default function SessionBooking({
             </div>
           ) : slots.length === 0 ? (
             <p className="mt-6 rounded-xl border border-white/[0.07] bg-white/[0.02] px-4 py-6 text-center font-body text-sm text-white/45">
-              No times are open right now. Try again shortly, or use the help form and we
-              will reach out.
+              {t("noSlots")}
             </p>
           ) : (
             <div className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
@@ -159,41 +160,37 @@ export default function SessionBooking({
             disabled={!chosen}
             className="mt-5 flex min-h-[56px] w-full items-center justify-center rounded-full bg-[#C30100] px-5 font-heading text-xs uppercase tracking-widest text-white transition-colors hover:bg-[#a80000] disabled:cursor-not-allowed disabled:bg-[#C30100]/25 disabled:text-white/50"
           >
-            {chosen ? "Continue to payment" : "Pick a time"}
+            {chosen ? t("continue") : t("pickTime")}
           </button>
         </>
       ) : (
         <>
           <h2 className="mt-5 font-heading text-xl uppercase leading-[1.2] tracking-wide text-white sm:text-2xl">
-            Confirm and pay
+            {tp("confirmAndPay")}
           </h2>
 
           <dl className="mt-5 rounded-xl border border-dashed border-white/15 p-4">
-            <Row label="Service" value="IPI registration session" />
+            <Row label={tp("service")} value={t("serviceValue")} />
             <Row
-              label="When"
+              label={t("when")}
               value={`${chosen?.label_day}, ${chosen?.label_time} WAT`}
               icon={<CalendarClock size={13} className="text-white/40" aria-hidden />}
             />
             <Row
-              label="Where"
+              label={t("where")}
               value="Google Meet"
               icon={<Video size={13} className="text-white/40" aria-hidden />}
             />
 
             <div className="mt-3 border-t border-white/[0.08] pt-3">
-              <Row label="One-time" value={formatNaira(SESSION_PRICE)} accent />
+              <Row label={tp("oneTime")} value={formatNaira(SESSION_PRICE)} accent />
             </div>
           </dl>
 
           {/* The single most important line on this screen. Without it people assume the
               fee covers their PRO membership too, and feel cheated when it does not. */}
           <p className="mt-4 font-body text-xs leading-relaxed text-white/50">
-            This covers Songdis handling your application end to end.{" "}
-            <span className="font-semibold text-white/85">
-              Your PRO&rsquo;s own membership fee is separate
-            </span>{" "}
-            and paid directly to them.
+            {t.rich("feeNote", { b: (c) => <span className="font-semibold text-white/85">{c}</span> })}
           </p>
 
           {error && (
@@ -208,7 +205,7 @@ export default function SessionBooking({
             className="mt-5 flex min-h-[56px] w-full items-center justify-center gap-2 rounded-full bg-[#C30100] px-5 font-heading text-xs uppercase tracking-widest text-white transition-colors hover:bg-[#a80000] disabled:opacity-50"
           >
             {busy && <Loader2 size={14} className="animate-spin" aria-hidden />}
-            {busy ? "Taking you to payment…" : `Pay ${formatNaira(SESSION_PRICE)}`}
+            {busy ? tp("redirecting") : tp("pay", { amount: formatNaira(SESSION_PRICE) })}
           </button>
         </>
       )}

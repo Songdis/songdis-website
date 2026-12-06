@@ -18,6 +18,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
 import { getProfile, type ArtistProfile } from "@/lib/api/auth";
 import AccessCheckout from "@/components/dashboard/publishing/AccessCheckout";
@@ -47,6 +48,7 @@ type Mode =
   | { kind: "list" } | { kind: "ask"; profileId: number } | { kind: "form"; profileId: number } | { kind: "help"; profileId: number };
 
 export default function PublishingPage() {
+  const t = useTranslations("dashboard.publishing.page");
   const [overview, setOverview] = useState<PublishingOverview | null>(null);
   const [profiles, setProfiles] = useState<ArtistProfile[]>([]);
   const [loading, setLoading] = useState(true);
@@ -176,9 +178,9 @@ export default function PublishingPage() {
   const profileName = useCallback(
     (id: number) => {
       const p = profiles.find((x) => x.id === id);
-      return p?.stage_name || p?.full_name || `Artist ${id}`;
+      return p?.stage_name || p?.full_name || t("artistFallback", { id });
     },
-    [profiles]
+    [profiles, t]
   );
 
   /*
@@ -200,7 +202,7 @@ export default function PublishingPage() {
   }, [hasPending, load]);
 
   return (
-    <DashboardLayout pageTitle="Publishing">
+    <DashboardLayout pageTitle={t("pageTitle")}>
       {/*
         720px suits the form flow — a single column of questions reads badly any wider.
         The intro is a two-column pitch and was being crushed into that same width, which
@@ -236,15 +238,15 @@ export default function PublishingPage() {
         ) : mode.kind === "list" ? (
           <>
             <div className="mb-4 inline-flex w-full rounded-full border border-white/[0.07] bg-[#0E0808] p-1">
-              {(["writers", "splits"] as const).map((t) => (
+              {(["writers", "splits"] as const).map((k) => (
                 <button
-                  key={t}
-                  onClick={() => setTab(t)}
+                  key={k}
+                  onClick={() => setTab(k)}
                   className={`min-h-[40px] flex-1 rounded-full font-heading text-[11px] uppercase tracking-widest transition-colors ${
-                    tab === t ? "bg-[#C30100] text-white" : "text-white/45 hover:text-white/80"
+                    tab === k ? "bg-[#C30100] text-white" : "text-white/45 hover:text-white/80"
                   }`}
                 >
-                  {t === "writers" ? "Songwriters" : "Splits"}
+                  {k === "writers" ? t("tabWriters") : t("tabSplits")}
                 </button>
               ))}
             </div>
@@ -348,30 +350,32 @@ function Skeleton() {
 }
 
 function UpgradeNotice() {
+  const t = useTranslations("dashboard.publishing.page");
   return (
     <div className="rounded-2xl border border-white/[0.07] bg-[#140C0C] p-6 text-center">
-      <h2 className="font-heading text-lg uppercase tracking-wide text-white">Publishing</h2>
+      <h2 className="font-heading text-lg uppercase tracking-wide text-white">{t("pageTitle")}</h2>
       <p className="mt-2 font-body text-sm leading-relaxed text-white/55">
-        Register your songwriters with our publisher so your writing share is collected
-        wherever your music is performed. Available on the Growth plan and above.
+        {t("upgradeBody")}
       </p>
       <Link
         href="/dashboard/subscription"
         className="mt-5 inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#C30100] px-6 font-heading text-xs uppercase tracking-widest text-white transition-colors hover:bg-[#a80000]"
       >
-        See plans
+        {t("seePlans")}
       </Link>
     </div>
   );
 }
 
 function StatusPill({ status }: { status: PublishingWriter["status"] }) {
+  const t = useTranslations("dashboard.publishing.page.status");
   const map = {
-    pending: ["Registering…", "border-amber-500/30 bg-amber-500/[0.08] text-amber-300"],
-    registered: ["Registered", "border-green-500/25 bg-green-500/[0.08] text-green-300"],
-    failed: ["Needs attention", "border-[#C30100]/30 bg-[#C30100]/[0.08] text-[#ff6b68]"],
+    pending: "border-amber-500/30 bg-amber-500/[0.08] text-amber-300",
+    registered: "border-green-500/25 bg-green-500/[0.08] text-green-300",
+    failed: "border-[#C30100]/30 bg-[#C30100]/[0.08] text-[#ff6b68]",
   } as const;
-  const [label, cls] = map[status];
+  const cls = map[status];
+  const label = t(status);
 
   return (
     <span className={`inline-flex shrink-0 items-center rounded-full border px-2.5 py-1 font-body text-[11px] ${cls}`}>
@@ -391,34 +395,33 @@ function WriterList({
   configured: boolean;
   onStart: (profileId: number) => void;
 }) {
+  const t = useTranslations("dashboard.publishing.page");
   return (
     <div className="space-y-3">
       <div className="px-1">
-        <h2 className="font-heading text-lg uppercase tracking-wide text-white">Songwriters</h2>
+        <h2 className="font-heading text-lg uppercase tracking-wide text-white">{t("tabWriters")}</h2>
         <p className="mt-1 font-body text-xs leading-relaxed text-white/45">
-          One songwriter per artist. We register them with our publisher so their writing
-          share is collected.
+          {t("writersIntro")}
         </p>
       </div>
 
       {!configured && (
         <div className="rounded-xl border border-amber-500/25 bg-amber-500/[0.07] px-4 py-3">
           <p className="font-body text-xs leading-relaxed text-white/75">
-            Publishing is not switched on for this environment yet. You can look, but
-            registrations will not go through.
+            {t("notConfigured")}
           </p>
         </div>
       )}
 
       {profiles.length === 0 && (
         <p className="rounded-xl border border-white/[0.07] bg-[#140C0C] px-4 py-6 text-center font-body text-sm text-white/45">
-          You have no artist profiles yet.
+          {t("noProfiles")}
         </p>
       )}
 
       {profiles.map((p) => {
         const writer = writerFor(p.id);
-        const name = p.stage_name || p.full_name || `Artist ${p.id}`;
+        const name = p.stage_name || p.full_name || t("artistFallback", { id: p.id });
 
         return (
           <div key={p.id} className="rounded-xl border border-white/[0.07] bg-[#140C0C] p-4">
@@ -430,7 +433,7 @@ function WriterList({
                     {writer.first_name} {writer.last_name} · {writer.affiliation} · IPI {writer.ipi}
                   </p>
                 ) : (
-                  <p className="mt-0.5 font-body text-xs text-white/40">No songwriter registered</p>
+                  <p className="mt-0.5 font-body text-xs text-white/40">{t("noWriter")}</p>
                 )}
               </div>
               {writer && <StatusPill status={writer.status} />}
@@ -447,7 +450,7 @@ function WriterList({
                 onClick={() => onStart(p.id)}
                 className="mt-3 flex min-h-[44px] w-full items-center justify-center rounded-full border border-white/15 font-heading text-[11px] uppercase tracking-widest text-white transition-colors hover:border-white/35"
               >
-                {writer ? "Try again" : "Register songwriter"}
+                {writer ? t("tryAgain") : t("registerWriter")}
               </button>
             )}
           </div>
@@ -485,22 +488,20 @@ function ProQuestion({
   onNo: () => void;
   onBack: () => void;
 }) {
+  const t = useTranslations("dashboard.publishing.page.ask");
   return (
     <div className="mx-auto max-w-[520px] rounded-2xl border border-white/[0.07] bg-[#140C0C] p-5 sm:p-6">
       <BackLink onClick={onBack} />
       <StepBar active={0} />
 
       <h2 className="mt-5 font-heading text-xl uppercase leading-[1.2] tracking-wide text-white sm:text-2xl">
-        Is {artist} registered with a PRO?
+        {t("title", { artist })}
       </h2>
 
       {/* Names the local PRO as well as the international ones — most artists reading this
           are in Nigeria, and a list of only US and UK bodies reads as "not for me". */}
       <p className="mt-3 font-body text-sm leading-relaxed text-white/55">
-        A PRO — a performing rights organisation like PRS, ASCAP, BMI, or the national PRO
-        here in Nigeria — collects songwriting royalties. When you join one, they issue you
-        an <b className="text-white/85">IPI number</b>. We need that number to register you
-        as a songwriter.
+        {t.rich("body", { b: (c) => <b className="text-white/85">{c}</b> })}
       </p>
 
       <div className="mt-6 space-y-2.5">
@@ -508,13 +509,13 @@ function ProQuestion({
           onClick={onYes}
           className="flex min-h-[56px] w-full items-center justify-center rounded-full bg-[#C30100] px-5 font-heading text-xs uppercase tracking-widest text-white transition-colors hover:bg-[#a80000]"
         >
-          Yes — I have my IPI
+          {t("yes")}
         </button>
         <button
           onClick={onNo}
           className="flex min-h-[56px] w-full items-center justify-center rounded-full border border-white/20 px-5 font-heading text-xs uppercase tracking-widest text-white transition-colors hover:border-white/40"
         >
-          Not yet — help me get one
+          {t("no")}
         </button>
       </div>
     </div>
@@ -534,6 +535,7 @@ function WriterForm({
   onBack: () => void;
   onDone: (message: string) => void;
 }) {
+  const t = useTranslations("dashboard.publishing.page.form");
   const [first, setFirst] = useState("");
   const [last, setLast] = useState("");
   const [email, setEmail] = useState("");
@@ -566,59 +568,55 @@ function WriterForm({
       return;
     }
 
-    onDone("Submitted. We are registering this songwriter — it usually takes a minute.");
+    onDone(t("submitted"));
   };
 
   return (
     <div className="rounded-2xl border border-white/[0.07] bg-[#140C0C] p-5 sm:p-6">
       <BackLink onClick={onBack} />
       <h2 className="mt-3 font-heading text-lg uppercase tracking-wide text-white">
-        Songwriter for {artist}
+        {t("title", { artist })}
       </h2>
       <p className="mt-2 font-body text-xs leading-relaxed text-white/50">
-        Use the writer&rsquo;s <b className="text-white/75">legal name</b>, exactly as their PRO
-        holds it — not a stage name. A stage name here cannot be matched to a real person and
-        the registration is rejected.
+        {t.rich("legalNote", { b: (c) => <b className="text-white/75">{c}</b> })}
       </p>
 
       <div className="mt-5 space-y-3.5">
-        <Field label="First name (legal)">
+        <Field label={t("firstName")}>
           <input value={first} onChange={(e) => setFirst(e.target.value)} className={inputCls} autoComplete="given-name" />
         </Field>
-        <Field label="Last name (legal)">
+        <Field label={t("lastName")}>
           <input value={last} onChange={(e) => setLast(e.target.value)} className={inputCls} autoComplete="family-name" />
         </Field>
-        <Field label="Email">
+        <Field label={t("email")}>
           <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" inputMode="email" className={inputCls} autoComplete="email" />
         </Field>
 
-        <Field label="Which PRO issued the IPI?">
+        <Field label={t("whichPro")}>
           <select value={affiliation} onChange={(e) => setAffiliation(e.target.value)} className={inputCls}>
-            <option value="">Choose one…</option>
+            <option value="">{t("chooseOne")}</option>
             {affiliations.map((a) => (
               <option key={a} value={a}>
                 {a}
-                {AFFILIATION_HINTS[a] ? ` — ${AFFILIATION_HINTS[a]}` : ""}
+                {AFFILIATION_HINTS[a] ? ` — ${t.has(`proHints.${a}`) ? t(`proHints.${a}`) : AFFILIATION_HINTS[a]}` : ""}
               </option>
             ))}
           </select>
           <p className="mt-1.5 font-body text-[11px] leading-relaxed text-white/35">
-            This has to be the PRO that gave you the number below. A mismatch fails later,
-            after we have told you it worked.
+            {t("proHint")}
           </p>
         </Field>
 
-        <Field label="IPI number">
+        <Field label={t("ipi")}>
           <input
             value={ipi}
             onChange={(e) => setIpi(e.target.value)}
             inputMode="numeric"
-            placeholder="e.g. 7806814"
+            placeholder={t("ipiPlaceholder")}
             className={inputCls}
           />
           <p className="mt-1.5 font-body text-[11px] leading-relaxed text-white/35">
-            Digits only — your PRO shows it on your membership profile. It is usually 7 to 11
-            digits.
+            {t("ipiHint")}
           </p>
         </Field>
 
@@ -633,7 +631,7 @@ function WriterForm({
           disabled={!ready}
           className="flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#C30100] px-5 font-heading text-xs uppercase tracking-widest text-white transition-colors hover:bg-[#a80000] disabled:cursor-not-allowed disabled:opacity-40"
         >
-          {busy ? "Submitting…" : "Register songwriter"}
+          {busy ? t("submitting") : t("register")}
         </button>
       </div>
     </div>
@@ -651,6 +649,8 @@ function HelpForm({
   onBack: () => void;
   onDone: (message: string) => void;
 }) {
+  const t = useTranslations("dashboard.publishing.page.form");
+  const th = useTranslations("dashboard.publishing.page.help");
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -679,44 +679,39 @@ function HelpForm({
       return;
     }
 
-    onDone("Thanks — our team will be in touch about getting you affiliated.");
+    onDone(th("submitted"));
   };
 
   return (
     <div className="rounded-2xl border border-white/[0.07] bg-[#140C0C] p-5 sm:p-6">
       <BackLink onClick={onBack} />
       <h2 className="mt-3 font-heading text-lg uppercase leading-tight tracking-wide text-white">
-        Let&rsquo;s get {artist} affiliated
+        {th("title", { artist })}
       </h2>
 
       <div className="mt-3 space-y-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-4">
         <p className="font-body text-xs leading-relaxed text-white/60">
-          You can&rsquo;t be registered as a songwriter without an IPI, and only a PRO can
-          issue one. Joining is something you do once, and it is what makes your songwriting
-          royalties collectable at all.
+          {th("body1")}
         </p>
         <p className="font-body text-xs leading-relaxed text-white/60">
-          Most artists we work with join <b className="text-white/80">ASCAP</b> or{" "}
-          <b className="text-white/80">BMI</b>, which accept international writers, or{" "}
-          <b className="text-white/80">COSON</b> / <b className="text-white/80">MCSN</b> in
-          Nigeria. Leave your details and we will walk you through it.
+          {th.rich("body2", { b: (c) => <b className="text-white/80">{c}</b> })}
         </p>
       </div>
 
       <div className="mt-4 space-y-3.5">
-        <Field label="Email">
+        <Field label={t("email")}>
           <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" inputMode="email" className={inputCls} autoComplete="email" />
         </Field>
-        <Field label="Full name (optional)">
+        <Field label={th("fullName")}>
           <input value={name} onChange={(e) => setName(e.target.value)} className={inputCls} />
         </Field>
-        <Field label="Phone or WhatsApp (optional)">
+        <Field label={th("phone")}>
           <input value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" className={inputCls} autoComplete="tel" />
         </Field>
-        <Field label="Country (optional)">
+        <Field label={th("country")}>
           <input value={country} onChange={(e) => setCountry(e.target.value)} className={inputCls} />
         </Field>
-        <Field label="Anything we should know? (optional)">
+        <Field label={th("note")}>
           <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3} className={`${inputCls} resize-none`} />
         </Field>
 
@@ -731,7 +726,7 @@ function HelpForm({
           disabled={!email.trim() || busy}
           className="flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#C30100] px-5 font-heading text-xs uppercase tracking-widest text-white transition-colors hover:bg-[#a80000] disabled:cursor-not-allowed disabled:opacity-40"
         >
-          {busy ? "Sending…" : "Ask for help"}
+          {busy ? th("sending") : th("ask")}
         </button>
       </div>
     </div>
@@ -755,12 +750,13 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 }
 
 function BackLink({ onClick }: { onClick: () => void }) {
+  const t = useTranslations("dashboard.publishing");
   return (
     <button
       onClick={onClick}
       className="font-body text-xs text-white/40 transition-colors hover:text-white"
     >
-      ← Back
+      ← {t("back")}
     </button>
   );
 }

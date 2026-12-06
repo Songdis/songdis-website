@@ -2327,6 +2327,415 @@
       "copy": "Copy",
       "close": "Close",
       "sending": "Sending…"
+    },
+    "publishing": {
+      "back": "Back",
+      "paymentFailed": "Could not start payment.",
+      "confirmAndPay": "Confirm and pay",
+      "service": "Service",
+      "oneTime": "One-time",
+      "redirecting": "Taking you to payment…",
+      "pay": "Pay {amount}",
+      "page": {
+        "pageTitle": "Publishing",
+        "artistFallback": "Artist {id}",
+        "tabWriters": "Songwriters",
+        "tabSplits": "Splits",
+        "upgradeBody": "Register your songwriters with our publisher so your writing share is collected wherever your music is performed. Available on the Growth plan and above.",
+        "seePlans": "See plans",
+        "status": {
+          "pending": "Registering…",
+          "registered": "Registered",
+          "failed": "Needs attention"
+        },
+        "writersIntro": "One songwriter per artist. We register them with our publisher so their writing share is collected.",
+        "notConfigured": "Publishing is not switched on for this environment yet. You can look, but registrations will not go through.",
+        "noProfiles": "You have no artist profiles yet.",
+        "noWriter": "No songwriter registered",
+        "tryAgain": "Try again",
+        "registerWriter": "Register songwriter",
+        "ask": {
+          "title": "Is {artist} registered with a PRO?",
+          "body": "A PRO — a performing rights organisation like PRS, ASCAP, BMI, or the national PRO here in Nigeria — collects songwriting royalties. When you join one, they issue you an <b>IPI number</b>. We need that number to register you as a songwriter.",
+          "yes": "Yes — I have my IPI",
+          "no": "Not yet — help me get one"
+        },
+        "form": {
+          "submitted": "Submitted. We are registering this songwriter — it usually takes a minute.",
+          "title": "Songwriter for {artist}",
+          "legalNote": "Use the writer’s <b>legal name</b>, exactly as their PRO holds it — not a stage name. A stage name here cannot be matched to a real person and the registration is rejected.",
+          "firstName": "First name (legal)",
+          "lastName": "Last name (legal)",
+          "email": "Email",
+          "whichPro": "Which PRO issued the IPI?",
+          "chooseOne": "Choose one…",
+          "proHint": "This has to be the PRO that gave you the number below. A mismatch fails later, after we have told you it worked.",
+          "ipi": "IPI number",
+          "ipiPlaceholder": "e.g. 7806814",
+          "ipiHint": "Digits only — your PRO shows it on your membership profile. It is usually 7 to 11 digits.",
+          "submitting": "Submitting…",
+          "register": "Register songwriter",
+          "proHints": {
+            "ASCAP": "United States",
+            "BMI": "United States",
+            "SESAC": "United States",
+            "PRS": "United Kingdom",
+            "SACEM": "France",
+            "GEMA": "Germany",
+            "SOCAN": "Canada",
+            "APRA": "Australia / New Zealand",
+            "SAMRO": "South Africa",
+            "COSON": "Nigeria",
+            "MCSN": "Nigeria",
+            "GHAMRO": "Ghana",
+            "OTHER": "Somewhere else"
+          }
+        },
+        "help": {
+          "submitted": "Thanks — our team will be in touch about getting you affiliated.",
+          "title": "Let’s get {artist} affiliated",
+          "body1": "You can’t be registered as a songwriter without an IPI, and only a PRO can issue one. Joining is something you do once, and it is what makes your songwriting royalties collectable at all.",
+          "body2": "Most artists we work with join <b>ASCAP</b> or <b>BMI</b>, which accept international writers, or <b>COSON</b> / <b>MCSN</b> in Nigeria. Leave your details and we will walk you through it.",
+          "fullName": "Full name (optional)",
+          "phone": "Phone or WhatsApp (optional)",
+          "country": "Country (optional)",
+          "note": "Anything we should know? (optional)",
+          "sending": "Sending…",
+          "ask": "Ask for help"
+        }
+      },
+      "intro": {
+        "badge": "For songwriters",
+        "headline": "There is money in your name you never collected",
+        "alreadyEarned": "Already earned",
+        "claimBack": "Claim up to<br></br>3 years back",
+        "today": "Today",
+        "oldSongs": "Your old songs have been earning writer royalties all this time.",
+        "twoCheques": "Every play makes two cheques.",
+        "recording": "The recording",
+        "paid": "Paid",
+        "recordingBody": "You already get this one.",
+        "song": "The song",
+        "sittingThere": "Sitting there",
+        "songBody": "Nobody has claimed it.",
+        "youWroteIt": "You wrote it. You own it.",
+        "weGetIt": "We go and get it.",
+        "statWays": "ways it earns",
+        "statTerritories": "territories",
+        "statYearsValue": "3 yrs",
+        "statBackClaim": "back-claim",
+        "earnings": {
+          "radio": {
+            "title": "Radio and TV",
+            "body": "Every spin, anywhere."
+          },
+          "venues": {
+            "title": "Clubs, bars, shops, shows",
+            "body": "If it plays, it pays."
+          },
+          "streaming": {
+            "title": "Streaming",
+            "body": "The writer share — a second cheque."
+          },
+          "sync": {
+            "title": "Film, ads, games",
+            "body": "Sync fees when your song is placed."
+          },
+          "splits": {
+            "title": "Your splits, locked",
+            "body": "Nobody can claim what is yours."
+          }
+        },
+        "oneTime": "One time. Unlimited songs.",
+        "notPerRelease": "Not per release. Everything you have written, and everything next.",
+        "commission": "Songdis keeps <b>{pct}%</b> of the writer royalties we collect for you. Nothing is taken until you are paid.",
+        "start": "Start collecting",
+        "fiveMinutes": "5 minutes. No PRO yet? We sort it."
+      },
+      "checkout": {
+        "serviceValue": "Songwriter registration",
+        "artist": "Artist",
+        "covers": "Covers",
+        "unlimited": "Unlimited songs",
+        "note": "This registers <b>{artist}</b> as a songwriter and covers every song they have written and everything next. Each artist is registered separately."
+      },
+      "guide": {
+        "title": "Getting your IPI yourself",
+        "intro": "Four steps. Most artists finish the paperwork in a day and wait a few weeks for the number.",
+        "steps": {
+          "pick": {
+            "title": "Pick your PRO",
+            "body": "Go with the country you live and perform in. If you’re in Nigeria, that’s the national PRO here."
+          },
+          "gather": {
+            "title": "Gather your documents",
+            "body": "Valid ID, proof of address, bank details, and a list of songs you’ve written."
+          },
+          "apply": {
+            "title": "Apply and pay their fee",
+            "body": "The PRO charges its own membership fee, separate from Songdis."
+          },
+          "wait": {
+            "title": "Wait for your IPI",
+            "body": "It appears on your membership profile once you’re approved."
+          }
+        },
+        "haveIpi": "I have my IPI now",
+        "doItForMe": "This is too much, do it for me",
+        "feesNote": "Fees and timelines change. Confirm the current ones with the PRO before you apply."
+      },
+      "booked": {
+        "title": "You’re booked",
+        "sessionOn": "Session on <b>{when}</b>. The link is in your email and your Songdis notifications.",
+        "joinCall": "Join the call",
+        "profile": "Publishing profile",
+        "pendingIpi": "Pending IPI",
+        "releases": "Your releases",
+        "stillGoing": "Still going out",
+        "reopen": "We’ll open your registration back up the moment your number is issued — and fill it in for you.",
+        "backToPublishing": "Back to publishing"
+      },
+      "booking": {
+        "slotsFailed": "Could not load available times.",
+        "title": "Book your IPI session",
+        "intro": "30 minutes with the Songdis publishing team, on Google Meet. Bring your ID and your song list. Times are West Africa Time.",
+        "noSlots": "No times are open right now. Try again shortly, or use the help form and we will reach out.",
+        "continue": "Continue to payment",
+        "pickTime": "Pick a time",
+        "serviceValue": "IPI registration session",
+        "when": "When",
+        "where": "Where",
+        "feeNote": "This covers Songdis handling your application end to end. <b>Your PRO’s own membership fee is separate</b> and paid directly to them."
+      },
+      "splits": {
+        "title": "Splits",
+        "intro": "Who wrote each song, and what share each writer holds.",
+        "newSplit": "New split",
+        "empty": "No splits yet.",
+        "resuming": "Picking up where it stopped.",
+        "writersCount": "{count, plural, one {# writer} other {# writers}}",
+        "isrcCount": "{count, plural, one {# ISRC} other {# ISRCs}}",
+        "status": {
+          "draft": "Queued",
+          "creating": "Creating…",
+          "created": "Created",
+          "assigning": "Attaching ISRCs…",
+          "assigned": "ISRCs attached",
+          "registering": "Registering…",
+          "registered": "Registered",
+          "failed": "Needs attention"
+        },
+        "working": "Working…",
+        "continue": "Continue",
+        "takesAMinute": "This takes about a minute. You can leave this page.",
+        "submitted": "Submitted. We are registering this split — it can take a minute.",
+        "sharesNote": "Shares are the writers’ only — Songdis takes its cut from the royalty when it arrives, not from this split.",
+        "songTitle": "Song title",
+        "isrcs": "ISRCs (optional)",
+        "isrcsHint": "Separate with commas. Leave blank if the song is not out yet — you can add them later.",
+        "writers": "Writers",
+        "total": "{value}% of 100%",
+        "writerName": "Writer name",
+        "remove": "Remove",
+        "addWriter": "Add a writer",
+        "tooMuch": "That is {value}% too much.",
+        "stillToAssign": "{value}% still to assign.",
+        "exact100": "The publisher rejects anything that is not exactly 100%.",
+        "submitting": "Submitting…",
+        "submit": "Submit split"
+      }
+    },
+    "splitr": {
+      "cancel": "Cancel",
+      "tryAgain": "Try again",
+      "untitled": "Untitled",
+      "release": "Release",
+      "newSplitCta": "+ New Split",
+      "collaborators": "Collaborators",
+      "role": "Role",
+      "splitPct": "Split %",
+      "you": "(You)",
+      "roleCollaborator": "Collaborator",
+      "form": {
+        "defaultName": "Split Agreement",
+        "newTitle": "New Split Agreement",
+        "editTitle": "Edit Split Agreement",
+        "track": "Track",
+        "noReleases": "No releases found",
+        "singles": "Singles",
+        "trackHint": "Splits apply to this track alone. Add a separate split for each song that has different collaborators.",
+        "splitName": "Split Name (Optional)",
+        "splitNamePlaceholder": "e.g. Producer Split for Gratitude",
+        "yourShare": "Your Share",
+        "youOwner": "You (Owner)",
+        "fullName": "Full Name *",
+        "fullNamePlaceholder": "e.g John Doe",
+        "email": "Collaborator Email *",
+        "emailPlaceholder": "e.g johndoe@gmail.com",
+        "percentage": "Split Percentage (%)",
+        "percentagePlaceholder": "e.g 50",
+        "addCollaborator": "Add Collaborator",
+        "noteLabel": "NOTE:",
+        "note": "All parties get an email to accept split. Payment is distributed automatically during each payout cycle.",
+        "saving": "Saving...",
+        "create": "Create Split Agreement",
+        "update": "Update Changes"
+      },
+      "delete": {
+        "title": "Delete Split Agreement",
+        "body": "Are you sure you want to delete this agreement? This action cannot be undone",
+        "deleting": "Deleting...",
+        "confirm": "Delete"
+      },
+      "card": {
+        "pending": "{count, plural, one {# party pending acceptance} other {# parties pending acceptance}}",
+        "locked": "Locked",
+        "edit": "Edit",
+        "delete": "Delete"
+      },
+      "stats": {
+        "active": "Active Agreements",
+        "pending": "Pending Acceptance"
+      },
+      "ayo": {
+        "label": "Ayo AI · Split Advice",
+        "none": "You have no split agreements yet. Create one to automatically share royalties with collaborators on each payout cycle.",
+        "some": "{count, plural, one {You have # active split agreement. Splits are distributed automatically on each payout cycle.} other {You have # active split agreements. Splits are distributed automatically on each payout cycle.}}",
+        "create": "Create split agreement"
+      },
+      "shared": {
+        "title": "Shared with you",
+        "intro": "Royalty shares other artists have given you.",
+        "failed": "We could not load the splits shared with you.",
+        "empty": "Nothing yet. When another artist gives you a share of a release, it appears here — signed in with the email the invitation was sent to."
+      },
+      "active": {
+        "title": "Active Splits",
+        "loading": "Loading splits...",
+        "empty": "No split agreements yet."
+      },
+      "viz": {
+        "title": "Split Visualization",
+        "yourShare": "Your {value}%",
+        "split": "Split",
+        "tracks": "Tracks",
+        "collabCount": "{count, plural, one {# collaborator} other {# collaborators}}"
+      },
+      "success": {
+        "title": "Split Agreement Created",
+        "body": "Your split agreement has been successfully created and collaborators have been notified via email.",
+        "done": "Done"
+      },
+      "received": {
+        "accepted": "Accepted",
+        "declined": "Declined",
+        "awaiting": "Awaiting you",
+        "takenDown": "release taken down",
+        "decline": "Decline",
+        "accept": "Accept"
+      }
+    },
+    "migrations": {
+      "title": "Migrations",
+      "subtitle": "Transfer releases from another distributor — your ISRCs stay intact",
+      "start": "Start a Migration",
+      "howItWorks": "How it works",
+      "how": {
+        "search": "Search your artist on Spotify",
+        "select": "Select releases to migrate",
+        "fill": "Fill details & upload audio",
+        "distribute": "We distribute to all platforms"
+      },
+      "emptyTitle": "No migrations yet",
+      "emptyBody": "Bring your releases from DistroKid, TuneCore, or any other distributor.",
+      "startFirst": "Start your first migration",
+      "untitled": "Untitled",
+      "status": {
+        "submitted": "Submitted",
+        "draft": "Draft"
+      },
+      "wizard": {
+        "toastTitle": "Migration submitted!",
+        "toastBody": "Your migration is now being processed.",
+        "submitFailed": "Submission failed. Please try again.",
+        "backToList": "Back to Migrations",
+        "subtitle": "Find your artist on Spotify, pick your releases, and we handle the rest",
+        "steps": {
+          "search": "Find Artist",
+          "releases": "Pick Releases",
+          "details": "Fill Details",
+          "confirm": "Submit"
+        },
+        "searchTitle": "Find your artist on Spotify",
+        "searchHint": "Search by artist name. We will show all their releases so you can pick what to migrate.",
+        "searchPlaceholder": "e.g. Burna Boy, Wizkid, Tems...",
+        "searching": "Searching...",
+        "search": "Search",
+        "selectArtist": "Select your artist",
+        "differentArtist": "Search a different artist",
+        "releasesTitle": "Select releases to migrate",
+        "releasesHint": "Pick one or more. You can upload audio now or save as draft.",
+        "total": "{count} total",
+        "filter": "Filter releases...",
+        "noReleases": "No releases found for this artist.",
+        "tracks": "{count, plural, one {# track} other {# tracks}}",
+        "selected": "{count, plural, one {# release selected} other {# releases selected}}",
+        "loading": "Loading...",
+        "continue": "Continue",
+        "back": "Back",
+        "review": "Review & Submit",
+        "reviewTitle": "Review before submitting",
+        "audioReady": "Audio ready",
+        "noAudio": "No audio",
+        "summary": {
+          "label": "Label",
+          "genre": "Genre",
+          "platforms": "Platforms",
+          "allPlatforms": "All platforms",
+          "territory": "Territory",
+          "worldwide": "Worldwide",
+          "cLine": "C Line",
+          "language": "Language"
+        },
+        "reminder": "<b>Reminder:</b> Removing your song from your previous distributor too soon can cause you to lose your stream counts and playlist placements. Leave it live for at least 4-6 weeks before taking it down.",
+        "submitting": "Submitting...",
+        "submit": "Submit Migration"
+      },
+      "details": {
+        "releaseInfo": "Release Info",
+        "label": "Label *",
+        "labelPlaceholder": "Your label name",
+        "primaryGenre": "Primary genre *",
+        "selectGenre": "Select genre...",
+        "secondaryGenre": "Secondary genre",
+        "selectSubGenre": "Select sub-genre...",
+        "primaryFirst": "Select primary genre first",
+        "cLine": "C Line *",
+        "pLine": "P Line *",
+        "linePlaceholder": "2024 Your Label",
+        "coverAi": "Cover art AI use",
+        "ai": {
+          "none": "None",
+          "all": "All",
+          "some": "Some"
+        },
+        "audioFile": "Audio File",
+        "uploading": "Uploading... {value}%",
+        "uploaded": "Audio uploaded",
+        "clickToUpload": "Click to upload audio",
+        "collaborators": "Collaborators",
+        "add": "Add",
+        "noCollaborators": "No collaborators added yet",
+        "name": "Name",
+        "types": {
+          "writer": "Writer",
+          "producer": "Producer",
+          "performer": "Performer"
+        },
+        "role": "Role",
+        "tracks": "Tracks",
+        "uploadTrack": "Upload audio for this track"
+      }
     }
   }
 }
