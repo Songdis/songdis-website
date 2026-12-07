@@ -12,6 +12,17 @@ export function storeName(key: string, other: string): string {
   return STORES[key] ?? other;
 }
 
+const SOCIAL: Record<string, string> = {
+  tiktok: "TikTok",
+  meta: "Instagram & Facebook",
+  youtube: "YouTube",
+  snapchat: "Snapchat",
+};
+
+export function socialName(key: string, other: string): string {
+  return SOCIAL[key] ?? other;
+}
+
 export function countryName(code: string, locale: string): string {
   try {
     return new Intl.DisplayNames([locale, "en"], { type: "region" }).of(code.toUpperCase()) ?? code;

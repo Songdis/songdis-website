@@ -3491,9 +3491,21 @@
         "topCountry": "热门国家",
         "topStore": "热门平台",
         "releases": "发行作品",
-        "rank": "SongDis 前 {percent}%"
+        "rank": "SongDis 前 {percent}%",
+        "tiktok": "TikTok 观看"
       },
-      "otherStores": "其他平台"
+      "otherStores": "其他平台",
+      "social": {
+        "kicker": "用你的声音创作",
+        "tiktokTitle": "你的音乐在 TikTok 上被播放了",
+        "tiktokUnit": "次",
+        "ugcTitle": "你的音乐出现在视频中，被观看了",
+        "ugcUnit": "次（TikTok、Instagram、YouTube 等）",
+        "tiktokTop": "TikTok 热门",
+        "views": "{count} 次观看",
+        "ugcLine": "{count} 次观看来自用你的音乐制作的视频",
+        "through": "统计至{month}"
+      }
     }
   },
   "billing": {

@@ -120,22 +120,26 @@ export async function drawSoFarCard(recap: SoFarRecap, h: Helpers): Promise<Blob
   const rows: [string, string][] = [];
   if (recap.top_tracks[0]) rows.push([h.t("card.topSong"), recap.top_tracks[0].title]);
   if (recap.top_countries[0]) rows.push([h.t("card.topCountry"), countryName(recap.top_countries[0].code, h.locale)]);
-  if (recap.platforms[0]) rows.push([h.t("card.topStore"), storeName(recap.platforms[0].key, h.otherStores)]);
+  const store = recap.platforms.find((p) => p.streams > 0);
+  if (store) rows.push([h.t("card.topStore"), storeName(store.key, h.otherStores)]);
+  if (recap.social && recap.social.tiktok_views > 0) rows.push([h.t("card.tiktok"), h.number(recap.social.tiktok_views)]);
   if (recap.releases.count > 0) rows.push([h.t("card.releases"), h.number(recap.releases.count)]);
 
   y += 110;
+  const limit = H - PAD - 30 - 96 - 40 - (recap.rank_percent ? 120 : 0);
   for (const [label, value] of rows) {
+    if (y + 100 > limit) break;
     ctx.fillStyle = "rgba(255,255,255,0.15)";
     ctx.fillRect(PAD, y - 40, inner, 2);
     y += 40;
     ctx.fillStyle = "rgba(255,255,255,0.6)";
     ctx.font = `600 30px ${body}`;
     ctx.fillText(label.toUpperCase(), x, y);
-    y += 70;
+    y += 64;
     ctx.fillStyle = "#FFFFFF";
-    ctx.font = `700 54px ${body}`;
+    ctx.font = `700 52px ${body}`;
     for (const line of wrap(ctx, value, inner, 1)) ctx.fillText(line, x, y);
-    y += 90;
+    y += 80;
   }
 
   if (recap.rank_percent) {

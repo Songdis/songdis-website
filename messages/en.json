@@ -3491,9 +3491,21 @@
         "topCountry": "Top country",
         "topStore": "Top store",
         "releases": "Releases",
-        "rank": "Top {percent}% on SongDis"
+        "rank": "Top {percent}% on SongDis",
+        "tiktok": "TikTok views"
       },
-      "otherStores": "Other stores"
+      "otherStores": "Other stores",
+      "social": {
+        "kicker": "Made with your sound",
+        "tiktokTitle": "Your music was played",
+        "tiktokUnit": "times on TikTok",
+        "ugcTitle": "Your music was in videos seen",
+        "ugcUnit": "times on TikTok, Instagram, YouTube and more",
+        "tiktokTop": "Top on TikTok",
+        "views": "{count} views",
+        "ugcLine": "{count} views on videos people made with your music",
+        "through": "Counted through {month}"
+      }
     }
   },
   "billing": {

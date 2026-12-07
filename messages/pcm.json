@@ -3491,9 +3491,21 @@
         "topCountry": "Top country",
         "topStore": "Top store",
         "releases": "Releases",
-        "rank": "Top {percent}% for SongDis"
+        "rank": "Top {percent}% for SongDis",
+        "tiktok": "TikTok views"
       },
-      "otherStores": "Other stores"
+      "otherStores": "Other stores",
+      "social": {
+        "kicker": "Dem use your sound make am",
+        "tiktokTitle": "Dem play your music",
+        "tiktokUnit": "times for TikTok",
+        "ugcTitle": "Your music dey inside videos wey people watch",
+        "ugcUnit": "times for TikTok, Instagram, YouTube and more",
+        "tiktokTop": "Top for TikTok",
+        "views": "{count} views",
+        "ugcLine": "{count} views for videos wey people use your music make",
+        "through": "We count reach {month}"
+      }
     }
   },
   "billing": {

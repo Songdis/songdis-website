@@ -3491,9 +3491,21 @@
         "topCountry": "Orílẹ̀-èdè tó ga jù",
         "topStore": "Pèpéle tó ga jù",
         "releases": "Iṣẹ́ tí a gbé jáde",
-        "rank": "{percent}% tó ga jù lórí SongDis"
+        "rank": "{percent}% tó ga jù lórí SongDis",
+        "tiktok": "Ìwò TikTok"
       },
-      "otherStores": "Àwọn pèpéle mìíràn"
+      "otherStores": "Àwọn pèpéle mìíràn",
+      "social": {
+        "kicker": "A fi ohùn rẹ ṣe é",
+        "tiktokTitle": "Wọ́n ṣe orin rẹ",
+        "tiktokUnit": "ìgbà lórí TikTok",
+        "ugcTitle": "Orin rẹ wà nínú àwọn fídíò tí wọ́n wò",
+        "ugcUnit": "ìgbà lórí TikTok, Instagram, YouTube àti àwọn míì",
+        "tiktokTop": "Òkè lórí TikTok",
+        "views": "Ìwò {count}",
+        "ugcLine": "Ìwò {count} lórí fídíò tí àwọn ènìyàn fi orin rẹ ṣe",
+        "through": "A kà á títí di {month}"
+      }
     }
   },
   "billing": {

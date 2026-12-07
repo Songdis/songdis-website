@@ -3491,9 +3491,21 @@
         "topCountry": "الدولة الأبرز",
         "topStore": "المنصة الأبرز",
         "releases": "الإصدارات",
-        "rank": "ضمن أعلى {percent}% على SongDis"
+        "rank": "ضمن أعلى {percent}% على SongDis",
+        "tiktok": "مشاهدات TikTok"
       },
-      "otherStores": "منصات أخرى"
+      "otherStores": "منصات أخرى",
+      "social": {
+        "kicker": "صُنع بصوتك",
+        "tiktokTitle": "تم تشغيل موسيقاك",
+        "tiktokUnit": "مرة على TikTok",
+        "ugcTitle": "ظهرت موسيقاك في فيديوهات شوهدت",
+        "ugcUnit": "مرة على TikTok وInstagram وYouTube وغيرها",
+        "tiktokTop": "الأعلى على TikTok",
+        "views": "{count} مشاهدة",
+        "ugcLine": "{count} مشاهدة لفيديوهات صنعها الناس بموسيقاك",
+        "through": "محسوب حتى {month}"
+      }
     }
   },
   "billing": {

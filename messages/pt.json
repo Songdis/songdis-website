@@ -3491,9 +3491,21 @@
         "topCountry": "País principal",
         "topStore": "Plataforma principal",
         "releases": "Lançamentos",
-        "rank": "Top {percent}% na SongDis"
+        "rank": "Top {percent}% na SongDis",
+        "tiktok": "Visualizações no TikTok"
       },
-      "otherStores": "Outras plataformas"
+      "otherStores": "Outras plataformas",
+      "social": {
+        "kicker": "Feito com o seu som",
+        "tiktokTitle": "Sua música tocou",
+        "tiktokUnit": "vezes no TikTok",
+        "ugcTitle": "Sua música esteve em vídeos vistos",
+        "ugcUnit": "vezes no TikTok, Instagram, YouTube e mais",
+        "tiktokTop": "Top no TikTok",
+        "views": "{count} visualizações",
+        "ugcLine": "{count} visualizações em vídeos feitos com sua música",
+        "through": "Contado até {month}"
+      }
     }
   },
   "billing": {

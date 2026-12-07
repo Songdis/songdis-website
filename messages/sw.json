@@ -3491,9 +3491,21 @@
         "topCountry": "Nchi bora",
         "topStore": "Jukwaa bora",
         "releases": "Kazi zilizotolewa",
-        "rank": "{percent}% bora kwenye SongDis"
+        "rank": "{percent}% bora kwenye SongDis",
+        "tiktok": "Kutazamwa TikTok"
       },
-      "otherStores": "Majukwaa mengine"
+      "otherStores": "Majukwaa mengine",
+      "social": {
+        "kicker": "Imetengenezwa kwa sauti yako",
+        "tiktokTitle": "Muziki wako ulichezwa",
+        "tiktokUnit": "mara kwenye TikTok",
+        "ugcTitle": "Muziki wako ulikuwa kwenye video zilizotazamwa",
+        "ugcUnit": "mara kwenye TikTok, Instagram, YouTube na zaidi",
+        "tiktokTop": "Bora kwenye TikTok",
+        "views": "Mara {count} kutazamwa",
+        "ugcLine": "Mara {count} kutazamwa kwa video zilizotengenezwa kwa muziki wako",
+        "through": "Imehesabiwa hadi {month}"
+      }
     }
   },
   "billing": {

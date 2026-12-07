@@ -3491,9 +3491,21 @@
         "topCountry": "Babbar ƙasa",
         "topStore": "Babban dandali",
         "releases": "Ayyukan da aka fitar",
-        "rank": "Manyan {percent}% a SongDis"
+        "rank": "Manyan {percent}% a SongDis",
+        "tiktok": "Kallon TikTok"
       },
-      "otherStores": "Sauran dandali"
+      "otherStores": "Sauran dandali",
+      "social": {
+        "kicker": "An yi shi da muryarka",
+        "tiktokTitle": "An kunna waƙarka",
+        "tiktokUnit": "sau a TikTok",
+        "ugcTitle": "Waƙarka ta kasance a bidiyon da aka kalla",
+        "ugcUnit": "sau a TikTok, Instagram, YouTube da sauransu",
+        "tiktokTop": "Mafi shahara a TikTok",
+        "views": "Kallo {count}",
+        "ugcLine": "Kallo {count} a bidiyon da mutane suka yi da waƙarka",
+        "through": "An ƙidaya har zuwa {month}"
+      }
     }
   },
   "billing": {

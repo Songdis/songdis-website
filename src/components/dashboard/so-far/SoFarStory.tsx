@@ -5,11 +5,19 @@ import { useFormatter, useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import type { SoFarRecap } from "@/lib/api/soFar";
 import { drawSoFarCard } from "./card";
-import { countryName, flag, storeName } from "./labels";
+import { countryName, flag, socialName, storeName } from "./labels";
 
 const SLIDE_MS = 7000;
 
-type Slide = { key: string; tone: string; body: React.ReactNode };
+type Song = { title: string; cover: string };
+type Slide = { key: string; tone: string; body: React.ReactNode; song?: Song };
+
+function Cover(props: React.ImgHTMLAttributes<HTMLImageElement>) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img alt="" {...props} />;
+}
+
+const OWN_COVERS = new Set(["top-song", "releases", "social"]);
 
 export default function SoFarStory({ recap, onClose }: { recap: SoFarRecap; onClose: () => void }) {
   const t = useTranslations("dashboard.soFar");
@@ -101,6 +109,74 @@ export default function SoFarStory({ recap, onClose }: { recap: SoFarRecap; onCl
       return list;
     }
 
+    const socialSlide = (): Slide | null => {
+      const social = recap.social;
+      if (social && (social.tiktok_views > 0 || social.ugc_views > 0)) {
+        const outlets = social.ugc_platforms.filter((p) => p.views > 0 && social.ugc_views > 0 && Math.round((p.views / social.ugc_views) * 100) > 0);
+        const top = social.tiktok_top;
+        return {
+          key: "social",
+          tone: "from-[#0E0808] via-[#25080f] to-[#C30100]",
+          body: (
+            <div className="flex flex-col items-center text-center w-full">
+              {kicker(t("social.kicker"))}
+              {social.tiktok_views > 0 ? (
+                <>
+                  <p className="font-body text-white/80 text-xl">{t("social.tiktokTitle")}</p>
+                  <p className="font-heading text-white text-5xl my-3 break-all">{n(social.tiktok_views)}</p>
+                  <p className="font-body text-white/80 text-lg">{t("social.tiktokUnit")}</p>
+                </>
+              ) : (
+                <>
+                  <p className="font-body text-white/80 text-xl">{t("social.ugcTitle")}</p>
+                  <p className="font-heading text-white text-5xl my-3 break-all">{n(social.ugc_views)}</p>
+                  <p className="font-body text-white/80 text-lg">{t("social.ugcUnit")}</p>
+                </>
+              )}
+              {top && (
+                <div className="mt-6 flex items-center gap-3 rounded-2xl bg-white/10 p-3 w-full text-start">
+                  {top.cover ? (
+                    <Cover src={top.cover} className="w-14 h-14 rounded-lg object-cover shrink-0" />
+                  ) : (
+                    <span className="w-14 h-14 rounded-lg bg-white/10 shrink-0" />
+                  )}
+                  <div className="min-w-0">
+                    <p className="font-body text-white/50 text-[11px] uppercase tracking-widest">{t("social.tiktokTop")}</p>
+                    <p className="font-heading text-white text-base truncate">{top.title}</p>
+                    <p className="font-body text-white/60 text-xs">{t("social.views", { count: n(top.views) })}</p>
+                  </div>
+                </div>
+              )}
+              {social.tiktok_views > 0 && social.ugc_views > 0 && (
+                <p className="font-body text-white/70 text-sm mt-6">{t("social.ugcLine", { count: n(social.ugc_views) })}</p>
+              )}
+              {outlets.length > 1 && (
+                <div className="mt-4 w-full space-y-3">
+                  {outlets.map((p) => (
+                    <div key={p.key}>
+                      <div className="flex justify-between font-body text-white text-sm mb-1">
+                        <span>{socialName(p.key, otherStores)}</span>
+                        <span className="text-white/60">{pct(p.views / social.ugc_views)}</span>
+                      </div>
+                      <div className="h-2 rounded-full bg-white/10 overflow-hidden">
+                        <div className="h-full rounded-full bg-white" style={{ width: `${Math.max(2, (p.views / social.ugc_views) * 100)}%` }} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {social.through && (
+                <p className="font-body text-white/40 text-[11px] mt-6">
+                  {t("social.through", { month: format.dateTime(new Date(`${social.through}-01T00:00:00`), { month: "long" }) })}
+                </p>
+              )}
+            </div>
+          ),
+        };
+      }
+      return null;
+    };
+
     if (recap.kind === "streams") {
       list.push({
         key: "streams",
@@ -126,6 +202,9 @@ export default function SoFarStory({ recap, onClose }: { recap: SoFarRecap; onCl
           body: (
             <div className="flex flex-col items-center text-center w-full">
               {kicker(t("topSong.kicker"))}
+              {top.cover && (
+                <Cover src={top.cover} className="w-44 h-44 rounded-2xl object-cover shadow-2xl shadow-black/50 mb-6" />
+              )}
               <h2 className="font-heading text-white text-4xl leading-tight break-words">{top.title}</h2>
               <p className="font-body text-white/70 text-sm mt-3">{t("topSong.streams", { count: n(top.streams) })}</p>
               {rest.length > 0 && (
@@ -134,7 +213,15 @@ export default function SoFarStory({ recap, onClose }: { recap: SoFarRecap; onCl
                   <ol className="space-y-2">
                     {rest.slice(0, 4).map((tr, i) => (
                       <li key={tr.title + i} className="flex items-center justify-between gap-3 font-body text-white text-sm">
-                        <span className="truncate"><span className="text-white/40 me-2">{i + 2}</span>{tr.title}</span>
+                        <span className="flex items-center gap-3 min-w-0">
+                          <span className="text-white/40 w-3 shrink-0">{i + 2}</span>
+                          {tr.cover ? (
+                            <Cover src={tr.cover} className="w-9 h-9 rounded-md object-cover shrink-0" />
+                          ) : (
+                            <span className="w-9 h-9 rounded-md bg-white/10 shrink-0" />
+                          )}
+                          <span className="truncate">{tr.title}</span>
+                        </span>
                         <span className="text-white/50 shrink-0">{n(tr.streams)}</span>
                       </li>
                     ))}
@@ -146,8 +233,9 @@ export default function SoFarStory({ recap, onClose }: { recap: SoFarRecap; onCl
         });
       }
 
-      if (recap.platforms.length > 0) {
-        const top = recap.platforms[0];
+      const stores = recap.platforms.filter((p) => p.streams > 0 && Math.round(p.share * 100) > 0);
+      if (stores.length > 0) {
+        const top = stores[0];
         list.push({
           key: "stores",
           tone: "from-[#140808] via-[#2b0b0b] to-[#8a0202]",
@@ -157,7 +245,7 @@ export default function SoFarStory({ recap, onClose }: { recap: SoFarRecap; onCl
               <h2 className="font-heading text-white text-3xl leading-tight">{t("stores.title", { store: storeName(top.key, otherStores) })}</h2>
               <p className="font-body text-white/70 text-sm mt-3">{t("stores.share", { percent: pct(top.share) })}</p>
               <div className="mt-10 w-full space-y-3">
-                {recap.platforms.map((p) => (
+                {stores.map((p) => (
                   <div key={p.key}>
                     <div className="flex justify-between font-body text-white text-sm mb-1">
                       <span>{storeName(p.key, otherStores)}</span>
@@ -173,6 +261,9 @@ export default function SoFarStory({ recap, onClose }: { recap: SoFarRecap; onCl
           ),
         });
       }
+
+      const socialFirst = socialSlide();
+      if (socialFirst) list.push(socialFirst);
 
       if (recap.top_countries.length > 0) {
         const top = recap.top_countries[0];
@@ -234,6 +325,11 @@ export default function SoFarStory({ recap, onClose }: { recap: SoFarRecap; onCl
       }
     }
 
+    if (recap.kind !== "streams") {
+      const socialOnly = socialSlide();
+      if (socialOnly) list.push(socialOnly);
+    }
+
     if (recap.releases.count > 0) {
       list.push({
         key: "releases",
@@ -242,11 +338,26 @@ export default function SoFarStory({ recap, onClose }: { recap: SoFarRecap; onCl
           <div className="flex flex-col items-center text-center w-full">
             {kicker(t("releases.kicker"))}
             <h2 className="font-heading text-white text-3xl leading-tight">{t("releases.title", { count: recap.releases.count })}</h2>
-            <ul className="mt-8 space-y-2 w-full">
-              {recap.releases.titles.map((title, i) => (
-                <li key={title + i} className="font-body text-white/80 text-base truncate">{title}</li>
-              ))}
-            </ul>
+            {recap.releases.items?.length ? (
+              <ul className="mt-8 grid grid-cols-3 gap-3 w-full">
+                {recap.releases.items.map((r, i) => (
+                  <li key={r.title + i} className="min-w-0">
+                    {r.cover ? (
+                      <Cover src={r.cover} className="w-full aspect-square rounded-xl object-cover shadow-lg shadow-black/40" />
+                    ) : (
+                      <span className="block w-full aspect-square rounded-xl bg-white/10" />
+                    )}
+                    <p className="font-body text-white/80 text-xs mt-2 truncate">{r.title}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <ul className="mt-8 space-y-2 w-full">
+                {recap.releases.titles.map((title, i) => (
+                  <li key={title + i} className="font-body text-white/80 text-base truncate">{title}</li>
+                ))}
+              </ul>
+            )}
           </div>
         ),
       });
@@ -304,7 +415,9 @@ export default function SoFarStory({ recap, onClose }: { recap: SoFarRecap; onCl
       ),
     });
 
-    return list;
+    const songs = recap.songs ?? [];
+    let k = 0;
+    return list.map((slide) => (songs.length === 0 || OWN_COVERS.has(slide.key) ? slide : { ...slide, song: songs[k++ % songs.length] }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [recap, t, locale, range, otherStores, cardState, share, onClose]);
 
@@ -386,8 +499,16 @@ export default function SoFarStory({ recap, onClose }: { recap: SoFarRecap; onCl
           </div>
         </div>
 
+        {slide.song && (
+          <div key={`bg-${slide.key}`} aria-hidden className="absolute inset-0 pointer-events-none animate-fade-in">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={slide.song.cover} alt="" className="absolute inset-0 w-full h-full object-cover scale-125 blur-3xl opacity-30" />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/50" />
+          </div>
+        )}
+
         <div
-          className="absolute inset-0 flex items-center justify-center px-8 pt-20 pb-24 select-none cursor-pointer"
+          className={`absolute inset-0 flex items-center justify-center px-8 pt-20 ${slide.song ? "pb-36" : "pb-24"} select-none cursor-pointer`}
           onClick={index === last ? undefined : onTap}
           onPointerDown={onDown}
           onPointerUp={onUp}
@@ -395,6 +516,21 @@ export default function SoFarStory({ recap, onClose }: { recap: SoFarRecap; onCl
         >
           <div key={slide.key} className="w-full max-w-sm animate-fade-in">{slide.body}</div>
         </div>
+
+        {slide.song && (
+          <div key={`song-${slide.key}`} className="absolute bottom-20 inset-x-0 z-20 px-6 flex justify-center pointer-events-none animate-fade-in">
+            <div className="flex items-center gap-3 rounded-full bg-black/35 backdrop-blur-md border border-white/10 ps-1.5 pe-4 py-1.5 max-w-full">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={slide.song.cover} alt="" className="w-9 h-9 rounded-full object-cover shrink-0 animate-[spin_8s_linear_infinite]" />
+              <span className="font-body text-white text-sm truncate">{slide.song.title}</span>
+              <span aria-hidden className="flex items-end gap-0.5 h-3 shrink-0">
+                <span className="w-0.5 h-full bg-white/80 animate-pulse" />
+                <span className="w-0.5 h-2/3 bg-white/80 animate-pulse [animation-delay:150ms]" />
+                <span className="w-0.5 h-1/3 bg-white/80 animate-pulse [animation-delay:300ms]" />
+              </span>
+            </div>
+          </div>
+        )}
 
         <div className="absolute bottom-0 inset-x-0 z-20 pb-5 flex flex-col items-center gap-1 pointer-events-none">
           {/* eslint-disable-next-line @next/next/no-img-element */}

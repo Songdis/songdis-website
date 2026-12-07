@@ -3491,9 +3491,21 @@
         "topCountry": "Mba kachasị",
         "topStore": "Ikpo okwu kachasị",
         "releases": "Ọrụ e wepụtara",
-        "rank": "{percent}% kachasị na SongDis"
+        "rank": "{percent}% kachasị na SongDis",
+        "tiktok": "Nlele TikTok"
       },
-      "otherStores": "Ikpo okwu ndị ọzọ"
+      "otherStores": "Ikpo okwu ndị ọzọ",
+      "social": {
+        "kicker": "E jiri ụda gị mee ya",
+        "tiktokTitle": "A kpọrọ egwu gị",
+        "tiktokUnit": "ugboro na TikTok",
+        "ugcTitle": "Egwu gị nọ na vidiyo ndị a hụrụ",
+        "ugcUnit": "ugboro na TikTok, Instagram, YouTube na ndị ọzọ",
+        "tiktokTop": "Kachasị na TikTok",
+        "views": "Nlele {count}",
+        "ugcLine": "Nlele {count} na vidiyo ndị mmadụ ji egwu gị mee",
+        "through": "A gụrụ ya ruo {month}"
+      }
     }
   },
   "billing": {
