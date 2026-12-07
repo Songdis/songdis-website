@@ -10,7 +10,7 @@ import { countryName, flag, socialName, storeName } from "./labels";
 const SLIDE_MS = 7000;
 
 type Song = { title: string; cover: string; audio?: string | null };
-type Slide = { key: string; tone: string; body: React.ReactNode; song?: Song; audio?: string | null };
+type Slide = { key: string; tone: string; body: React.ReactNode; song?: Song };
 
 function Cover(props: React.ImgHTMLAttributes<HTMLImageElement>) {
   // eslint-disable-next-line @next/next/no-img-element
@@ -120,7 +120,6 @@ export default function SoFarStory({ recap, onClose }: { recap: SoFarRecap; onCl
         const top = social.tiktok_top;
         return {
           key: "social",
-          audio: top?.audio,
           tone: "from-[#0E0808] via-[#25080f] to-[#C30100]",
           body: (
             <div className="flex flex-col items-center text-center w-full">
@@ -203,7 +202,6 @@ export default function SoFarStory({ recap, onClose }: { recap: SoFarRecap; onCl
         const [top, ...rest] = recap.top_tracks;
         list.push({
           key: "top-song",
-          audio: top.audio,
           tone: "from-[#C30100] via-[#7a0303] to-[#140808]",
           body: (
             <div className="flex flex-col items-center text-center w-full">
@@ -339,7 +337,6 @@ export default function SoFarStory({ recap, onClose }: { recap: SoFarRecap; onCl
     if (recap.releases.count > 0) {
       list.push({
         key: "releases",
-        audio: recap.releases.items?.find((r) => r.audio)?.audio,
         tone: "from-[#140808] via-[#5a0505] to-[#C30100]",
         body: (
           <div className="flex flex-col items-center text-center w-full">
@@ -426,8 +423,7 @@ export default function SoFarStory({ recap, onClose }: { recap: SoFarRecap; onCl
     let k = 0;
     return list.map((slide) => {
       if (songs.length === 0 || OWN_COVERS.has(slide.key)) return slide;
-      const song = songs[k++ % songs.length];
-      return { ...slide, song, audio: song.audio };
+      return { ...slide, song: songs[k++ % songs.length] };
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [recap, t, locale, range, otherStores, cardState, share, onClose]);
@@ -485,10 +481,22 @@ export default function SoFarStory({ recap, onClose }: { recap: SoFarRecap; onCl
     if (held.current) setPaused(false);
   };
 
-  const wanted = useMemo(() => {
-    for (let i = index; i >= 0; i--) if (slides[i]?.audio) return slides[i].audio as string;
-    return null;
-  }, [slides, index]);
+  const playlist = useMemo<Song[]>(() => {
+    const options = [recap.top_tracks[0], recap.social?.tiktok_top, ...(recap.songs ?? []), ...(recap.releases.items ?? [])];
+    const seen = new Set<string>();
+    const list: Song[] = [];
+    for (const o of options) {
+      if (!o?.audio || seen.has(o.audio)) continue;
+      seen.add(o.audio);
+      list.push({ title: o.title, cover: o.cover ?? "", audio: o.audio });
+    }
+    return list;
+  }, [recap]);
+  const perSong = Math.max(3, Math.ceil(slides.length / Math.max(1, playlist.length)));
+  const current = playlist.length ? playlist[Math.floor(index / perSong) % playlist.length] : null;
+  const wanted = current?.audio ?? null;
+  const pillSong = slides[index] && !OWN_COVERS.has(slides[index].key) ? (current ?? slides[index].song ?? null) : null;
+  const pillCover = current?.cover || slides[index]?.song?.cover || "";
 
   useEffect(() => {
     const el = audioRef.current;
@@ -499,22 +507,48 @@ export default function SoFarStory({ recap, onClose }: { recap: SoFarRecap; onCl
       return;
     }
     if (playing.current === wanted) return;
+    const switching = playing.current !== null && !el.paused;
     playing.current = wanted;
-    el.src = wanted;
-    el.volume = 0;
-    el.addEventListener("loadedmetadata", () => {
-      const d = el.duration;
-      if (Number.isFinite(d) && d > 40) el.currentTime = Math.min(60, Math.max(20, d * 0.3));
-    }, { once: true });
-    el.play().then(() => {
-      setNeedsTap(false);
-      let v = 0;
-      const fade = setInterval(() => {
-        v = Math.min(0.8, v + 0.08);
+    let cancelled = false;
+    let timer: ReturnType<typeof setInterval> | null = null;
+
+    const start = () => {
+      if (cancelled) return;
+      el.src = wanted;
+      el.volume = 0;
+      el.addEventListener("loadedmetadata", () => {
+        const d = el.duration;
+        if (Number.isFinite(d) && d > 40) el.currentTime = Math.min(60, Math.max(20, d * 0.3));
+      }, { once: true });
+      el.play().then(() => {
+        setNeedsTap(false);
+        let v = 0;
+        timer = setInterval(() => {
+          v = Math.min(0.8, v + 0.08);
+          el.volume = v;
+          if (v >= 0.8 && timer) clearInterval(timer);
+        }, 60);
+      }).catch(() => setNeedsTap(true));
+    };
+
+    if (switching) {
+      let v = el.volume;
+      timer = setInterval(() => {
+        v = Math.max(0, v - 0.1);
         el.volume = v;
-        if (v >= 0.8) clearInterval(fade);
-      }, 60);
-    }).catch(() => setNeedsTap(true));
+        if (v <= 0) {
+          if (timer) clearInterval(timer);
+          start();
+        }
+      }, 50);
+    } else {
+      start();
+    }
+
+    return () => {
+      cancelled = true;
+      if (timer) clearInterval(timer);
+    };
   }, [wanted]);
 
   useEffect(() => {
@@ -560,7 +594,7 @@ export default function SoFarStory({ recap, onClose }: { recap: SoFarRecap; onCl
                 ? <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
                 : <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z" /></svg>}
             </button>
-            {slides.some((x) => x.audio) && (
+            {wanted && (
               <button onClick={() => { setMuted((m) => !m); unlock(); }} aria-label={muted ? t("soundOn") : t("soundOff")} className="p-2 text-white/80 hover:text-white">
                 {muted
                   ? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" /><line x1="23" y1="9" x2="17" y2="15" /><line x1="17" y1="9" x2="23" y2="15" /></svg>
@@ -573,16 +607,16 @@ export default function SoFarStory({ recap, onClose }: { recap: SoFarRecap; onCl
           </div>
         </div>
 
-        {slide.song && (
-          <div key={`bg-${slide.key}`} aria-hidden className="absolute inset-0 pointer-events-none animate-fade-in">
+        {pillSong && pillCover && (
+          <div key={`bg-${pillCover}`} aria-hidden className="absolute inset-0 pointer-events-none animate-fade-in">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={slide.song.cover} alt="" className="absolute inset-0 w-full h-full object-cover scale-125 blur-3xl opacity-30" />
+            <img src={pillCover} alt="" className="absolute inset-0 w-full h-full object-cover scale-125 blur-3xl opacity-30" />
             <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/50" />
           </div>
         )}
 
         <div
-          className={`absolute inset-0 flex items-center justify-center px-8 pt-20 ${slide.song ? "pb-36" : "pb-24"} select-none cursor-pointer`}
+          className={`absolute inset-0 flex items-center justify-center px-8 pt-20 ${pillSong ? "pb-36" : "pb-24"} select-none cursor-pointer`}
           onClick={index === last ? undefined : onTap}
           onPointerDown={onDown}
           onPointerUp={onUp}
@@ -591,12 +625,13 @@ export default function SoFarStory({ recap, onClose }: { recap: SoFarRecap; onCl
           <div key={slide.key} className="w-full max-w-sm animate-fade-in">{slide.body}</div>
         </div>
 
-        {slide.song && (
+        {pillSong && (
           <div key={`song-${slide.key}`} className="absolute bottom-20 inset-x-0 z-20 px-6 flex justify-center pointer-events-none animate-fade-in">
             <div className="flex items-center gap-3 rounded-full bg-black/35 backdrop-blur-md border border-white/10 ps-1.5 pe-4 py-1.5 max-w-full">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={slide.song.cover} alt="" className="w-9 h-9 rounded-full object-cover shrink-0 animate-[spin_8s_linear_infinite]" />
-              <span className="font-body text-white text-sm truncate">{slide.song.title}</span>
+              {pillCover
+                ? <Cover src={pillCover} className="w-9 h-9 rounded-full object-cover shrink-0 animate-[spin_8s_linear_infinite]" />
+                : <span className="w-9 h-9 rounded-full bg-white/15 shrink-0" />}
+              <span className="font-body text-white text-sm truncate">{pillSong.title}</span>
               <span aria-hidden className="flex items-end gap-0.5 h-3 shrink-0">
                 <span className="w-0.5 h-full bg-white/80 animate-pulse" />
                 <span className="w-0.5 h-2/3 bg-white/80 animate-pulse [animation-delay:150ms]" />
