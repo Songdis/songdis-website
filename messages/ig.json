@@ -3505,7 +3505,10 @@
         "views": "Nlele {count}",
         "ugcLine": "Nlele {count} na vidiyo ndị mmadụ ji egwu gị mee",
         "through": "A gụrụ ya ruo {month}"
-      }
+      },
+      "soundOn": "Gbanye ụda",
+      "soundOff": "Gbanyụọ ụda",
+      "tapForSound": "Pịa ka ị nụ ụda"
     }
   },
   "billing": {

@@ -3505,7 +3505,10 @@
         "views": "{count} views",
         "ugcLine": "{count} views for videos wey people use your music make",
         "through": "We count reach {month}"
-      }
+      },
+      "soundOn": "On the sound",
+      "soundOff": "Off the sound",
+      "tapForSound": "Tap make you hear am"
     }
   },
   "billing": {

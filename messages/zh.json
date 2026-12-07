@@ -3505,7 +3505,10 @@
         "views": "{count} 次观看",
         "ugcLine": "{count} 次观看来自用你的音乐制作的视频",
         "through": "统计至{month}"
-      }
+      },
+      "soundOn": "打开声音",
+      "soundOff": "静音",
+      "tapForSound": "轻触播放声音"
     }
   },
   "billing": {

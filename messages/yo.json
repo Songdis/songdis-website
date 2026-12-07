@@ -3505,7 +3505,10 @@
         "views": "Ìwò {count}",
         "ugcLine": "Ìwò {count} lórí fídíò tí àwọn ènìyàn fi orin rẹ ṣe",
         "through": "A kà á títí di {month}"
-      }
+      },
+      "soundOn": "Tan ohùn",
+      "soundOff": "Pa ohùn",
+      "tapForSound": "Tẹ̀ láti gbọ́ ohùn"
     }
   },
   "billing": {

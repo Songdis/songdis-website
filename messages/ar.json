@@ -3505,7 +3505,10 @@
         "views": "{count} مشاهدة",
         "ugcLine": "{count} مشاهدة لفيديوهات صنعها الناس بموسيقاك",
         "through": "محسوب حتى {month}"
-      }
+      },
+      "soundOn": "تشغيل الصوت",
+      "soundOff": "كتم الصوت",
+      "tapForSound": "اضغط لتشغيل الصوت"
     }
   },
   "billing": {

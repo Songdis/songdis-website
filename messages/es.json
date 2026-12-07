@@ -3505,7 +3505,10 @@
         "views": "{count} vistas",
         "ugcLine": "{count} vistas en videos hechos con tu música",
         "through": "Contado hasta {month}"
-      }
+      },
+      "soundOn": "Activar sonido",
+      "soundOff": "Silenciar",
+      "tapForSound": "Toca para escuchar"
     }
   },
   "billing": {

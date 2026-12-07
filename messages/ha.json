@@ -3505,7 +3505,10 @@
         "views": "Kallo {count}",
         "ugcLine": "Kallo {count} a bidiyon da mutane suka yi da waƙarka",
         "through": "An ƙidaya har zuwa {month}"
-      }
+      },
+      "soundOn": "Kunna sauti",
+      "soundOff": "Kashe sauti",
+      "tapForSound": "Taɓa don jin sauti"
     }
   },
   "billing": {

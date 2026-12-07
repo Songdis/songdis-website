@@ -9,8 +9,8 @@ import { countryName, flag, socialName, storeName } from "./labels";
 
 const SLIDE_MS = 7000;
 
-type Song = { title: string; cover: string };
-type Slide = { key: string; tone: string; body: React.ReactNode; song?: Song };
+type Song = { title: string; cover: string; audio?: string | null };
+type Slide = { key: string; tone: string; body: React.ReactNode; song?: Song; audio?: string | null };
 
 function Cover(props: React.ImgHTMLAttributes<HTMLImageElement>) {
   // eslint-disable-next-line @next/next/no-img-element
@@ -28,6 +28,10 @@ export default function SoFarStory({ recap, onClose }: { recap: SoFarRecap; onCl
   const [elapsed, setElapsed] = useState(0);
   const [cardState, setCardState] = useState<"idle" | "making" | "saved">("idle");
   const held = useRef(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const playing = useRef<string | null>(null);
+  const [muted, setMuted] = useState(false);
+  const [needsTap, setNeedsTap] = useState(false);
 
   const n = (v: number) => format.number(v);
   const pct = (v: number) => format.number(v, { style: "percent", maximumFractionDigits: 0 });
@@ -116,6 +120,7 @@ export default function SoFarStory({ recap, onClose }: { recap: SoFarRecap; onCl
         const top = social.tiktok_top;
         return {
           key: "social",
+          audio: top?.audio,
           tone: "from-[#0E0808] via-[#25080f] to-[#C30100]",
           body: (
             <div className="flex flex-col items-center text-center w-full">
@@ -198,6 +203,7 @@ export default function SoFarStory({ recap, onClose }: { recap: SoFarRecap; onCl
         const [top, ...rest] = recap.top_tracks;
         list.push({
           key: "top-song",
+          audio: top.audio,
           tone: "from-[#C30100] via-[#7a0303] to-[#140808]",
           body: (
             <div className="flex flex-col items-center text-center w-full">
@@ -333,6 +339,7 @@ export default function SoFarStory({ recap, onClose }: { recap: SoFarRecap; onCl
     if (recap.releases.count > 0) {
       list.push({
         key: "releases",
+        audio: recap.releases.items?.find((r) => r.audio)?.audio,
         tone: "from-[#140808] via-[#5a0505] to-[#C30100]",
         body: (
           <div className="flex flex-col items-center text-center w-full">
@@ -417,7 +424,11 @@ export default function SoFarStory({ recap, onClose }: { recap: SoFarRecap; onCl
 
     const songs = recap.songs ?? [];
     let k = 0;
-    return list.map((slide) => (songs.length === 0 || OWN_COVERS.has(slide.key) ? slide : { ...slide, song: songs[k++ % songs.length] }));
+    return list.map((slide) => {
+      if (songs.length === 0 || OWN_COVERS.has(slide.key)) return slide;
+      const song = songs[k++ % songs.length];
+      return { ...slide, song, audio: song.audio };
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [recap, t, locale, range, otherStores, cardState, share, onClose]);
 
@@ -457,6 +468,7 @@ export default function SoFarStory({ recap, onClose }: { recap: SoFarRecap; onCl
 
   const onTap = (e: React.MouseEvent<HTMLDivElement>) => {
     if (held.current) { held.current = false; return; }
+    unlock();
     const rect = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width;
     const rtl = document.documentElement.dir === "rtl";
@@ -471,6 +483,61 @@ export default function SoFarStory({ recap, onClose }: { recap: SoFarRecap; onCl
   const onUp = () => {
     if (holdTimer.current) clearTimeout(holdTimer.current);
     if (held.current) setPaused(false);
+  };
+
+  const wanted = useMemo(() => {
+    for (let i = index; i >= 0; i--) if (slides[i]?.audio) return slides[i].audio as string;
+    return null;
+  }, [slides, index]);
+
+  useEffect(() => {
+    const el = audioRef.current;
+    if (!el) return;
+    if (!wanted) {
+      el.pause();
+      playing.current = null;
+      return;
+    }
+    if (playing.current === wanted) return;
+    playing.current = wanted;
+    el.src = wanted;
+    el.volume = 0;
+    el.addEventListener("loadedmetadata", () => {
+      const d = el.duration;
+      if (Number.isFinite(d) && d > 40) el.currentTime = Math.min(60, Math.max(20, d * 0.3));
+    }, { once: true });
+    el.play().then(() => {
+      setNeedsTap(false);
+      let v = 0;
+      const fade = setInterval(() => {
+        v = Math.min(0.8, v + 0.08);
+        el.volume = v;
+        if (v >= 0.8) clearInterval(fade);
+      }, 60);
+    }).catch(() => setNeedsTap(true));
+  }, [wanted]);
+
+  useEffect(() => {
+    const el = audioRef.current;
+    if (!el || !playing.current) return;
+    if (paused) el.pause();
+    else el.play().catch(() => setNeedsTap(true));
+  }, [paused]);
+
+  useEffect(() => {
+    if (audioRef.current) audioRef.current.muted = muted;
+  }, [muted]);
+
+  useEffect(() => {
+    const el = audioRef.current;
+    return () => { el?.pause(); };
+  }, []);
+
+  const unlock = () => {
+    const el = audioRef.current;
+    if (!el || !needsTap || !el.src) return;
+    el.volume = 0.8;
+    el.play().then(() => setNeedsTap(false)).catch(() => {});
   };
 
   const slide = slides[index];
@@ -493,6 +560,13 @@ export default function SoFarStory({ recap, onClose }: { recap: SoFarRecap; onCl
                 ? <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
                 : <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z" /></svg>}
             </button>
+            {slides.some((x) => x.audio) && (
+              <button onClick={() => { setMuted((m) => !m); unlock(); }} aria-label={muted ? t("soundOn") : t("soundOff")} className="p-2 text-white/80 hover:text-white">
+                {muted
+                  ? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" /><line x1="23" y1="9" x2="17" y2="15" /><line x1="17" y1="9" x2="23" y2="15" /></svg>
+                  : <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M19 5a10 10 0 0 1 0 14" /></svg>}
+              </button>
+            )}
             <button onClick={onClose} aria-label={t("close")} className="p-2 text-white/80 hover:text-white">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
             </button>
@@ -538,6 +612,12 @@ export default function SoFarStory({ recap, onClose }: { recap: SoFarRecap; onCl
           <p className="font-body text-white/50 text-[10px] tracking-widest">songdis.com</p>
         </div>
 
+        <audio ref={audioRef} preload="none" loop playsInline className="hidden" />
+        {needsTap && wanted && !muted && (
+          <div className="absolute top-16 inset-x-0 z-20 flex justify-center pointer-events-none">
+            <p className="rounded-full bg-black/40 backdrop-blur px-3 py-1 font-body text-white/80 text-[11px]">{t("tapForSound")}</p>
+          </div>
+        )}
         <div className="sr-only" aria-live="polite">{`${index + 1} / ${slides.length}`}</div>
         <button onClick={() => go(index - 1)} aria-label={t("previous")} className="sr-only focus:not-sr-only focus:absolute focus:bottom-2 focus:start-2 text-white">{t("previous")}</button>
         <button onClick={() => go(index + 1)} aria-label={t("next")} className="sr-only focus:not-sr-only focus:absolute focus:bottom-2 focus:end-2 text-white">{t("next")}</button>

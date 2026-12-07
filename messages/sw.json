@@ -3505,7 +3505,10 @@
         "views": "Mara {count} kutazamwa",
         "ugcLine": "Mara {count} kutazamwa kwa video zilizotengenezwa kwa muziki wako",
         "through": "Imehesabiwa hadi {month}"
-      }
+      },
+      "soundOn": "Washa sauti",
+      "soundOff": "Zima sauti",
+      "tapForSound": "Gusa kusikia sauti"
     }
   },
   "billing": {

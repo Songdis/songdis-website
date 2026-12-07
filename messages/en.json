@@ -3505,7 +3505,10 @@
         "views": "{count} views",
         "ugcLine": "{count} views on videos people made with your music",
         "through": "Counted through {month}"
-      }
+      },
+      "soundOn": "Turn sound on",
+      "soundOff": "Mute",
+      "tapForSound": "Tap for sound"
     }
   },
   "billing": {

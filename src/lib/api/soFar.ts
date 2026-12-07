@@ -19,7 +19,7 @@ export interface SoFarRecap {
   streams: number;
   tracks_streamed: number;
   countries_count: number;
-  top_tracks: { title: string; streams: number; cover?: string | null }[];
+  top_tracks: { title: string; streams: number; cover?: string | null; audio?: string | null }[];
   platforms: { key: string; streams: number; share: number }[];
   top_countries: { code: string; streams: number }[];
   best_month: { month: string; streams: number } | null;
@@ -27,15 +27,15 @@ export interface SoFarRecap {
     age: { key: string; share: number } | null;
     gender: { key: string; share: number } | null;
   };
-  songs?: { title: string; cover: string }[];
+  songs?: { title: string; cover: string; audio?: string | null }[];
   social?: {
     tiktok_views: number;
-    tiktok_top: { title: string; views: number; cover: string | null } | null;
+    tiktok_top: { title: string; views: number; cover: string | null; audio?: string | null } | null;
     ugc_views: number;
     ugc_platforms: { key: string; views: number }[];
     through: string | null;
   } | null;
-  releases: { count: number; titles: string[]; items?: { title: string; cover: string | null }[] };
+  releases: { count: number; titles: string[]; items?: { title: string; cover: string | null; audio?: string | null }[] };
   rank_percent: number | null;
   ayo_line: string | null;
   generated_at: string;
