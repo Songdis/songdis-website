@@ -387,13 +387,19 @@ export default function SoFarStory({ recap, onClose }: { recap: SoFarRecap; onCl
         </div>
 
         <div
-          className="absolute inset-0 flex items-center justify-center px-8 pt-20 pb-12 select-none cursor-pointer"
+          className="absolute inset-0 flex items-center justify-center px-8 pt-20 pb-24 select-none cursor-pointer"
           onClick={index === last ? undefined : onTap}
           onPointerDown={onDown}
           onPointerUp={onUp}
           onPointerLeave={onUp}
         >
           <div key={slide.key} className="w-full max-w-sm animate-fade-in">{slide.body}</div>
+        </div>
+
+        <div className="absolute bottom-0 inset-x-0 z-20 pb-5 flex flex-col items-center gap-1 pointer-events-none">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/logo.svg" alt="SongDis" className="h-7 w-auto" />
+          <p className="font-body text-white/50 text-[10px] tracking-widest">songdis.com</p>
         </div>
 
         <div className="sr-only" aria-live="polite">{`${index + 1} / ${slides.length}`}</div>

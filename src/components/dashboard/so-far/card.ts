@@ -47,6 +47,15 @@ function fit(ctx: CanvasRenderingContext2D, text: string, family: string, max: n
   return size;
 }
 
+function loadLogo(): Promise<HTMLImageElement | null> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = "/images/logo.svg";
+  });
+}
+
 export async function drawSoFarCard(recap: SoFarRecap, h: Helpers): Promise<Blob> {
   await document.fonts?.ready;
 
@@ -144,10 +153,17 @@ export async function drawSoFarCard(recap: SoFarRecap, h: Helpers): Promise<Blob
     ctx.textAlign = rtl ? "right" : "left";
   }
 
-  ctx.fillStyle = "rgba(255,255,255,0.9)";
-  ctx.font = `700 44px ${heading}`;
   ctx.textAlign = "center";
-  ctx.fillText("SONGDIS", W / 2, H - PAD - 30);
+  const logo = await loadLogo();
+  if (logo) {
+    const lh = 96;
+    const lw = (logo.naturalWidth / logo.naturalHeight) * lh || lh * 2.77;
+    ctx.drawImage(logo, (W - lw) / 2, H - PAD - 30 - lh + 20, lw, lh);
+  } else {
+    ctx.fillStyle = "rgba(255,255,255,0.9)";
+    ctx.font = `700 44px ${heading}`;
+    ctx.fillText("SONGDIS", W / 2, H - PAD - 30);
+  }
   ctx.fillStyle = "rgba(255,255,255,0.55)";
   ctx.font = `500 28px ${body}`;
   ctx.fillText("songdis.com", W / 2, H - PAD + 16);
