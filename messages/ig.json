@@ -3400,6 +3400,100 @@
         "close": "Mechie mkparịta ụka Ayo",
         "open": "Mepee mkparịta ụka Ayo"
       }
+    },
+    "soFar": {
+      "title": "SongDis gị ruo ugbu a",
+      "banner": {
+        "title": "SongDis gị ruo ugbu a erutela",
+        "text": "Hụ ka afọ {year} si gaara {name}: egwu gị, ndị na-ege gị ntị, ihe ndị ị rụzuru.",
+        "textMany": "Hụ ka afọ {year} si gaara ndị na-abụ abụ gị: egwu, ndị na-ege ntị na ihe ha rụzuru.",
+        "cta": "Mepee ya"
+      },
+      "range": "{from} – {through}",
+      "loading": "Anyị na-edozi afọ gị…",
+      "error": "Anyị enweghị ike ibuli ya ugbu a. Nwaa ọzọ n’oge na-adịghị anya.",
+      "retry": "Nwaa ọzọ",
+      "close": "Mechie",
+      "previous": "Nke gara aga",
+      "next": "Nke ọzọ",
+      "pause": "Kwụsịtụ",
+      "play": "Kpọọ",
+      "chooseArtist": "Họrọ onye na-abụ abụ",
+      "intro": {
+        "kicker": "{year} ruo ugbu a",
+        "title": "{name}, nke a bụ SongDis gị ruo ugbu a",
+        "tap": "Pịa ka ị gaa n’ihu"
+      },
+      "streams": {
+        "kicker": "Ịkpọ egwu",
+        "title": "E gere egwu gị",
+        "unit": "ugboro",
+        "countries": "{count, plural, other {na mba #}}"
+      },
+      "topSong": {
+        "kicker": "Egwu gị nke afọ",
+        "streams": "Ịkpọ {count}",
+        "alsoLoved": "A ka na-ekpogharị ha"
+      },
+      "stores": {
+        "kicker": "Ebe ha gere gị",
+        "title": "{store} bụ ikpo okwu gị kachasị ukwuu",
+        "share": "{percent} nke ịkpọ egwu gị"
+      },
+      "countries": {
+        "kicker": "Gburugburu ụwa",
+        "title": "{country} gere gị karịa",
+        "list": "Mba gị kachasị"
+      },
+      "bestMonth": {
+        "kicker": "Ọnwa gị kacha mma",
+        "title": "{month} bụ ọnwa gị",
+        "streams": "Ịkpọ {count} n’ọnwa ahụ"
+      },
+      "listeners": {
+        "kicker": "Ndị na-ege gị ntị",
+        "age": "Ọtụtụ ndị na-ege gị ntị dị afọ {age}",
+        "male": "{percent} n’ime ha bụ ụmụ nwoke",
+        "female": "{percent} n’ime ha bụ ụmụ nwanyị",
+        "other": "{percent} n’ime ha abụghị nwoke ma ọ bụ nwanyị"
+      },
+      "releases": {
+        "kicker": "Egwu ọhụrụ",
+        "title": "{count, plural, other {I wepụtara ọrụ #}}"
+      },
+      "rank": {
+        "kicker": "N’etiti ndị na-abụ abụ SongDis",
+        "title": "Ị nọ n’ime {percent}% kachasị",
+        "text": "nke ndị na-abụ abụ SongDis site n’ịkpọ egwu n’afọ a."
+      },
+      "closing": {
+        "kicker": "Site n’aka Ayo",
+        "fallback": "Afọ a atọọla ụtọ ruo ugbu a. Gaa n’ihu, nke kacha mma ka na-abịa.",
+        "share": "Kesaa kaadị gị",
+        "making": "Anyị na-eme kaadị gị…",
+        "saved": "E chekwala kaadị",
+        "again": "Lee ya ọzọ",
+        "done": "Laghachi na dashboard"
+      },
+      "firstSteps": {
+        "kicker": "Nzọụkwụ mbụ gị",
+        "title": "Egwu gị apụtala",
+        "text": "Ịkpọ egwu na-ewe obere oge tupu o pụta. Ozugbo ọ bịara, ọ ga-apụta ebe a."
+      },
+      "quiet": {
+        "title": "Akụkọ gị na-amalite ugbu a",
+        "text": "Wepụta ọrụ mbụ gị, nchịkọta gị ọzọ ga-abụ maka gị kpamkpam.",
+        "cta": "Bulite egwu"
+      },
+      "card": {
+        "streams": "Ịkpọ egwu",
+        "topSong": "Egwu kachasị",
+        "topCountry": "Mba kachasị",
+        "topStore": "Ikpo okwu kachasị",
+        "releases": "Ọrụ e wepụtara",
+        "rank": "{percent}% kachasị na SongDis"
+      },
+      "otherStores": "Ikpo okwu ndị ọzọ"
     }
   },
   "billing": {

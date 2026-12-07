@@ -3400,6 +3400,100 @@
         "close": "Close Ayo chat",
         "open": "Open Ayo chat"
       }
+    },
+    "soFar": {
+      "title": "Your SongDis so far",
+      "banner": {
+        "title": "Your SongDis so far don land",
+        "text": "See how {year} take go for {name}: your songs, your listeners, your milestones.",
+        "textMany": "See how {year} take go for your artists: songs, listeners and milestones.",
+        "cta": "Open am"
+      },
+      "range": "{from} – {through}",
+      "loading": "We dey arrange your year…",
+      "error": "We no fit load am now. Try again small time.",
+      "retry": "Try again",
+      "close": "Close",
+      "previous": "Back",
+      "next": "Next",
+      "pause": "Pause",
+      "play": "Play",
+      "chooseArtist": "Choose artist",
+      "intro": {
+        "kicker": "{year} so far",
+        "title": "{name}, see your SongDis so far",
+        "tap": "Tap make e continue"
+      },
+      "streams": {
+        "kicker": "Streams",
+        "title": "People stream you",
+        "unit": "times",
+        "countries": "{count, plural, one {for # country} other {for # countries}}"
+      },
+      "topSong": {
+        "kicker": "Your song so far",
+        "streams": "{count} streams",
+        "alsoLoved": "Dem still dey repeat"
+      },
+      "stores": {
+        "kicker": "Where dem listen",
+        "title": "{store} na your biggest store",
+        "share": "{percent} of your streams"
+      },
+      "countries": {
+        "kicker": "Round the world",
+        "title": "{country} listen pass",
+        "list": "Your top countries"
+      },
+      "bestMonth": {
+        "kicker": "Your best month",
+        "title": "{month} na your month",
+        "streams": "{count} streams that month"
+      },
+      "listeners": {
+        "kicker": "Your listeners",
+        "age": "Most of your listeners dey between {age}",
+        "male": "{percent} of dem na men",
+        "female": "{percent} of dem na women",
+        "other": "{percent} of dem na non-binary"
+      },
+      "releases": {
+        "kicker": "New music",
+        "title": "{count, plural, one {You drop # release} other {You drop # releases}}"
+      },
+      "rank": {
+        "kicker": "Among SongDis artists",
+        "title": "You dey top {percent}%",
+        "text": "of SongDis artists for streams this year."
+      },
+      "closing": {
+        "kicker": "From Ayo",
+        "fallback": "This year don sweet so far. No stop, the best still dey come.",
+        "share": "Share your card",
+        "making": "We dey make your card…",
+        "saved": "Card don save",
+        "again": "Watch am again",
+        "done": "Go back to dashboard"
+      },
+      "firstSteps": {
+        "kicker": "Your first steps",
+        "title": "Your music don dey out",
+        "text": "Streams dey take small time before dem show. Once dem land, you go see dem here."
+      },
+      "quiet": {
+        "title": "Your story start now",
+        "text": "Drop your first release and your next recap go be all about you.",
+        "cta": "Upload music"
+      },
+      "card": {
+        "streams": "Streams",
+        "topSong": "Top song",
+        "topCountry": "Top country",
+        "topStore": "Top store",
+        "releases": "Releases",
+        "rank": "Top {percent}% for SongDis"
+      },
+      "otherStores": "Other stores"
     }
   },
   "billing": {

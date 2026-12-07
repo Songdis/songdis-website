@@ -3400,6 +3400,100 @@
         "close": "Cerrar el chat de Ayo",
         "open": "Abrir el chat de Ayo"
       }
+    },
+    "soFar": {
+      "title": "Tu SongDis hasta ahora",
+      "banner": {
+        "title": "Ya está aquí tu SongDis hasta ahora",
+        "text": "Mira cómo le ha ido a {name} en {year}: tus canciones, tus oyentes, tus logros.",
+        "textMany": "Mira cómo les ha ido a tus artistas en {year}: canciones, oyentes y logros.",
+        "cta": "Abrir"
+      },
+      "range": "{from} – {through}",
+      "loading": "Estamos armando tu año…",
+      "error": "No pudimos cargarlo ahora. Inténtalo de nuevo en un momento.",
+      "retry": "Reintentar",
+      "close": "Cerrar",
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "pause": "Pausa",
+      "play": "Reproducir",
+      "chooseArtist": "Elige un artista",
+      "intro": {
+        "kicker": "{year} hasta ahora",
+        "title": "{name}, este es tu SongDis hasta ahora",
+        "tap": "Toca para continuar"
+      },
+      "streams": {
+        "kicker": "Reproducciones",
+        "title": "Te escucharon",
+        "unit": "veces",
+        "countries": "{count, plural, one {en # país} other {en # países}}"
+      },
+      "topSong": {
+        "kicker": "Tu canción del año",
+        "streams": "{count} reproducciones",
+        "alsoLoved": "También en repetición"
+      },
+      "stores": {
+        "kicker": "Dónde te escucharon",
+        "title": "{store} fue tu plataforma principal",
+        "share": "{percent} de tus reproducciones"
+      },
+      "countries": {
+        "kicker": "Alrededor del mundo",
+        "title": "{country} fue donde más te escucharon",
+        "list": "Tus países principales"
+      },
+      "bestMonth": {
+        "kicker": "Tu mejor mes",
+        "title": "{month} fue tu mes",
+        "streams": "{count} reproducciones ese mes"
+      },
+      "listeners": {
+        "kicker": "Tus oyentes",
+        "age": "La mayoría de tus oyentes tiene entre {age} años",
+        "male": "El {percent} son hombres",
+        "female": "El {percent} son mujeres",
+        "other": "El {percent} son personas no binarias"
+      },
+      "releases": {
+        "kicker": "Música nueva",
+        "title": "{count, plural, one {Lanzaste # proyecto} other {Lanzaste # proyectos}}"
+      },
+      "rank": {
+        "kicker": "Entre los artistas de SongDis",
+        "title": "Estás en el top {percent} %",
+        "text": "de los artistas de SongDis por reproducciones este año."
+      },
+      "closing": {
+        "kicker": "De parte de Ayo",
+        "fallback": "Qué año ha sido hasta ahora. Sigue adelante, lo mejor está por venir.",
+        "share": "Compartir tu tarjeta",
+        "making": "Creando tu tarjeta…",
+        "saved": "Tarjeta guardada",
+        "again": "Ver de nuevo",
+        "done": "Volver al panel"
+      },
+      "firstSteps": {
+        "kicker": "Tus primeros pasos",
+        "title": "Tu música ya está disponible",
+        "text": "Las reproducciones tardan un poco en aparecer. Cuando lleguen, las verás aquí."
+      },
+      "quiet": {
+        "title": "Tu historia empieza ahora",
+        "text": "Publica tu primer lanzamiento y tu próximo resumen será todo sobre ti.",
+        "cta": "Subir música"
+      },
+      "card": {
+        "streams": "Reproducciones",
+        "topSong": "Canción principal",
+        "topCountry": "País principal",
+        "topStore": "Plataforma principal",
+        "releases": "Lanzamientos",
+        "rank": "Top {percent} % en SongDis"
+      },
+      "otherStores": "Otras plataformas"
     }
   },
   "billing": {

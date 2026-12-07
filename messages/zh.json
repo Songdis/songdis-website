@@ -3400,6 +3400,100 @@
         "close": "关闭 Ayo 聊天",
         "open": "打开 Ayo 聊天"
       }
+    },
+    "soFar": {
+      "title": "你的 SongDis 年度回顾",
+      "banner": {
+        "title": "你的 SongDis 年度回顾来了",
+        "text": "看看 {name} 的 {year} 年：你的歌曲、你的听众、你的里程碑。",
+        "textMany": "看看你的艺人们的 {year} 年：歌曲、听众和里程碑。",
+        "cta": "打开"
+      },
+      "range": "{from} – {through}",
+      "loading": "正在整理你的这一年…",
+      "error": "暂时无法加载，请稍后再试。",
+      "retry": "重试",
+      "close": "关闭",
+      "previous": "上一页",
+      "next": "下一页",
+      "pause": "暂停",
+      "play": "播放",
+      "chooseArtist": "选择艺人",
+      "intro": {
+        "kicker": "{year} 年至今",
+        "title": "{name}，这是你的 SongDis 年度回顾",
+        "tap": "点击继续"
+      },
+      "streams": {
+        "kicker": "播放量",
+        "title": "你的音乐被播放了",
+        "unit": "次",
+        "countries": "{count, plural, other {遍及 # 个国家和地区}}"
+      },
+      "topSong": {
+        "kicker": "你的年度歌曲",
+        "streams": "{count} 次播放",
+        "alsoLoved": "同样循环播放"
+      },
+      "stores": {
+        "kicker": "听众在哪里收听",
+        "title": "{store} 是你最大的平台",
+        "share": "占你播放量的 {percent}"
+      },
+      "countries": {
+        "kicker": "环游世界",
+        "title": "{country} 的听众最多",
+        "list": "你的热门国家和地区"
+      },
+      "bestMonth": {
+        "kicker": "你的最佳月份",
+        "title": "{month} 是属于你的月份",
+        "streams": "当月 {count} 次播放"
+      },
+      "listeners": {
+        "kicker": "你的听众",
+        "age": "你的大多数听众年龄在 {age} 岁",
+        "male": "其中 {percent} 是男性",
+        "female": "其中 {percent} 是女性",
+        "other": "其中 {percent} 是非二元性别"
+      },
+      "releases": {
+        "kicker": "新音乐",
+        "title": "{count, plural, other {你发布了 # 个作品}}"
+      },
+      "rank": {
+        "kicker": "在 SongDis 艺人中",
+        "title": "你位列前 {percent}%",
+        "text": "按今年播放量计算的 SongDis 艺人。"
+      },
+      "closing": {
+        "kicker": "来自 Ayo",
+        "fallback": "这一年到目前为止真精彩。继续加油，最好的还在后面。",
+        "share": "分享你的卡片",
+        "making": "正在生成卡片…",
+        "saved": "卡片已保存",
+        "again": "再看一遍",
+        "done": "返回控制台"
+      },
+      "firstSteps": {
+        "kicker": "你的第一步",
+        "title": "你的音乐已经上线",
+        "text": "播放数据需要一点时间才会出现。一旦有数据，就会显示在这里。"
+      },
+      "quiet": {
+        "title": "你的故事从现在开始",
+        "text": "发布你的第一个作品，下一次回顾就全是你的故事。",
+        "cta": "上传音乐"
+      },
+      "card": {
+        "streams": "播放量",
+        "topSong": "热门歌曲",
+        "topCountry": "热门国家",
+        "topStore": "热门平台",
+        "releases": "发行作品",
+        "rank": "SongDis 前 {percent}%"
+      },
+      "otherStores": "其他平台"
     }
   },
   "billing": {

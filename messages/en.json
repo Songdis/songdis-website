@@ -3400,6 +3400,100 @@
         "close": "Close Ayo chat",
         "open": "Open Ayo chat"
       }
+    },
+    "soFar": {
+      "title": "Your SongDis so far",
+      "banner": {
+        "title": "Your SongDis so far is here",
+        "text": "See how {year} has gone for {name}: your songs, your listeners, your milestones.",
+        "textMany": "See how {year} has gone for your artists: songs, listeners and milestones.",
+        "cta": "Open it"
+      },
+      "range": "{from} – {through}",
+      "loading": "Putting your year together…",
+      "error": "We couldn’t load this right now. Try again in a moment.",
+      "retry": "Try again",
+      "close": "Close",
+      "previous": "Previous",
+      "next": "Next",
+      "pause": "Pause",
+      "play": "Play",
+      "chooseArtist": "Choose an artist",
+      "intro": {
+        "kicker": "{year} so far",
+        "title": "{name}, here’s your SongDis so far",
+        "tap": "Tap to continue"
+      },
+      "streams": {
+        "kicker": "Streams",
+        "title": "You were streamed",
+        "unit": "times",
+        "countries": "{count, plural, one {in # country} other {across # countries}}"
+      },
+      "topSong": {
+        "kicker": "Your song so far",
+        "streams": "{count} streams",
+        "alsoLoved": "Also on repeat"
+      },
+      "stores": {
+        "kicker": "Where they listened",
+        "title": "{store} was your biggest store",
+        "share": "{percent} of your streams"
+      },
+      "countries": {
+        "kicker": "Around the world",
+        "title": "{country} listened the most",
+        "list": "Your top countries"
+      },
+      "bestMonth": {
+        "kicker": "Your best month",
+        "title": "{month} was your month",
+        "streams": "{count} streams that month"
+      },
+      "listeners": {
+        "kicker": "Your listeners",
+        "age": "Most of your listeners are aged {age}",
+        "male": "{percent} of them are men",
+        "female": "{percent} of them are women",
+        "other": "{percent} of them are non-binary"
+      },
+      "releases": {
+        "kicker": "New music",
+        "title": "{count, plural, one {You dropped # release} other {You dropped # releases}}"
+      },
+      "rank": {
+        "kicker": "Among SongDis artists",
+        "title": "You’re in the top {percent}%",
+        "text": "of SongDis artists by streams this year."
+      },
+      "closing": {
+        "kicker": "From Ayo",
+        "fallback": "What a year it’s been so far. Keep going, the best is still ahead.",
+        "share": "Share your card",
+        "making": "Making your card…",
+        "saved": "Card saved",
+        "again": "Watch again",
+        "done": "Back to dashboard"
+      },
+      "firstSteps": {
+        "kicker": "Your first steps",
+        "title": "Your music is out there",
+        "text": "Streams take a little while to show up. Once they do, they’ll appear right here."
+      },
+      "quiet": {
+        "title": "Your story starts now",
+        "text": "Put out your first release and your next recap will be all about you.",
+        "cta": "Upload music"
+      },
+      "card": {
+        "streams": "Streams",
+        "topSong": "Top song",
+        "topCountry": "Top country",
+        "topStore": "Top store",
+        "releases": "Releases",
+        "rank": "Top {percent}% on SongDis"
+      },
+      "otherStores": "Other stores"
     }
   },
   "billing": {

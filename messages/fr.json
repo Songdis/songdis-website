@@ -3400,6 +3400,100 @@
         "close": "Fermer le chat Ayo",
         "open": "Ouvrir le chat Ayo"
       }
+    },
+    "soFar": {
+      "title": "Votre SongDis jusqu’ici",
+      "banner": {
+        "title": "Votre SongDis jusqu’ici est là",
+        "text": "Découvrez comment s’est passée l’année {year} pour {name} : vos titres, vos auditeurs, vos étapes clés.",
+        "textMany": "Découvrez comment s’est passée l’année {year} pour vos artistes : titres, auditeurs et étapes clés.",
+        "cta": "Ouvrir"
+      },
+      "range": "{from} – {through}",
+      "loading": "On prépare votre année…",
+      "error": "Impossible de charger pour le moment. Réessayez dans un instant.",
+      "retry": "Réessayer",
+      "close": "Fermer",
+      "previous": "Précédent",
+      "next": "Suivant",
+      "pause": "Pause",
+      "play": "Lecture",
+      "chooseArtist": "Choisissez un artiste",
+      "intro": {
+        "kicker": "{year} jusqu’ici",
+        "title": "{name}, voici votre SongDis jusqu’ici",
+        "tap": "Touchez pour continuer"
+      },
+      "streams": {
+        "kicker": "Écoutes",
+        "title": "Vous avez été écouté",
+        "unit": "fois",
+        "countries": "{count, plural, one {dans # pays} other {dans # pays}}"
+      },
+      "topSong": {
+        "kicker": "Votre titre de l’année",
+        "streams": "{count} écoutes",
+        "alsoLoved": "Aussi en boucle"
+      },
+      "stores": {
+        "kicker": "Où on vous a écouté",
+        "title": "{store} a été votre plus grande plateforme",
+        "share": "{percent} de vos écoutes"
+      },
+      "countries": {
+        "kicker": "Autour du monde",
+        "title": "C’est en {country} qu’on vous a le plus écouté",
+        "list": "Vos pays principaux"
+      },
+      "bestMonth": {
+        "kicker": "Votre meilleur mois",
+        "title": "{month} a été votre mois",
+        "streams": "{count} écoutes ce mois-là"
+      },
+      "listeners": {
+        "kicker": "Vos auditeurs",
+        "age": "La plupart de vos auditeurs ont entre {age} ans",
+        "male": "{percent} sont des hommes",
+        "female": "{percent} sont des femmes",
+        "other": "{percent} sont non binaires"
+      },
+      "releases": {
+        "kicker": "Nouvelle musique",
+        "title": "{count, plural, one {Vous avez sorti # projet} other {Vous avez sorti # projets}}"
+      },
+      "rank": {
+        "kicker": "Parmi les artistes SongDis",
+        "title": "Vous êtes dans le top {percent} %",
+        "text": "des artistes SongDis en nombre d’écoutes cette année."
+      },
+      "closing": {
+        "kicker": "De la part d’Ayo",
+        "fallback": "Quelle année jusqu’ici. Continuez, le meilleur reste à venir.",
+        "share": "Partager votre carte",
+        "making": "Création de votre carte…",
+        "saved": "Carte enregistrée",
+        "again": "Revoir",
+        "done": "Retour au tableau de bord"
+      },
+      "firstSteps": {
+        "kicker": "Vos premiers pas",
+        "title": "Votre musique est en ligne",
+        "text": "Les écoutes mettent un peu de temps à apparaître. Dès qu’elles arrivent, elles s’afficheront ici."
+      },
+      "quiet": {
+        "title": "Votre histoire commence maintenant",
+        "text": "Sortez votre premier projet et votre prochain bilan parlera de vous.",
+        "cta": "Envoyer de la musique"
+      },
+      "card": {
+        "streams": "Écoutes",
+        "topSong": "Titre phare",
+        "topCountry": "Pays principal",
+        "topStore": "Plateforme principale",
+        "releases": "Sorties",
+        "rank": "Top {percent} % sur SongDis"
+      },
+      "otherStores": "Autres plateformes"
     }
   },
   "billing": {

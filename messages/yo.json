@@ -3400,6 +3400,100 @@
         "close": "Pa ìjíròrò Ayo dé",
         "open": "Ṣí ìjíròrò Ayo"
       }
+    },
+    "soFar": {
+      "title": "SongDis rẹ títí di báyìí",
+      "banner": {
+        "title": "SongDis rẹ títí di báyìí ti dé",
+        "text": "Wo bí ọdún {year} ṣe lọ fún {name}: àwọn orin rẹ, àwọn olùgbọ́ rẹ, àwọn àṣeyọrí rẹ.",
+        "textMany": "Wo bí ọdún {year} ṣe lọ fún àwọn olórin rẹ: orin, olùgbọ́ àti àṣeyọrí.",
+        "cta": "Ṣí i"
+      },
+      "range": "{from} – {through}",
+      "loading": "À ń ṣètò ọdún rẹ…",
+      "error": "A kò lè gbé e sókè báyìí. Gbìyànjú lẹ́ẹ̀kan sí i láìpẹ́.",
+      "retry": "Gbìyànjú lẹ́ẹ̀kan sí i",
+      "close": "Pa á dé",
+      "previous": "Ti tẹ́lẹ̀",
+      "next": "Tó kàn",
+      "pause": "Dánu dúró",
+      "play": "Ṣe é",
+      "chooseArtist": "Yan olórin",
+      "intro": {
+        "kicker": "{year} títí di báyìí",
+        "title": "{name}, SongDis rẹ títí di báyìí nìyí",
+        "tap": "Tẹ̀ ẹ́ láti tẹ̀síwájú"
+      },
+      "streams": {
+        "kicker": "Ìgbọ́rin",
+        "title": "Wọ́n gbọ́ orin rẹ",
+        "unit": "ìgbà",
+        "countries": "{count, plural, other {ní orílẹ̀-èdè #}}"
+      },
+      "topSong": {
+        "kicker": "Orin rẹ ti ọdún",
+        "streams": "Ìgbọ́rin {count}",
+        "alsoLoved": "Wọ́n tún ń tún un gbọ́"
+      },
+      "stores": {
+        "kicker": "Ibi tí wọ́n ti gbọ́ ọ",
+        "title": "{store} ni pèpéle rẹ tó tóbi jù",
+        "share": "{percent} nínú ìgbọ́rin rẹ"
+      },
+      "countries": {
+        "kicker": "Káàkiri ayé",
+        "title": "{country} ló gbọ́ ọ jù",
+        "list": "Àwọn orílẹ̀-èdè rẹ tó ga jù"
+      },
+      "bestMonth": {
+        "kicker": "Oṣù rẹ tó dára jù",
+        "title": "{month} ni oṣù rẹ",
+        "streams": "Ìgbọ́rin {count} ní oṣù yẹn"
+      },
+      "listeners": {
+        "kicker": "Àwọn olùgbọ́ rẹ",
+        "age": "Ọ̀pọ̀ àwọn olùgbọ́ rẹ wà láàrin ọjọ́ orí {age}",
+        "male": "{percent} nínú wọn jẹ́ ọkùnrin",
+        "female": "{percent} nínú wọn jẹ́ obìnrin",
+        "other": "{percent} nínú wọn kì í ṣe akọ tàbí abo"
+      },
+      "releases": {
+        "kicker": "Orin tuntun",
+        "title": "{count, plural, other {O gbé iṣẹ́ # jáde}}"
+      },
+      "rank": {
+        "kicker": "Láàrin àwọn olórin SongDis",
+        "title": "O wà nínú {percent}% tó ga jù",
+        "text": "nínú àwọn olórin SongDis nípa ìgbọ́rin lọ́dún yìí."
+      },
+      "closing": {
+        "kicker": "Láti ọ̀dọ̀ Ayo",
+        "fallback": "Ọdún yìí ti dùn títí di báyìí. Máa tẹ̀síwájú, èyí tó dára jù ṣì ń bọ̀.",
+        "share": "Pín káàdì rẹ",
+        "making": "À ń ṣe káàdì rẹ…",
+        "saved": "A ti fi káàdì pamọ́",
+        "again": "Wò ó lẹ́ẹ̀kan sí i",
+        "done": "Padà sí dáṣíbọ́ọ̀dù"
+      },
+      "firstSteps": {
+        "kicker": "Ìgbésẹ̀ àkọ́kọ́ rẹ",
+        "title": "Orin rẹ ti jáde",
+        "text": "Ìgbọ́rin máa ń gba àkókò díẹ̀ kí ó tó hàn. Tí ó bá dé, yóò hàn níbí."
+      },
+      "quiet": {
+        "title": "Ìtàn rẹ bẹ̀rẹ̀ báyìí",
+        "text": "Gbé iṣẹ́ àkọ́kọ́ rẹ jáde, àkópọ̀ rẹ tó kàn yóò dá lórí rẹ pátápátá.",
+        "cta": "Gbé orin sókè"
+      },
+      "card": {
+        "streams": "Ìgbọ́rin",
+        "topSong": "Orin tó ga jù",
+        "topCountry": "Orílẹ̀-èdè tó ga jù",
+        "topStore": "Pèpéle tó ga jù",
+        "releases": "Iṣẹ́ tí a gbé jáde",
+        "rank": "{percent}% tó ga jù lórí SongDis"
+      },
+      "otherStores": "Àwọn pèpéle mìíràn"
     }
   },
   "billing": {

@@ -3400,6 +3400,100 @@
         "close": "Funga gumzo la Ayo",
         "open": "Fungua gumzo la Ayo"
       }
+    },
+    "soFar": {
+      "title": "SongDis yako hadi sasa",
+      "banner": {
+        "title": "SongDis yako hadi sasa imefika",
+        "text": "Ona jinsi mwaka {year} ulivyokwenda kwa {name}: nyimbo zako, wasikilizaji wako, mafanikio yako.",
+        "textMany": "Ona jinsi mwaka {year} ulivyokwenda kwa wasanii wako: nyimbo, wasikilizaji na mafanikio.",
+        "cta": "Fungua"
+      },
+      "range": "{from} – {through}",
+      "loading": "Tunaandaa mwaka wako…",
+      "error": "Hatukuweza kupakia sasa hivi. Jaribu tena baada ya muda mfupi.",
+      "retry": "Jaribu tena",
+      "close": "Funga",
+      "previous": "Iliyotangulia",
+      "next": "Inayofuata",
+      "pause": "Simamisha",
+      "play": "Cheza",
+      "chooseArtist": "Chagua msanii",
+      "intro": {
+        "kicker": "{year} hadi sasa",
+        "title": "{name}, hii ndiyo SongDis yako hadi sasa",
+        "tap": "Gusa ili kuendelea"
+      },
+      "streams": {
+        "kicker": "Usikilizaji",
+        "title": "Ulisikilizwa mara",
+        "unit": "",
+        "countries": "{count, plural, one {katika nchi #} other {katika nchi #}}"
+      },
+      "topSong": {
+        "kicker": "Wimbo wako wa mwaka",
+        "streams": "Usikilizaji {count}",
+        "alsoLoved": "Pia ilirudiwa sana"
+      },
+      "stores": {
+        "kicker": "Walipokusikiliza",
+        "title": "{store} ilikuwa jukwaa lako kubwa zaidi",
+        "share": "{percent} ya usikilizaji wako"
+      },
+      "countries": {
+        "kicker": "Duniani kote",
+        "title": "{country} ilikusikiliza zaidi",
+        "list": "Nchi zako bora"
+      },
+      "bestMonth": {
+        "kicker": "Mwezi wako bora",
+        "title": "{month} ulikuwa mwezi wako",
+        "streams": "Usikilizaji {count} mwezi huo"
+      },
+      "listeners": {
+        "kicker": "Wasikilizaji wako",
+        "age": "Wasikilizaji wako wengi wana umri wa miaka {age}",
+        "male": "{percent} kati yao ni wanaume",
+        "female": "{percent} kati yao ni wanawake",
+        "other": "{percent} kati yao si wa jinsia mbili za kawaida"
+      },
+      "releases": {
+        "kicker": "Muziki mpya",
+        "title": "{count, plural, one {Ulitoa kazi #} other {Ulitoa kazi #}}"
+      },
+      "rank": {
+        "kicker": "Miongoni mwa wasanii wa SongDis",
+        "title": "Uko kwenye {percent}% bora",
+        "text": "ya wasanii wa SongDis kwa usikilizaji mwaka huu."
+      },
+      "closing": {
+        "kicker": "Kutoka kwa Ayo",
+        "fallback": "Mwaka huu umekuwa mzuri hadi sasa. Endelea, yaliyo bora bado yanakuja.",
+        "share": "Shiriki kadi yako",
+        "making": "Tunatengeneza kadi yako…",
+        "saved": "Kadi imehifadhiwa",
+        "again": "Tazama tena",
+        "done": "Rudi kwenye dashibodi"
+      },
+      "firstSteps": {
+        "kicker": "Hatua zako za kwanza",
+        "title": "Muziki wako uko hewani",
+        "text": "Usikilizaji huchukua muda kidogo kuonekana. Ukifika, utaonekana hapa."
+      },
+      "quiet": {
+        "title": "Hadithi yako inaanza sasa",
+        "text": "Toa kazi yako ya kwanza na muhtasari wako ujao utakuhusu wewe kabisa.",
+        "cta": "Pakia muziki"
+      },
+      "card": {
+        "streams": "Usikilizaji",
+        "topSong": "Wimbo bora",
+        "topCountry": "Nchi bora",
+        "topStore": "Jukwaa bora",
+        "releases": "Kazi zilizotolewa",
+        "rank": "{percent}% bora kwenye SongDis"
+      },
+      "otherStores": "Majukwaa mengine"
     }
   },
   "billing": {

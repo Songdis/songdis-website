@@ -3400,6 +3400,100 @@
         "close": "Rufe hirar Ayo",
         "open": "Buɗe hirar Ayo"
       }
+    },
+    "soFar": {
+      "title": "SongDis ɗinka zuwa yanzu",
+      "banner": {
+        "title": "SongDis ɗinka zuwa yanzu ya iso",
+        "text": "Ka ga yadda shekarar {year} ta kasance ga {name}: waƙoƙinka, masu sauraronka, nasarorinka.",
+        "textMany": "Ka ga yadda shekarar {year} ta kasance ga mawaƙanka: waƙoƙi, masu sauraro da nasarori.",
+        "cta": "Buɗe"
+      },
+      "range": "{from} – {through}",
+      "loading": "Muna haɗa shekararka…",
+      "error": "Ba mu iya lodawa yanzu ba. Sake gwadawa nan ba da jimawa ba.",
+      "retry": "Sake gwadawa",
+      "close": "Rufe",
+      "previous": "Na baya",
+      "next": "Na gaba",
+      "pause": "Dakata",
+      "play": "Kunna",
+      "chooseArtist": "Zaɓi mawaƙi",
+      "intro": {
+        "kicker": "{year} zuwa yanzu",
+        "title": "{name}, ga SongDis ɗinka zuwa yanzu",
+        "tap": "Taɓa don ci gaba"
+      },
+      "streams": {
+        "kicker": "Saurare",
+        "title": "An saurare ka",
+        "unit": "sau",
+        "countries": "{count, plural, one {a ƙasa #} other {a ƙasashe #}}"
+      },
+      "topSong": {
+        "kicker": "Waƙarka ta shekara",
+        "streams": "Saurare {count}",
+        "alsoLoved": "Ana kuma maimaita su"
+      },
+      "stores": {
+        "kicker": "Inda suka saurare ka",
+        "title": "{store} ce babbar dandalinka",
+        "share": "{percent} na saurarenka"
+      },
+      "countries": {
+        "kicker": "A faɗin duniya",
+        "title": "{country} ta fi sauraren ka",
+        "list": "Manyan ƙasashenka"
+      },
+      "bestMonth": {
+        "kicker": "Watanka mafi kyau",
+        "title": "{month} shi ne watanka",
+        "streams": "Saurare {count} a wannan watan"
+      },
+      "listeners": {
+        "kicker": "Masu sauraronka",
+        "age": "Yawancin masu sauraronka shekarunsu {age}",
+        "male": "{percent} daga cikinsu maza ne",
+        "female": "{percent} daga cikinsu mata ne",
+        "other": "{percent} daga cikinsu ba maza ko mata ba ne"
+      },
+      "releases": {
+        "kicker": "Sabuwar waƙa",
+        "title": "{count, plural, one {Ka fitar da aiki #} other {Ka fitar da ayyuka #}}"
+      },
+      "rank": {
+        "kicker": "Cikin mawaƙan SongDis",
+        "title": "Kana cikin manyan {percent}%",
+        "text": "na mawaƙan SongDis a yawan saurare a bana."
+      },
+      "closing": {
+        "kicker": "Daga Ayo",
+        "fallback": "Shekarar nan ta yi kyau zuwa yanzu. Ka ci gaba, mafi kyau na nan tafe.",
+        "share": "Raba katinka",
+        "making": "Muna yin katinka…",
+        "saved": "An adana katin",
+        "again": "Sake kallo",
+        "done": "Koma dashboard"
+      },
+      "firstSteps": {
+        "kicker": "Matakanka na farko",
+        "title": "Waƙarka ta fita",
+        "text": "Saurare na ɗaukar ɗan lokaci kafin ya bayyana. Da zarar ya iso, zai bayyana a nan."
+      },
+      "quiet": {
+        "title": "Labarinka ya fara yanzu",
+        "text": "Fitar da aikinka na farko, taƙaitawarka ta gaba za ta kasance game da kai gaba ɗaya.",
+        "cta": "Ɗora waƙa"
+      },
+      "card": {
+        "streams": "Saurare",
+        "topSong": "Babbar waƙa",
+        "topCountry": "Babbar ƙasa",
+        "topStore": "Babban dandali",
+        "releases": "Ayyukan da aka fitar",
+        "rank": "Manyan {percent}% a SongDis"
+      },
+      "otherStores": "Sauran dandali"
     }
   },
   "billing": {
