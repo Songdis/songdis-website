@@ -111,6 +111,42 @@ function cleanContributors(c: unknown): UploadState["contributors"] {
   } as UploadState["contributors"];
 }
 
+type Rights = { cLine: string; cLineOwner: string; pLine: string; pLineOwner: string };
+
+function splitRightsLine(line: unknown, primaryArtist: string, fallbackYear: string): { year: string; owner: string } {
+  let raw = String(line ?? "").trim().replace(/^[©℗]\s*/u, "");
+  let year = fallbackYear;
+  const m = raw.match(/^((?:19|20)\d{2})\b\s*(.*)$/u);
+  if (m) { year = m[1]; raw = m[2]; }
+  const owner = raw.replace(/,?\s*Distributed by Songdis\s*$/iu, "").replace(/^[\s,]+|[\s,]+$/g, "");
+  return { year, owner: owner.toLowerCase() === primaryArtist.trim().toLowerCase() ? "" : owner };
+}
+
+function rightsLine(symbol: "©" | "℗", year: string, owner: string, primaryArtist: string): string {
+  return `${symbol} ${year} ${owner.trim() || primaryArtist.trim()}, Distributed by Songdis`;
+}
+
+function parseDeep(raw: unknown): unknown {
+  let v = raw;
+  for (let i = 0; i < 3 && typeof v === "string"; i++) {
+    try { v = JSON.parse(v); } catch { return null; }
+  }
+  return v;
+}
+
+function composerFor(writers: string[], primaryArtist: string, original: Record<string, unknown> | null): string {
+  const names = writers.map((w) => w.trim()).filter(Boolean);
+  const derived = names.join(", ") || primaryArtist;
+  if (!original) return derived;
+  const list = parseDeep(original.contributors);
+  const before = (Array.isArray(list) ? list : [])
+    .filter((c) => (c as Record<string, unknown>)?.type === "writer")
+    .map((c) => String((c as Record<string, unknown>).name ?? "").trim())
+    .filter(Boolean);
+  const key = (l: string[]) => JSON.stringify(l.map((n) => n.toLowerCase()).sort());
+  return key(before) === key(names) && original.composer ? String(original.composer) : derived;
+}
+
 function stepForField(field: string): SubmitProblem["step"] {
   const base = field.replace(/^tracks\.\d+\./, "");
 
@@ -364,6 +400,7 @@ export default function UploadModal({
    */
   const editsOneTrack = isEditing;
   const [original, setOriginal] = useState<Record<string, unknown> | null>(null);
+  const [originalRights, setOriginalRights] = useState<Rights | null>(null);
   const [lockedFields, setLockedFields] = useState<Record<string, string | null>>({});
   const [originalTracks, setOriginalTracks] = useState<Array<{ id: number; track_title: string | null; s3_key: string | null }>>([]);
   const [editReason, setEditReason] = useState("");
@@ -404,6 +441,11 @@ export default function UploadModal({
       };
 
       setOriginal(res.data.values);
+      const thisYear = String(new Date().getFullYear());
+      const c = splitRightsLine(v.c_line, v.primary_artist ?? "", thisYear);
+      const p = splitRightsLine(v.p_line, v.primary_artist ?? "", thisYear);
+      const rights: Rights = { cLine: c.year, cLineOwner: c.owner, pLine: p.year, pLineOwner: p.owner };
+      setOriginalRights(rights);
       setLockedFields(res.data.locked_fields);
       setOriginalTracks((res.data.tracks ?? []).map((t) => ({ id: t.id, track_title: t.track_title, s3_key: t.s3_key })));
 
@@ -414,6 +456,7 @@ export default function UploadModal({
           ? "album" : "single",
         releaseTitle: v.release_title || v.track_title || "",
         releaseVersion: v.release_version ?? "",
+        ...rights,
         primaryArtist: v.primary_artist ?? "",
         label: v.label ?? "",
         metaLanguage: v.metadata_language ?? "English",
@@ -829,9 +872,13 @@ export default function UploadModal({
     audio_file_path: state.audioUrl,
     s3_bucket: state.audioBucket,
     social_media_timestamp: normaliseTimestamp(state.tiktokTimestamp),
-    composer: state.contributors.writers.map((w) => w.name).join(", ") || state.primaryArtist,
+    composer: composerFor(state.contributors.writers.map((w) => w.name), state.primaryArtist, original),
     contributors: formatContributorsForBackend(state.contributors),
-  }), [state, formatContributorsForBackend]);
+    ...(originalRights && (state.cLine !== originalRights.cLine || state.cLineOwner.trim() !== originalRights.cLineOwner)
+      ? { c_line: rightsLine("©", state.cLine, state.cLineOwner, state.primaryArtist) } : {}),
+    ...(originalRights && (state.pLine !== originalRights.pLine || state.pLineOwner.trim() !== originalRights.pLineOwner)
+      ? { p_line: rightsLine("℗", state.pLine, state.pLineOwner, state.primaryArtist) } : {}),
+  }), [state, formatContributorsForBackend, original, originalRights]);
 
 
   const pendingChanges = useMemo(() => {
@@ -877,6 +924,7 @@ export default function UploadModal({
 
     return Object.entries(labels)
       .filter(([field]) => {
+        if (!(field in proposed)) return false;
         const before = (original as Record<string, unknown>)[field];
         const after = proposed[field];
         if (field.endsWith("_date")) {

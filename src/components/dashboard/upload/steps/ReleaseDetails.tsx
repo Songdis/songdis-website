@@ -70,15 +70,15 @@ function Field({ label, children, hint }: { label: string; children: React.React
 
 type SelectOption = string | { value: string; label: string };
 
-function DashSelect({ value, onChange, options }: { value: string; onChange: (v: string) => void; options: SelectOption[] }) {
+function DashSelect({ value, onChange, options, disabled = false }: { value: string; onChange: (v: string) => void; options: SelectOption[]; disabled?: boolean }) {
   const normalised = options.map((o) =>
     typeof o === "string" ? { value: o, label: o } : o
   );
 
   return (
     <div className="relative">
-      <select value={value} onChange={(e) => onChange(e.target.value)}
-        className="w-full appearance-none bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm outline-none focus:border-[#C30100] transition-colors pe-8">
+      <select value={value} onChange={(e) => onChange(e.target.value)} disabled={disabled}
+        className="w-full appearance-none bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm outline-none focus:border-[#C30100] transition-colors pe-8 disabled:text-white/40 disabled:cursor-not-allowed">
         {normalised.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
       </select>
       <ChevronIcon />
@@ -103,6 +103,7 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
   const canCustomiseRights = can("playlist_pitching");
   const t = useTranslations("dashboard.upload.details");
   const titleRule = useTitleRule();
+  const rightsLocked = isEditing && !canCustomiseRights;
   const [artworkGen, setArtworkGen] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const [profiles, setProfiles] = useState<ArtistProfile[]>([]);
@@ -542,7 +543,7 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
           </Field>
 
           <Field label={t("cLine")} hint={t("cLineHint")}>
-            <DashSelect value={state.cLine} onChange={(v) => update({ cLine: v })} options={RIGHTS_YEARS} />
+            <DashSelect value={state.cLine} onChange={(v) => update({ cLine: v })} options={RIGHTS_YEARS} disabled={rightsLocked} />
             {canCustomiseRights && (
               <input
                 value={state.cLineOwner}
@@ -554,7 +555,7 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
           </Field>
 
           <Field label={t("pLine")} hint={t("pLineHint")}>
-            <DashSelect value={state.pLine} onChange={(v) => update({ pLine: v })} options={RIGHTS_YEARS} />
+            <DashSelect value={state.pLine} onChange={(v) => update({ pLine: v })} options={RIGHTS_YEARS} disabled={rightsLocked} />
             {canCustomiseRights && (
               <input
                 value={state.pLineOwner}
