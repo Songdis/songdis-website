@@ -52,6 +52,7 @@ export interface Release {
    */
   submission_key?: string;
   upc_code?: string;
+  catalog_number?: string | null;
   label?: string;
   metadata_language?: string;
   c_line?: string;

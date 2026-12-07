@@ -815,6 +815,7 @@
           "primaryArtist": "Artiste principal",
           "releaseType": "Type de sortie",
           "upc": "UPC",
+          "catalogNumber": "Numéro de catalogue",
           "isrc": "ISRC",
           "label": "Label",
           "independent": "Indépendant",

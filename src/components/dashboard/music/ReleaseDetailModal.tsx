@@ -430,6 +430,7 @@ export function ReleaseDetailModal({
                   <span className="flex items-center gap-1"><MusicIcon /> {tm("card.tracks", { count: release.tracks.length })}</span>
                 </div>
                 {release.upc && <p className="font-body text-white/30 text-xs">UPC: {release.upc}</p>}
+                {release.catalogNumber && <p className="font-body text-white/30 text-xs">{t("info.catalogNumber")}: {release.catalogNumber}</p>}
               </div>
             </div>
 
@@ -514,6 +515,7 @@ export function ReleaseDetailModal({
                 ["primaryArtist", release.artist],
                 ["releaseType", typeLabel],
                 ["upc", release.upc],
+                ["catalogNumber", release.catalogNumber],
                 ...(release.tracks.length === 1
                   ? [["isrc", release.tracks[0]?.isrc ?? ""]]
                   : []),
@@ -523,7 +525,7 @@ export function ReleaseDetailModal({
                 ["language", release.language],
                 ["copyright", [release.cLine, release.pLine].filter(Boolean).join(" ")],
               ].filter(([, v]) => v).map(([key, value]) => {
-                const isIdentifier = key === "upc" || key === "isrc";
+                const isIdentifier = key === "upc" || key === "isrc" || key === "catalogNumber";
                 const label = t(`info.${key}`);
 
                 return (

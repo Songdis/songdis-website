@@ -173,6 +173,7 @@ export interface NormalisedTrack {
 
 export interface NormalisedReleaseDetail extends NormalisedRelease {
   upc: string;
+  catalogNumber: string;
   label: string;
   language: string;
   cLine: string;
@@ -220,6 +221,7 @@ function normaliseReleaseDetail(r: Release): NormalisedReleaseDetail {
   return {
     ...normaliseRelease(r),
     upc: r.upc_code ?? "",
+    catalogNumber: r.catalog_number ?? "",
     label: r.label ?? "",
     language: r.metadata_language ?? "",
     cLine: r.c_line ?? "",

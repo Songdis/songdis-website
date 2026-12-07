@@ -815,6 +815,7 @@
           "primaryArtist": "الفنان الرئيسي",
           "releaseType": "نوع الإصدار",
           "upc": "UPC",
+          "catalogNumber": "رقم الكتالوج",
           "isrc": "ISRC",
           "label": "شركة الإنتاج",
           "independent": "مستقل",

@@ -815,6 +815,7 @@
           "primaryArtist": "主要艺人",
           "releaseType": "作品类型",
           "upc": "UPC",
+          "catalogNumber": "目录编号",
           "isrc": "ISRC",
           "label": "厂牌",
           "independent": "独立",
