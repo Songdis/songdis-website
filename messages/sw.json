@@ -3399,6 +3399,19 @@
         "disclaimer": "Ayo ni msaidizi wa AI. Daima thibitisha maamuzi muhimu na wataalamu.",
         "close": "Funga gumzo la Ayo",
         "open": "Fungua gumzo la Ayo"
+      },
+      "whatsapp": {
+        "title": "Ayo kwenye WhatsApp",
+        "text": "Muulize Ayo kuhusu nyimbo zako, usikilizaji na zaidi, moja kwa moja kwenye WhatsApp.",
+        "connect": "Unganisha WhatsApp",
+        "loading": "Inapata msimbo…",
+        "connected": "Umeunganishwa kama {phone}",
+        "open": "Fungua gumzo",
+        "disconnect": "Tenganisha",
+        "sendCode": "Tuma msimbo huu kwa Ayo kwenye WhatsApp ({number})",
+        "expires": "Unaisha baada ya dakika {minutes}",
+        "openWithCode": "Fungua WhatsApp na msimbo",
+        "error": "Kuna hitilafu. Jaribu tena."
       }
     },
     "soFar": {

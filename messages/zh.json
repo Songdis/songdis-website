@@ -3399,6 +3399,19 @@
         "disclaimer": "Ayo 是 AI 助手。重要决定请务必咨询专业人士。",
         "close": "关闭 Ayo 聊天",
         "open": "打开 Ayo 聊天"
+      },
+      "whatsapp": {
+        "title": "WhatsApp 上的 Ayo",
+        "text": "直接在 WhatsApp 上问 Ayo 关于你的发行、播放量等问题。",
+        "connect": "连接 WhatsApp",
+        "loading": "正在获取验证码…",
+        "connected": "已连接：{phone}",
+        "open": "打开聊天",
+        "disconnect": "断开连接",
+        "sendCode": "把这个验证码发送给 WhatsApp 上的 Ayo（{number}）",
+        "expires": "{minutes} 分钟后过期",
+        "openWithCode": "带验证码打开 WhatsApp",
+        "error": "出了点问题，请重试。"
       }
     },
     "soFar": {

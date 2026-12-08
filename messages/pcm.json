@@ -3399,6 +3399,19 @@
         "disclaimer": "Ayo na AI assistant. Always confirm important decisions with professionals.",
         "close": "Close Ayo chat",
         "open": "Open Ayo chat"
+      },
+      "whatsapp": {
+        "title": "Ayo for WhatsApp",
+        "text": "Ask Ayo about your releases, streams and more, straight from WhatsApp.",
+        "connect": "Connect WhatsApp",
+        "loading": "We dey get code…",
+        "connected": "You don connect as {phone}",
+        "open": "Open chat",
+        "disconnect": "Disconnect",
+        "sendCode": "Send this code give Ayo for WhatsApp ({number})",
+        "expires": "E go expire for {minutes} minutes",
+        "openWithCode": "Open WhatsApp with the code",
+        "error": "Something no work. Try again."
       }
     },
     "soFar": {

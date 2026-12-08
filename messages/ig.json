@@ -3399,6 +3399,19 @@
         "disclaimer": "Ayo bụ onye enyemaka AI. Na-ekwenye mgbe niile mkpebi dị mkpa na ndị ọkachamara.",
         "close": "Mechie mkparịta ụka Ayo",
         "open": "Mepee mkparịta ụka Ayo"
+      },
+      "whatsapp": {
+        "title": "Ayo na WhatsApp",
+        "text": "Jụọ Ayo gbasara egwu gị, ole ugboro a nụrụ ya na ndị ọzọ, ozugbo na WhatsApp.",
+        "connect": "Jikọọ WhatsApp",
+        "loading": "Ọ na-enweta koodu…",
+        "connected": "Ejikọrọ gị dị ka {phone}",
+        "open": "Mepee mkparịta ụka",
+        "disconnect": "Kwụsị njikọ",
+        "sendCode": "Ziga koodu a nye Ayo na WhatsApp ({number})",
+        "expires": "Ọ ga-agwụ n'ime nkeji {minutes}",
+        "openWithCode": "Mepee WhatsApp na koodu",
+        "error": "Ihe adịghị mma. Nwaa ọzọ."
       }
     },
     "soFar": {

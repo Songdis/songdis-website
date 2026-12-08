@@ -3399,6 +3399,19 @@
         "disclaimer": "Ayo mataimaki ne na AI. Koyaushe tabbatar da muhimman shawarwari tare da ƙwararru.",
         "close": "Rufe hirar Ayo",
         "open": "Buɗe hirar Ayo"
+      },
+      "whatsapp": {
+        "title": "Ayo a WhatsApp",
+        "text": "Tambayi Ayo game da waƙoƙinka, sauraro da sauransu, kai tsaye daga WhatsApp.",
+        "connect": "Haɗa WhatsApp",
+        "loading": "Ana samun lamba…",
+        "connected": "An haɗa ka da {phone}",
+        "open": "Buɗe hira",
+        "disconnect": "Cire haɗi",
+        "sendCode": "Aika wannan lambar ga Ayo a WhatsApp ({number})",
+        "expires": "Zai ƙare cikin mintuna {minutes}",
+        "openWithCode": "Buɗe WhatsApp da lambar",
+        "error": "An sami matsala. Sake gwadawa."
       }
     },
     "soFar": {

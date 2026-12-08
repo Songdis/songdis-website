@@ -3399,6 +3399,19 @@
         "disclaimer": "O Ayo é um assistente de IA. Sempre confirme decisões importantes com profissionais.",
         "close": "Fechar chat do Ayo",
         "open": "Abrir chat do Ayo"
+      },
+      "whatsapp": {
+        "title": "Ayo no WhatsApp",
+        "text": "Pergunte ao Ayo sobre seus lançamentos, streams e mais, direto no WhatsApp.",
+        "connect": "Conectar WhatsApp",
+        "loading": "Gerando código…",
+        "connected": "Conectado como {phone}",
+        "open": "Abrir conversa",
+        "disconnect": "Desconectar",
+        "sendCode": "Envie este código para o Ayo no WhatsApp ({number})",
+        "expires": "Expira em {minutes} minutos",
+        "openWithCode": "Abrir WhatsApp com o código",
+        "error": "Algo deu errado. Tente novamente."
       }
     },
     "soFar": {

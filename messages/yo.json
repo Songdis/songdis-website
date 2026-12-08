@@ -3399,6 +3399,19 @@
         "disclaimer": "Ayo jẹ́ olùrànlọ́wọ́ AI. Máa jẹ́rìí àwọn ìpinnu pàtàkì pẹ̀lú àwọn amọ̀ṣẹ́dunjú.",
         "close": "Pa ìjíròrò Ayo dé",
         "open": "Ṣí ìjíròrò Ayo"
+      },
+      "whatsapp": {
+        "title": "Ayo lórí WhatsApp",
+        "text": "Bi Ayo léèrè nípa àwọn orin rẹ, ìgbà tí wọ́n gbọ́ àti àwọn míì, ní tààrà lórí WhatsApp.",
+        "connect": "So WhatsApp pọ̀",
+        "loading": "A ń gba kóòdù…",
+        "connected": "O ti sopọ̀ bí {phone}",
+        "open": "Ṣí ìjíròrò",
+        "disconnect": "Yọ ìsopọ̀",
+        "sendCode": "Fi kóòdù yìí ránṣẹ́ sí Ayo lórí WhatsApp ({number})",
+        "expires": "Yóò parí ní ìṣẹ́jú {minutes}",
+        "openWithCode": "Ṣí WhatsApp pẹ̀lú kóòdù",
+        "error": "Nǹkan kan ṣẹlẹ̀. Gbìyànjú lẹ́ẹ̀kan sí i."
       }
     },
     "soFar": {

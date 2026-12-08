@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
+import AyoWhatsAppConnect from "@/components/dashboard/ayo/AyoWhatsAppConnect";
 import {
   chatStream,
   generateBio,
@@ -437,6 +438,8 @@ function AyoAIContent() {
             </div>
           </div>
         </div>
+
+        <AyoWhatsAppConnect />
 
         {/* Tabs */}
         <div className="flex items-center gap-4 sm:gap-6 border-b border-white/[0.06] overflow-x-auto">
