@@ -3402,7 +3402,7 @@
       },
       "whatsapp": {
         "title": "WhatsApp 上的 Ayo",
-        "text": "直接在 WhatsApp 上问 Ayo 关于你的发行、播放量等问题。",
+        "text": "直接在 WhatsApp 上向 Ayo 询问你的发行和播放数据，或发送新歌进行发行。",
         "connect": "连接 WhatsApp",
         "loading": "正在获取验证码…",
         "connected": "已连接：{phone}",

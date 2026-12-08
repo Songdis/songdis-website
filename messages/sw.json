@@ -3402,7 +3402,7 @@
       },
       "whatsapp": {
         "title": "Ayo kwenye WhatsApp",
-        "text": "Muulize Ayo kuhusu nyimbo zako, usikilizaji na zaidi, moja kwa moja kwenye WhatsApp.",
+        "text": "Muulize Ayo kuhusu matoleo na usikilizaji wako, au tuma wimbo mpya ili kuutoa, moja kwa moja kupitia WhatsApp.",
         "connect": "Unganisha WhatsApp",
         "loading": "Inapata msimbo…",
         "connected": "Umeunganishwa kama {phone}",

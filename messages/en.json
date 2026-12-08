@@ -3402,7 +3402,7 @@
       },
       "whatsapp": {
         "title": "Ayo on WhatsApp",
-        "text": "Ask Ayo about your releases, streams and more, right from WhatsApp.",
+        "text": "Ask Ayo about your releases and streams, or send a new song to release it, right from WhatsApp.",
         "connect": "Connect WhatsApp",
         "loading": "Getting code…",
         "connected": "Connected as {phone}",
