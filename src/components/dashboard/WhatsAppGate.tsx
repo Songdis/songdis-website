@@ -44,7 +44,7 @@ export default function WhatsAppGate() {
           Add your WhatsApp
         </h2>
         <p className="font-body text-white/55 text-sm mt-1.5">
-          SongDis is coming to WhatsApp: release updates in your chats, and uploads soon.
+          SongDis is on WhatsApp: get release updates in your chats, and chat with Ayo to release songs, check your releases and earnings, and reach the team.
         </p>
 
         <div className="mt-5 flex flex-col gap-3">
