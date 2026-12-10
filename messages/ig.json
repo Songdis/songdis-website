@@ -3398,7 +3398,8 @@
         "placeholder": "Jụọ Ayo ihe ọ bụla...",
         "disclaimer": "Ayo bụ onye enyemaka AI. Na-ekwenye mgbe niile mkpebi dị mkpa na ndị ọkachamara.",
         "close": "Mechie mkparịta ụka Ayo",
-        "open": "Mepee mkparịta ụka Ayo"
+        "open": "Mepee mkparịta ụka Ayo",
+        "releaseButton": "Wepụta egwu"
       },
       "whatsapp": {
         "title": "Ayo na WhatsApp",
@@ -3412,6 +3413,18 @@
         "expires": "Ọ ga-agwụ n'ime nkeji {minutes}",
         "openWithCode": "Mepee WhatsApp na koodu",
         "error": "Ihe adịghị mma. Nwaa ọzọ."
+      },
+      "telegram": {
+        "title": "Ayo na Telegram",
+        "text": "Soro Ayo kparịta ụka ma wepụta egwu gị ozugbo site na Telegram.",
+        "connect": "Jikọọ Telegram",
+        "loading": "Na-emeghe Telegram…",
+        "connected": "Ejikọọla dịka {name}",
+        "open": "Mepee nkata",
+        "disconnect": "Kwụsị njikọ",
+        "waiting": "Pịa Start na Telegram iji mechaa njikọ.",
+        "openAgain": "Mepee Telegram ọzọ",
+        "error": "Ihe adịghị mma mere. Biko nwaa ọzọ."
       }
     },
     "soFar": {

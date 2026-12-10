@@ -3398,7 +3398,8 @@
         "placeholder": "问 Ayo 任何问题...",
         "disclaimer": "Ayo 是 AI 助手。重要决定请务必咨询专业人士。",
         "close": "关闭 Ayo 聊天",
-        "open": "打开 Ayo 聊天"
+        "open": "打开 Ayo 聊天",
+        "releaseButton": "发行歌曲"
       },
       "whatsapp": {
         "title": "WhatsApp 上的 Ayo",
@@ -3412,6 +3413,18 @@
         "expires": "{minutes} 分钟后过期",
         "openWithCode": "带验证码打开 WhatsApp",
         "error": "出了点问题，请重试。"
+      },
+      "telegram": {
+        "title": "Telegram 上的 Ayo",
+        "text": "直接在 Telegram 上与 Ayo 聊天并发行歌曲。",
+        "connect": "连接 Telegram",
+        "loading": "正在打开 Telegram…",
+        "connected": "已连接：{name}",
+        "open": "打开聊天",
+        "disconnect": "断开连接",
+        "waiting": "在 Telegram 中点击“开始”即可完成连接。",
+        "openAgain": "再次打开 Telegram",
+        "error": "出错了，请重试。"
       }
     },
     "soFar": {

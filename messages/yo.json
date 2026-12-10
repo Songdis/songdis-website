@@ -3398,7 +3398,8 @@
         "placeholder": "Béèrè ohunkóhun lọ́wọ́ Ayo...",
         "disclaimer": "Ayo jẹ́ olùrànlọ́wọ́ AI. Máa jẹ́rìí àwọn ìpinnu pàtàkì pẹ̀lú àwọn amọ̀ṣẹ́dunjú.",
         "close": "Pa ìjíròrò Ayo dé",
-        "open": "Ṣí ìjíròrò Ayo"
+        "open": "Ṣí ìjíròrò Ayo",
+        "releaseButton": "Gbé orin jáde"
       },
       "whatsapp": {
         "title": "Ayo lórí WhatsApp",
@@ -3412,6 +3413,18 @@
         "expires": "Yóò parí ní ìṣẹ́jú {minutes}",
         "openWithCode": "Ṣí WhatsApp pẹ̀lú kóòdù",
         "error": "Nǹkan kan ṣẹlẹ̀. Gbìyànjú lẹ́ẹ̀kan sí i."
+      },
+      "telegram": {
+        "title": "Ayo lórí Telegram",
+        "text": "Bá Ayo sọ̀rọ̀ kí o sì gbé orin jáde láti orí Telegram.",
+        "connect": "So Telegram pọ̀",
+        "loading": "Ń ṣí Telegram…",
+        "connected": "Ti so pọ̀ bí {name}",
+        "open": "Ṣí ìjíròrò",
+        "disconnect": "Yọ ìsopọ̀ kúrò",
+        "waiting": "Tẹ Start lórí Telegram láti parí ìsopọ̀.",
+        "openAgain": "Tún ṣí Telegram",
+        "error": "Nǹkan kan ṣẹlẹ̀. Jọ̀wọ́ gbìyànjú lẹ́ẹ̀kan sí i."
       }
     },
     "soFar": {

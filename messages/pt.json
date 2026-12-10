@@ -3398,7 +3398,8 @@
         "placeholder": "Pergunte qualquer coisa ao Ayo...",
         "disclaimer": "O Ayo é um assistente de IA. Sempre confirme decisões importantes com profissionais.",
         "close": "Fechar chat do Ayo",
-        "open": "Abrir chat do Ayo"
+        "open": "Abrir chat do Ayo",
+        "releaseButton": "Lançar uma música"
       },
       "whatsapp": {
         "title": "Ayo no WhatsApp",
@@ -3411,6 +3412,18 @@
         "sendCode": "Envie este código para o Ayo no WhatsApp ({number})",
         "expires": "Expira em {minutes} minutos",
         "openWithCode": "Abrir WhatsApp com o código",
+        "error": "Algo deu errado. Tente novamente."
+      },
+      "telegram": {
+        "title": "Ayo no Telegram",
+        "text": "Converse com o Ayo e lance músicas direto do Telegram.",
+        "connect": "Conectar Telegram",
+        "loading": "Abrindo o Telegram…",
+        "connected": "Conectado como {name}",
+        "open": "Abrir chat",
+        "disconnect": "Desconectar",
+        "waiting": "Toque em Iniciar no Telegram para concluir a conexão.",
+        "openAgain": "Abrir o Telegram de novo",
         "error": "Algo deu errado. Tente novamente."
       }
     },

@@ -73,7 +73,8 @@ export async function chat(messages: ChatMessage[]) {
 export async function chatStream(
   messages: ChatMessage[],
   onDelta: (delta: string) => void,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  options: { releaseButton?: boolean } = {}
 ): Promise<{ reply: string; truncated: boolean; error: string | null }> {
   const token = getToken();
   let reply = "";
@@ -86,7 +87,7 @@ export async function chatStream(
         Accept: "text/event-stream",
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
-      body: JSON.stringify({ messages }),
+      body: JSON.stringify({ messages, release_button: options.releaseButton ?? false }),
       signal,
     });
 

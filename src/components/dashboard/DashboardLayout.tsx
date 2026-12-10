@@ -56,6 +56,11 @@ interface DashboardLayoutProps {
 export default function DashboardLayout({ children, customCta, showWelcome = false, pageTitle }: DashboardLayoutProps) {
   const ctaDisabled = Boolean(customCta?.disabled);
   const [uploadOpen, setUploadOpen] = useState(false);
+  useEffect(() => {
+    const open = () => setUploadOpen(true);
+    window.addEventListener("songdis:open-upload", open);
+    return () => window.removeEventListener("songdis:open-upload", open);
+  }, []);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);

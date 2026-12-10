@@ -3398,7 +3398,8 @@
         "placeholder": "Demandez n’importe quoi à Ayo...",
         "disclaimer": "Ayo est un assistant IA. Vérifiez toujours les décisions importantes avec des professionnels.",
         "close": "Fermer le chat Ayo",
-        "open": "Ouvrir le chat Ayo"
+        "open": "Ouvrir le chat Ayo",
+        "releaseButton": "Sortir un son"
       },
       "whatsapp": {
         "title": "Ayo sur WhatsApp",
@@ -3412,6 +3413,18 @@
         "expires": "Expire dans {minutes} minutes",
         "openWithCode": "Ouvrir WhatsApp avec le code",
         "error": "Une erreur est survenue. Réessaie."
+      },
+      "telegram": {
+        "title": "Ayo sur Telegram",
+        "text": "Discutez avec Ayo et sortez vos sons directement depuis Telegram.",
+        "connect": "Connecter Telegram",
+        "loading": "Ouverture de Telegram…",
+        "connected": "Connecté en tant que {name}",
+        "open": "Ouvrir le chat",
+        "disconnect": "Déconnecter",
+        "waiting": "Appuyez sur Démarrer dans Telegram pour terminer la connexion.",
+        "openAgain": "Rouvrir Telegram",
+        "error": "Une erreur est survenue. Veuillez réessayer."
       }
     },
     "soFar": {

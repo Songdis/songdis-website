@@ -3398,7 +3398,8 @@
         "placeholder": "Muulize Ayo chochote...",
         "disclaimer": "Ayo ni msaidizi wa AI. Daima thibitisha maamuzi muhimu na wataalamu.",
         "close": "Funga gumzo la Ayo",
-        "open": "Fungua gumzo la Ayo"
+        "open": "Fungua gumzo la Ayo",
+        "releaseButton": "Toa wimbo"
       },
       "whatsapp": {
         "title": "Ayo kwenye WhatsApp",
@@ -3412,6 +3413,18 @@
         "expires": "Unaisha baada ya dakika {minutes}",
         "openWithCode": "Fungua WhatsApp na msimbo",
         "error": "Kuna hitilafu. Jaribu tena."
+      },
+      "telegram": {
+        "title": "Ayo kwenye Telegram",
+        "text": "Ongea na Ayo na utoe nyimbo moja kwa moja kutoka Telegram.",
+        "connect": "Unganisha Telegram",
+        "loading": "Inafungua Telegram…",
+        "connected": "Umeunganishwa kama {name}",
+        "open": "Fungua gumzo",
+        "disconnect": "Tenganisha",
+        "waiting": "Gusa Anza kwenye Telegram ili kukamilisha kuunganisha.",
+        "openAgain": "Fungua Telegram tena",
+        "error": "Hitilafu imetokea. Tafadhali jaribu tena."
       }
     },
     "soFar": {

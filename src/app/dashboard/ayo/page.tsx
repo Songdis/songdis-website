@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
 import AyoWhatsAppConnect from "@/components/dashboard/ayo/AyoWhatsAppConnect";
+import AyoTelegramConnect from "@/components/dashboard/ayo/AyoTelegramConnect";
 import {
   chatStream,
   generateBio,
@@ -165,7 +166,13 @@ function BioGenerator() {
   );
 }
 
+const RELEASE_TAG = /\[RELEASE_BUTTON\]/g;
+const PARTIAL_TAG = /\[[A-Z_]{0,14}$/;
+
 function AyoMessage({ message, onChipClick }: { message: Message; onChipClick?: (chip: string) => void }) {
+  const t = useTranslations("dashboard.ayo.chat");
+  const release = message.content.includes("[RELEASE_BUTTON]");
+  const text = message.content.replace(RELEASE_TAG, "").replace(PARTIAL_TAG, "").trim();
   return (
     <div className="flex items-start gap-3 max-w-[90%] sm:max-w-[80%]">
       <div className="w-9 h-9 rounded-full bg-yellow-500/20 flex items-center justify-center shrink-0 mt-1">
@@ -173,8 +180,14 @@ function AyoMessage({ message, onChipClick }: { message: Message; onChipClick?: 
       </div>
       <div className="flex flex-col gap-2">
         <div className="rounded-2xl rounded-ss-none bg-[#1A0808] border border-white/[0.07] px-5 py-4">
-          <p className="font-body text-white/80 text-sm leading-relaxed whitespace-pre-line">{message.content}</p>
+          <p className="font-body text-white/80 text-sm leading-relaxed whitespace-pre-line">{text}</p>
         </div>
+        {release && (
+          <button onClick={() => window.dispatchEvent(new Event("songdis:open-upload"))}
+            className="self-start inline-flex items-center gap-2 rounded-full bg-[#C30100] hover:bg-[#a30100] text-white font-heading uppercase text-[11px] tracking-widest px-5 py-2.5 transition-colors">
+            {t("releaseButton")}
+          </button>
+        )}
         {message.chips && message.chips.length > 0 && (
           <div className="flex flex-wrap gap-2">
             {message.chips.map((chip) => (
@@ -308,7 +321,7 @@ function ChatTab({ initialMessage }: { initialMessage?: string }) {
         setMessages((prev) => prev.map((m) =>
           m.id === replyId ? { ...m, content: m.content + delta } : m
         ));
-      });
+      }, undefined, { releaseButton: true });
 
       const finalReply = reply.trim();
 
@@ -440,6 +453,7 @@ function AyoAIContent() {
         </div>
 
         <AyoWhatsAppConnect />
+        <AyoTelegramConnect />
 
         {/* Tabs */}
         <div className="flex items-center gap-4 sm:gap-6 border-b border-white/[0.06] overflow-x-auto">

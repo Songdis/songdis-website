@@ -3398,7 +3398,8 @@
         "placeholder": "Tambayi Ayo komai...",
         "disclaimer": "Ayo mataimaki ne na AI. Koyaushe tabbatar da muhimman shawarwari tare da ƙwararru.",
         "close": "Rufe hirar Ayo",
-        "open": "Buɗe hirar Ayo"
+        "open": "Buɗe hirar Ayo",
+        "releaseButton": "Fitar da waƙa"
       },
       "whatsapp": {
         "title": "Ayo a WhatsApp",
@@ -3412,6 +3413,18 @@
         "expires": "Zai ƙare cikin mintuna {minutes}",
         "openWithCode": "Buɗe WhatsApp da lambar",
         "error": "An sami matsala. Sake gwadawa."
+      },
+      "telegram": {
+        "title": "Ayo a Telegram",
+        "text": "Yi hira da Ayo kuma ka fitar da waƙoƙi kai tsaye daga Telegram.",
+        "connect": "Haɗa Telegram",
+        "loading": "Ana buɗe Telegram…",
+        "connected": "An haɗa a matsayin {name}",
+        "open": "Buɗe hira",
+        "disconnect": "Cire haɗi",
+        "waiting": "Danna Start a Telegram don kammala haɗawa.",
+        "openAgain": "Sake buɗe Telegram",
+        "error": "Wani abu ya faru ba daidai ba. Sake gwadawa."
       }
     },
     "soFar": {

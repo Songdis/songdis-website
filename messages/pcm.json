@@ -3398,7 +3398,8 @@
         "placeholder": "Ask Ayo anything...",
         "disclaimer": "Ayo na AI assistant. Always confirm important decisions with professionals.",
         "close": "Close Ayo chat",
-        "open": "Open Ayo chat"
+        "open": "Open Ayo chat",
+        "releaseButton": "Drop a song"
       },
       "whatsapp": {
         "title": "Ayo for WhatsApp",
@@ -3412,6 +3413,18 @@
         "expires": "E go expire for {minutes} minutes",
         "openWithCode": "Open WhatsApp with the code",
         "error": "Something no work. Try again."
+      },
+      "telegram": {
+        "title": "Ayo for Telegram",
+        "text": "Yarn with Ayo and drop your songs straight from Telegram.",
+        "connect": "Connect Telegram",
+        "loading": "Dey open Telegram…",
+        "connected": "You don connect as {name}",
+        "open": "Open chat",
+        "disconnect": "Disconnect",
+        "waiting": "Press Start for Telegram to finish the connection.",
+        "openAgain": "Open Telegram again",
+        "error": "Something no work. Abeg try again."
       }
     },
     "soFar": {
