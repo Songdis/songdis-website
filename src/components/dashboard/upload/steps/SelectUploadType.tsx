@@ -113,9 +113,7 @@
 import { useState, useEffect } from "react";
 import type { ReleaseType } from "../UploadModal";
 import { StepHeader } from "../UploadModal";
-import { chat } from "@/lib/api/ayo";
-import { useLocale, useTranslations } from "next-intl";
-import { replyLanguageHint } from "@/lib/locale";
+import { useTranslations } from "next-intl";
 import { getAyoWhatsApp, type AyoWhatsAppStatus } from "@/lib/api/ayoWhatsApp";
 
 const TYPES: {
@@ -134,30 +132,8 @@ interface Props {
 }
 
 export default function SelectUploadType({ selected, onSelect, onContinue }: Props) {
-  const [ayoTip, setAyoTip] = useState<string>("");
-  const [ayoLoading, setAyoLoading] = useState(true);
   const [whatsapp, setWhatsapp] = useState<AyoWhatsAppStatus | null>(null);
   const t = useTranslations("dashboard.upload.selectType");
-  const locale = useLocale();
-
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        const res = await chat([
-          { role: "user", content: "Based on my profile, release history, and streaming data, what upload type (Single, Album/EP, or Mixtape) do you recommend for me right now and why? Keep your response to 2-3 sentences max. Be specific to my situation." + replyLanguageHint(locale) },
-        ]);
-        if (!cancelled && res.data?.reply) {
-          setAyoTip(res.data.reply);
-        }
-      } catch {
-        // use fallback
-      } finally {
-        if (!cancelled) setAyoLoading(false);
-      }
-    })();
-    return () => { cancelled = true; };
-  }, [locale]);
 
   useEffect(() => {
     getAyoWhatsApp().then((res) => setWhatsapp(res.data ?? null)).catch(() => setWhatsapp(null));
@@ -228,26 +204,6 @@ export default function SelectUploadType({ selected, onSelect, onContinue }: Pro
       <p className="font-body text-white/30 text-xs text-center mb-6">
         {t("supported")}
       </p>
-
-      {/* Ayo tip */}
-      <div className="flex items-start gap-3 rounded-xl border border-[#C30100]/20 bg-[#C30100]/5 px-4 py-4 mb-8">
-        <div className="w-8 h-8 rounded-full shrink-0 mt-0.5 overflow-hidden">
-          <img src="/images/ayo.svg" alt="" className="w-full h-full object-contain" />
-        </div>
-        <div className="min-w-0">
-          <p className="font-body text-[#C30100] text-xs font-semibold mb-0.5">{t("ayoTitle")}</p>
-          {ayoLoading ? (
-            <div className="space-y-1.5">
-              <div className="h-2.5 bg-white/10 rounded-full w-full animate-pulse" />
-              <div className="h-2.5 bg-white/10 rounded-full w-4/5 animate-pulse" />
-            </div>
-          ) : (
-            <p className="font-body text-white/60 text-xs leading-relaxed">
-              {ayoTip || t("fallbackTip")}
-            </p>
-          )}
-        </div>
-      </div>
 
       {/* Continue */}
       <button
