@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { usePrivateLinks } from "@/lib/hooks/usePrivateLinks";
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
@@ -88,6 +88,20 @@ export default function YourMusicPage() {
   // Loaded once for the whole grid: a request per card would be dozens of calls.
   const privateLinks = usePrivateLinks();
   const [continueDraftId, setContinueDraftId] = useState<number | undefined>(undefined);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const id = Number(params.get("draft"));
+    if (!Number.isInteger(id) || id <= 0) return;
+    params.delete("draft");
+    const rest = params.toString();
+    window.history.replaceState(null, "", window.location.pathname + (rest ? `?${rest}` : ""));
+    const timer = setTimeout(() => {
+      setTab("draft");
+      setContinueDraftId(id);
+    }, 0);
+    return () => clearTimeout(timer);
+  }, []);
   const [draftToDelete, setDraftToDelete] = useState<{ id: number; title: string } | null>(null);
   const [deletingDraft, setDeletingDraft] = useState(false);
   const [draftDeleteError, setDraftDeleteError] = useState<string | null>(null);
