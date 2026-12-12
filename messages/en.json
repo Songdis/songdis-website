@@ -586,8 +586,8 @@
         "instagramPh": "Instagram handle",
         "facebookPh": "Facebook handle",
         "appleMusicPh": "Apple Music artist URL",
-        "tiktokPh": "TikTok profile URL",
-        "youtubePh": "YouTube channel URL",
+        "tiktokPh": "@handle or TikTok link",
+        "youtubePh": "@handle or YouTube channel link",
         "back": "Back",
         "saveChanges": "Save Changes",
         "createProfile": "Create Profile"

@@ -586,8 +586,8 @@
         "instagramPh": "Usuário do Instagram",
         "facebookPh": "Usuário do Facebook",
         "appleMusicPh": "URL de artista no Apple Music",
-        "tiktokPh": "URL do perfil no TikTok",
-        "youtubePh": "URL do canal no YouTube",
+        "tiktokPh": "@usuário ou link do TikTok",
+        "youtubePh": "@usuário ou link do canal no YouTube",
         "back": "Voltar",
         "saveChanges": "Salvar alterações",
         "createProfile": "Criar perfil"

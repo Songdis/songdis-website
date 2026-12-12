@@ -586,8 +586,8 @@
         "instagramPh": "اسم المستخدم على Instagram",
         "facebookPh": "اسم المستخدم على Facebook",
         "appleMusicPh": "رابط الفنان على Apple Music",
-        "tiktokPh": "رابط الملف على TikTok",
-        "youtubePh": "رابط القناة على YouTube",
+        "tiktokPh": "@اسم المستخدم أو رابط TikTok",
+        "youtubePh": "@اسم المستخدم أو رابط قناة YouTube",
         "back": "رجوع",
         "saveChanges": "حفظ التغييرات",
         "createProfile": "إنشاء الملف"

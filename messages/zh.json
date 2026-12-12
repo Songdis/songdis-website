@@ -586,8 +586,8 @@
         "instagramPh": "Instagram 用户名",
         "facebookPh": "Facebook 用户名",
         "appleMusicPh": "Apple Music 艺人网址",
-        "tiktokPh": "TikTok 主页网址",
-        "youtubePh": "YouTube 频道网址",
+        "tiktokPh": "@用户名或 TikTok 链接",
+        "youtubePh": "@用户名或 YouTube 频道链接",
         "back": "返回",
         "saveChanges": "保存更改",
         "createProfile": "创建资料"
