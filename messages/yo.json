@@ -864,7 +864,11 @@
         "supported": "A ń gbà: MP3, WAV, FLAC, M4A, OGG · Ó pọ̀ jù 250MB",
         "ayoTitle": "Ayo AI · Ìmọ̀ràn",
         "fallbackTip": "Máa tú jáde déédéé — single kan ní gbogbo ọ̀sẹ̀ 4–6 ni ó dára jù lọ láti kọ́ agbára algorithm báyìí.",
-        "continue": "Tẹ̀síwájú"
+        "continue": "Tẹ̀síwájú",
+        "whatsappTitle": "Ṣé o fẹ́ràn WhatsApp?",
+        "whatsappText": "Gbé single rẹ jáde nípa bíbá Ayo sọ̀rọ̀. Fi orin àti àwòrán ideri ránṣẹ́, Ayo yóò béèrè ìyókù. Kò sí fọ́ọ̀mù.",
+        "whatsappOpen": "Gbé e jáde lórí WhatsApp",
+        "whatsappConnect": "Kọ́kọ́ so WhatsApp pọ̀"
       },
       "availability": {
         "title": "Wíwà Ìtújáde",

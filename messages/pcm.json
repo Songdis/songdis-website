@@ -864,7 +864,11 @@
         "supported": "We dey take: MP3, WAV, FLAC, M4A, OGG · Max 250MB",
         "ayoTitle": "Ayo AI · Advice",
         "fallbackTip": "Dey drop steady — one single every 4–6 weeks na the sweet spot to build algorithm momentum right now.",
-        "continue": "Continue"
+        "continue": "Continue",
+        "whatsappTitle": "You prefer WhatsApp?",
+        "whatsappText": "Drop your single as you dey chat with Ayo. Send the song and cover, Ayo go ask the rest. No form.",
+        "whatsappOpen": "Release for WhatsApp",
+        "whatsappConnect": "Connect WhatsApp first"
       },
       "availability": {
         "title": "Release Availability",

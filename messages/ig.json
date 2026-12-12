@@ -864,7 +864,11 @@
         "supported": "Anyị na-anabata: MP3, WAV, FLAC, M4A, OGG · Kacha 250MB",
         "ayoTitle": "Ayo AI · Ndụmọdụ",
         "fallbackTip": "Na-ewepụta mgbe niile — otu single kwa izu 4–6 bụ ebe kachasị mma iji wulite ike algorithm ugbu a.",
-        "continue": "Gaa n'ihu"
+        "continue": "Gaa n'ihu",
+        "whatsappTitle": "Ị̀ chọrọ WhatsApp?",
+        "whatsappText": "Wepụta single gị site na ịkparịta ụka na Ayo. Zipu egwu na foto mkpuchi, Ayo ga-ajụ ndị fọdụrụ. Enweghị fọm.",
+        "whatsappOpen": "Wepụta na WhatsApp",
+        "whatsappConnect": "Jikọọ WhatsApp mbụ"
       },
       "availability": {
         "title": "Ịdị Mwepụta",

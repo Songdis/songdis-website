@@ -864,7 +864,11 @@
         "supported": "Muna karɓa: MP3, WAV, FLAC, M4A, OGG · Mafi girma 250MB",
         "ayoTitle": "Ayo AI · Shawara",
         "fallbackTip": "Ka riƙa fitarwa akai-akai — single ɗaya duk bayan makonni 4–6 shi ne mafi kyau don gina ƙarfin algorithm yanzu.",
-        "continue": "Ci gaba"
+        "continue": "Ci gaba",
+        "whatsappTitle": "Kana son WhatsApp?",
+        "whatsappText": "Fitar da single ta hanyar hira da Ayo. Aika waƙar da hoton bango, Ayo zai tambayi sauran. Babu fom.",
+        "whatsappOpen": "Fitar ta WhatsApp",
+        "whatsappConnect": "Haɗa WhatsApp tukuna"
       },
       "availability": {
         "title": "Samuwar Fitarwa",

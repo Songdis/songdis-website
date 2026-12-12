@@ -864,7 +864,11 @@
         "supported": "支持格式：MP3、WAV、FLAC、M4A、OGG · 最大 250MB",
         "ayoTitle": "Ayo AI · 建议",
         "fallbackTip": "保持稳定发行——每 4–6 周发一首单曲，是当前积累算法热度的最佳节奏。",
-        "continue": "继续"
+        "continue": "继续",
+        "whatsappTitle": "更喜欢用 WhatsApp？",
+        "whatsappText": "和 Ayo 聊天就能发行单曲。发送歌曲和封面，其余的 Ayo 会问你。无需填表。",
+        "whatsappOpen": "在 WhatsApp 上发行",
+        "whatsappConnect": "先连接 WhatsApp"
       },
       "availability": {
         "title": "发行设置",

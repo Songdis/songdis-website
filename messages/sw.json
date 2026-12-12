@@ -864,7 +864,11 @@
         "supported": "Inakubali: MP3, WAV, FLAC, M4A, OGG · Kiwango cha juu 250MB",
         "ayoTitle": "Ayo AI · Pendekezo",
         "fallbackTip": "Toa nyimbo mara kwa mara — single moja kila wiki 4–6 ndio mpangilio bora wa kujenga kasi kwenye algorithimu kwa sasa.",
-        "continue": "Endelea"
+        "continue": "Endelea",
+        "whatsappTitle": "Unapendelea WhatsApp?",
+        "whatsappText": "Toa single kwa kuchati na Ayo. Tuma wimbo na picha ya jalada, Ayo atauliza mengine. Hakuna fomu.",
+        "whatsappOpen": "Toa kupitia WhatsApp",
+        "whatsappConnect": "Unganisha WhatsApp kwanza"
       },
       "availability": {
         "title": "Upatikanaji wa toleo",

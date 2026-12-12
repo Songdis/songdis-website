@@ -116,6 +116,7 @@ import { StepHeader } from "../UploadModal";
 import { chat } from "@/lib/api/ayo";
 import { useLocale, useTranslations } from "next-intl";
 import { replyLanguageHint } from "@/lib/locale";
+import { getAyoWhatsApp, type AyoWhatsAppStatus } from "@/lib/api/ayoWhatsApp";
 
 const TYPES: {
   id: ReleaseType;
@@ -135,6 +136,7 @@ interface Props {
 export default function SelectUploadType({ selected, onSelect, onContinue }: Props) {
   const [ayoTip, setAyoTip] = useState<string>("");
   const [ayoLoading, setAyoLoading] = useState(true);
+  const [whatsapp, setWhatsapp] = useState<AyoWhatsAppStatus | null>(null);
   const t = useTranslations("dashboard.upload.selectType");
   const locale = useLocale();
 
@@ -156,6 +158,14 @@ export default function SelectUploadType({ selected, onSelect, onContinue }: Pro
     })();
     return () => { cancelled = true; };
   }, [locale]);
+
+  useEffect(() => {
+    getAyoWhatsApp().then((res) => setWhatsapp(res.data ?? null)).catch(() => setWhatsapp(null));
+  }, []);
+
+  const whatsappLink = whatsapp?.linked && whatsapp.bot_number
+    ? `https://wa.me/${whatsapp.bot_number.replace(/\D/g, "")}?text=RELEASE`
+    : "/dashboard/ayo";
 
   return (
     <div className="p-4 sm:p-8">
@@ -193,6 +203,26 @@ export default function SelectUploadType({ selected, onSelect, onContinue }: Pro
           );
         })}
       </div>
+
+      {whatsapp?.available && (
+        <a
+          href={whatsappLink}
+          target={whatsapp.linked ? "_blank" : undefined}
+          rel={whatsapp.linked ? "noopener noreferrer" : undefined}
+          className="flex items-center gap-4 rounded-xl border border-[#25D366]/30 bg-[#25D366]/[0.06] hover:border-[#25D366]/60 hover:bg-[#25D366]/10 transition-all duration-200 p-4 mb-6"
+        >
+          <div className="w-12 h-12 rounded-full bg-[#25D366]/20 text-[#25D366] flex items-center justify-center shrink-0">
+            <WhatsAppIcon />
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="font-body text-white text-sm font-medium mb-0.5">{t("whatsappTitle")}</p>
+            <p className="font-body text-white/50 text-xs leading-relaxed">{t("whatsappText")}</p>
+          </div>
+          <span className="hidden sm:inline-flex shrink-0 items-center rounded-full bg-[#25D366] text-black text-xs font-semibold px-4 py-2">
+            {whatsapp.linked ? t("whatsappOpen") : t("whatsappConnect")}
+          </span>
+        </a>
+      )}
 
       {/* Supported formats */}
       <p className="font-body text-white/30 text-xs text-center mb-6">
@@ -234,3 +264,4 @@ export default function SelectUploadType({ selected, onSelect, onContinue }: Pro
 function SingleIcon() { return <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 9V3M15 12h6M12 15v6M9 12H3"/></svg>; }
 function AlbumIcon() { return <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>; }
 function MixtapeIcon() { return <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2"/><circle cx="9" cy="13" r="2"/><circle cx="15" cy="13" r="2"/><path d="M11 13h2"/></svg>; }
+function WhatsAppIcon() { return <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 01-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.42 9.42 0 01-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44 2.52 0 4.89.99 6.67 2.77a9.38 9.38 0 012.76 6.68c0 5.2-4.24 9.43-9.45 9.43zm8.04-17.47A11.3 11.3 0 0012.05.7C5.79.7.7 5.78.7 12.04c0 2 .52 3.95 1.52 5.67L.6 23.6l6.03-1.58a11.3 11.3 0 005.42 1.38h.01c6.25 0 11.34-5.09 11.34-11.35 0-3.03-1.18-5.88-3.32-8.02z"/></svg>; }

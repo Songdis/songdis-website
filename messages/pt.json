@@ -864,7 +864,11 @@
         "supported": "Formatos: MP3, WAV, FLAC, M4A, OGG · Máx. 250 MB",
         "ayoTitle": "Ayo AI · Recomendação",
         "fallbackTip": "Lance com constância — um single a cada 4 a 6 semanas é o ritmo ideal para ganhar força nos algoritmos agora.",
-        "continue": "Continuar"
+        "continue": "Continuar",
+        "whatsappTitle": "Prefere o WhatsApp?",
+        "whatsappText": "Lance um single conversando com o Ayo. Envie a música e a capa, o Ayo pergunta o resto. Sem formulários.",
+        "whatsappOpen": "Lançar pelo WhatsApp",
+        "whatsappConnect": "Conecte o WhatsApp primeiro"
       },
       "availability": {
         "title": "Disponibilidade do lançamento",

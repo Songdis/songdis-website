@@ -864,7 +864,11 @@
         "supported": "Formats : MP3, WAV, FLAC, M4A, OGG · 250 Mo max",
         "ayoTitle": "Ayo AI · Recommandation",
         "fallbackTip": "Sors régulièrement — un single toutes les 4 à 6 semaines, c'est le bon rythme pour profiter des algorithmes en ce moment.",
-        "continue": "Continuer"
+        "continue": "Continuer",
+        "whatsappTitle": "Vous préférez WhatsApp ?",
+        "whatsappText": "Sortez un single en discutant avec Ayo. Envoyez le son et la pochette, Ayo s'occupe du reste. Aucun formulaire.",
+        "whatsappOpen": "Sortir sur WhatsApp",
+        "whatsappConnect": "Connecter WhatsApp d'abord"
       },
       "availability": {
         "title": "Disponibilité de la sortie",
