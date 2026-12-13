@@ -85,7 +85,7 @@ function TypingIndicator() {
   );
 }
 
-function ChatTab({ initialMessage }: { initialMessage?: string }) {
+function ChatTab({ initialMessage, typing, onTyping }: { initialMessage?: string; typing: boolean; onTyping: (on: boolean) => void }) {
   const t = useTranslations("dashboard.ayo.chat");
   const [messages, setMessages] = useState<Message[]>(() => [{
     id: "initial",
@@ -100,8 +100,14 @@ function ChatTab({ initialMessage }: { initialMessage?: string }) {
   const sentInitialRef = useRef(false);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, [messages, isLoading]);
+
+  useEffect(() => {
+    if (!typing) return;
+    const id = setTimeout(() => bottomRef.current?.scrollIntoView({ block: "nearest" }), 350);
+    return () => clearTimeout(id);
+  }, [typing]);
 
   useEffect(() => {
     if (initialMessage && !sentInitialRef.current && !isLoading) {
@@ -233,7 +239,7 @@ function ChatTab({ initialMessage }: { initialMessage?: string }) {
    * message list shrink instead of pushing the composer off the bottom.
    */
   return (
-    <div className="flex flex-col h-full min-h-0">
+    <div className={`flex flex-col flex-1 ${typing ? "min-h-0" : "min-h-[24rem]"}`}>
       {/* Messages */}
       <div className="flex-1 overflow-y-auto flex flex-col gap-5 pe-2 pb-4">
         {messages.map((m) =>
@@ -254,11 +260,14 @@ function ChatTab({ initialMessage }: { initialMessage?: string }) {
             onKeyDown={(e) => {
               if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(input); }
             }}
+            onFocus={() => onTyping(true)}
+            onBlur={() => onTyping(false)}
             placeholder={t("placeholder")}
             rows={1}
             className="flex-1 bg-transparent font-body text-white text-base placeholder:text-white/25 outline-none resize-none"
           />
           <button
+            onMouseDown={(e) => e.preventDefault()}
             onClick={() => sendMessage(input)}
             disabled={isLoading || !input.trim()}
             className="shrink-0 w-9 h-9 rounded-full bg-[#C30100] flex items-center justify-center hover:bg-[#a80000] transition-colors disabled:opacity-40"
@@ -277,11 +286,13 @@ function ChatTab({ initialMessage }: { initialMessage?: string }) {
 function AyoAIContent() {
   const searchParams = useSearchParams();
   const t = useTranslations("dashboard.ayo");
+  const [typing, setTyping] = useState(false);
 
   return (
-    <DashboardLayout pageTitle="Ayo">
-      <div className="flex flex-col gap-5">
+    <DashboardLayout pageTitle="Ayo" fullHeight>
+      <div className="flex flex-col gap-5 h-full min-h-0">
 
+        <div className={typing ? "hidden sm:contents" : "contents"}>
         {/* Header */}
         <div className="rounded-2xl border border-white/[0.06] bg-[#180F0F] p-5">
           <div className="flex items-center gap-3">
@@ -302,8 +313,9 @@ function AyoAIContent() {
 
         <AyoWhatsAppConnect />
         <AyoTelegramConnect />
+        </div>
 
-        <ChatTab initialMessage={searchParams.get("msg") ?? undefined} />
+        <ChatTab initialMessage={searchParams.get("msg") ?? undefined} typing={typing} onTyping={setTyping} />
 
       </div>
     </DashboardLayout>

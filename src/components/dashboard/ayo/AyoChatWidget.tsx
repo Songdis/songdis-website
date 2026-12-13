@@ -204,7 +204,7 @@ export default function AyoChatWidget() {
       {isMounted && (
         <div
           className={[
-            "fixed bottom-24 end-4 sm:end-6 z-50 w-[calc(100vw-2rem)] sm:w-[400px] max-w-[400px]",
+            "fixed bottom-[var(--ayo-bottom,6rem)] end-4 sm:end-6 z-50 w-[calc(100vw-2rem)] sm:w-[400px] max-w-[400px]",
             "origin-bottom-right will-change-[opacity,transform]",
             "transition-[opacity,transform]",
             isVisible
@@ -214,7 +214,7 @@ export default function AyoChatWidget() {
           ].join(" ")}
           aria-hidden={!isVisible}
         >
-          <div className="flex flex-col h-[500px] max-h-[calc(100vh-8rem)] rounded-2xl border border-white/[0.12] bg-[#1C1212] shadow-2xl shadow-black/60 overflow-hidden">
+          <div className="flex flex-col h-[500px] max-h-[var(--ayo-max,calc(100dvh-8rem))] rounded-2xl border border-white/[0.12] bg-[#1C1212] shadow-2xl shadow-black/60 overflow-hidden">
 
             {/* Header */}
             <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.06] bg-[#180F0F] shrink-0">
@@ -261,6 +261,7 @@ export default function AyoChatWidget() {
                   className="flex-1 bg-transparent font-body text-white text-base placeholder:text-white/25 outline-none resize-none max-h-20"
                 />
                 <button
+                  onMouseDown={(e) => e.preventDefault()}
                   onClick={() => sendMessage(input)}
                   disabled={isLoading || !input.trim()}
                   className="shrink-0 w-8 h-8 rounded-full bg-[#C30100] flex items-center justify-center hover:bg-[#a80000] transition-colors disabled:opacity-40"
@@ -283,7 +284,7 @@ export default function AyoChatWidget() {
         data-floating-fab
         onClick={() => setIsOpen(!isOpen)}
         className={[
-          "fixed bottom-6 end-4 sm:end-6 z-50 w-14 h-14 rounded-full flex items-center justify-center shadow-lg",
+          "fixed bottom-6 end-4 sm:end-6 z-50 w-14 h-14 rounded-full flex items-center justify-center shadow-lg [[data-keyboard=open]_&]:hidden",
           "transition-[background-color,transform,border-color] duration-300 ease-out active:scale-95",
           isOpen
             ? "bg-[#1A0808] border border-white/[0.15]"

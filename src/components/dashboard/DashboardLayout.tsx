@@ -13,6 +13,7 @@ import SubscriptionBanner from "@/components/dashboard/SubscriptionBanner";
 import AyoChatWidget from "@/components/dashboard/ayo/AyoChatWidget";
 import SupportWidget from "@/components/dashboard/SupportWidget";
 import { useUser } from "@/lib/hooks/useUser";
+import { useKeyboardViewport } from "@/lib/hooks/useKeyboardViewport";
 import { useBilling } from "@/lib/hooks/useBilling";
 import { getUnreadCount } from "@/lib/api/notifications";
 import { ArtistSwitcher } from "@/components/dashboard/analytics-v2/ArtistSwitcher";
@@ -51,9 +52,10 @@ interface DashboardLayoutProps {
   };
   showWelcome?: boolean;
   pageTitle?: string;
+  fullHeight?: boolean;
 }
 
-export default function DashboardLayout({ children, customCta, showWelcome = false, pageTitle }: DashboardLayoutProps) {
+export default function DashboardLayout({ children, customCta, showWelcome = false, pageTitle, fullHeight = false }: DashboardLayoutProps) {
   const ctaDisabled = Boolean(customCta?.disabled);
   const [uploadOpen, setUploadOpen] = useState(false);
   useEffect(() => {
@@ -62,6 +64,7 @@ export default function DashboardLayout({ children, customCta, showWelcome = fal
     return () => window.removeEventListener("songdis:open-upload", open);
   }, []);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  useKeyboardViewport();
   const [notifOpen, setNotifOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
   const { firstName, user } = useUser();
@@ -132,7 +135,7 @@ export default function DashboardLayout({ children, customCta, showWelcome = fal
      * body sits ABOVE this component, so a provider here was invisible to exactly the
      * callers that needed it. Do not move it back.
      */
-    <div className="flex h-screen w-full bg-[#0E0808] overflow-hidden">
+    <div className="flex h-screen w-full bg-[#0E0808] overflow-hidden" style={{ height: "var(--app-height, 100dvh)" }}>
 
       {/* Mobile overlay */}
       {sidebarOpen && (
@@ -255,7 +258,7 @@ export default function DashboardLayout({ children, customCta, showWelcome = fal
         </header>
 
         {/* Scrollable content */}
-        <main className="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 pb-6 sm:pb-8">
+        <main className={`flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 pb-6 sm:pb-8 ${fullHeight ? "[&>div]:h-full" : ""}`}>
           <ViewCrossfade>{children}</ViewCrossfade>
         </main>
       </div>
