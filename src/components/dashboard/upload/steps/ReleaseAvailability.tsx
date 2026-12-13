@@ -166,6 +166,8 @@ export default function ReleaseAvailability({ state, update, onBack, onSubmit, o
               <input
                 type="date"
                 value={state.preOrderDate}
+                min={tomorrow()}
+                max={state.releaseDate || undefined}
                 onChange={(e) => update({ preOrderDate: e.target.value })}
                 className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm outline-none focus:border-[#C30100] transition-colors [color-scheme:dark]"
               />
@@ -287,3 +289,9 @@ export default function ReleaseAvailability({ state, update, onBack, onSubmit, o
 
 function SearchIcon() { return <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-white/30"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>; }
 function CheckIcon() { return <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>; }
+
+function tomorrow(): string {
+  const d = new Date();
+  d.setDate(d.getDate() + 1);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}

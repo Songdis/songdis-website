@@ -882,7 +882,7 @@
         "quickDrop": "Quick Drop",
         "minDate": "At least 7 days from today. You need am faster? Try <quick>Quick Drop</quick>",
         "preOrder": "Pre-Order Date (no be must)",
-        "preOrderHint": "E must dey before release date",
+        "preOrderHint": "From tomorrow, and e no fit pass release date",
         "territory": "Territory Rights",
         "worldwide": "Whole world",
         "worldwideHint": "All territories for the world",
