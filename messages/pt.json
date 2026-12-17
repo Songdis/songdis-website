@@ -1126,6 +1126,7 @@
         "performers": "Intérpretes",
         "lyrics": "Letra",
         "lyricsPlaceholder": "Digite a letra...",
+        "lyricsHint": "Apenas a letra. Rótulos como Refrão ou Verso 1, marcas de repetição como x2 e emojis são removidos.",
         "releaseLabels": {
           "single": "Single",
           "mixtape": "Mixtape",

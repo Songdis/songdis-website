@@ -1126,6 +1126,7 @@
         "performers": "Performers",
         "lyrics": "Lyrics",
         "lyricsPlaceholder": "Enter lyrics...",
+        "lyricsHint": "Just the words of the song. Labels like Chorus or Verse 1, repeat marks like x2, and emojis are removed.",
         "releaseLabels": {
           "single": "Single",
           "mixtape": "Mixtape",

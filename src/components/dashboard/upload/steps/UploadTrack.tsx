@@ -12,6 +12,7 @@ import type { ArtistProfile } from "@/components/dashboard/settings/ArtistProfil
 import ArtistSearchInput from "../ArtistSearchInput";
 import TitleArtistHint, { useTitleRule } from "../TitleArtistHint";
 import { stripArtistFromTitle } from "@/lib/upload/titleArtist";
+import { cleanLyrics } from "@/lib/upload/lyrics";
 import { RECORDING_COUNTRY_OPTIONS, countryCodeFromOption, optionFromCountryCode } from "../countries";
 
 /** Recorded year: next year back to 1950, so older catalogue can be dated correctly. */
@@ -566,9 +567,10 @@ function TrackEditModal({ track, profiles, primaryArtist, onSave, onClose }: {
 
           {/* Lyrics */}
           <SectionBox label={t("lyrics")} noAction>
-            <textarea value={lyrics} onChange={(e) => setLyrics(e.target.value)} rows={4}
+            <textarea value={lyrics} onChange={(e) => setLyrics(e.target.value)} onBlur={() => setLyrics(cleanLyrics(lyrics))} rows={4}
               className="w-full bg-transparent font-body text-white/50 text-sm outline-none resize-none placeholder:text-white/20"
               placeholder={t("lyricsPlaceholder")} />
+            <p className="mt-1.5 font-body text-[11px] text-white/35">{t("lyricsHint")}</p>
           </SectionBox>
         </div>
 
@@ -1226,9 +1228,10 @@ export default function UploadTrack({ state, update, updateTrack, removeTrack, r
 
             {/* Lyrics */}
             <SectionBox label={t("lyrics")} noAction rightLabel={<DashSelect value="English" onChange={() => {}} options={["English", "Yoruba", "French"]} />}>
-              <textarea value={state.lyrics} onChange={(e) => update({ lyrics: e.target.value })} rows={4}
+              <textarea value={state.lyrics} onChange={(e) => update({ lyrics: e.target.value })} onBlur={() => update({ lyrics: cleanLyrics(state.lyrics) })} rows={4}
                 className="w-full bg-transparent font-body text-white/50 text-sm outline-none resize-none placeholder:text-white/20"
                 placeholder={t("lyricsPlaceholder")} />
+              <p className="mt-1.5 font-body text-[11px] text-white/35">{t("lyricsHint")}</p>
             </SectionBox>
 
             {/* Audio Preview */}

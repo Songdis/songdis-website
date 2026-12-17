@@ -1126,6 +1126,7 @@
         "performers": "المؤدون",
         "lyrics": "الكلمات",
         "lyricsPlaceholder": "أدخل الكلمات...",
+        "lyricsHint": "كلمات الأغنية فقط. تتم إزالة العناوين مثل Chorus أو Verse 1، وعلامات التكرار مثل x2، والرموز التعبيرية.",
         "releaseLabels": {
           "single": "أغنية منفردة",
           "mixtape": "ميكستيب",

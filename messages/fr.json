@@ -1126,6 +1126,7 @@
         "performers": "Interprètes",
         "lyrics": "Paroles",
         "lyricsPlaceholder": "Saisis les paroles...",
+        "lyricsHint": "Seulement les paroles. Les mentions comme Refrain ou Couplet 1, les répétitions comme x2 et les emojis sont retirés.",
         "releaseLabels": {
           "single": "Single",
           "mixtape": "Mixtape",

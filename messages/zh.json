@@ -1126,6 +1126,7 @@
         "performers": "表演者",
         "lyrics": "歌词",
         "lyricsPlaceholder": "输入歌词...",
+        "lyricsHint": "只填写歌词本身。Chorus、Verse 1 等段落标记、x2 等重复标记以及表情符号会被删除。",
         "releaseLabels": {
           "single": "单曲",
           "mixtape": "混音带",

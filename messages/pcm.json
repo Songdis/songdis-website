@@ -1126,6 +1126,7 @@
         "performers": "Performers",
         "lyrics": "Lyrics",
         "lyricsPlaceholder": "Type the lyrics...",
+        "lyricsHint": "Na only the words of the song. We go comot labels like Chorus or Verse 1, repeat marks like x2, and emojis.",
         "releaseLabels": {
           "single": "Single",
           "mixtape": "Mixtape",
