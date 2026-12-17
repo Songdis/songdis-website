@@ -1,0 +1,301 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "color": {
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "palette": [
+        {
+          "slug": "base",
+          "name": "Background",
+          "color": "#140C0C"
+        },
+        {
+          "slug": "surface",
+          "name": "Card",
+          "color": "#1E1515"
+        },
+        {
+          "slug": "line",
+          "name": "Line",
+          "color": "#37332C"
+        },
+        {
+          "slug": "contrast",
+          "name": "Text",
+          "color": "#FFFFFF"
+        },
+        {
+          "slug": "muted",
+          "name": "Muted",
+          "color": "#A8A39C"
+        },
+        {
+          "slug": "accent",
+          "name": "SongDis red",
+          "color": "#C30100"
+        },
+        {
+          "slug": "accent-light",
+          "name": "Light red",
+          "color": "#FF4D4D"
+        }
+      ]
+    },
+    "layout": {
+      "contentSize": "720px",
+      "wideSize": "1200px"
+    },
+    "typography": {
+      "fluid": true,
+      "fontFamilies": [
+        {
+          "slug": "montserrat",
+          "name": "Montserrat",
+          "fontFamily": "Montserrat, sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Montserrat",
+              "fontWeight": "400 700",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/montserrat.woff2"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "nulshock",
+          "name": "Nulshock",
+          "fontFamily": "Nulshock, Montserrat, sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Nulshock",
+              "fontWeight": "700",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/nulshock-bold.otf"
+              ]
+            }
+          ]
+        }
+      ],
+      "fontSizes": [
+        {
+          "slug": "small",
+          "name": "Small",
+          "size": "0.875rem",
+          "fluid": false
+        },
+        {
+          "slug": "medium",
+          "name": "Medium",
+          "size": "1.0625rem",
+          "fluid": false
+        },
+        {
+          "slug": "large",
+          "name": "Large",
+          "size": "1.375rem",
+          "fluid": {
+            "min": "1.2rem",
+            "max": "1.375rem"
+          }
+        },
+        {
+          "slug": "x-large",
+          "name": "Extra large",
+          "size": "2rem",
+          "fluid": {
+            "min": "1.6rem",
+            "max": "2rem"
+          }
+        },
+        {
+          "slug": "xx-large",
+          "name": "Huge",
+          "size": "3.25rem",
+          "fluid": {
+            "min": "2.1rem",
+            "max": "3.25rem"
+          }
+        }
+      ]
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var:preset|color|base",
+      "text": "var:preset|color|contrast"
+    },
+    "typography": {
+      "fontFamily": "var:preset|font-family|montserrat",
+      "fontSize": "var:preset|font-size|medium",
+      "lineHeight": "1.7"
+    },
+    "spacing": {
+      "blockGap": "1.5rem",
+      "padding": {
+        "left": "1.25rem",
+        "right": "1.25rem"
+      }
+    },
+    "elements": {
+      "link": {
+        "color": {
+          "text": "var:preset|color|accent-light"
+        },
+        "typography": {
+          "textDecoration": "underline"
+        },
+        ":hover": {
+          "color": {
+            "text": "var:preset|color|contrast"
+          }
+        }
+      },
+      "heading": {
+        "color": {
+          "text": "var:preset|color|contrast"
+        },
+        "typography": {
+          "fontFamily": "var:preset|font-family|montserrat",
+          "fontWeight": "700",
+          "lineHeight": "1.25"
+        }
+      },
+      "h1": {
+        "typography": {
+          "fontFamily": "var:preset|font-family|nulshock",
+          "fontSize": "var:preset|font-size|xx-large",
+          "lineHeight": "1.15"
+        }
+      },
+      "h2": {
+        "typography": {
+          "fontSize": "var:preset|font-size|x-large"
+        }
+      },
+      "h3": {
+        "typography": {
+          "fontSize": "var:preset|font-size|large"
+        }
+      },
+      "button": {
+        "color": {
+          "background": "var:preset|color|accent",
+          "text": "var:preset|color|contrast"
+        },
+        "border": {
+          "radius": "999px"
+        },
+        "typography": {
+          "fontWeight": "700",
+          "fontSize": "var:preset|font-size|small"
+        },
+        "spacing": {
+          "padding": {
+            "top": "0.75rem",
+            "bottom": "0.75rem",
+            "left": "1.5rem",
+            "right": "1.5rem"
+          }
+        },
+        ":hover": {
+          "color": {
+            "background": "#E00200",
+            "text": "var:preset|color|contrast"
+          }
+        }
+      },
+      "caption": {
+        "color": {
+          "text": "var:preset|color|muted"
+        },
+        "typography": {
+          "fontSize": "var:preset|font-size|small"
+        }
+      }
+    },
+    "blocks": {
+      "core/quote": {
+        "border": {
+          "left": {
+            "color": "var:preset|color|accent",
+            "width": "4px",
+            "style": "solid"
+          }
+        },
+        "spacing": {
+          "padding": {
+            "left": "1.5rem"
+          }
+        },
+        "typography": {
+          "fontSize": "var:preset|font-size|large",
+          "fontStyle": "normal"
+        }
+      },
+      "core/separator": {
+        "color": {
+          "text": "var:preset|color|line"
+        }
+      },
+      "core/post-title": {
+        "elements": {
+          "link": {
+            "color": {
+              "text": "var:preset|color|contrast"
+            },
+            "typography": {
+              "textDecoration": "none"
+            }
+          }
+        }
+      },
+      "core/post-terms": {
+        "elements": {
+          "link": {
+            "typography": {
+              "textDecoration": "none"
+            }
+          }
+        }
+      },
+      "core/navigation": {
+        "elements": {
+          "link": {
+            "color": {
+              "text": "var:preset|color|contrast"
+            },
+            "typography": {
+              "textDecoration": "none"
+            }
+          }
+        }
+      },
+      "core/code": {
+        "color": {
+          "background": "var:preset|color|surface"
+        }
+      }
+    },
+    "css": ".wp-site-blocks{min-height:100vh}.sd-card{overflow:hidden;transition:transform .2s ease,border-color .2s ease}.sd-card:hover{transform:translateY(-4px);border-color:var(--wp--preset--color--accent)!important}.sd-card .wp-block-post-featured-image img{aspect-ratio:16/9;object-fit:cover;width:100%}.sd-card .wp-block-post-featured-image{margin:0}.sd-kicker{letter-spacing:.12em;text-transform:uppercase}.sd-hero{background:radial-gradient(ellipse at top,rgba(195,1,0,.35),transparent 65%)}.wp-block-post-content img{border-radius:12px}.wp-block-post-content a{text-underline-offset:3px}.sd-header{position:sticky;top:0;z-index:20;background:rgba(20,12,12,.92);backdrop-filter:blur(8px)}.sd-header .wp-block-button__link{white-space:nowrap}@media (max-width:480px){.sd-header .wp-block-button__link{padding:.5rem .9rem!important;font-size:.8rem}}footer .wp-block-list a{color:#fff;text-decoration:none}footer .wp-block-list a:hover{color:var(--wp--preset--color--accent-light)}"
+  },
+  "templateParts": [
+    {
+      "name": "header",
+      "title": "Header",
+      "area": "header"
+    },
+    {
+      "name": "footer",
+      "title": "Footer",
+      "area": "footer"
+    }
+  ]
+}

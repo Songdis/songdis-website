@@ -1,0 +1,52 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","style":{"spacing":{"padding":{"top":"0","bottom":"0"}}},"layout":{"type":"constrained"}} -->
+<main class="wp-block-group">
+<!-- wp:group {"align":"full","className":"sd-hero","style":{"spacing":{"padding":{"top":"5rem","bottom":"3.5rem"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull sd-hero" style="padding-top:5rem;padding-bottom:3.5rem">
+<!-- wp:paragraph {"align":"center","className":"sd-kicker","textColor":"accent-light","fontSize":"small","style":{"typography":{"fontWeight":"700"}}} -->
+<p class="has-text-align-center sd-kicker has-accent-light-color has-text-color has-small-font-size" style="font-weight:700">The SongDis Blog</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading {"textAlign":"center","level":1} -->
+<h1 class="wp-block-heading has-text-align-center">Get paid. Get heard. Grow.</h1>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"align":"center","textColor":"muted","fontSize":"large"} -->
+<p class="has-text-align-center has-muted-color has-text-color has-large-font-size">Music business tips, artist stories and SongDis news, written for independent artists and labels.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:query {"queryId":1,"query":{"perPage":12,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true},"align":"wide","layout":{"type":"constrained"}} -->
+<div class="wp-block-query alignwide">
+<!-- wp:post-template {"align":"wide","layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"18rem"},"style":{"spacing":{"blockGap":"1.75rem"}}} -->
+<!-- wp:group {"className":"sd-card","backgroundColor":"surface","style":{"border":{"radius":"16px","width":"1px","color":"var:preset|color|line"},"spacing":{"padding":{"top":"0","bottom":"1.5rem","left":"0","right":"0"},"blockGap":"0.75rem"},"dimensions":{"minHeight":"100%"}},"layout":{"type":"flex","orientation":"vertical","verticalAlignment":"top","justifyContent":"stretch"}} -->
+<div class="wp-block-group sd-card has-border-color has-surface-background-color has-background" style="border-color:var(--wp--preset--color--line);border-width:1px;border-radius:16px;min-height:100%;padding-top:0;padding-right:0;padding-bottom:1.5rem;padding-left:0">
+<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/9"} /-->
+<!-- wp:group {"style":{"spacing":{"padding":{"left":"1.5rem","right":"1.5rem","top":"0.75rem"},"blockGap":"0.6rem"}},"layout":{"type":"flex","orientation":"vertical"}} -->
+<div class="wp-block-group" style="padding-top:0.75rem;padding-right:1.5rem;padding-left:1.5rem">
+<!-- wp:post-terms {"term":"category","className":"sd-kicker","fontSize":"small","style":{"typography":{"fontWeight":"700"},"elements":{"link":{"color":{"text":"var:preset|color|accent-light"}}}}} /-->
+<!-- wp:post-title {"isLink":true,"level":2,"style":{"typography":{"fontSize":"1.25rem","lineHeight":"1.3"},"spacing":{"margin":{"top":"0","bottom":"0"}}}} /-->
+<!-- wp:post-excerpt {"excerptLength":24,"textColor":"muted","fontSize":"small","style":{"typography":{"lineHeight":"1.6"}}} /-->
+<!-- wp:post-date {"textColor":"muted","fontSize":"small"} /-->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination {"align":"wide","layout":{"type":"flex","justifyContent":"center"},"style":{"spacing":{"margin":{"top":"3rem"}}}} -->
+<!-- wp:query-pagination-previous /-->
+<!-- wp:query-pagination-numbers /-->
+<!-- wp:query-pagination-next /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph {"align":"center","textColor":"muted"} -->
+<p class="has-text-align-center has-muted-color has-text-color">New articles are on the way. Check back soon.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results -->
+</div>
+<!-- /wp:query -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
