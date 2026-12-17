@@ -1126,7 +1126,10 @@
         "performers": "Waimbaji/Wapigaji",
         "lyrics": "Maneno",
         "lyricsPlaceholder": "Andika maneno...",
-        "lyricsHint": "Maneno ya wimbo tu. Lebo kama Chorus au Verse 1, alama za kurudia kama x2, na emoji huondolewa.",
+        "lyricsHint": "Maneno ya wimbo tu. Ayo huondoa lebo kama Chorus au Verse 1 na emoji, na huandika marudio kama x2 kikamilifu.",
+        "lyricsFlag": "Ayo amepata lebo za sehemu, alama za kurudia au emoji. Maduka yanataka maneno tu.",
+        "lyricsFix": "Rekebisha na Ayo",
+        "lyricsFixed": "Imerekebishwa. Marudio yameandikwa kikamilifu.",
         "releaseLabels": {
           "single": "Single",
           "mixtape": "Mixtape",

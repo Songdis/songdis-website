@@ -1126,7 +1126,10 @@
         "performers": "Ndị Gụrụ Egwu",
         "lyrics": "Okwu Egwu",
         "lyricsPlaceholder": "Pịa okwu egwu...",
-        "lyricsHint": "Naanị okwu egwu ahụ. A na-ewepụ akara dị ka Chorus ma ọ bụ Verse 1, akara ugboro dị ka x2, na emoji.",
+        "lyricsHint": "Naanị okwu egwu ahụ. Ayo na-ewepụ akara dị ka Chorus ma ọ bụ Verse 1 na emoji, ma dee ugboro dị ka x2 n'uju.",
+        "lyricsFlag": "Ayo hụrụ akara ngalaba, akara ugboro ma ọ bụ emoji. Ụlọ ahịa chọrọ naanị okwu.",
+        "lyricsFix": "Jiri Ayo dozie ya",
+        "lyricsFixed": "Edoziela ya. E dere ugboro niile n'uju.",
         "releaseLabels": {
           "single": "Single",
           "mixtape": "Mixtape",

@@ -1126,7 +1126,10 @@
         "performers": "表演者",
         "lyrics": "歌词",
         "lyricsPlaceholder": "输入歌词...",
-        "lyricsHint": "只填写歌词本身。Chorus、Verse 1 等段落标记、x2 等重复标记以及表情符号会被删除。",
+        "lyricsHint": "只填写歌词本身。Ayo 会删除 Chorus、Verse 1 等段落标记和表情符号，并把 x2 等重复标记完整写出。",
+        "lyricsFlag": "Ayo 发现了段落标记、重复标记或表情符号。平台只需要纯歌词。",
+        "lyricsFix": "用 Ayo 修正",
+        "lyricsFixed": "已修正。重复部分已完整写出。",
         "releaseLabels": {
           "single": "单曲",
           "mixtape": "混音带",

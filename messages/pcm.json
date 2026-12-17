@@ -1126,7 +1126,10 @@
         "performers": "Performers",
         "lyrics": "Lyrics",
         "lyricsPlaceholder": "Type the lyrics...",
-        "lyricsHint": "Na only the words of the song. We go comot labels like Chorus or Verse 1, repeat marks like x2, and emojis.",
+        "lyricsHint": "Na only the words of the song. Ayo go comot labels like Chorus or Verse 1 and emojis, and write repeats like x2 out full.",
+        "lyricsFlag": "Ayo see labels, repeat marks or emojis. Stores want only the plain words.",
+        "lyricsFix": "Fix am with Ayo",
+        "lyricsFixed": "E don fix. Repeats don dey written full.",
         "releaseLabels": {
           "single": "Single",
           "mixtape": "Mixtape",

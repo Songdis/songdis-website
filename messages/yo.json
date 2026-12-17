@@ -1126,7 +1126,10 @@
         "performers": "Àwọn Akọrin",
         "lyrics": "Ọ̀rọ̀ Orin",
         "lyricsPlaceholder": "Tẹ ọ̀rọ̀ orin...",
-        "lyricsHint": "Ọ̀rọ̀ orin nìkan. A máa yọ àwọn àmì bíi Chorus tàbí Verse 1, àmì àtúnsọ bíi x2, àti emoji kúrò.",
+        "lyricsHint": "Ọ̀rọ̀ orin nìkan. Ayo máa yọ àwọn àmì bíi Chorus tàbí Verse 1 àti emoji kúrò, á sì kọ àtúnsọ bíi x2 jáde lẹ́kùn-ún-rẹ́rẹ́.",
+        "lyricsFlag": "Ayo rí àmì ìpín, àmì àtúnsọ tàbí emoji. Àwọn ilé ìtajà fẹ́ ọ̀rọ̀ orin nìkan.",
+        "lyricsFix": "Fi Ayo ṣàtúnṣe",
+        "lyricsFixed": "A ti ṣàtúnṣe. A ti kọ àwọn àtúnsọ jáde lẹ́kùn-ún-rẹ́rẹ́.",
         "releaseLabels": {
           "single": "Single",
           "mixtape": "Mixtape",

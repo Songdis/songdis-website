@@ -1126,7 +1126,10 @@
         "performers": "Interprètes",
         "lyrics": "Paroles",
         "lyricsPlaceholder": "Saisis les paroles...",
-        "lyricsHint": "Seulement les paroles. Les mentions comme Refrain ou Couplet 1, les répétitions comme x2 et les emojis sont retirés.",
+        "lyricsHint": "Seulement les paroles. Ayo retire les mentions comme Refrain ou Couplet 1 et les emojis, et écrit les répétitions comme x2 en entier.",
+        "lyricsFlag": "Ayo a trouvé des mentions de section, des répétitions ou des emojis. Les plateformes veulent seulement les paroles.",
+        "lyricsFix": "Corriger avec Ayo",
+        "lyricsFixed": "Corrigé. Les répétitions sont écrites en entier.",
         "releaseLabels": {
           "single": "Single",
           "mixtape": "Mixtape",

@@ -1126,7 +1126,10 @@
         "performers": "Intérpretes",
         "lyrics": "Letra",
         "lyricsPlaceholder": "Escribe la letra...",
-        "lyricsHint": "Solo la letra. Se quitan etiquetas como Coro o Verso 1, marcas de repetición como x2 y los emojis.",
+        "lyricsHint": "Solo la letra. Ayo quita etiquetas como Coro o Verso 1 y los emojis, y escribe completas las repeticiones como x2.",
+        "lyricsFlag": "Ayo encontró etiquetas de sección, marcas de repetición o emojis. Las tiendas solo quieren la letra.",
+        "lyricsFix": "Corregir con Ayo",
+        "lyricsFixed": "Corregido. Las repeticiones están escritas completas.",
         "releaseLabels": {
           "single": "Sencillo",
           "mixtape": "Mixtape",
