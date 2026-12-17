@@ -17,6 +17,7 @@ const NAV_ITEMS = [
   { key: "pricing", href: "/pricing" },
   { key: "marketing", href: "/marketing" },
   { key: "publishing", href: "/publishing" },
+  { key: "blog", href: "https://blog.songdis.com" },
   { key: "contact", href: "/contact" },
 ] as const;
 

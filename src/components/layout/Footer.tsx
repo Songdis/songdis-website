@@ -10,6 +10,7 @@ import { useTranslations } from "next-intl";
 const USEFUL_LINKS = [
   { key: "nav.about", href: "/about" },
   { key: "nav.community", href: "/community" },
+  { key: "nav.blog", href: "https://blog.songdis.com" },
   { key: "nav.marketing", href: "/marketing" },
   { key: "nav.pricing", href: "/pricing" },
   { key: "nav.publishing", href: "/publishing" },
