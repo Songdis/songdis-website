@@ -4,15 +4,26 @@ import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { setToken } from "@/lib/api/core";
 import { Suspense } from "react";
+import { useTranslations } from "next-intl";
+import AuthLayout from "@/components/auth/AuthLayout";
+import LoginCodeStep from "@/components/auth/LoginCodeStep";
 
 function CallbackHandler() {
   const router = useRouter();
   const params = useSearchParams();
+  const t = useTranslations("auth.code");
   const [error, setError] = useState<string | null>(null);
+  const challenge = params.get("two_factor") === "email" ? params.get("challenge") : null;
 
   useEffect(() => {
+    if (challenge) return;
     const token = params.get("token");
     const errorParam = params.get("error");
+
+    if (errorParam === "admin_account") {
+      setError(t("adminAccount"));
+      return;
+    }
 
     if (errorParam) {
       setError("Google sign-in was cancelled or failed. Please try again.");
@@ -31,7 +42,20 @@ function CallbackHandler() {
 
     // Redirect to dashboard — useUser will fetch the real user via GET /user
     router.replace("/dashboard");
-  }, [params, router]);
+  }, [params, router, challenge, t]);
+
+  if (challenge) {
+    return (
+      <AuthLayout heroImage="guitar">
+        <LoginCodeStep
+          challenge={challenge}
+          hint={params.get("hint")}
+          onDone={() => router.replace("/dashboard")}
+          onRestart={() => router.replace("/sign-in")}
+        />
+      </AuthLayout>
+    );
+  }
 
   if (error) {
     return (

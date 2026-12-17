@@ -212,6 +212,18 @@
       "resendIn": "Tún fi ránṣẹ́ lẹ́yìn ìṣẹ́jú-àáyá {seconds}",
       "sending": "A ń fi ránṣẹ́…",
       "resend": "Tún kóòdù fi ránṣẹ́"
+    },
+    "code": {
+      "title": "Ṣàyẹ̀wò ímeèlì rẹ",
+      "subtitle": "A fi kóòdù oní-nọ́ńbà 6 ránṣẹ́ sí {email}. Tẹ̀ ẹ́ láti parí wíwọlé.",
+      "submit": "Wọlé",
+      "resend": "Fi kóòdù tuntun ránṣẹ́",
+      "sending": "Ó ń ránṣẹ́...",
+      "resent": "A ti fi kóòdù tuntun ránṣẹ́.",
+      "back": "Padà",
+      "wrong": "Kóòdù yẹn kò tọ̀nà.",
+      "expired": "Kóòdù yẹn ti parí. Wọlé lẹ́ẹ̀kan sí i.",
+      "adminAccount": "Àkáǹtì ẹgbẹ́ SongDis ni èyí. Wọlé sí Backstage dípò."
     }
   },
   "dashboard": {
@@ -420,7 +432,32 @@
         "new": "Ọ̀rọ̀ aṣínà tuntun",
         "confirm": "Jẹ́rìí ọ̀rọ̀ aṣínà tuntun",
         "placeholder": "Tẹ ọ̀rọ̀ aṣínà",
-        "update": "Fi àwọn àyípadà pamọ́"
+        "update": "Fi àwọn àyípadà pamọ́",
+        "fillAll": "Kún àwọn àpótí mẹ́tẹ̀ẹ̀ta.",
+        "tooShort": "Ọ̀rọ̀ aṣínà tuntun rẹ gbọ́dọ̀ ní ó kéré tán ẹ̀yà 8.",
+        "noMatch": "Àwọn ọ̀rọ̀ aṣínà tuntun kò bára mu.",
+        "saved": "A ti yí ọ̀rọ̀ aṣínà padà. A ti jáde kúrò lórí àwọn ẹ̀rọ rẹ mìíràn.",
+        "working": "Dúró díẹ̀...",
+        "codesTitle": "Kóòdù wíwọlé",
+        "codesSubtitle": "Ìgbàkígbà tí o bá wọlé, a ó fi kóòdù oní-nọ́ńbà 6 ránṣẹ́ sí ímeèlì rẹ. Bí ẹnìkan bá tilẹ̀ mọ ọ̀rọ̀ aṣínà rẹ, kò lè wọlé láìsí ímeèlì rẹ.",
+        "codeFailed": "A kò lè fi kóòdù náà ránṣẹ́. Gbìyànjú lẹ́yìn ìṣẹ́jú kan.",
+        "codeExpired": "Kóòdù yẹn ti parí. Bẹ̀rẹ̀ lẹ́ẹ̀kan sí i.",
+        "codeWrong": "Kóòdù yẹn kò tọ̀nà.",
+        "codesOn": "Kóòdù wíwọlé ti tàn.",
+        "codesOff": "Kóòdù wíwọlé ti pa.",
+        "everywhereConfirm": "Jáde kúrò ní SongDis lórí gbogbo ẹ̀rọ, títí kan èyí?",
+        "codeSent": "A fi kóòdù oní-nọ́ńbà 6 ránṣẹ́ sí {email}. Tẹ̀ ẹ́ láti jẹ́rìí.",
+        "cancel": "Fagilé",
+        "turnOn": "Tàn án",
+        "turnOff": "Pa á",
+        "statusOn": "Ó tàn",
+        "statusOff": "Ó pa",
+        "statusOnHint": "Kóòdù ń lọ sí {email}.",
+        "statusOffHint": "A gbà ọ́ níyànjú láti tàn án.",
+        "devicesTitle": "Àwọn ẹ̀rọ rẹ",
+        "devicesSubtitle": "Ibi tí wọ́n ti wọlé sí àkáǹtì rẹ láìpẹ́. O kò mọ ọ̀kan? Yí ọ̀rọ̀ aṣínà rẹ padà kí o sì jáde níbi gbogbo.",
+        "unknownDevice": "Ẹ̀rọ tí a kò mọ̀",
+        "everywhere": "Jáde níbi gbogbo"
       },
       "subscription": {
         "title": "Ìforúkọsílẹ̀",

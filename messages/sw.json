@@ -212,6 +212,18 @@
       "resendIn": "Tuma tena baada ya sekunde {seconds}",
       "sending": "Inatuma…",
       "resend": "Tuma msimbo tena"
+    },
+    "code": {
+      "title": "Angalia barua pepe yako",
+      "subtitle": "Tumetuma msimbo wa tarakimu 6 kwa {email}. Uweke ili kumaliza kuingia.",
+      "submit": "Ingia",
+      "resend": "Tuma msimbo mpya",
+      "sending": "Inatuma...",
+      "resent": "Tumetuma msimbo mpya.",
+      "back": "Rudi",
+      "wrong": "Msimbo huo si sahihi.",
+      "expired": "Msimbo huo umekwisha muda. Ingia tena.",
+      "adminAccount": "Hii ni akaunti ya timu ya SongDis. Ingia kupitia Backstage badala yake."
     }
   },
   "dashboard": {
@@ -420,7 +432,32 @@
         "new": "Nenosiri jipya",
         "confirm": "Thibitisha nenosiri jipya",
         "placeholder": "Weka nenosiri",
-        "update": "Hifadhi mabadiliko"
+        "update": "Hifadhi mabadiliko",
+        "fillAll": "Jaza visanduku vyote vitatu.",
+        "tooShort": "Nenosiri lako jipya linahitaji angalau herufi 8.",
+        "noMatch": "Manenosiri mapya hayalingani.",
+        "saved": "Nenosiri limebadilishwa. Vifaa vyako vingine vimetolewa.",
+        "working": "Subiri kidogo...",
+        "codesTitle": "Misimbo ya kuingia",
+        "codesSubtitle": "Kila unapoingia, tutakutumia msimbo wa tarakimu 6 kwa barua pepe. Hata mtu akijua nenosiri lako, hawezi kuingia bila barua pepe yako.",
+        "codeFailed": "Hatukuweza kutuma msimbo. Jaribu tena baada ya dakika moja.",
+        "codeExpired": "Msimbo huo umekwisha muda. Anza upya.",
+        "codeWrong": "Msimbo huo si sahihi.",
+        "codesOn": "Misimbo ya kuingia imewashwa.",
+        "codesOff": "Misimbo ya kuingia imezimwa.",
+        "everywhereConfirm": "Toka kwenye SongDis kwenye vifaa vyote, pamoja na hiki?",
+        "codeSent": "Tumetuma msimbo wa tarakimu 6 kwa {email}. Uweke ili kuthibitisha.",
+        "cancel": "Ghairi",
+        "turnOn": "Washa",
+        "turnOff": "Zima",
+        "statusOn": "Imewashwa",
+        "statusOff": "Imezimwa",
+        "statusOnHint": "Misimbo inaenda kwa {email}.",
+        "statusOffHint": "Tunapendekeza uiwashe.",
+        "devicesTitle": "Vifaa vyako",
+        "devicesSubtitle": "Mahali akaunti yako ilipoingiwa hivi karibuni. Hutambui kimoja? Badilisha nenosiri lako na utoke kila mahali.",
+        "unknownDevice": "Kifaa kisichojulikana",
+        "everywhere": "Toka kila mahali"
       },
       "subscription": {
         "title": "Usajili",

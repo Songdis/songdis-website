@@ -212,6 +212,18 @@
       "resendIn": "Reenviar en {seconds} s",
       "sending": "Enviando…",
       "resend": "Reenviar código"
+    },
+    "code": {
+      "title": "Revisa tu correo",
+      "subtitle": "Enviamos un código de 6 dígitos a {email}. Escríbelo para terminar de iniciar sesión.",
+      "submit": "Iniciar sesión",
+      "resend": "Enviar un código nuevo",
+      "sending": "Enviando...",
+      "resent": "Enviamos un código nuevo.",
+      "back": "Atrás",
+      "wrong": "Ese código no es correcto.",
+      "expired": "Ese código caducó. Inicia sesión de nuevo.",
+      "adminAccount": "Esta es una cuenta del equipo de SongDis. Inicia sesión en Backstage."
     }
   },
   "dashboard": {
@@ -420,7 +432,32 @@
         "new": "Nueva contraseña",
         "confirm": "Confirmar nueva contraseña",
         "placeholder": "Escribe la contraseña",
-        "update": "Guardar cambios"
+        "update": "Guardar cambios",
+        "fillAll": "Completa los tres campos.",
+        "tooShort": "Tu nueva contraseña necesita al menos 8 caracteres.",
+        "noMatch": "Las contraseñas nuevas no coinciden.",
+        "saved": "Contraseña cambiada. Cerramos la sesión en tus otros dispositivos.",
+        "working": "Un momento...",
+        "codesTitle": "Códigos de inicio de sesión",
+        "codesSubtitle": "Cada vez que inicies sesión, te enviaremos un código de 6 dígitos por correo. Aunque alguien sepa tu contraseña, no podrá entrar sin tu correo.",
+        "codeFailed": "No pudimos enviar el código. Inténtalo en un minuto.",
+        "codeExpired": "Ese código caducó. Empieza de nuevo.",
+        "codeWrong": "Ese código no es correcto.",
+        "codesOn": "Los códigos de inicio de sesión están activados.",
+        "codesOff": "Los códigos de inicio de sesión están desactivados.",
+        "everywhereConfirm": "¿Cerrar sesión en SongDis en todos los dispositivos, incluido este?",
+        "codeSent": "Enviamos un código de 6 dígitos a {email}. Escríbelo para confirmar.",
+        "cancel": "Cancelar",
+        "turnOn": "Activar",
+        "turnOff": "Desactivar",
+        "statusOn": "Activado",
+        "statusOff": "Desactivado",
+        "statusOnHint": "Los códigos se envían a {email}.",
+        "statusOffHint": "Te recomendamos activarlo.",
+        "devicesTitle": "Tus dispositivos",
+        "devicesSubtitle": "Dónde se inició sesión en tu cuenta recientemente. ¿No reconoces alguno? Cambia tu contraseña y cierra sesión en todas partes.",
+        "unknownDevice": "Dispositivo desconocido",
+        "everywhere": "Cerrar sesión en todas partes"
       },
       "subscription": {
         "title": "Suscripción",

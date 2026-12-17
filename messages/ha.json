@@ -212,6 +212,18 @@
       "resendIn": "Sake aikawa bayan daƙiƙa {seconds}",
       "sending": "Ana aikawa…",
       "resend": "Sake aika lamba"
+    },
+    "code": {
+      "title": "Duba imel ɗinka",
+      "subtitle": "Mun aika lamba mai lambobi 6 zuwa {email}. Shigar da ita don kammala shiga.",
+      "submit": "Shiga",
+      "resend": "Aika sabuwar lamba",
+      "sending": "Ana aikawa...",
+      "resent": "Mun aika sabuwar lamba.",
+      "back": "Koma",
+      "wrong": "Wannan lambar ba daidai ba ce.",
+      "expired": "Wannan lambar ta ƙare. Sake shiga.",
+      "adminAccount": "Wannan asusun ƙungiyar SongDis ne. Shiga ta Backstage maimakon haka."
     }
   },
   "dashboard": {
@@ -420,7 +432,32 @@
         "new": "Sabuwar kalmar sirri",
         "confirm": "Tabbatar da sabuwar kalmar sirri",
         "placeholder": "Shigar da kalmar sirri",
-        "update": "Ajiye canje-canje"
+        "update": "Ajiye canje-canje",
+        "fillAll": "Cika akwatunan nan uku duka.",
+        "tooShort": "Sabon kalmar sirrinka yana buƙatar aƙalla haruffa 8.",
+        "noMatch": "Sabbin kalmomin sirrin ba su yi daidai ba.",
+        "saved": "An canza kalmar sirri. An fitar da kai daga sauran na'urorinka.",
+        "working": "Jira kaɗan...",
+        "codesTitle": "Lambobin shiga",
+        "codesSubtitle": "Duk lokacin da ka shiga, za mu aiko maka lamba mai lambobi 6 ta imel. Ko da wani ya san kalmar sirrinka, ba zai iya shiga ba sai da imel ɗinka.",
+        "codeFailed": "Ba mu iya aika lambar ba. Sake gwadawa bayan minti ɗaya.",
+        "codeExpired": "Wannan lambar ta ƙare. Sake farawa.",
+        "codeWrong": "Wannan lambar ba daidai ba ce.",
+        "codesOn": "An kunna lambobin shiga.",
+        "codesOff": "An kashe lambobin shiga.",
+        "everywhereConfirm": "Fita daga SongDis a duk na'urori, har da wannan?",
+        "codeSent": "Mun aika lamba mai lambobi 6 zuwa {email}. Shigar da ita don tabbatarwa.",
+        "cancel": "Soke",
+        "turnOn": "Kunna",
+        "turnOff": "Kashe",
+        "statusOn": "A kunne",
+        "statusOff": "A kashe",
+        "statusOnHint": "Lambobin suna zuwa {email}.",
+        "statusOffHint": "Muna ba da shawarar ka kunna wannan.",
+        "devicesTitle": "Na'urorinka",
+        "devicesSubtitle": "Inda aka shiga asusunka kwanan nan. Ba ka gane ɗaya ba? Canza kalmar sirrinka ka fita a ko'ina.",
+        "unknownDevice": "Na'ura da ba a sani ba",
+        "everywhere": "Fita a ko'ina"
       },
       "subscription": {
         "title": "Rajista",

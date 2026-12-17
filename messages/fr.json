@@ -212,6 +212,18 @@
       "resendIn": "Renvoyer dans {seconds} s",
       "sending": "Envoi…",
       "resend": "Renvoyer le code"
+    },
+    "code": {
+      "title": "Vérifiez vos e-mails",
+      "subtitle": "Nous avons envoyé un code à 6 chiffres à {email}. Saisissez-le pour terminer la connexion.",
+      "submit": "Se connecter",
+      "resend": "Envoyer un nouveau code",
+      "sending": "Envoi...",
+      "resent": "Nous avons envoyé un nouveau code.",
+      "back": "Retour",
+      "wrong": "Ce code n'est pas correct.",
+      "expired": "Ce code a expiré. Reconnectez-vous.",
+      "adminAccount": "Ceci est un compte de l'équipe SongDis. Connectez-vous plutôt sur Backstage."
     }
   },
   "dashboard": {
@@ -420,7 +432,32 @@
         "new": "Nouveau mot de passe",
         "confirm": "Confirmer le nouveau mot de passe",
         "placeholder": "Saisissez le mot de passe",
-        "update": "Enregistrer les modifications"
+        "update": "Enregistrer les modifications",
+        "fillAll": "Remplissez les trois champs.",
+        "tooShort": "Votre nouveau mot de passe doit contenir au moins 8 caractères.",
+        "noMatch": "Les nouveaux mots de passe ne correspondent pas.",
+        "saved": "Mot de passe modifié. Vos autres appareils ont été déconnectés.",
+        "working": "Un instant...",
+        "codesTitle": "Codes de connexion",
+        "codesSubtitle": "À chaque connexion, nous vous envoyons un code à 6 chiffres par e-mail. Même si quelqu'un connaît votre mot de passe, il ne peut pas entrer sans votre e-mail.",
+        "codeFailed": "Impossible d'envoyer le code. Réessayez dans une minute.",
+        "codeExpired": "Ce code a expiré. Recommencez.",
+        "codeWrong": "Ce code n'est pas correct.",
+        "codesOn": "Les codes de connexion sont activés.",
+        "codesOff": "Les codes de connexion sont désactivés.",
+        "everywhereConfirm": "Se déconnecter de SongDis sur tous les appareils, y compris celui-ci ?",
+        "codeSent": "Nous avons envoyé un code à 6 chiffres à {email}. Saisissez-le pour confirmer.",
+        "cancel": "Annuler",
+        "turnOn": "Activer",
+        "turnOff": "Désactiver",
+        "statusOn": "Activé",
+        "statusOff": "Désactivé",
+        "statusOnHint": "Les codes sont envoyés à {email}.",
+        "statusOffHint": "Nous vous conseillons de l'activer.",
+        "devicesTitle": "Vos appareils",
+        "devicesSubtitle": "Où votre compte a été connecté récemment. Vous ne reconnaissez pas un appareil ? Changez votre mot de passe et déconnectez-vous partout.",
+        "unknownDevice": "Appareil inconnu",
+        "everywhere": "Se déconnecter partout"
       },
       "subscription": {
         "title": "Abonnement",

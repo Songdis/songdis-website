@@ -14,6 +14,8 @@ import type { ArtistProfile } from "@/components/dashboard/settings/ArtistProfil
 import { useBilling } from "@/lib/hooks/useBilling";
 import PlanGrid from "@/components/billing/PlanGrid";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
+import LoginSecurity from "@/components/dashboard/settings/LoginSecurity";
+import { useChangePassword } from "@/lib/hooks/useAuth";
 
 type Tab =
   | "general"
@@ -492,7 +494,24 @@ function SecurityTab() {
   const [showNew, setShowNew] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
   const t = useTranslations("dashboard.settings.security");
+  const { mutate: changePassword, isLoading: saving, error: saveError } = useChangePassword();
+  const [formError, setFormError] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
+
+  const save = () => {
+    setSaved(false);
+    setFormError(null);
+    if (!current || !newPass) return setFormError(t("fillAll"));
+    if (newPass.length < 8) return setFormError(t("tooShort"));
+    if (newPass !== confirm) return setFormError(t("noMatch"));
+    changePassword(
+      { current_password: current, new_password: newPass, new_password_confirmation: confirm },
+      () => { setSaved(true); setCurrent(""); setNewPass(""); setConfirm(""); },
+    );
+  };
+
   return (
+    <>
     <div className="rounded-2xl border border-dashed border-[#C30100]/30 bg-[#180F0F] p-6">
       <p className="font-nulshock text-white uppercase text-sm tracking-wide mb-1">
         {t("title")}
@@ -540,13 +559,17 @@ function SecurityTab() {
             }
           />
         </Field>
+        {(formError || saveError) && <p className="font-montserrat text-red-400 text-xs" role="alert">{formError ?? saveError}</p>}
+        {saved && <p className="font-montserrat text-emerald-400/80 text-xs">{t("saved")}</p>}
         <div className="flex justify-end mt-2">
-          <button className="font-nulshock text-white uppercase text-xs tracking-widest rounded-full border border-[#C30100] bg-[#C30100]/10 hover:bg-[#C30100] px-8 py-3.5 transition-all w-full min-h-[48px]">
-            {t("update")}
+          <button type="button" onClick={save} disabled={saving} className="font-nulshock text-white uppercase text-xs tracking-widest rounded-full border border-[#C30100] bg-[#C30100]/10 hover:bg-[#C30100] px-8 py-3.5 transition-all w-full min-h-[48px] disabled:opacity-50">
+            {saving ? t("working") : t("update")}
           </button>
         </div>
       </div>
     </div>
+    <LoginSecurity />
+    </>
   );
 }
 

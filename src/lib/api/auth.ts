@@ -52,6 +52,9 @@ export interface AuthUser {
 
 export interface AuthSuccessResponse {
   token: string;
+  two_factor?: "email";
+  challenge?: string;
+  email_hint?: string;
   message?: string;
   user: AuthUser;
   /** Set when the sign-up code was a promo code; the plans page applies it. */
@@ -154,6 +157,63 @@ export async function signIn(payload: LoginPayload) {
   return res;
 }
 
+
+function keepSession(data: AuthSuccessResponse | null | undefined) {
+  if (data?.token) setToken(data.token);
+  if (data?.user) {
+    try {
+      sessionStorage.setItem("songdis_user", JSON.stringify(data.user));
+    } catch {}
+  }
+}
+
+export async function verifyLoginCode(payload: { challenge: string; code: string }) {
+  const res = await request<AuthSuccessResponse & { restart?: boolean }>("/login/verify", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+  keepSession(res.data);
+  return res;
+}
+
+export async function resendLoginCode(challenge: string) {
+  return request<{ message: string }>("/login/resend", {
+    method: "POST",
+    body: JSON.stringify({ challenge }),
+  });
+}
+
+export interface AccountSecurity {
+  two_factor_email: boolean;
+  email_hint: string;
+  devices: { label: string | null; last_seen_at: string | null }[];
+}
+
+export async function getAccountSecurity() {
+  return request<AccountSecurity>("/account/security", { method: "GET" }, true);
+}
+
+export async function startEmailCodes(enable: boolean) {
+  return request<{ challenge?: string; email_hint?: string; two_factor_email?: boolean }>(
+    "/account/security/email-codes",
+    { method: "POST", body: JSON.stringify({ enable }) },
+    true
+  );
+}
+
+export async function confirmEmailCodes(challenge: string, code: string) {
+  return request<{ two_factor_email: boolean }>(
+    "/account/security/email-codes/confirm",
+    { method: "POST", body: JSON.stringify({ challenge, code }) },
+    true
+  );
+}
+
+export async function logoutEverywhere() {
+  const res = await request<{ message: string }>("/account/logout-everywhere", { method: "POST" }, true);
+  if (!res.error) removeToken();
+  return res;
+}
 
 export async function forgotPassword(payload: ForgotPasswordPayload) {
   return request<{ message: string }>("/forgot-password", {

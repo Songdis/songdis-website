@@ -52,6 +52,17 @@ export async function request<T>(
     ...(options.headers as Record<string, string> | undefined),
   };
 
+  if (typeof window !== "undefined") {
+    try {
+      let device = localStorage.getItem("songdis_device_id");
+      if (!device) {
+        device = typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+        localStorage.setItem("songdis_device_id", device);
+      }
+      headers["X-Device-Id"] = device;
+    } catch {}
+  }
+
   if (typeof document !== "undefined" && !headers["Accept-Language"]) {
     const lang = document.cookie.match(/(?:^|; )SONGDIS_LOCALE=([^;]*)/)?.[1];
     if (lang) headers["Accept-Language"] = lang;

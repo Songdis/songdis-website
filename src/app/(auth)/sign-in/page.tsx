@@ -13,6 +13,8 @@ import {
 } from "@/components/auth/AuthPrimitives";
 import { useSignIn, useGoogleSignIn } from "@/lib/hooks/useAuth";
 import { GoogleIcon } from "@/components/auth/GoogleIcon";
+import LoginCodeStep from "@/components/auth/LoginCodeStep";
+import type { AuthSuccessResponse } from "@/lib/api/auth";
 
 function SignInInner() {
   const t = useTranslations("auth");
@@ -20,14 +22,20 @@ function SignInInner() {
   const params = useSearchParams();
 
   const redirect = params.get("redirect");
-  const destination = redirect && redirect.startsWith("/") && !redirect.startsWith("//")
-    ? redirect
-    : "/dashboard";
+  const destination =
+    redirect && redirect.startsWith("/") && !redirect.startsWith("//")
+      ? redirect
+      : "/dashboard";
   const { mutate, isLoading, error } = useSignIn();
   const { isLoading: googleLoading, trigger: googleSignIn } = useGoogleSignIn();
 
   const [email, setEmail] = useState(params.get("email") ?? "");
   const [password, setPassword] = useState("");
+  const [codeStep, setCodeStep] = useState<{
+    challenge: string;
+    hint?: string;
+  } | null>(null);
+  const [restartNote, setRestartNote] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<{
     email?: string;
     password?: string;
@@ -44,17 +52,28 @@ function SignInInner() {
       return;
     }
 
+    setRestartNote(false);
     mutate({ email, password }, (data) => {
-      // A partner has no artist dashboard to land on — every screen there calls endpoints
-      // their token is deliberately blocked from, so `destination` would only produce a
-      // wall of 403s. A deep link that is already inside the portal is still honoured.
-      if (data?.user?.partner_id) {
-        router.push(destination.startsWith("/partner") ? destination : "/partner");
+      if (data?.two_factor === "email" && data.challenge) {
+        setCodeStep({ challenge: data.challenge, hint: data.email_hint });
         return;
       }
-
-      router.push(destination);
+      done(data);
     });
+  };
+
+  const done = (data: AuthSuccessResponse | null) => {
+    // A partner has no artist dashboard to land on — every screen there calls endpoints
+    // their token is deliberately blocked from, so `destination` would only produce a
+    // wall of 403s. A deep link that is already inside the portal is still honoured.
+    if (data?.user?.partner_id) {
+      router.push(
+        destination.startsWith("/partner") ? destination : "/partner",
+      );
+      return;
+    }
+
+    router.push(destination);
   };
 
   return (
@@ -67,77 +86,94 @@ function SignInInner() {
         {t("signIn.title")}
       </h1>
 
-      <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
-        <FormError message={error} />
-
-        <AuthInput
-          label={t("emailLabel")}
-          type="email"
-          placeholder={t("emailPlaceholder")}
-          value={email}
-          onChange={(e) => {
-            setEmail(e.target.value);
-            setFieldErrors((fe) => ({ ...fe, email: undefined }));
+      {codeStep ? (
+        <LoginCodeStep
+          challenge={codeStep.challenge}
+          hint={codeStep.hint}
+          onDone={done}
+          onRestart={() => {
+            setCodeStep(null);
+            setPassword("");
+            setRestartNote(true);
           }}
-          error={fieldErrors.email}
-          autoComplete="email"
         />
-        <div className="flex flex-col gap-1.5">
-          <PasswordInput
-            label={t("passwordLabel")}
-            placeholder={t("passwordPlaceholder")}
-            value={password}
-            onChange={(e) => {
-              setPassword(e.target.value);
-              setFieldErrors((fe) => ({ ...fe, password: undefined }));
-            }}
-            error={fieldErrors.password}
-            autoComplete="current-password"
-          />
-          <div className="flex justify-end">
-            <Link
-              href="/forgot-password"
-              className="font-body text-[#C30100] text-xs hover:text-red-400 transition-colors inline-flex items-center min-h-[44px] px-2 -me-2"
-            >
-              {t("signIn.forgot")}
-            </Link>
-          </div>
-        </div>
-
-        <div className="mt-2">
-          <AuthButton type="submit" isLoading={isLoading}>
-            {t("signIn.submit")}
-          </AuthButton>
-        </div>
-
-        <p className="font-body text-white/50 text-sm text-center">
-          {t("signIn.firstTime")}{" "}
-          <Link
-            href="/sign-up"
-            className="text-[#C30100] hover:text-red-400 transition-colors inline-flex items-center min-h-[44px] px-2"
-          >
-            {t("signIn.signUp")}
-          </Link>
-        </p>
-
-        <div className="flex items-center gap-3 my-1">
-          <div className="flex-1 h-px bg-white/10" />
-          <span className="font-body text-white/30 text-xs uppercase tracking-widest">
-            {t("orContinueWith")}
-          </span>
-          <div className="flex-1 h-px bg-white/10" />
-        </div>
-
-        <AuthButton
-          type="button"
-          variant="outline"
-          isLoading={googleLoading}
-          onClick={googleSignIn}
+      ) : (
+        <form
+          onSubmit={handleSubmit}
+          noValidate
+          className="flex flex-col gap-4"
         >
-          <GoogleIcon />
-          {t("continueWithGoogle")}
-        </AuthButton>
-      </form>
+          <FormError message={restartNote ? t("code.expired") : error} />
+
+          <AuthInput
+            label={t("emailLabel")}
+            type="email"
+            placeholder={t("emailPlaceholder")}
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              setFieldErrors((fe) => ({ ...fe, email: undefined }));
+            }}
+            error={fieldErrors.email}
+            autoComplete="email"
+          />
+          <div className="flex flex-col gap-1.5">
+            <PasswordInput
+              label={t("passwordLabel")}
+              placeholder={t("passwordPlaceholder")}
+              value={password}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                setFieldErrors((fe) => ({ ...fe, password: undefined }));
+              }}
+              error={fieldErrors.password}
+              autoComplete="current-password"
+            />
+            <div className="flex justify-end">
+              <Link
+                href="/forgot-password"
+                className="font-body text-[#C30100] text-xs hover:text-red-400 transition-colors inline-flex items-center min-h-[44px] px-2 -me-2"
+              >
+                {t("signIn.forgot")}
+              </Link>
+            </div>
+          </div>
+
+          <div className="mt-2">
+            <AuthButton type="submit" isLoading={isLoading}>
+              {t("signIn.submit")}
+            </AuthButton>
+          </div>
+
+          <p className="font-body text-white/50 text-sm text-center">
+            {t("signIn.firstTime")}{" "}
+            <Link
+              href="/sign-up"
+              className="text-[#C30100] hover:text-red-400 transition-colors inline-flex items-center min-h-[44px] px-2"
+            >
+              {t("signIn.signUp")}
+            </Link>
+          </p>
+
+          <div className="flex items-center gap-3 my-1">
+            <div className="flex-1 h-px bg-white/10" />
+            <span className="font-body text-white/30 text-xs uppercase tracking-widest">
+              {t("orContinueWith")}
+            </span>
+            <div className="flex-1 h-px bg-white/10" />
+          </div>
+
+          <AuthButton
+            type="button"
+            variant="outline"
+            isLoading={googleLoading}
+            onClick={googleSignIn}
+          >
+            <GoogleIcon />
+            {t("continueWithGoogle")}
+          </AuthButton>
+        </form>
+      )}
     </AuthLayout>
   );
 }

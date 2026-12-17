@@ -212,6 +212,18 @@
       "resendIn": "Send again after {seconds}s",
       "sending": "E dey send...",
       "resend": "Send code again"
+    },
+    "code": {
+      "title": "Check your email",
+      "subtitle": "We don send 6-digit code go {email}. Put am make you finish sign in.",
+      "submit": "Sign in",
+      "resend": "Send new code",
+      "sending": "E dey send...",
+      "resent": "We don send new code.",
+      "back": "Go back",
+      "wrong": "That code no correct.",
+      "expired": "That code don expire. Sign in again.",
+      "adminAccount": "Na SongDis team account be this. Sign in for Backstage instead."
     }
   },
   "dashboard": {
@@ -420,7 +432,32 @@
         "new": "New password",
         "confirm": "Confirm new password",
         "placeholder": "Enter password",
-        "update": "Save changes"
+        "update": "Save changes",
+        "fillAll": "Fill all the three boxes.",
+        "tooShort": "Your new password suppose get at least 8 characters.",
+        "noMatch": "The new passwords no match.",
+        "saved": "Password don change. We don sign you out for your other devices.",
+        "working": "Wait small...",
+        "codesTitle": "Sign-in codes",
+        "codesSubtitle": "Anytime you sign in, we go email you 6-digit code. Even if person know your password, e no fit enter without your email.",
+        "codeFailed": "We no fit send the code. Try again after one minute.",
+        "codeExpired": "That code don expire. Start again.",
+        "codeWrong": "That code no correct.",
+        "codesOn": "Sign-in codes don dey on.",
+        "codesOff": "Sign-in codes don off.",
+        "everywhereConfirm": "Sign out from SongDis for all your devices, plus this one?",
+        "codeSent": "We don send 6-digit code go {email}. Put am to confirm.",
+        "cancel": "Cancel",
+        "turnOn": "On am",
+        "turnOff": "Off am",
+        "statusOn": "On",
+        "statusOff": "Off",
+        "statusOnHint": "Codes dey go {email}.",
+        "statusOffHint": "We advise make you on am.",
+        "devicesTitle": "Your devices",
+        "devicesSubtitle": "Where your account sign in recently. You no know one? Change your password and sign out everywhere.",
+        "unknownDevice": "Device wey we no know",
+        "everywhere": "Sign out everywhere"
       },
       "subscription": {
         "title": "Subscription",

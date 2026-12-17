@@ -212,6 +212,18 @@
       "resendIn": "Zipu ọzọ mgbe sekọnd {seconds} gachara",
       "sending": "Ọ na-ezipu…",
       "resend": "Zipu koodu ọzọ"
+    },
+    "code": {
+      "title": "Lelee email gị",
+      "subtitle": "Anyị zigara koodu nwere ọnụọgụ 6 na {email}. Tinye ya iji mechaa ịbanye.",
+      "submit": "Banye",
+      "resend": "Zipu koodu ọhụrụ",
+      "sending": "Ọ na-eziga...",
+      "resent": "Anyị ezigala koodu ọhụrụ.",
+      "back": "Laghachi",
+      "wrong": "Koodu ahụ ezighi ezi.",
+      "expired": "Koodu ahụ agwụla. Banye ọzọ.",
+      "adminAccount": "Nke a bụ akaụntụ otu SongDis. Banye na Backstage kama."
     }
   },
   "dashboard": {
@@ -420,7 +432,32 @@
         "new": "Paswọọdụ ọhụrụ",
         "confirm": "Kwado paswọọdụ ọhụrụ",
         "placeholder": "Tinye paswọọdụ",
-        "update": "Chekwaa mgbanwe"
+        "update": "Chekwaa mgbanwe",
+        "fillAll": "Dejupụta igbe atọ ahụ niile.",
+        "tooShort": "Paswọọdụ ọhụrụ gị kwesịrị inwe opekata mpe mkpụrụedemede 8.",
+        "noMatch": "Paswọọdụ ọhụrụ ahụ adabaghị.",
+        "saved": "Agbanwela paswọọdụ. Ewepụla gị na ngwaọrụ gị ndị ọzọ.",
+        "working": "Chere ntakịrị...",
+        "codesTitle": "Koodu ịbanye",
+        "codesSubtitle": "Oge ọ bụla ị banyere, anyị ga-ezitere gị koodu nwere ọnụọgụ 6 na email. Ọ bụrụgodị na mmadụ amata paswọọdụ gị, ọ gaghị abanye na-enweghị email gị.",
+        "codeFailed": "Anyị enweghị ike iziga koodu ahụ. Nwaa ọzọ mgbe otu nkeji gasịrị.",
+        "codeExpired": "Koodu ahụ agwụla. Malite ọzọ.",
+        "codeWrong": "Koodu ahụ ezighi ezi.",
+        "codesOn": "Koodu ịbanye na-arụ ọrụ ugbu a.",
+        "codesOff": "Emechiela koodu ịbanye.",
+        "everywhereConfirm": "Pụọ na SongDis na ngwaọrụ niile, gụnyere nke a?",
+        "codeSent": "Anyị zigara koodu nwere ọnụọgụ 6 na {email}. Tinye ya iji kwado.",
+        "cancel": "Kagbuo",
+        "turnOn": "Gbanye ya",
+        "turnOff": "Gbanyụọ ya",
+        "statusOn": "Ọ na-arụ",
+        "statusOff": "Ọ gbanyụrụ",
+        "statusOnHint": "Koodu na-aga na {email}.",
+        "statusOffHint": "Anyị na-atụ aro ka ị gbanye ya.",
+        "devicesTitle": "Ngwaọrụ gị",
+        "devicesSubtitle": "Ebe abanyere n'akaụntụ gị n'oge na-adịbeghị anya. Ị maghị otu? Gbanwee paswọọdụ gị ma pụọ ebe niile.",
+        "unknownDevice": "Ngwaọrụ amaghị",
+        "everywhere": "Pụọ ebe niile"
       },
       "subscription": {
         "title": "Ndebanye aha",

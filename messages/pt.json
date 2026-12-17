@@ -212,6 +212,18 @@
       "resendIn": "Reenviar em {seconds}s",
       "sending": "Enviando…",
       "resend": "Reenviar código"
+    },
+    "code": {
+      "title": "Verifique seu e-mail",
+      "subtitle": "Enviamos um código de 6 dígitos para {email}. Digite-o para concluir o login.",
+      "submit": "Entrar",
+      "resend": "Enviar novo código",
+      "sending": "Enviando...",
+      "resent": "Enviamos um novo código.",
+      "back": "Voltar",
+      "wrong": "Esse código não está correto.",
+      "expired": "Esse código expirou. Entre novamente.",
+      "adminAccount": "Esta é uma conta da equipe SongDis. Entre pelo Backstage."
     }
   },
   "dashboard": {
@@ -420,7 +432,32 @@
         "new": "Nova senha",
         "confirm": "Confirmar nova senha",
         "placeholder": "Digite a senha",
-        "update": "Salvar alterações"
+        "update": "Salvar alterações",
+        "fillAll": "Preencha os três campos.",
+        "tooShort": "Sua nova senha precisa ter pelo menos 8 caracteres.",
+        "noMatch": "As novas senhas não coincidem.",
+        "saved": "Senha alterada. Seus outros dispositivos foram desconectados.",
+        "working": "Um momento...",
+        "codesTitle": "Códigos de login",
+        "codesSubtitle": "Sempre que você entrar, enviaremos um código de 6 dígitos por e-mail. Mesmo que alguém saiba sua senha, não conseguirá entrar sem seu e-mail.",
+        "codeFailed": "Não conseguimos enviar o código. Tente de novo em um minuto.",
+        "codeExpired": "Esse código expirou. Comece de novo.",
+        "codeWrong": "Esse código não está correto.",
+        "codesOn": "Os códigos de login estão ativados.",
+        "codesOff": "Os códigos de login estão desativados.",
+        "everywhereConfirm": "Sair do SongDis em todos os dispositivos, incluindo este?",
+        "codeSent": "Enviamos um código de 6 dígitos para {email}. Digite-o para confirmar.",
+        "cancel": "Cancelar",
+        "turnOn": "Ativar",
+        "turnOff": "Desativar",
+        "statusOn": "Ativado",
+        "statusOff": "Desativado",
+        "statusOnHint": "Os códigos vão para {email}.",
+        "statusOffHint": "Recomendamos ativar.",
+        "devicesTitle": "Seus dispositivos",
+        "devicesSubtitle": "Onde sua conta foi acessada recentemente. Não reconhece algum? Mude sua senha e saia de todos os lugares.",
+        "unknownDevice": "Dispositivo desconhecido",
+        "everywhere": "Sair de todos os lugares"
       },
       "subscription": {
         "title": "Assinatura",
