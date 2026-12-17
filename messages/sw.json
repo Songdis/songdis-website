@@ -168,7 +168,11 @@
       "forgot": "Umesahau nenosiri?",
       "submit": "Ingia",
       "firstTime": "Mara yako ya kwanza kutumia Songdis?",
-      "signUp": "Jisajili"
+      "signUp": "Jisajili",
+      "sendCode": "Nitumie msimbo kwa barua pepe",
+      "usePassword": "Ingia kwa nenosiri badala yake",
+      "useCode": "Ingia kwa msimbo wa barua pepe badala yake",
+      "codeNote": "Tutakutumia msimbo wa tarakimu 6 kwa barua pepe. Hakuna haja ya nenosiri."
     },
     "signUp": {
       "eyebrow": "Mfumo wa uendeshaji wenye akili zaidi",

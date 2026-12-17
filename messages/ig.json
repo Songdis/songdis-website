@@ -168,7 +168,11 @@
       "forgot": "Ichefuru okwuntughe?",
       "submit": "Banye",
       "firstTime": "Nke a ọ bụ oge mbụ gị na Songdis?",
-      "signUp": "Debanye aha"
+      "signUp": "Debanye aha",
+      "sendCode": "Zitere m koodu na email",
+      "usePassword": "Jiri paswọọdụ banye kama",
+      "useCode": "Jiri koodu email banye kama",
+      "codeNote": "Anyị ga-ezitere gị koodu nwere ọnụọgụ 6 na email gị. Ịchọghị paswọọdụ."
     },
     "signUp": {
       "eyebrow": "Sistemụ arụmọrụ ka mma",

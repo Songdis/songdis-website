@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -14,7 +14,7 @@ import {
 import { useSignIn, useGoogleSignIn } from "@/lib/hooks/useAuth";
 import { GoogleIcon } from "@/components/auth/GoogleIcon";
 import LoginCodeStep from "@/components/auth/LoginCodeStep";
-import type { AuthSuccessResponse } from "@/lib/api/auth";
+import { startCodeLogin, type AuthSuccessResponse } from "@/lib/api/auth";
 
 function SignInInner() {
   const t = useTranslations("auth");
@@ -36,6 +36,43 @@ function SignInInner() {
     hint?: string;
   } | null>(null);
   const [restartNote, setRestartNote] = useState(false);
+  const [mode, setMode] = useState<"code" | "password">("code");
+  const [sending, setSending] = useState(false);
+  const [codeError, setCodeError] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      if (localStorage.getItem("songdis_signin_mode") === "password") setMode("password");
+    } catch {}
+  }, []);
+
+  const switchMode = (next: "code" | "password") => {
+    setMode(next);
+    setFieldErrors({});
+    setCodeError(null);
+    setRestartNote(false);
+    try {
+      localStorage.setItem("songdis_signin_mode", next);
+    } catch {}
+  };
+
+  const sendCode = async () => {
+    if (!email.trim()) {
+      setFieldErrors({ email: t("errors.emailRequired") });
+      return;
+    }
+    setSending(true);
+    setCodeError(null);
+    setRestartNote(false);
+    const res = await startCodeLogin(email.trim());
+    setSending(false);
+    if (res.error || !res.data?.challenge) {
+      setCodeError(res.error ?? t("code.wrong"));
+      return;
+    }
+    setCodeStep({ challenge: res.data.challenge, hint: res.data.email_hint });
+  };
   const [fieldErrors, setFieldErrors] = useState<{
     email?: string;
     password?: string;
@@ -43,6 +80,10 @@ function SignInInner() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (mode === "code") {
+      sendCode();
+      return;
+    }
 
     const errors: typeof fieldErrors = {};
     if (!email.trim()) errors.email = t("errors.emailRequired");
@@ -103,7 +144,7 @@ function SignInInner() {
           noValidate
           className="flex flex-col gap-4"
         >
-          <FormError message={restartNote ? t("code.expired") : error} />
+          <FormError message={restartNote ? t("code.expired") : mode === "code" ? codeError : error} />
 
           <AuthInput
             label={t("emailLabel")}
@@ -117,6 +158,9 @@ function SignInInner() {
             error={fieldErrors.email}
             autoComplete="email"
           />
+          {mode === "code" ? (
+            <p className="font-body text-white/50 text-xs -mt-1">{t("signIn.codeNote")}</p>
+          ) : (
           <div className="flex flex-col gap-1.5">
             <PasswordInput
               label={t("passwordLabel")}
@@ -138,11 +182,19 @@ function SignInInner() {
               </Link>
             </div>
           </div>
+          )}
 
-          <div className="mt-2">
-            <AuthButton type="submit" isLoading={isLoading}>
-              {t("signIn.submit")}
+          <div className="mt-2 flex flex-col items-center gap-1">
+            <AuthButton type="submit" isLoading={mode === "code" ? sending : isLoading}>
+              {mode === "code" ? t("signIn.sendCode") : t("signIn.submit")}
             </AuthButton>
+            <button
+              type="button"
+              onClick={() => switchMode(mode === "code" ? "password" : "code")}
+              className="font-body text-white/60 text-sm hover:text-white transition-colors inline-flex items-center min-h-[44px] px-2"
+            >
+              {mode === "code" ? t("signIn.usePassword") : t("signIn.useCode")}
+            </button>
           </div>
 
           <p className="font-body text-white/50 text-sm text-center">

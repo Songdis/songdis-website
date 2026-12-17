@@ -176,6 +176,13 @@ export async function verifyLoginCode(payload: { challenge: string; code: string
   return res;
 }
 
+export async function startCodeLogin(email: string) {
+  return request<{ two_factor: "email"; challenge: string; email_hint: string; message: string }>("/login/code", {
+    method: "POST",
+    body: JSON.stringify({ email }),
+  });
+}
+
 export async function resendLoginCode(challenge: string) {
   return request<{ message: string }>("/login/resend", {
     method: "POST",

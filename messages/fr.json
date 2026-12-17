@@ -168,7 +168,11 @@
       "forgot": "Mot de passe oublié ?",
       "submit": "Se connecter",
       "firstTime": "Première fois sur Songdis ?",
-      "signUp": "S'inscrire"
+      "signUp": "S'inscrire",
+      "sendCode": "Recevoir un code par e-mail",
+      "usePassword": "Se connecter avec un mot de passe",
+      "useCode": "Se connecter avec un code par e-mail",
+      "codeNote": "Nous vous envoyons un code à 6 chiffres par e-mail. Pas besoin de mot de passe."
     },
     "signUp": {
       "eyebrow": "Un système d'exploitation plus intelligent",

@@ -168,7 +168,11 @@
       "forgot": "You forget password?",
       "submit": "Sign In",
       "firstTime": "Na your first time for Songdis?",
-      "signUp": "Sign up"
+      "signUp": "Sign up",
+      "sendCode": "Send code go my email",
+      "usePassword": "Use password sign in instead",
+      "useCode": "Use email code sign in instead",
+      "codeNote": "We go send 6-digit code go your email. You no need password."
     },
     "signUp": {
       "eyebrow": "Operating system wey sabi pass",

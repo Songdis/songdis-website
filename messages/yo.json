@@ -168,7 +168,11 @@
       "forgot": "Ṣé o gbàgbé ọ̀rọ̀ aṣínà?",
       "submit": "Wọlé",
       "firstTime": "Ṣé ìgbà àkọ́kọ́ rẹ nìyí lórí Songdis?",
-      "signUp": "Forúkọ sílẹ̀"
+      "signUp": "Forúkọ sílẹ̀",
+      "sendCode": "Fi kóòdù ránṣẹ́ sí ímeèlì mi",
+      "usePassword": "Wọlé pẹ̀lú ọ̀rọ̀ aṣínà dípò",
+      "useCode": "Wọlé pẹ̀lú kóòdù ímeèlì dípò",
+      "codeNote": "A ó fi kóòdù oní-nọ́ńbà 6 ránṣẹ́ sí ímeèlì rẹ. O kò nílò ọ̀rọ̀ aṣínà."
     },
     "signUp": {
       "eyebrow": "Ẹ̀rọ ìṣiṣẹ́ tí ó gbọ́n jù",

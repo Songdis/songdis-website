@@ -168,7 +168,11 @@
       "forgot": "忘记密码？",
       "submit": "登录",
       "firstTime": "第一次使用 Songdis？",
-      "signUp": "注册"
+      "signUp": "注册",
+      "sendCode": "发送验证码到我的邮箱",
+      "usePassword": "改用密码登录",
+      "useCode": "改用邮箱验证码登录",
+      "codeNote": "我们会向你的邮箱发送 6 位验证码，无需密码。"
     },
     "signUp": {
       "eyebrow": "更智能的操作系统",

@@ -168,7 +168,11 @@
       "forgot": "Ka manta kalmar sirri?",
       "submit": "Shiga",
       "firstTime": "Karo na farko a Songdis?",
-      "signUp": "Yi rajista"
+      "signUp": "Yi rajista",
+      "sendCode": "Aiko min lamba ta imel",
+      "usePassword": "Shiga da kalmar sirri maimakon haka",
+      "useCode": "Shiga da lambar imel maimakon haka",
+      "codeNote": "Za mu aiko maka lamba mai lambobi 6 ta imel. Ba ka buƙatar kalmar sirri."
     },
     "signUp": {
       "eyebrow": "Tsarin aiki mafi wayo",
