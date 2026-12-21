@@ -23,7 +23,7 @@ export default function LyricsFix({ value, onFix }: { value: string; onFix: (lyr
         onClick={() => { onFix(cleanLyrics(value)); setFixed(true); }}
         className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 font-body text-xs font-semibold text-black hover:bg-white/90"
       >
-        <Image src="/images/ayo.svg" alt="Ayo" width={16} height={16} unoptimized />
+        <Image src="/images/ayo.png" alt="Ayo" width={16} height={16} unoptimized />
         {t("lyricsFix")}
       </button>
     </div>

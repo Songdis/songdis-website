@@ -30,7 +30,7 @@ function AyoMessage({ message, onChipClick }: { message: Message; onChipClick?: 
   return (
     <div className="flex items-start gap-3 max-w-[90%] sm:max-w-[80%]">
       <div className="w-9 h-9 rounded-full bg-yellow-500/20 flex items-center justify-center shrink-0 mt-1">
-        <Image src="/images/ayo.svg" alt="Ayo" width={18} height={18} unoptimized />
+        <Image src="/images/ayo.png" alt="Ayo" width={18} height={18} unoptimized />
       </div>
       <div className="flex flex-col gap-2">
         <div className="rounded-2xl rounded-ss-none bg-[#1A0808] border border-white/[0.07] px-5 py-4">
@@ -71,7 +71,7 @@ function TypingIndicator() {
   return (
     <div className="flex items-start gap-3 max-w-[90%] sm:max-w-[80%]">
       <div className="w-9 h-9 rounded-full bg-yellow-500/20 flex items-center justify-center shrink-0">
-        <Image src="/images/ayo.svg" alt="Ayo" width={18} height={18} unoptimized />
+        <Image src="/images/ayo.png" alt="Ayo" width={18} height={18} unoptimized />
       </div>
       <div className="rounded-2xl rounded-ss-none bg-[#1A0808] border border-white/[0.07] px-5 py-4">
         <div className="flex items-center gap-1.5">
@@ -297,7 +297,7 @@ function AyoAIContent() {
         <div className="rounded-2xl border border-white/[0.06] bg-[#180F0F] p-5">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-yellow-500/20 flex items-center justify-center shrink-0">
-              <Image src="/images/ayo.svg" alt="Ayo" width={22} height={22} unoptimized />
+              <Image src="/images/ayo.png" alt="Ayo" width={22} height={22} unoptimized />
             </div>
             <div>
               <div className="flex items-center gap-2">

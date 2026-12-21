@@ -190,7 +190,7 @@ export default function DashboardPage() {
           <div className={isLocked ? "opacity-30 pointer-events-none" : ""}>
           <div className="flex items-center gap-3 mb-4">
             <div className="w-9 h-9 rounded-xl bg-[#C30100]/20 border border-[#C30100]/30 flex items-center justify-center overflow-hidden">
-              <Image src="/images/ayo.svg" alt="Ayo AI" width={20} height={20} unoptimized className="object-contain" />
+              <Image src="/images/ayo.png" alt="Ayo AI" width={20} height={20} unoptimized className="object-contain" />
             </div>
             <div className="flex-1">
               <p className="font-body text-white text-sm font-medium">Ayo AI</p>
@@ -430,7 +430,7 @@ function FeatureIcon({ id }: { id: string }) {
     report: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>,
     link:   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>,
     pitch:  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/></svg>,
-    ayo:    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" className="text-[#C30100]"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>,
+    ayo:    <svg width="14" height="14" className="text-[#C30100]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 8.4 6.9 5.6l2.1 1.7ZM17.4 8.4 17.1 5.6 15 7.3Z"/><path fillRule="evenodd" d="M5.4 13.5c0-4.4 2.9-7.6 6.6-7.6s6.6 3.2 6.6 7.6c0 4.1-2.9 6.9-6.6 6.9s-6.6-2.8-6.6-6.9Zm4.5-1.95a1.35 1.35 0 1 0 0 2.7 1.35 1.35 0 0 0 0-2.7Zm4.2 0a1.35 1.35 0 1 0 0 2.7 1.35 1.35 0 0 0 0-2.7Zm-3.75 3.4a.4.4 0 0 0-.07.56c.86 1.1 2.58 1.1 3.44 0a.4.4 0 1 0-.63-.5c-.54.7-1.64.7-2.18 0a.4.4 0 0 0-.56-.06Z"/><rect x="3" y="11.6" width="2.9" height="5.2" rx="1.3"/><rect x="18.1" y="11.6" width="2.9" height="5.2" rx="1.3"/><path d="M4.2 13.2V11a7.8 7.8 0 0 1 15.6 0v2.2" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></svg>,
     splitr: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="4" height="18"/><rect x="10" y="8" width="4" height="13"/><rect x="17" y="5" width="4" height="16"/></svg>,
     amplify:<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/></svg>,
   };

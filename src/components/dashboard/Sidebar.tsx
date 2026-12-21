@@ -106,7 +106,7 @@ const RELEASE_CHILDREN: NavLeaf[] = [
 ];
 
 const AI_TOOLS = [
-  { label: "ayo", href: "/dashboard/ayo", icon: "/images/ayo.svg", highlight: true },
+  { label: "ayo", href: "/dashboard/ayo", icon: "/images/ayo.png", highlight: true },
 ];
 
 /**

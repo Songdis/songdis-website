@@ -193,7 +193,7 @@ export default function EarningsPage() {
         <div className="rounded-2xl border border-white/[0.06] bg-[#180F0F] p-5">
           <div className="flex items-center gap-3 mb-3">
             <div className="w-9 h-9 rounded-full bg-yellow-500/20 flex items-center justify-center shrink-0">
-              <Image src="/images/ayo.svg" alt="Ayo" width={20} height={20} unoptimized />
+              <Image src="/images/ayo.png" alt="Ayo" width={20} height={20} unoptimized />
             </div>
             <span className="font-heading text-white text-sm uppercase tracking-wide">{t("ayo.title")}</span>
           </div>

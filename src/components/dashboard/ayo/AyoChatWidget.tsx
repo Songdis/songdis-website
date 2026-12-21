@@ -17,7 +17,7 @@ function AyoBubble({ message, onChipClick }: { message: Message; onChipClick?: (
   return (
     <div className="flex items-start gap-2.5 max-w-[85%]">
       <div className="w-7 h-7 rounded-full bg-yellow-500/20 flex items-center justify-center shrink-0 mt-0.5">
-        <Image src="/images/ayo.svg" alt="Ayo" width={14} height={14} unoptimized />
+        <Image src="/images/ayo.png" alt="Ayo" width={14} height={14} unoptimized />
       </div>
       <div className="flex flex-col gap-1.5">
         <div className="rounded-2xl rounded-ss-none bg-[#1A0808] border border-white/[0.07] px-4 py-3">
@@ -52,7 +52,7 @@ function TypingIndicator() {
   return (
     <div className="flex items-start gap-2.5">
       <div className="w-7 h-7 rounded-full bg-yellow-500/20 flex items-center justify-center shrink-0">
-        <Image src="/images/ayo.svg" alt="Ayo" width={14} height={14} unoptimized />
+        <Image src="/images/ayo.png" alt="Ayo" width={14} height={14} unoptimized />
       </div>
       <div className="rounded-2xl rounded-ss-none bg-[#1A0808] border border-white/[0.07] px-4 py-3">
         <div className="flex items-center gap-1">
@@ -220,7 +220,7 @@ export default function AyoChatWidget() {
             <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.06] bg-[#180F0F] shrink-0">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-full bg-yellow-500/20 flex items-center justify-center">
-                  <Image src="/images/ayo.svg" alt="Ayo" width={16} height={16} unoptimized />
+                  <Image src="/images/ayo.png" alt="Ayo" width={16} height={16} unoptimized />
                 </div>
                 <div>
                   <p className="font-heading text-white uppercase text-xs tracking-wide">Ayo AI</p>
@@ -313,7 +313,7 @@ export default function AyoChatWidget() {
               isOpen ? "opacity-0 rotate-90 scale-75" : "opacity-100 rotate-0 scale-100",
             ].join(" ")}
           >
-            <Image src="/images/ayo.svg" alt="" width={26} height={26} unoptimized />
+            <Image src="/images/ayo.png" alt="" width={26} height={26} unoptimized />
           </span>
         </span>
       </button>
