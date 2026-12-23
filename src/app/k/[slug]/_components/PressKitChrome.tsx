@@ -129,7 +129,7 @@ export default function PressKitChrome({
                 className="mb-3 text-[21px] uppercase leading-tight text-white sm:text-[26px]"
                 style={headlineStyle}
               >
-                The operating system for artists &amp; labels.
+                Independent. Not alone.
               </h3>
               <p className="mb-6 text-[14.5px] leading-relaxed text-[var(--pk-text-soft)]">
                 Upload your music to Spotify, Apple Music &amp; more, access pro

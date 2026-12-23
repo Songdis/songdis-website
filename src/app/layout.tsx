@@ -20,7 +20,7 @@ const montserrat = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "The Operating System for Artists & Labels",
+  title: "Songdis: Independent. Not alone.",
   description:
     "Upload your music on Spotify, Apple Music & more. Keep 100% ownership, access pro tools, and earn in any currency.",
   keywords: [
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     "songdis",
   ],
   openGraph: {
-    title: "The Operating System for Artists & Labels",
+    title: "Songdis: Independent. Not alone.",
     description:
       "Upload your music on Spotify, Apple Music & more. Keep 100% ownership.",
     type: "website",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "The Operating System for Artists & Labels",
+    title: "Songdis: Independent. Not alone.",
     description:
       "Upload your music on Spotify, Apple Music & more. Keep 100% ownership.",
   },
