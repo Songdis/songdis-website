@@ -632,7 +632,13 @@
         "youtubePh": "@usuário ou link do canal no YouTube",
         "back": "Voltar",
         "saveChanges": "Salvar alterações",
-        "createProfile": "Criar perfil"
+        "createProfile": "Criar perfil",
+        "artistPhoto": "Foto do artista",
+        "changePhoto": "Mudar foto",
+        "uploadingPhoto": "Enviando…",
+        "photoOnSave": "Salva quando você tocar em Salvar alterações.",
+        "photoFailed": "Não foi possível enviar a foto. Tente de novo.",
+        "notPhoto": "Escolha uma foto."
       }
     },
     "music": {

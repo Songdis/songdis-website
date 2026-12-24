@@ -632,7 +632,13 @@
         "youtubePh": "@用户名或 YouTube 频道链接",
         "back": "返回",
         "saveChanges": "保存更改",
-        "createProfile": "创建资料"
+        "createProfile": "创建资料",
+        "artistPhoto": "艺人照片",
+        "changePhoto": "更换照片",
+        "uploadingPhoto": "正在上传…",
+        "photoOnSave": "点击保存更改后生效。",
+        "photoFailed": "照片上传失败，请重试。",
+        "notPhoto": "请选择一张照片。"
       }
     },
     "music": {

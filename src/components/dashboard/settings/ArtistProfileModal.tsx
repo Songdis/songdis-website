@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { createProfile, updateProfile, searchSpotifyArtists, verifySpotifyUrl, lookupArtist } from "@/lib/api/auth";
 import QuickArtistCreate from "./QuickArtistCreate";
+import PhotoCropper from "./PhotoCropper";
 import type { SpotifyArtist } from "@/lib/api/auth";
 import { useToast } from "@/components/ui/Toast";
 import { useTranslations, useLocale } from "next-intl";
@@ -127,6 +128,11 @@ function ArtistProfileEditor({
   const [noTiktok, setNoTiktok] = useState(false);
   const [noYoutube, setNoYoutube] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  const [photoUrl, setPhotoUrl] = useState("");
+  const [photoPreview, setPhotoPreview] = useState("");
+  const [photoCropSrc, setPhotoCropSrc] = useState<string | null>(null);
+  const [isUploadingPhoto, setIsUploadingPhoto] = useState(false);
+  const photoInputRef = useRef<HTMLInputElement>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [apiError, setApiError] = useState("");
   const { error: toastError } = useToast();
@@ -281,6 +287,48 @@ function ArtistProfileEditor({
     verifyLinkRef.current = verifyLink;
   });
 
+  const pickPhoto = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (photoInputRef.current) photoInputRef.current.value = "";
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      toastError(t("notPhoto"));
+      return;
+    }
+    setPhotoCropSrc(URL.createObjectURL(file));
+  };
+
+  const uploadPhoto = async (file: File) => {
+    if (photoCropSrc) URL.revokeObjectURL(photoCropSrc);
+    setPhotoCropSrc(null);
+    setPhotoPreview(URL.createObjectURL(file));
+    setIsUploadingPhoto(true);
+    try {
+      const formData = new FormData();
+      formData.append("avatar", file);
+      const token = typeof window !== "undefined" ? localStorage.getItem("songdis_token") : null;
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? "https://api.songdis.com"}/upload/avatar`, {
+        method: "POST",
+        headers: { Accept: "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+        body: formData,
+      });
+      const json = await res.json().catch(() => null);
+      const d = json?.data ?? json;
+      const url = (d?.file_url ?? d?.url ?? "") as string;
+      if (!res.ok || !url) {
+        toastError(t("photoFailed"), json?.message);
+        setPhotoPreview("");
+      } else {
+        setPhotoUrl(url);
+      }
+    } catch {
+      toastError(t("photoFailed"));
+      setPhotoPreview("");
+    } finally {
+      setIsUploadingPhoto(false);
+    }
+  };
+
   /* ── Save ── */
   const handleSave = async () => {
     setIsSaving(true);
@@ -301,6 +349,7 @@ function ArtistProfileEditor({
       apple_music_url: appleMusic,
       tiktok_url: tiktok,
       youtube_url: youtube,
+      ...(photoUrl ? { profile_image: photoUrl } : {}),
       ...(isEdit
         ? {}
         : {
@@ -363,7 +412,7 @@ function ArtistProfileEditor({
       appleMusic,
       spotify: spotifyUrlInput,
       cover: profile?.cover ?? "",
-      avatar: (created?.profile_image ?? created?.avatar_url ?? profile?.avatar ?? "/images/avatar-artiste.svg") as string,
+      avatar: (photoUrl || created?.profile_image || created?.avatar_url || profile?.avatar || "/images/avatar-artiste.svg") as string,
     });
   };
 
@@ -430,6 +479,38 @@ function ArtistProfileEditor({
 
           {step === "info" && (
             <div className="flex flex-col gap-5">
+              {isEdit && (
+                <div className="flex items-center gap-4">
+                  <div className="relative w-16 h-16 rounded-full overflow-hidden shrink-0 border border-white/10 bg-white/5">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={photoPreview || profile?.avatar || "/images/avatar-artiste.svg"}
+                      alt={t("artistPhoto")}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                  <div>
+                    <p className="font-montserrat text-white text-sm font-semibold">{t("artistPhoto")}</p>
+                    <button
+                      type="button"
+                      onClick={() => photoInputRef.current?.click()}
+                      disabled={isUploadingPhoto}
+                      className="mt-1.5 font-montserrat text-white text-xs border border-white/20 rounded-full px-3 py-1.5 hover:border-white/40 transition-colors disabled:opacity-40"
+                    >
+                      {isUploadingPhoto ? t("uploadingPhoto") : t("changePhoto")}
+                    </button>
+                    {photoUrl && <p className="font-montserrat text-white/40 text-xs mt-1.5">{t("photoOnSave")}</p>}
+                  </div>
+                  <input ref={photoInputRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={pickPhoto} />
+                  {photoCropSrc && (
+                    <PhotoCropper
+                      src={photoCropSrc}
+                      onCancel={() => { URL.revokeObjectURL(photoCropSrc); setPhotoCropSrc(null); }}
+                      onDone={uploadPhoto}
+                    />
+                  )}
+                </div>
+              )}
               {isEdit && !profile?.dob && (
                 <div className="rounded-xl border border-[#C30100]/40 bg-[#C30100]/10 p-3">
                   <p className="font-montserrat text-white text-sm font-semibold">{t("dobNeeded")}</p>
@@ -706,7 +787,7 @@ function ArtistProfileEditor({
                 <button
                   type="button"
                   onClick={() => void handleSave()}
-                  disabled={isSaving}
+                  disabled={isSaving || isUploadingPhoto}
                   className="self-center font-montserrat text-white/50 text-xs underline underline-offset-4 hover:text-white disabled:opacity-50"
                 >
                   {isSaving ? t("creating") : t("skipSocial")}
@@ -874,7 +955,7 @@ function ArtistProfileEditor({
                 </button>
                 <button
                   onClick={handleSave}
-                  disabled={isSaving}
+                  disabled={isSaving || isUploadingPhoto}
                   className="flex-1 font-nulshock text-white uppercase text-xs tracking-widest rounded-full border border-[#C30100] bg-[#C30100]/10 hover:bg-[#C30100] py-3.5 transition-all min-h-[48px] disabled:opacity-40"
                 >
                   {isSaving ? t("creating") : isEdit ? t("saveChanges") : t("createProfile")}

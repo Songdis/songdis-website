@@ -632,7 +632,13 @@
         "youtubePh": "@orúkọ tàbí ìjápọ̀ ikanni YouTube",
         "back": "Padà",
         "saveChanges": "Fi àwọn àyípadà pamọ́",
-        "createProfile": "Ṣẹ̀dá profaili"
+        "createProfile": "Ṣẹ̀dá profaili",
+        "artistPhoto": "Fọ́tò olórin",
+        "changePhoto": "Yí fọ́tò padà",
+        "uploadingPhoto": "Ó ń gbé e sókè…",
+        "photoOnSave": "Yóò wà ní ìpamọ́ nígbà tí o bá tẹ Save Changes.",
+        "photoFailed": "A kò lè gbé fọ́tò náà sókè. Jọ̀wọ́ tún gbìyànjú.",
+        "notPhoto": "Jọ̀wọ́ yan fọ́tò kan."
       }
     },
     "music": {

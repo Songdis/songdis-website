@@ -632,7 +632,13 @@
         "youtubePh": "@jina au kiungo cha chaneli ya YouTube",
         "back": "Rudi",
         "saveChanges": "Hifadhi mabadiliko",
-        "createProfile": "Unda wasifu"
+        "createProfile": "Unda wasifu",
+        "artistPhoto": "Picha ya msanii",
+        "changePhoto": "Badilisha picha",
+        "uploadingPhoto": "Inapakia…",
+        "photoOnSave": "Itahifadhiwa ukibonyeza Hifadhi Mabadiliko.",
+        "photoFailed": "Imeshindwa kupakia picha. Jaribu tena.",
+        "notPhoto": "Tafadhali chagua picha."
       }
     },
     "music": {

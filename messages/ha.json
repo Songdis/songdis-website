@@ -632,7 +632,13 @@
         "youtubePh": "@suna ko mahaɗin tashar YouTube",
         "back": "Koma baya",
         "saveChanges": "Ajiye canje-canje",
-        "createProfile": "Ƙirƙiri bayanai"
+        "createProfile": "Ƙirƙiri bayanai",
+        "artistPhoto": "Hoton mawaki",
+        "changePhoto": "Canza hoto",
+        "uploadingPhoto": "Ana lodawa…",
+        "photoOnSave": "Za a ajiye idan ka danna Save Changes.",
+        "photoFailed": "An kasa loda hoton. Da fatan a sake gwadawa.",
+        "notPhoto": "Da fatan a zaɓi hoto."
       }
     },
     "music": {

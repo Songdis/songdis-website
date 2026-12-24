@@ -632,7 +632,13 @@
         "youtubePh": "@username or YouTube channel link",
         "back": "Go back",
         "saveChanges": "Save changes",
-        "createProfile": "Create profile"
+        "createProfile": "Create profile",
+        "artistPhoto": "Artist photo",
+        "changePhoto": "Change photo",
+        "uploadingPhoto": "E dey upload…",
+        "photoOnSave": "E go save when you press Save Changes.",
+        "photoFailed": "We no fit upload that photo. Abeg try again.",
+        "notPhoto": "Abeg choose photo."
       }
     },
     "music": {

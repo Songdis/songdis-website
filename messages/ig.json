@@ -632,7 +632,13 @@
         "youtubePh": "@aha ma ọ bụ njikọ ọwa YouTube",
         "back": "Laghachi",
         "saveChanges": "Chekwaa mgbanwe",
-        "createProfile": "Mepụta profaịlụ"
+        "createProfile": "Mepụta profaịlụ",
+        "artistPhoto": "Foto onye egwu",
+        "changePhoto": "Gbanwee foto",
+        "uploadingPhoto": "Ọ na-ebugo…",
+        "photoOnSave": "A ga-echekwa ya mgbe ị pịara Save Changes.",
+        "photoFailed": "Anyị enweghị ike ibuga foto ahụ. Biko nwaa ọzọ.",
+        "notPhoto": "Biko họrọ foto."
       }
     },
     "music": {
