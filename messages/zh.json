@@ -1007,7 +1007,10 @@
         "processing": "处理中...",
         "payAmount": "支付 {amount}",
         "pay": "支付",
-        "askSomeone": "请别人代付"
+        "askSomeone": "请别人代付",
+        "weekdayRule": "Quick Drop 日期仅限工作日（周一至周五）。团队在周一至周五上午 9 点至下午 6 点（拉各斯时间）处理 Quick Drop。",
+        "afterHours": "如果你现在付款，团队会在下一个工作时间开始处理，因此最早的 Quick Drop 日期是 {date}。",
+        "noWeekend": "Quick Drop 不能在周六或周日发行，请选择工作日。"
       },
       "quickDropVerify": {
         "stillProcessing": "付款仍在处理中，请稍后再查看。",

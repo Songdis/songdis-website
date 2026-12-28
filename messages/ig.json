@@ -1007,7 +1007,10 @@
         "processing": "Ọ na-ahazi...",
         "payAmount": "Kwụọ {amount}",
         "pay": "Kwụọ",
-        "askSomeone": "Rịọ mmadụ ka ọ kwụọ maka gị"
+        "askSomeone": "Rịọ mmadụ ka ọ kwụọ maka gị",
+        "weekdayRule": "Ụbọchị Quick Drop bụ naanị ụbọchị ọrụ (Mọnde ruo Fraịde). Otu ahụ na-arụ Quick Drop Mọnde ruo Fraịde, elekere 9 ụtụtụ ruo 6 mgbede (oge Lagos).",
+        "afterHours": "Ọ bụrụ na ị kwụọ ugbu a, otu ahụ ga-amalite n'oge ọrụ ọzọ, ya mere ụbọchị Quick Drop kacha nso bụ {date}.",
+        "noWeekend": "Quick Drop enweghị ike ịpụta na Satọdee ma ọ bụ Sọnde. Biko họrọ ụbọchị ọrụ."
       },
       "quickDropVerify": {
         "stillProcessing": "A ka na-ahazi ịkwụ ụgwọ. Lelee ọzọ n'oge na-adịghị anya.",

@@ -1007,7 +1007,10 @@
         "processing": "Ana aiki...",
         "payAmount": "Biya {amount}",
         "pay": "Biya",
-        "askSomeone": "Nemi wani ya biya maka"
+        "askSomeone": "Nemi wani ya biya maka",
+        "weekdayRule": "Ranakun Quick Drop ranakun aiki ne kawai (Litinin zuwa Juma'a). Ƙungiyar tana aiki kan Quick Drop Litinin zuwa Juma'a, ƙarfe 9 na safe zuwa 6 na yamma (lokacin Lagos).",
+        "afterHours": "Idan ka biya yanzu, ƙungiyar za ta fara a lokacin aiki na gaba, don haka mafi kusa ranar Quick Drop ita ce {date}.",
+        "noWeekend": "Quick Drop ba zai iya fita ranar Asabar ko Lahadi ba. Da fatan a zaɓi ranar aiki."
       },
       "quickDropVerify": {
         "stillProcessing": "Har yanzu ana aiki kan biyan kuɗi. Sake duba nan ba da jimawa ba.",

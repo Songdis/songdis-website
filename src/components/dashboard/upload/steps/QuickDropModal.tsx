@@ -306,12 +306,23 @@ export default function QuickDropModal({ onClose, onActivated, saveDraft }: Quic
                 value={date}
                 min={options.min_date}
                 max={options.max_date}
-                onChange={(e) => { setDate(e.target.value); setError(null); }}
+                onChange={(e) => {
+                  const picked = e.target.value;
+                  const day = picked ? new Date(picked + "T12:00:00").getDay() : -1;
+                  if (day === 0 || day === 6) { setDate(""); setError(t("noWeekend")); return; }
+                  setDate(picked); setError(null);
+                }}
                 className="w-full bg-[#0E0808] border border-white/10 rounded-lg px-4 py-3 font-body text-white text-sm outline-none focus:border-[#C30100] transition-colors [color-scheme:dark]"
               />
               <p className="font-body text-white/30 text-xs mt-1">
                 {t("dateRange", { from: formatQuickDropDate(options.min_date), to: formatQuickDropDate(options.max_date) })}
               </p>
+              <div className="mt-3 rounded-xl border border-amber-500/25 bg-amber-500/[0.07] px-4 py-3">
+                <p className="font-body text-white/80 text-xs leading-relaxed">{t("weekdayRule")}</p>
+                {options.notice && (
+                  <p className="font-body text-amber-300 text-xs leading-relaxed mt-1.5">{t("afterHours", { date: formatQuickDropDate(options.min_date) })}</p>
+                )}
+              </div>
             </div>
 
             {error && (

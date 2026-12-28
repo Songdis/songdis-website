@@ -1007,7 +1007,10 @@
         "processing": "Ó ń ṣiṣẹ́...",
         "payAmount": "San {amount}",
         "pay": "San",
-        "askSomeone": "Ní kí ẹlòmíràn san án fún ọ"
+        "askSomeone": "Ní kí ẹlòmíràn san án fún ọ",
+        "weekdayRule": "Ọjọ́ Quick Drop jẹ́ ọjọ́ iṣẹ́ nìkan (Ajé sí Ẹtì). Ẹgbẹ́ náà ń ṣiṣẹ́ lórí Quick Drop láti Ajé sí Ẹtì, 9 òwúrọ̀ sí 6 ìrọ̀lẹ́ (àkókò Lagos).",
+        "afterHours": "Tí o bá sanwó báyìí, ẹgbẹ́ náà yóò bẹ̀rẹ̀ ní àkókò iṣẹ́ tó kàn, nítorí náà ọjọ́ Quick Drop tó yára jù ni {date}.",
+        "noWeekend": "Quick Drop kò lè jáde ní ọjọ́ Àbámẹ́ta tàbí Àìkú. Jọ̀wọ́ yan ọjọ́ iṣẹ́."
       },
       "quickDropVerify": {
         "stillProcessing": "Ìsanwó ṣì ń ṣiṣẹ́. Wò ó lẹ́ẹ̀kan sí i lẹ́yìn díẹ̀.",

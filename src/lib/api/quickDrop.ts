@@ -26,6 +26,8 @@ export interface QuickDropOptions {
   today: string;
   /** Crypto (USDT, USDC…) is offered. */
   crypto?: boolean;
+  notice?: string | null;
+  weekdays_only?: boolean;
   credits: QuickDropCredit[];
 }
 

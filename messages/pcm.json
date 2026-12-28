@@ -1007,7 +1007,10 @@
         "processing": "E dey process...",
         "payAmount": "Pay {amount}",
         "pay": "Pay",
-        "askSomeone": "Ask person to pay for you"
+        "askSomeone": "Ask person to pay for you",
+        "weekdayRule": "Quick Drop date na only weekdays (Monday to Friday). The team dey work on Quick Drop Monday to Friday, 9am to 6pm (Lagos time).",
+        "afterHours": "If you pay now, the team go start am for the next work time, so the earliest Quick Drop date na {date}.",
+        "noWeekend": "Quick Drop no fit drop for Saturday or Sunday. Abeg pick weekday."
       },
       "quickDropVerify": {
         "stillProcessing": "Payment still dey process. Check again small time.",

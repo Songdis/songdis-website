@@ -1007,7 +1007,10 @@
         "processing": "Processing...",
         "payAmount": "Pay {amount}",
         "pay": "Pay",
-        "askSomeone": "Ask someone to pay for this"
+        "askSomeone": "Ask someone to pay for this",
+        "weekdayRule": "Quick Drop dates are weekdays only (Monday to Friday). The team works on Quick Drops Monday to Friday, 9am to 6pm (Lagos time).",
+        "afterHours": "If you pay now, the team starts on it at the next working time, so the earliest Quick Drop date is {date}.",
+        "noWeekend": "Quick Drop releases can't go out on a Saturday or Sunday. Please pick a weekday."
       },
       "quickDropVerify": {
         "stillProcessing": "Payment is still processing. Please check again shortly.",

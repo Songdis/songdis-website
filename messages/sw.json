@@ -1007,7 +1007,10 @@
         "processing": "Inachakata...",
         "payAmount": "Lipa {amount}",
         "pay": "Lipa",
-        "askSomeone": "Mwombe mtu akulipie"
+        "askSomeone": "Mwombe mtu akulipie",
+        "weekdayRule": "Tarehe za Quick Drop ni siku za kazi tu (Jumatatu hadi Ijumaa). Timu hushughulikia Quick Drop Jumatatu hadi Ijumaa, saa 3 asubuhi hadi saa 12 jioni (saa za Lagos).",
+        "afterHours": "Ukilipa sasa, timu itaanza wakati ujao wa kazi, kwa hiyo tarehe ya mapema zaidi ya Quick Drop ni {date}.",
+        "noWeekend": "Quick Drop haiwezi kutoka Jumamosi au Jumapili. Tafadhali chagua siku ya kazi."
       },
       "quickDropVerify": {
         "stillProcessing": "Malipo bado yanachakatwa. Tafadhali angalia tena baadaye kidogo.",

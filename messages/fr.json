@@ -1007,7 +1007,10 @@
         "processing": "Traitement...",
         "payAmount": "Payer {amount}",
         "pay": "Payer",
-        "askSomeone": "Demander à quelqu'un de payer"
+        "askSomeone": "Demander à quelqu'un de payer",
+        "weekdayRule": "Les dates Quick Drop sont uniquement en semaine (lundi à vendredi). L'équipe traite les Quick Drops du lundi au vendredi, de 9h à 18h (heure de Lagos).",
+        "afterHours": "Si vous payez maintenant, l'équipe commence au prochain créneau de travail : la date Quick Drop la plus proche est le {date}.",
+        "noWeekend": "Les sorties Quick Drop ne peuvent pas avoir lieu un samedi ou un dimanche. Choisissez un jour de semaine."
       },
       "quickDropVerify": {
         "stillProcessing": "Le paiement est toujours en cours. Revérifie bientôt.",
