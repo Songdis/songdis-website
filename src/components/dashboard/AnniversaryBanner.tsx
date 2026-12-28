@@ -14,19 +14,16 @@ function lagosToday() {
   return { year: get("year"), month: get("month"), day: get("day") };
 }
 
-const CONFETTI = Array.from({ length: 18 }, (_, i) => ({
-  left: (i * 37) % 100,
-  delay: (i % 6) * 0.45,
-  duration: 3.2 + (i % 4) * 0.6,
-  color: ["#C30100", "#FFFFFF", "#F5B700", "#FF5A4F"][i % 4],
-  size: 5 + (i % 3) * 2,
-}));
-
 const noSubscribe = () => () => {};
 
+export function isAnniversary() {
+  const { month, day } = lagosToday();
+  return month === 12 && day >= 28;
+}
+
 function anniversaryYears() {
-  const { year, month, day } = lagosToday();
-  if (month !== 12 || day < 28) return 0;
+  const { year } = lagosToday();
+  if (!isAnniversary()) return 0;
   try {
     if (localStorage.getItem(CLOSED_KEY) === String(year)) return 0;
   } catch {}
@@ -49,26 +46,7 @@ export default function AnniversaryBanner() {
 
   return (
     <div className="relative overflow-hidden rounded-2xl border border-[#C30100]/40 bg-gradient-to-br from-[#3A0605] via-[#1E0B0A] to-[#140C0C] p-6 sm:p-8">
-      <style>{`
-        @keyframes sdConfetti { 0% { transform: translateY(-20px) rotate(0deg); opacity: 0 } 10% { opacity: 1 } 100% { transform: translateY(260px) rotate(540deg); opacity: 0 } }
-        @media (prefers-reduced-motion: reduce) { .sd-confetti { display: none } }
-      `}</style>
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        {CONFETTI.map((c, i) => (
-          <span
-            key={i}
-            className="sd-confetti absolute top-0 rounded-sm"
-            style={{
-              left: `${c.left}%`,
-              width: c.size,
-              height: c.size * 1.6,
-              background: c.color,
-              animation: `sdConfetti ${c.duration}s linear ${c.delay}s infinite`,
-            }}
-          />
-        ))}
-        <div className="absolute -end-10 -top-16 h-56 w-56 rounded-full bg-[#C30100]/25 blur-3xl" />
-      </div>
+      <div aria-hidden className="pointer-events-none absolute -end-10 -top-16 h-56 w-56 rounded-full bg-[#C30100]/25 blur-3xl" />
 
       <button
         onClick={close}

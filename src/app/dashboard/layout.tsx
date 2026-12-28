@@ -1,3 +1,4 @@
+import AnniversaryConfetti from "@/components/dashboard/AnniversaryConfetti";
 import { AnalyticsV2Provider } from "@/components/dashboard/analytics-v2/AnalyticsV2Provider";
 
 export default function DashboardSegmentLayout({
@@ -6,6 +7,9 @@ export default function DashboardSegmentLayout({
   children: React.ReactNode;
 }) {
   return (
-    <AnalyticsV2Provider>{children}</AnalyticsV2Provider>
+    <AnalyticsV2Provider>
+      {children}
+      <AnniversaryConfetti />
+    </AnalyticsV2Provider>
   );
 }
