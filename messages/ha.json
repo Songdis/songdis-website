@@ -3591,6 +3591,13 @@
       "soundOn": "Kunna sauti",
       "soundOff": "Kashe sauti",
       "tapForSound": "Taɓa don jin sauti"
+    },
+    "anniversary": {
+      "badge": "Ranar haihuwarmu",
+      "title": "Shekaru {years} na SongDis",
+      "body": "A ranar 28 ga Disamba 2024, SongDis ta fara da tunani guda: waƙarka a ko'ina, kuma a biya ka yadda ya kamata. Yau muna murna tare da kowane mawaki da ya gina ta tare da mu.",
+      "thanks": "Mai cin gashin kai. Ba kai kaɗai ba. Mun gode da kasancewarka cikinta.",
+      "close": "Rufe"
     }
   },
   "billing": {

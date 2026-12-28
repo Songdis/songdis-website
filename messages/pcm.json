@@ -3591,6 +3591,13 @@
       "soundOn": "On the sound",
       "soundOff": "Off the sound",
       "tapForSound": "Tap make you hear am"
+    },
+    "anniversary": {
+      "badge": "Na our birthday",
+      "title": "SongDis don reach {years} years",
+      "body": "For 28 December 2024, SongDis start with one idea: make your music dey everywhere, make dem pay you well. Today we dey celebrate with every artist wey build am with us.",
+      "thanks": "Independent. Not alone. Thank you say you dey part of am.",
+      "close": "Close"
     }
   },
   "billing": {

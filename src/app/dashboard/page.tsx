@@ -13,6 +13,7 @@ import { ReleaseDetailModal } from "@/components/dashboard/music/ReleaseDetailMo
 import { normaliseStatus } from "@/lib/music/status";
 import ProfileSetupNotice from "@/components/dashboard/ProfileSetupNotice";
 import SoFarBanner from "@/components/dashboard/so-far/SoFarBanner";
+import AnniversaryBanner from "@/components/dashboard/AnniversaryBanner";
 
 export default function DashboardPage() {
   const { data, isLoading } = useDashboard();
@@ -40,6 +41,8 @@ export default function DashboardPage() {
     <>
     <DashboardLayout showWelcome>
       <div className="flex flex-col gap-5">
+
+        <AnniversaryBanner />
 
         {needsFirstArtist ? <FirstArtistCard locked={isLocked} /> : <ProfileSetupNotice />}
 

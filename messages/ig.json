@@ -3591,6 +3591,13 @@
       "soundOn": "Gbanye ụda",
       "soundOff": "Gbanyụọ ụda",
       "tapForSound": "Pịa ka ị nụ ụda"
+    },
+    "anniversary": {
+      "badge": "Ụbọchị ọmụmụ anyị",
+      "title": "Afọ {years} nke SongDis",
+      "body": "Na 28 Disemba 2024, SongDis malitere site n'otu echiche: ka egwu gị ruo ebe niile, ka a kwụọ gị ụgwọ nke ọma. Taa, anyị na-eme ememe ya na onye egwu ọ bụla wuru ya na anyị.",
+      "thanks": "Nwere onwe gị. Ọ bụghị naanị gị. Daalụ maka ịbụ akụkụ ya.",
+      "close": "Mechie"
     }
   },
   "billing": {

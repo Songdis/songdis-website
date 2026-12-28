@@ -3591,6 +3591,13 @@
       "soundOn": "打开声音",
       "soundOff": "静音",
       "tapForSound": "轻触播放声音"
+    },
+    "anniversary": {
+      "badge": "我们的生日",
+      "title": "SongDis {years} 周年",
+      "body": "2024 年 12 月 28 日，SongDis 从一个想法开始：让你的音乐传遍各地，并让你得到应有的收入。今天，我们和每一位与我们一起成长的艺人一起庆祝。",
+      "thanks": "独立，但不孤单。感谢你的参与。",
+      "close": "关闭"
     }
   },
   "billing": {

@@ -3591,6 +3591,13 @@
       "soundOn": "Washa sauti",
       "soundOff": "Zima sauti",
       "tapForSound": "Gusa kusikia sauti"
+    },
+    "anniversary": {
+      "badge": "Siku yetu ya kuzaliwa",
+      "title": "SongDis miaka {years}",
+      "body": "Tarehe 28 Desemba 2024, SongDis ilianza na wazo moja: muziki wako kila mahali, na ulipwe ipasavyo. Leo tunasherehekea na kila msanii aliyeijenga pamoja nasi.",
+      "thanks": "Huru. Si peke yako. Asante kwa kuwa sehemu yake.",
+      "close": "Funga"
     }
   },
   "billing": {

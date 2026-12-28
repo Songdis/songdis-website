@@ -3591,6 +3591,13 @@
       "soundOn": "Tan ohùn",
       "soundOff": "Pa ohùn",
       "tapForSound": "Tẹ̀ láti gbọ́ ohùn"
+    },
+    "anniversary": {
+      "badge": "Ọjọ́ ìbí wa",
+      "title": "Ọdún {years} ti SongDis",
+      "body": "Ní 28 Oṣù Kejìlá 2024, SongDis bẹ̀rẹ̀ pẹ̀lú èrò kan: kí orin rẹ dé ibi gbogbo, kí wọ́n sì san owó rẹ dáadáa. Lónìí, a ń ṣe àjọyọ̀ pẹ̀lú gbogbo olórin tó kọ́ ọ pẹ̀lú wa.",
+      "thanks": "Òmìnira. O kò dá wà. A dúpẹ́ pé o jẹ́ ara rẹ̀.",
+      "close": "Pa á dé"
     }
   },
   "billing": {

@@ -3591,6 +3591,13 @@
       "soundOn": "Activer le son",
       "soundOff": "Couper le son",
       "tapForSound": "Touche pour le son"
+    },
+    "anniversary": {
+      "badge": "Notre anniversaire",
+      "title": "{years, plural, one {# an} other {# ans}} de SongDis",
+      "body": "Le 28 décembre 2024, SongDis est né d'une idée : votre musique partout, et vous payé correctement. Aujourd'hui, nous fêtons ça avec chaque artiste qui l'a construit avec nous.",
+      "thanks": "Indépendant. Pas seul. Merci d'en faire partie.",
+      "close": "Fermer"
     }
   },
   "billing": {
