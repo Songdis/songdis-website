@@ -464,6 +464,14 @@ export default function ReleaseDetails({ state, update, onBack, onContinue, onSa
                             ),
                           });
                         }}
+                        link={artist.link}
+                        onLink={(link, spotifyId) => {
+                          update({
+                            additionalArtists: state.additionalArtists.map((a) =>
+                              a.id === artist.id ? { ...a, link, ...(spotifyId ? { spotifyId } : {}) } : a
+                            ),
+                          });
+                        }}
                       />
                     </div>
                     <select

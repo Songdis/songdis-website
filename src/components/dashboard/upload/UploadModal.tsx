@@ -30,6 +30,7 @@ export interface AdditionalArtist {
   name: string;
   artistId: string;
   spotifyId?: string;
+  link?: string;
   role: "primary" | "featuring" | "remixer";
 }
 
@@ -507,6 +508,7 @@ export default function UploadModal({
             name: String(a.name ?? ""),
             artistId: String(a.artistId ?? a.artist_id ?? ""),
             spotifyId: String(a.spotifyId ?? a.spotify_id ?? ""),
+            link: String(a.link ?? ""),
             role: (a.role as "primary" | "featuring" | "remixer") ?? "featuring",
           };
         }),
@@ -837,7 +839,7 @@ export default function UploadModal({
   const formatAdditionalArtistsForBackend = useCallback((artists: AdditionalArtist[]) => {
     return artists
       .filter((a) => a.name && a.role)
-      .map((a) => ({ name: a.name, artist_id: a.artistId || "", ...(a.spotifyId ? { spotify_id: a.spotifyId } : {}), role: a.role }));
+      .map((a) => ({ name: a.name, artist_id: a.artistId || "", ...(a.spotifyId ? { spotify_id: a.spotifyId } : {}), ...(a.link?.trim() ? { link: a.link.trim() } : {}), role: a.role }));
   }, []);
 
 

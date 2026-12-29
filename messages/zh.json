@@ -1363,7 +1363,10 @@
         "searching": "搜索中…",
         "notOnSpotify": "没有匹配结果。没关系 — 保留你输入的名字即可。",
         "notListed": "没找到？继续输入名字，按它应显示的样子填写。",
-        "unavailable": "搜索暂无响应。你仍然可以直接输入名字。"
+        "unavailable": "搜索暂无响应。你仍然可以直接输入名字。",
+        "addLink": "找不到？添加对方的链接",
+        "linkPlaceholder": "对方的 Spotify、Apple Music 或 Audiomack 链接",
+        "badLink": "请粘贴完整链接，以 https:// 开头"
       }
     },
     "earnings": {

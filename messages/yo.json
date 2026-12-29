@@ -1363,7 +1363,10 @@
         "searching": "Ó ń wá a…",
         "notOnSpotify": "Kò sí èyí tó bá a mu. Kò burú — fi orúkọ náà sílẹ̀ bí o ṣe tẹ̀ ẹ́.",
         "notListed": "Kò sí nínú àkójọ? Máa tẹ orúkọ náà bí ó ṣe yẹ kí ó hàn.",
-        "unavailable": "Ìwádìí kò dáhùn. O ṣì lè tẹ orúkọ náà."
+        "unavailable": "Ìwádìí kò dáhùn. O ṣì lè tẹ orúkọ náà.",
+        "addLink": "O kò rí i? Fi ìjápọ̀ rẹ̀ kún un",
+        "linkPlaceholder": "Ìjápọ̀ Spotify, Apple Music tàbí Audiomack rẹ̀",
+        "badLink": "Lẹ ìjápọ̀ náà ní kíkún, tó bẹ̀rẹ̀ pẹ̀lú https://"
       }
     },
     "earnings": {

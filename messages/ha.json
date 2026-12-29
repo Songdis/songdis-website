@@ -1363,7 +1363,10 @@
         "searching": "Ana nema…",
         "notOnSpotify": "Babu wanda ya dace. Ba komai — bar sunan yadda ka rubuta shi.",
         "notListed": "Ba ya cikin jerin? Ci gaba da rubuta sunan yadda ya kamata ya bayyana.",
-        "unavailable": "Bincike ba ya amsawa. Har yanzu za ka iya rubuta sunan."
+        "unavailable": "Bincike ba ya amsawa. Har yanzu za ka iya rubuta sunan.",
+        "addLink": "Ba ka same shi ba? Ƙara mahaɗinsa",
+        "linkPlaceholder": "Mahaɗinsa na Spotify, Apple Music ko Audiomack",
+        "badLink": "Liƙa cikakken mahaɗin, wanda ya fara da https://"
       }
     },
     "earnings": {

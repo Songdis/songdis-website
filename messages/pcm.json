@@ -1363,7 +1363,10 @@
         "searching": "Dey search…",
         "notOnSpotify": "Nothing match. No wahala — leave the name as you type am.",
         "notListed": "E no dey the list? Continue to type the name the way e suppose show.",
-        "unavailable": "Search no dey answer. You fit still type the name."
+        "unavailable": "Search no dey answer. You fit still type the name.",
+        "addLink": "You no see am? Add im link",
+        "linkPlaceholder": "Im Spotify, Apple Music or Audiomack link",
+        "badLink": "Paste the full link wey start with https://"
       }
     },
     "earnings": {

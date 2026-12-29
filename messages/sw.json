@@ -1363,7 +1363,10 @@
         "searching": "Inatafuta…",
         "notOnSpotify": "Hakuna anayelingana. Si tatizo — acha jina kama ulivyoandika.",
         "notListed": "Hayupo kwenye orodha? Endelea kuandika jina jinsi linavyopaswa kuonekana.",
-        "unavailable": "Utafutaji haujibu. Bado unaweza kuandika jina."
+        "unavailable": "Utafutaji haujibu. Bado unaweza kuandika jina.",
+        "addLink": "Humpati? Ongeza kiungo chake",
+        "linkPlaceholder": "Kiungo chake cha Spotify, Apple Music au Audiomack",
+        "badLink": "Bandika kiungo kamili, kinachoanza na https://"
       }
     },
     "earnings": {

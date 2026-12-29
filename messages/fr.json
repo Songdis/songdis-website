@@ -1363,7 +1363,10 @@
         "searching": "Recherche…",
         "notOnSpotify": "Aucun résultat. Pas de souci — gardez le nom tel que saisi.",
         "notListed": "Pas dans la liste ? Continuez à taper le nom tel qu’il doit apparaître.",
-        "unavailable": "La recherche ne répond pas. Vous pouvez quand même taper le nom."
+        "unavailable": "La recherche ne répond pas. Vous pouvez quand même taper le nom.",
+        "addLink": "Introuvable ? Ajoutez son lien",
+        "linkPlaceholder": "Son lien Spotify, Apple Music ou Audiomack",
+        "badLink": "Collez le lien complet, qui commence par https://"
       }
     },
     "earnings": {

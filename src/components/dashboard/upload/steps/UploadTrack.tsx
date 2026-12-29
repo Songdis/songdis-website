@@ -531,6 +531,12 @@ function TrackEditModal({ track, profiles, primaryArtist, onSave, onClose }: {
                             prev.map((a) => a.id === artist.id ? { ...a, name, artistId: artistId ?? "", spotifyId: spotifyId ?? "" } : a)
                           );
                         }}
+                        link={artist.link}
+                        onLink={(link, spotifyId) => {
+                          setAdditionalArtists((prev) =>
+                            prev.map((a) => a.id === artist.id ? { ...a, link, ...(spotifyId ? { spotifyId } : {}) } : a)
+                          );
+                        }}
                       />
                     </div>
                     <select
@@ -1138,6 +1144,14 @@ export default function UploadTrack({ state, update, updateTrack, removeTrack, r
                             update({
                               additionalArtists: state.additionalArtists.map((a) =>
                                 a.id === artist.id ? { ...a, name, artistId: artistId ?? "", spotifyId: spotifyId ?? "" } : a
+                              ),
+                            });
+                          }}
+                          link={artist.link}
+                          onLink={(link, spotifyId) => {
+                            update({
+                              additionalArtists: state.additionalArtists.map((a) =>
+                                a.id === artist.id ? { ...a, link, ...(spotifyId ? { spotifyId } : {}) } : a
                               ),
                             });
                           }}

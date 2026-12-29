@@ -10,6 +10,10 @@ const DEBOUNCE_MS = 450;
 const SHOWN = 5;
 const found = new Map<string, SpotifyArtist[]>();
 
+function spotifyIdFrom(link: string): string | undefined {
+  return link.match(/open\.spotify\.com\/(?:intl-[a-z-]+\/)?artist\/([A-Za-z0-9]{22})/)?.[1];
+}
+
 function keyOf(q: string): string {
   return q.normalize("NFC").replace(/\s+/g, " ").trim().toLowerCase();
 }
@@ -20,18 +24,26 @@ export default function ArtistSearchInput({
   spotifyId,
   placeholder,
   onChange,
+  link,
+  onLink,
 }: {
   profiles: ArtistProfile[];
   value: string;
   spotifyId?: string;
   placeholder: string;
   onChange: (name: string, artistId?: string, spotifyId?: string) => void;
+  link?: string;
+  onLink?: (link: string, spotifyId?: string) => void;
 }) {
   const t = useTranslations("dashboard.upload.artistSearch");
   const [open, setOpen] = useState(false);
   const [dirty, setDirty] = useState(false);
   const [, setFetches] = useState(0);
   const [failedFor, setFailedFor] = useState("");
+  const [addingLink, setAddingLink] = useState(false);
+  const linkText = link ?? "";
+  const showLink = !!onLink && (addingLink || linkText !== "");
+  const badLink = linkText.trim() !== "" && !/^https?:\/\/\S+\.\S+/i.test(linkText.trim());
   const ref = useRef<HTMLDivElement>(null);
   const text = value ?? "";
   const q = keyOf(text);
@@ -126,8 +138,28 @@ export default function ArtistSearchInput({
               {!searching && spotifyList.length > 0 && (
                 <p className="px-4 pt-1 pb-1.5 font-body text-white/25 text-[10px]">{t("notListed")}</p>
               )}
+              {!searching && onLink && !showLink && (
+                <button type="button" onMouseDown={(e) => { e.preventDefault(); setAddingLink(true); setOpen(false); }}
+                  className="w-full text-start px-4 py-2 font-body text-[#FF6B6B] text-xs hover:bg-white/[0.05] transition-colors">
+                  {t("addLink")}
+                </button>
+              )}
             </>
           )}
+        </div>
+      )}
+      {showLink && (
+        <div className="mt-1.5">
+          <input
+            type="url"
+            inputMode="url"
+            value={linkText}
+            autoFocus={addingLink && linkText === ""}
+            onChange={(e) => onLink?.(e.target.value, spotifyIdFrom(e.target.value))}
+            placeholder={t("linkPlaceholder")}
+            className={`w-full bg-[#0E0808] border rounded-lg px-4 py-2 font-body text-white text-xs placeholder:text-white/25 outline-none transition-colors ${badLink ? "border-[#C30100]" : "border-white/10 focus:border-[#C30100]"}`}
+          />
+          {badLink && <p className="mt-1 font-body text-[#FF6B6B] text-[10px]">{t("badLink")}</p>}
         </div>
       )}
     </div>

@@ -1363,7 +1363,10 @@
         "searching": "Na-achọ…",
         "notOnSpotify": "Ọ dịghị ihe dabara. Ọ dị mma — hapụ aha ahụ dịka i dere ya.",
         "notListed": "Ọ nọghị na ndepụta? Gaa n’ihu dee aha ahụ dịka o kwesịrị ịpụta.",
-        "unavailable": "Ọchụchọ anaghị aza. Ị ka nwere ike ide aha ahụ."
+        "unavailable": "Ọchụchọ anaghị aza. Ị ka nwere ike ide aha ahụ.",
+        "addLink": "Ịhụghị ya? Tinye njikọ ya",
+        "linkPlaceholder": "Njikọ Spotify, Apple Music ma ọ bụ Audiomack ya",
+        "badLink": "Mado njikọ ahụ zuru oke, nke na-amalite na https://"
       }
     },
     "earnings": {
