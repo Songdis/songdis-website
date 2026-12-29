@@ -1223,7 +1223,9 @@
         "tiktok": "Oge Nlele TikTok (ọ bụghị iwu)",
         "tiktokHint": "Tinye oge mmalite maka nlele TikTok (usoro: mm:ss) · Jiri ihe ọkpụkpọ dị n'elu chọta akụkụ kacha mma",
         "sharedClassification": "Nhazi Ọkwa Nkekọrịta",
-        "sharedClassificationHint": "Ntọala ndị a metụtara egwu niile dị na {type} a. Ị nwere ike ịgbanwe ha maka egwu ọ bụla site na bọtịnụ ndezi."
+        "sharedClassificationHint": "Ntọala ndị a metụtara egwu niile dị na {type} a. Ị nwere ike ịgbanwe ha maka egwu ọ bụla site na bọtịnụ ndezi.",
+        "checkingFile": "Ọ na-enyocha {file}...",
+        "almostDone": "Ọ fọdụrụ ntakịrị"
       },
       "modal": {
         "missingLabels": {

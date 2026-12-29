@@ -1223,7 +1223,9 @@
         "tiktok": "Muda wa onjesho la TikTok (si lazima)",
         "tiktokHint": "Weka muda wa kuanza onjesho la TikTok (mfumo: mm:ss) · Tumia kicheza sauti hapo juu kuchagua muda bora",
         "sharedClassification": "Uainishaji wa pamoja",
-        "sharedClassificationHint": "Mipangilio hii inatumika kwa chaguo-msingi kwa nyimbo zote za {type} hii. Unaweza kuibadilisha kwa kila wimbo kwa kitufe cha kuhariri."
+        "sharedClassificationHint": "Mipangilio hii inatumika kwa chaguo-msingi kwa nyimbo zote za {type} hii. Unaweza kuibadilisha kwa kila wimbo kwa kitufe cha kuhariri.",
+        "checkingFile": "Inakagua {file}...",
+        "almostDone": "Karibu kumaliza"
       },
       "modal": {
         "missingLabels": {

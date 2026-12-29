@@ -1223,7 +1223,9 @@
         "tiktok": "TikTok 预览起点（选填）",
         "tiktokHint": "设置 TikTok 预览的开始时间（格式：mm:ss）· 使用上方播放器选取最佳时间点",
         "sharedClassification": "统一分类",
-        "sharedClassificationHint": "这些设置默认适用于此{type}的所有曲目。你可以用编辑按钮为每首曲目单独修改。"
+        "sharedClassificationHint": "这些设置默认适用于此{type}的所有曲目。你可以用编辑按钮为每首曲目单独修改。",
+        "checkingFile": "正在检查 {file}...",
+        "almostDone": "马上就好"
       },
       "modal": {
         "missingLabels": {

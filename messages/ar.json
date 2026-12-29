@@ -1223,7 +1223,9 @@
         "tiktok": "توقيت معاينة TikTok (اختياري)",
         "tiktokHint": "حدد وقت بدء معاينة TikTok (بصيغة mm:ss) · استخدم المشغل أعلاه لاختيار أفضل توقيت",
         "sharedClassification": "تصنيف مشترك",
-        "sharedClassificationHint": "تنطبق هذه الإعدادات افتراضيًا على كل أغاني {type}. يمكنك تغييرها لكل أغنية بزر التعديل."
+        "sharedClassificationHint": "تنطبق هذه الإعدادات افتراضيًا على كل أغاني {type}. يمكنك تغييرها لكل أغنية بزر التعديل.",
+        "checkingFile": "جارٍ فحص {file}...",
+        "almostDone": "اقتربنا من الانتهاء"
       },
       "modal": {
         "missingLabels": {

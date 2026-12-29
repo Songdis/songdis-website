@@ -1223,7 +1223,9 @@
         "tiktok": "Fragmento para TikTok (opcional)",
         "tiktokHint": "Indica el inicio del fragmento de TikTok (formato mm:ss) · Usa el reproductor de arriba para encontrar el mejor momento",
         "sharedClassification": "Clasificación común",
-        "sharedClassificationHint": "Estos ajustes se aplican por defecto a todas las canciones de este {type}. Puedes cambiarlos por canción con el botón de editar."
+        "sharedClassificationHint": "Estos ajustes se aplican por defecto a todas las canciones de este {type}. Puedes cambiarlos por canción con el botón de editar.",
+        "checkingFile": "Comprobando {file}...",
+        "almostDone": "Casi listo"
       },
       "modal": {
         "missingLabels": {

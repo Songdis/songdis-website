@@ -1223,7 +1223,9 @@
         "tiktok": "Lokacin Samfoti na TikTok (ba dole ba)",
         "tiktokHint": "Saka lokacin farawa don samfoti na TikTok (tsari: mm:ss) · Yi amfani da na'urar kunnawa a sama don nemo mafi kyawun sashe",
         "sharedClassification": "Rarrabuwa ta Tarayya",
-        "sharedClassificationHint": "Waɗannan saituna sun shafi duk waƙoƙin wannan {type}. Za ka iya canza su ga kowace waƙa da maɓallin gyara."
+        "sharedClassificationHint": "Waɗannan saituna sun shafi duk waƙoƙin wannan {type}. Za ka iya canza su ga kowace waƙa da maɓallin gyara.",
+        "checkingFile": "Ana duba {file}...",
+        "almostDone": "Kusan an gama"
       },
       "modal": {
         "missingLabels": {

@@ -1223,7 +1223,9 @@
         "tiktok": "Àkókò Àyẹ̀wò TikTok (kò pọn dandan)",
         "tiktokHint": "Fi àkókò ìbẹ̀rẹ̀ fún àyẹ̀wò TikTok (ọ̀nà: mm:ss) · Lo ẹ̀rọ orin lókè láti wá apá tó dára jù",
         "sharedClassification": "Ìpínsísọ̀rí Àjọpín",
-        "sharedClassificationHint": "Àwọn ètò wọ̀nyí kan gbogbo orin nínú {type} yìí. O lè yí i padà fún orin kọ̀ọ̀kan pẹ̀lú bọ́tìnì àtúnṣe."
+        "sharedClassificationHint": "Àwọn ètò wọ̀nyí kan gbogbo orin nínú {type} yìí. O lè yí i padà fún orin kọ̀ọ̀kan pẹ̀lú bọ́tìnì àtúnṣe.",
+        "checkingFile": "Ó ń ṣàyẹ̀wò {file}...",
+        "almostDone": "Ó ti fẹ́rẹ̀ parí"
       },
       "modal": {
         "missingLabels": {

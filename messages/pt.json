@@ -1223,7 +1223,9 @@
         "tiktok": "Trecho para o TikTok (opcional)",
         "tiktokHint": "Informe o início do trecho do TikTok (formato mm:ss) · Use o player acima para achar o melhor momento",
         "sharedClassification": "Classificação comum",
-        "sharedClassificationHint": "Estas configurações valem como padrão para todas as faixas deste {type}. Você pode mudar por faixa com o botão de editar."
+        "sharedClassificationHint": "Estas configurações valem como padrão para todas as faixas deste {type}. Você pode mudar por faixa com o botão de editar.",
+        "checkingFile": "Verificando {file}...",
+        "almostDone": "Quase pronto"
       },
       "modal": {
         "missingLabels": {

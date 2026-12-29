@@ -1223,7 +1223,9 @@
         "tiktok": "Extrait TikTok (facultatif)",
         "tiktokHint": "Indique le début de l'extrait TikTok (format mm:ss) · Utilise le lecteur ci-dessus pour trouver le meilleur moment",
         "sharedClassification": "Classification commune",
-        "sharedClassificationHint": "Ces réglages s'appliquent par défaut à tous les titres de ce {type}. Tu peux les modifier titre par titre avec le bouton de modification."
+        "sharedClassificationHint": "Ces réglages s'appliquent par défaut à tous les titres de ce {type}. Tu peux les modifier titre par titre avec le bouton de modification.",
+        "checkingFile": "Vérification de {file}...",
+        "almostDone": "Presque fini"
       },
       "modal": {
         "missingLabels": {

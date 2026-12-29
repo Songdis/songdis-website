@@ -1223,7 +1223,9 @@
         "tiktok": "TikTok Preview Time (no be must)",
         "tiktokHint": "Put the start time for TikTok preview (format: mm:ss) · Use the player above find the best part",
         "sharedClassification": "Shared Classification",
-        "sharedClassificationHint": "These settings go apply to all the songs for this {type}. You fit change am for each song with the edit button."
+        "sharedClassificationHint": "These settings go apply to all the songs for this {type}. You fit change am for each song with the edit button.",
+        "checkingFile": "E dey check {file}...",
+        "almostDone": "E don almost finish"
       },
       "modal": {
         "missingLabels": {

@@ -238,6 +238,7 @@ export interface UploadProgress {
   loaded: number;
   total: number;
   percentage: number;
+  phase?: "uploading" | "processing";
 }
 
 function getAuthToken(): string | null {
@@ -255,6 +256,90 @@ export interface FittedArtwork {
   quality: "good" | "upscaled" | "low";
   warnings: string[];
   source: { width: number | null; height: number | null };
+}
+
+class DirectUploadUnavailable extends Error {}
+
+async function postJson(path: string, body: Record<string, unknown>) {
+  const token = getAuthToken();
+  const res = await fetch(`${BASE_URL}${path}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+    body: JSON.stringify(body),
+  });
+  const json = await res.json().catch(() => ({}));
+  return { res, json: json as Record<string, unknown> };
+}
+
+function errorMessage(json: Record<string, unknown>, fallback: string): string {
+  if (typeof json.message === "string" && json.message) return json.message;
+  const errors = json.errors as Record<string, string[]> | undefined;
+  const first = errors && Object.values(errors)[0]?.[0];
+  return first || fallback;
+}
+
+function putToStorage(
+  url: string,
+  headers: Record<string, string>,
+  file: File,
+  onProgress?: (p: UploadProgress) => void
+): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.upload.addEventListener("progress", (e) => {
+      if (e.lengthComputable && onProgress) {
+        onProgress({ loaded: e.loaded, total: e.total, percentage: Math.min(99, Math.round((e.loaded / e.total) * 100)), phase: "uploading" });
+      }
+    });
+    xhr.addEventListener("load", () => {
+      if (xhr.status >= 200 && xhr.status < 300) resolve();
+      else reject(new DirectUploadUnavailable(`Storage refused the upload (${xhr.status})`));
+    });
+    xhr.addEventListener("error", () => reject(new DirectUploadUnavailable("Network error uploading to storage")));
+    xhr.addEventListener("timeout", () => reject(new Error("Upload timed out")));
+    xhr.timeout = 60 * 60 * 1000;
+    xhr.open("PUT", url);
+    Object.entries(headers).forEach(([k, v]) => xhr.setRequestHeader(k, v));
+    xhr.send(file);
+  });
+}
+
+async function uploadAudioDirect(
+  file: File,
+  onProgress?: (p: UploadProgress) => void
+): Promise<Record<string, unknown>> {
+  let start;
+  try {
+    start = await postJson("/upload/direct/start", {
+      kind: "audio",
+      file_name: file.name,
+      content_type: file.type,
+      size: file.size,
+    });
+  } catch {
+    throw new DirectUploadUnavailable("Could not reach the upload service");
+  }
+  if (start.res.status === 404 || start.res.status === 405 || start.res.status >= 500) {
+    throw new DirectUploadUnavailable(`Direct upload unavailable (${start.res.status})`);
+  }
+  if (!start.res.ok) throw new Error(errorMessage(start.json, `Upload failed (${start.res.status})`));
+
+  const s = start.json.data as { url: string; headers?: Record<string, string>; key: string };
+  await putToStorage(s.url, s.headers ?? {}, file, onProgress);
+
+  onProgress?.({ loaded: file.size, total: file.size, percentage: 100, phase: "processing" });
+
+  let done = await postJson("/upload/direct/complete", { key: s.key }).catch(() => null);
+  if (!done || done.res.status >= 500) {
+    await new Promise((r) => setTimeout(r, 3000));
+    done = await postJson("/upload/direct/complete", { key: s.key });
+  }
+  if (!done.res.ok) throw new Error(errorMessage(done.json, `Upload failed (${done.res.status})`));
+  return (done.json.data ?? {}) as Record<string, unknown>;
 }
 
 export function fitArtworkToSpec(
@@ -355,7 +440,7 @@ function uploadAudioSingle(
     const xhr = new XMLHttpRequest();
     xhr.upload.addEventListener("progress", (e) => {
       if (e.lengthComputable && onProgress) {
-        onProgress({ loaded: e.loaded, total: e.total, percentage: Math.round((e.loaded / e.total) * 100) });
+        onProgress({ loaded: e.loaded, total: e.total, percentage: Math.round((e.loaded / e.total) * 100), phase: e.loaded >= e.total ? "processing" : "uploading" });
       }
     });
     xhr.addEventListener("load", () => {
@@ -443,6 +528,18 @@ export async function uploadAudio(
   file: File,
   onProgress?: (p: UploadProgress) => void
 ): Promise<{ file_url: string; s3_key: string; s3_bucket: string; metadata?: Record<string, unknown> }> {
+  try {
+    const d = await uploadAudioDirect(file, onProgress);
+    return {
+      file_url: (d.file_url ?? d.url ?? "") as string,
+      s3_key: (d.s3_key ?? d.file_path ?? "") as string,
+      s3_bucket: (d.s3_bucket ?? d.bucket ?? "songdis-file") as string,
+      metadata: d.metadata as Record<string, unknown> | undefined,
+    };
+  } catch (err) {
+    if (!(err instanceof DirectUploadUnavailable)) throw err;
+    console.warn("Direct audio upload unavailable, using server upload:", err.message);
+  }
   const LARGE_THRESHOLD = 50 * 1024 * 1024;
   if (file.size > LARGE_THRESHOLD) {
     return uploadAudioChunked(file, onProgress);

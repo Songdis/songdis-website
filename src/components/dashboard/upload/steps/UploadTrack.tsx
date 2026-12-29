@@ -940,10 +940,10 @@ export default function UploadTrack({ state, update, updateTrack, removeTrack, r
                   <svg className="animate-spin" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C30100" strokeWidth="2">
                     <path d="M21 12a9 9 0 11-6.219-8.56"/>
                   </svg>
-                  <p className="font-body text-white/70 text-sm">{t("uploadingFile", { file: audioFile?.name ?? "" })}</p>
+                  <p className="font-body text-white/70 text-sm">{t(uploadProgress?.phase === "processing" ? "checkingFile" : "uploadingFile", { file: audioFile?.name ?? "" })}</p>
                   {uploadProgress && (
                     <div className="w-48 mt-1">
-                      <p className="font-body text-white/50 text-xs text-center mb-1">{uploadProgress.percentage}%</p>
+                      <p className="font-body text-white/50 text-xs text-center mb-1">{uploadProgress.phase === "processing" ? t("almostDone") : `${uploadProgress.percentage}%`}</p>
                       <div className="h-1.5 bg-white/10 rounded-full overflow-hidden">
                         <div className="h-full bg-[#C30100] rounded-full transition-all duration-300" style={{ width: `${uploadProgress.percentage}%` }} />
                       </div>
@@ -1010,10 +1010,10 @@ export default function UploadTrack({ state, update, updateTrack, removeTrack, r
                 <svg className="animate-spin" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C30100" strokeWidth="2">
                   <path d="M21 12a9 9 0 11-6.219-8.56"/>
                 </svg>
-                <p className="font-body text-white/70 text-sm">{t("uploadingFile", { file: uploadingFileName ?? "" })}</p>
+                <p className="font-body text-white/70 text-sm">{t(uploadProgress?.phase === "processing" ? "checkingFile" : "uploadingFile", { file: uploadingFileName ?? "" })}</p>
                 {uploadProgress && (
                   <div className="w-48 mt-1">
-                    <p className="font-body text-white/50 text-xs text-center mb-1">{uploadProgress.percentage}%</p>
+                    <p className="font-body text-white/50 text-xs text-center mb-1">{uploadProgress.phase === "processing" ? t("almostDone") : `${uploadProgress.percentage}%`}</p>
                     <div className="h-1.5 bg-white/10 rounded-full overflow-hidden">
                       <div className="h-full bg-[#C30100] rounded-full transition-all duration-300" style={{ width: `${uploadProgress.percentage}%` }} />
                     </div>
